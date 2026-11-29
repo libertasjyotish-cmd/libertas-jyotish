@@ -162,6 +162,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/ar/compat#faq","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"س: لا أعرف وقت ولادة الشريك / الشخص الآخر.","acceptedAnswer":{"@type":"Answer","text":"ج: يرجى تقديم الطلب باستخدام تاريخ ومكان الولادة فقط. ستنخفض دقة الأجزاء المتعلقة بـ البيت (الطالع (Lagna)) للشريك / الشخص الآخر، لكننا سنركز في التحليل على القمر، وناكشاترا (Nakshatra)، وداشا (Dasha)، وسنوضح ذلك صراحة في التقرير."}},{"@type":"Question","name":"س: هل يمكنني طلب التقرير دون أن يعلم الشريك / الشخص الآخر بذلك؟","acceptedAnswer":{"@type":"Answer","text":"ج: نعم. سيتم إرسال التقرير إلى عنوان البريد الإلكتروني الذي تدخله فقط. لن يتم التواصل مع الشريك / الشخص الآخر بأي شكل من الأشكال."}},{"@type":"Question","name":"س: هل يمكن طلب التقرير لشريك من نفس الجنس؟","acceptedAnswer":{"@type":"Answer","text":"ج: نعم. لا يُطلب إدخال الجنس. يتم توحيد المصطلحات المستخدمة في التقرير إلى \"أنت\" و\"الشريك / الشخص الآخر\"، ونقدم نفس الهيكل والجودة في التحليل بغض النظر عما إذا كان الشريكان من نفس الجنس أو من جنسين مختلفين."}},{"@type":"Question","name":"س: ما الفرق بين \"القراءة من منظور الرومانسية / الزواج\" و\"ترك العلاقة مفتوحة وقراءة نوع الرابطة\"؟","acceptedAnswer":{"@type":"Answer","text":"ج: الفصول الـ 10 الأساسية مشتركة. في \"القراءة من منظور الرومانسية / الزواج\"، تتم إضافة فصول تتعلق بالرومانسية والزواج وطريقة الـ 36 نقطة (Ashtakoota) التقليدية، بينما في \"ترك العلاقة مفتوحة وقراءة نوع الرابطة\"، سنقرأ طبيعة الارتباط الذي يظهره التوزيع الفلكي لكليكما دون افتراض طبيعة العلاقة مسبقًا."}},{"@type":"Question","name":"س: هل سيتم ذكر أن التوافق سيئ؟","acceptedAnswer":{"@type":"Answer","text":"ج: نحن لا نحكم على العلاقة بأنها \"سيئة\" بناءً على النقاط. إذا كان هناك توزيع فلكي يسبب الاحتكاك، فسنوضح طبيعته وكيفية التعامل معه، مع التركيز على معنى الرابطة وكيفية تعزيزها."}},{"@type":"Question","name":"س: كم من الوقت يستغرق استلام التقرير؟","acceptedAnswer":{"@type":"Answer","text":"ج: سيتم إرسال رابط التنزيل عبر البريد الإلكتروني في غضون 24 ساعة من تأكيد عملية الدفع."}}]}</script>
 </head>
 <body>
@@ -185,6 +186,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">الطلب ← الدفع ← ملف PDF خلال 24 ساعة</span>
     <a class="pc-link" href="#chapters">عرض هيكل الفصول ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>مجانًا · لأول 10 شخص فقط كل يوم</small><strong>جرّب تقريرك الخاص مجانًا أولًا ←</strong></a>
 </section>
 
 <div class="pc-body">
@@ -277,6 +279,14 @@ window.LJ_I18N = {
   <label for="f-place-b">مكان الولادة (المدينة، والبلد)</label>
   <input id="f-place-b" name="place_b" type="text" placeholder="مثال: الرياض، السعودية / الدار البيضاء، المغرب" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="compat" data-lang="ar" style="display:none;">
+    <span class="pv-limit">مجانًا · لأول 10 شخص فقط كل يوم</span>
+    <span class="pv-free">اقرأ الصفحة الأولى من تقريرك الخاص قبل الشراء</span>
+    <button type="button" id="btn-preview" class="btn-preview">اقرأ «علاقتكما في لمحة» مجانًا</button>
+    <p class="pv-news">تأتي المعاينة المجانية مع «سماء هذا الأسبوع»، رسالتنا الأسبوعية عن النجوم عبر البريد الإلكتروني (كل جمعة الساعة 8 مساءً). إن لم تعد بحاجة إليها، يمكنك إيقافها بنقرة واحدة من الرابط أسفل كل رسالة.</p>
+    <p class="preview-note">انطلاقًا من بيانات الميلاد التي تُدخلها، نُعدّ مجانًا الصفحة الأولى من التقرير (علاقتكما في لمحة) (يلزم تأكيد البريد الإلكتروني).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">المتابعة إلى الدفع (USD 69)</button>
     <span class="pc-btn-sub">بطاقات الائتمان أو PayPal / تتم عملية الدفع في صفحة Gumroad (تختلف الأسعار حسب المنطقة. سيظهر السعر النهائي في صفحة الدفع)</span>
@@ -355,5 +365,6 @@ window.LJ_I18N = {
 <a href="/ar/contact">اتصل بنا</a>
 <p class="copyright">&copy; Libertas Jyotish جميع الحقوق محفوظة.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

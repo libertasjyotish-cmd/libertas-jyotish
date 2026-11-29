@@ -155,6 +155,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/ar/karma#faq","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"لا أعرف وقت ولادتي.","acceptedAnswer":{"@type":"Answer","text":"يرجى تقديم الطلب باستخدام تاريخ ومكان الولادة فقط. ستنخفض الدقة في الأجزاء المتعلقة بالطالع (البيت الأول) والبيوت، لكننا سنركز في التقرير على القمر، وNakshatra، وAtmakaraka، وRahu وKetu، وDasha، وسنوضح ذلك صراحة في التقرير."}},{"@type":"Question","name":"هل ستكتبون عن حياتي السابقة؟","acceptedAnswer":{"@type":"Answer","text":"لن نقوم بتأكيد أي أحداث من حياتك السابقة. بل نقرأ تصميمك الفطري، والتحديات التي تتكرر بسهولة، والقوة التي تتجلى بشكل طبيعي، والأدوار التي ستتولاها في هذه الحياة، استناداً إلى التكوينات الفعلية الموجودة في Janma Kundali."}},{"@type":"Question","name":"ما الفرق بين هذا التقرير والتقرير الشامل لمدى الحياة؟","acceptedAnswer":{"@type":"Answer","text":"التقرير الشامل لمدى الحياة هو إصدار شامل يغطي الشخصية، والعمل، والحب، والثروة، والفترات الزمنية. بينما يركز هذا التقرير فقط على نقطة \"لماذا ولدت\"، ويقرأ رسالتك باستخدام عناصر لا يتم تناولها بتعمق في التقرير الشامل مثل Atmakaraka، ومحور Rahu / Ketu، وNavamsha (D9)، وبيوت Dharma."}},{"@type":"Question","name":"هل ستكتبون أشياء مخيفة أو سيئة؟","acceptedAnswer":{"@type":"Answer","text":"لا توجد أي تأكيدات حول المصير الحتمي أو العقاب أو اللعنات، ولا نستخدم أي تعبيرات تثير الخوف. نحن نتعامل مع الاختبارات على أنها \"فترة لتعلم شيء ما\"، ونكتب حتى عن القوة التي ستكتسبها عند تجاوزها."}},{"@type":"Question","name":"متى سأستلم التقرير؟","acceptedAnswer":{"@type":"Answer","text":"سنرسل لك رابط التنزيل عبر البريد الإلكتروني خلال 24 ساعة من تأكيد الدفع."}}]}</script>
 </head>
 <body>
@@ -178,6 +179,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">تقديم الطلب → الدفع → استلام PDF خلال 24 ساعة</span>
     <a class="pc-link" href="#chapters">عرض هيكل الفصول ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>مجانًا · لأول 10 شخص فقط كل يوم</small><strong>جرّب تقريرك الخاص مجانًا أولًا ←</strong></a>
 </section>
 
 <div class="pc-body">
@@ -245,6 +247,14 @@ window.LJ_I18N = {
   <label for="f-place">مكان الولادة (المدينة، الدولة)</label>
   <input id="f-place" name="place" type="text" placeholder="مثال: القاهرة، مصر / دبي، الإمارات" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="ar" style="display:none;">
+    <span class="pv-limit">مجانًا · لأول 10 شخص فقط كل يوم</span>
+    <span class="pv-free">اقرأ الصفحة الأولى من تقريرك الخاص قبل الشراء</span>
+    <button type="button" id="btn-preview" class="btn-preview">اقرأ «مخطط روحك بلمحة» مجانًا</button>
+    <p class="pv-news">تأتي المعاينة المجانية مع «سماء هذا الأسبوع»، رسالتنا الأسبوعية عن النجوم عبر البريد الإلكتروني (كل جمعة الساعة 8 مساءً). إن لم تعد بحاجة إليها، يمكنك إيقافها بنقرة واحدة من الرابط أسفل كل رسالة.</p>
+    <p class="preview-note">انطلاقًا من بيانات الميلاد التي تُدخلها، نُعدّ مجانًا الصفحة الأولى من التقرير (مخطط روحك بلمحة) (يلزم تأكيد البريد الإلكتروني).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">المتابعة إلى الدفع (USD 59)</button>
     <span class="pc-btn-sub">بطاقة الائتمان أو PayPal / ستتم عملية الدفع في صفحة Gumroad (الأسعار تختلف حسب المنطقة. سيتم عرض السعر النهائي في صفحة الدفع)</span>
@@ -319,5 +329,6 @@ window.LJ_I18N = {
 <a href="/ar/contact">اتصل بنا</a>
 <p class="copyright">&copy; Libertas Jyotish جميع الحقوق محفوظة.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

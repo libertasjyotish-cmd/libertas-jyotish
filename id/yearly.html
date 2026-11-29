@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/id/yearly#faq","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa perbedaannya dengan Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"Lifetime Report (one-off purchase) adalah buku yang membaca birth chart (Janma Kundali) Anda yang tidak berubah (sifat, bakat, hubungan, pekerjaan, siklus hidup). Annual Fortune Calendar membaca bagaimana \"planet tahun ini\" menyentuh birth chart (Janma Kundali) tersebut selama 12 bulan, dan menentukan bulan untuk melaksanakan keputusan. Ini adalah cetak biru dan jam untuk tahun ini."}},{"@type":"Question","name":"Meskipun muncul sebagai \"bulan pelaksanaan\", hati saya belum memutuskan.","acceptedAnswer":{"@type":"Answer","text":"Bulan pelaksanaan berarti \"jika Anda bergerak pada bulan itu, bintang-bintang akan mendukung\", dan tidak memaksa Anda untuk bergerak. Anda yang memutuskan, dan bintang-bintang hanya menunjukkan waktunya."}},{"@type":"Question","name":"Berapa lama periodenya?","acceptedAnswer":{"@type":"Answer","text":"Berlaku untuk 12 bulan, dengan bulan setelah pendaftaran sebagai bulan pertama (Contoh: mendaftar di bulan Oktober → November hingga Oktober tahun berikutnya). Ini bukan berdasarkan tahun kalender."}},{"@type":"Question","name":"Saya tidak tahu waktu kelahiran saya.","acceptedAnswer":{"@type":"Answer","text":"Silakan mendaftar hanya dengan tanggal lahir dan tempat kelahiran. Laporan tetap dapat dibuat karena kami membacanya berdasarkan Moon, tetapi akurasi pada beberapa bab yang melibatkan penentuan house akan menurun."}},{"@type":"Question","name":"Bagaimana jika isinya hanya bulan-bulan yang buruk?","acceptedAnswer":{"@type":"Answer","text":"Untuk bulan untuk tidak melaksanakan, kami akan menuliskan dasar mengapa harus dihindari. Adanya bulan yang harus dihindari juga berarti bulan untuk bergerak menjadi lebih jelas."}},{"@type":"Question","name":"Berapa lama waktu pengirimannya?","acceptedAnswer":{"@type":"Answer","text":"Kami akan mengirimkan tautan unduhan melalui email dalam waktu 24 jam setelah pembayaran dikonfirmasi."}}]}</script>
 </head>
 <body>
@@ -173,6 +174,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pendaftaran → Pembayaran → PDF dalam 24 jam</span>
     <a class="pc-link" href="#samples">Lihat sampel ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · hanya 10 orang pertama setiap hari</small><strong>Coba gratis laporan Anda sendiri →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -302,6 +304,14 @@ window.LJ_I18N = {
   <label for="f-place">Tempat Kelahiran (Kota/Kabupaten, Negara)</label>
   <input id="f-place" name="place" type="text" placeholder="mis. Jakarta, Indonesia" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="yearly" data-lang="id" style="display:none;">
+    <span class="pv-limit">Gratis · hanya 10 orang pertama setiap hari</span>
+    <span class="pv-free">Baca halaman pertama laporan Anda sendiri sebelum membeli</span>
+    <button type="button" id="btn-preview" class="btn-preview">Baca gratis “Tahun Anda dalam sekilas”</button>
+    <p class="pv-news">Pratinjau gratis ini sudah termasuk “Langit Minggu Ini”, surat bintang mingguan kami lewat email (setiap Jumat pukul 20.00). Jika tidak perlu lagi, hentikan dengan satu klik dari tautan di bagian bawah email.</p>
+    <p class="preview-note">Dari data kelahiran yang Anda isi, kami membuat halaman pertama laporan (Tahun Anda dalam sekilas) secara gratis (perlu verifikasi email).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Lanjut ke Pembayaran (USD 49)</button>
     <span class="pc-btn-sub">Kartu Kredit / PayPal / Pembayaran dilakukan di halaman Gumroad (Harga berdasarkan wilayah. Harga akhir akan ditampilkan di halaman pembayaran)</span>
@@ -376,5 +386,6 @@ window.LJ_I18N = {
 <a href="/id/contact">Hubungi Kami</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

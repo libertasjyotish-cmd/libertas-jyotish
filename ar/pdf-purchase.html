@@ -160,12 +160,20 @@
     .copyright { font-size: 0.75rem; color: #8A9A9E; font-family: var(--font-en); margin-top: 8px; }
 
     .preview-cta { margin: 18px 0 18px; padding: 20px 16px 16px; text-align: center; background: linear-gradient(160deg, #123528 0%, #0d2a20 100%); border: 2px solid #D4AF37; border-radius: 12px; box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55); }
-    .preview-cta .pv-limit { display: inline-block; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.08em; color: #2C221E; background: linear-gradient(135deg, #F3D77A 0%, #D4AF37 100%); border-radius: 999px; padding: 5px 16px; margin-bottom: 10px; }
+    .preview-cta .pv-limit { display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; color: #F3D77A; border-top: 1px solid rgba(243, 215, 122, 0.6); border-bottom: 1px solid rgba(243, 215, 122, 0.6); padding: 3px 10px; margin-bottom: 10px; }
     .preview-cta .pv-free { display: block; font-size: 1.15rem; font-weight: 700; color: #fff6dc; margin-bottom: 12px; line-height: 1.6; }
-    .btn-preview { width: 100%; padding: 16px 20px; font-size: 1.05rem; font-weight: 700; font-family: inherit; color: #fffdf9; background: linear-gradient(135deg, #C59B27 0%, #8B6B1B 100%); border: 0; border-radius: 8px; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4); }
-    .btn-preview:disabled { opacity: 0.6; cursor: default; }
-    .preview-cta .pv-news { margin: 12px 0 0; font-size: 0.8rem; line-height: 1.7; color: #e6dcc6; text-align: left; }
-    .preview-note { font-size: 0.78rem; color: #d8cdb4; margin-top: 10px; text-align: left; }
+    .btn-preview { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; padding: 16px 22px; font-size: 1.1rem; font-weight: 800; font-family: inherit; line-height: 1.45; color: #2C221E; background: linear-gradient(180deg, #FBE7A1 0%, #E9C653 55%, #D4AF37 100%); border: 2px solid #FFF3C4; border-radius: 999px; cursor: pointer; box-shadow: 0 5px 0 #8B6B1B, 0 10px 22px rgba(0, 0, 0, 0.45); transition: transform 0.08s, box-shadow 0.08s; animation: pv-pulse 2.4s ease-in-out infinite; }
+    .btn-preview::after { content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 0.75rem; color: #F3D77A; background: #123528; }
+    [dir="rtl"] .btn-preview::after { content: '◀'; }
+    .btn-preview:hover { filter: brightness(1.05); }
+    .btn-preview:active { transform: translateY(4px); box-shadow: 0 1px 0 #8B6B1B, 0 4px 10px rgba(0, 0, 0, 0.4); }
+    @keyframes pv-pulse { 0%, 100% { box-shadow: 0 5px 0 #8B6B1B, 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(243, 215, 122, 0.55); } 50% { box-shadow: 0 5px 0 #8B6B1B, 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 9px rgba(243, 215, 122, 0); } }
+    @media (prefers-reduced-motion: reduce) { .btn-preview { animation: none; } }
+    .btn-preview:disabled { opacity: 0.6; cursor: default; animation: none; transform: none; }
+    .preview-cta .pv-news { display: block; margin: 12px 0 0; font-size: 0.8rem; line-height: 1.7; color: #e6dcc6; text-align: start; }
+    .preview-cta .pv-news label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+    .preview-cta .pv-news input { margin-top: 5px; flex: none; }
+    .preview-note { font-size: 0.78rem; color: #d8cdb4; margin-top: 10px; text-align: start; }
     .pv-banner { display: block; margin: 16px auto 0; max-width: 560px; padding: 12px 16px; text-align: center; text-decoration: none; color: #2C221E; background: linear-gradient(135deg, #F3D77A 0%, #D4AF37 100%); border-radius: 10px; font-weight: 700; line-height: 1.6; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
     .pv-banner small { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; }
     .pv-banner strong { font-size: 1.02rem; }
@@ -173,7 +181,7 @@
     #preview-box .pv-mask::before { content: ''; position: absolute; left: 0; right: 0; top: -60px; height: 60px; pointer-events: none; background: linear-gradient(rgba(255, 253, 247, 0), #FFFDF7); }
     #preview-box .pv-ghost { filter: blur(4px); opacity: 0.55; user-select: none; text-align: justify; margin-bottom: 4px; }
     #preview-box .pv-mask-note { font-size: 0.85rem; font-weight: 700; color: #8B6B1B; text-align: center; margin-top: 6px; }
-    #preview-box { display: none; text-align: left; margin: 0 0 24px; }
+    #preview-box { display: none; text-align: start; margin: 0 0 24px; }
     #preview-box .pv-label { font-size: 0.8rem; color: #5A4E48; text-align: center; margin-bottom: 10px; }
     #preview-box .pv-book { background: #123528; border-radius: 10px; padding: 16px 12px 18px; }
     #preview-box .pv-page {
@@ -195,19 +203,19 @@
     #preview-box .pv-cover .sub { font-size: 0.95rem; letter-spacing: 0.3em; margin-top: 6px; }
     #preview-box .pv-cover .owner { font-size: 0.8rem; line-height: 2; }
     #preview-box .chapter-title {
-      font-size: 1.1rem; color: var(--color-gold-dark); letter-spacing: 0.06em; text-align: left;
+      font-size: 1.1rem; color: var(--color-gold-dark); letter-spacing: 0.06em; text-align: start;
       border-bottom: 1px solid rgba(139, 107, 27, 0.35); padding-bottom: 8px; margin-bottom: 16px;
     }
     #preview-box .lead { font-size: 1.15rem; line-height: 1.7; color: var(--color-gold-dark); text-align: center; margin: 6px 0 18px; }
-    #preview-box h3 { font-size: 0.95rem; color: var(--color-gold-dark); margin: 16px 0 6px; text-align: left; }
+    #preview-box h3 { font-size: 0.95rem; color: var(--color-gold-dark); margin: 16px 0 6px; text-align: start; }
     #preview-box p { font-size: 0.9rem; line-height: 1.9; margin-bottom: 10px; text-align: justify; }
-    #preview-box ul { font-size: 0.9rem; line-height: 1.9; margin: 4px 0 10px 1.2em; text-align: left; }
+    #preview-box ul { font-size: 0.9rem; line-height: 1.9; margin: 4px 0 10px; margin-inline-start: 1.2em; text-align: start; }
     #preview-box .fact {
       background: rgba(212, 175, 55, 0.09); border-left: 3px solid var(--color-gold-main);
-      padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; text-align: left;
+      padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; text-align: start;
     }
     #preview-box .fact .reason { display: block; font-size: 0.78rem; color: #6A5E58; margin-top: 4px; }
-    #preview-box .toc { list-style: none; margin: 0; text-align: left; }
+    #preview-box .toc { list-style: none; margin: 0; text-align: start; }
     #preview-box .toc li { padding: 5px 0; border-bottom: 1px dashed rgba(139, 107, 27, 0.25); }
     #preview-box .toc .open { color: var(--color-gold-dark); font-weight: 600; }
     #preview-box .toc .open span { font-size: 0.75rem; margin-inline-start: 6px; }
@@ -298,7 +306,7 @@ window.LJ_I18N = {
       <div id="purchase-form-view" style="display:none;">
         <h1 style="font-size:1.5rem; color:var(--color-text-dark); margin-bottom:12px;">Lifetime Report — تقرير عمرك (PDF)</h1>
         <p style="font-size:0.88rem; color:#5A4E48; margin-bottom:25px; line-height:1.9; text-align:left;">موضوعات حياتك ودورات الداشا وإرشادات الحظ، مجموعة في تقرير خاص من عشرات الصفحات. في الهند تُهدى قراءة كهذه عند الولادة وتُحفظ دليلًا للعمر كله. فليكن هذا التقرير كنزًا يرافقك مدى الحياة.</p>
-        <a id="preview-banner" class="pv-banner" href="#preview-cta" style="display:none; margin-bottom:18px;"><small>毎日先着100名様限定・無料</small><strong>まずは無料で、あなたの鑑定書を試し読み →</strong></a>
+        <a id="preview-banner" class="pv-banner" href="#preview-cta" style="display:none; margin-bottom:18px;"><small>مجانًا · لأول 100 شخص فقط كل يوم</small><strong>جرّب تقريرك الخاص مجانًا أولًا ←</strong></a>
         <section class="pi">
   <p class="pi-kicker">JANMA KUNDALI · LIFETIME REPORT</p>
   <h2 class="pi-h">تقرير شامل يقرأ مخطط ميلادك بالكامل، مرة واحدة في العمر.</h2>
@@ -375,11 +383,11 @@ window.LJ_I18N = {
         </div>
 
         <div id="preview-cta" class="preview-cta" style="display:none;">
-          <span class="pv-limit">毎日先着100名様限定・無料</span>
-          <span class="pv-free">購入前に、あなたの鑑定書の最初のページを読めます</span>
-          <button type="button" id="btn-preview" class="btn-preview">まずは無料で「あなたの取扱説明書」を読む</button>
-          <p class="pv-news">無料お試しには、週1回の星の便り『今週の空』（金曜20時・メール）がついてきます。不要になったら、メール下のリンクからワンクリックで止められます。</p>
-          <p class="preview-note">鑑定書の最初の1章を、あなたの出生図から無料でお作りします（メールアドレスの確認が必要です）。</p>
+          <span class="pv-limit">مجانًا · لأول 100 شخص فقط كل يوم</span>
+          <span class="pv-free">اقرأ الصفحة الأولى من تقريرك الخاص قبل الشراء</span>
+          <button type="button" id="btn-preview" class="btn-preview">اقرأ «دليل استخدامك» مجانًا</button>
+          <p class="pv-news">تأتي المعاينة المجانية مع «سماء هذا الأسبوع»، رسالتنا الأسبوعية عن النجوم عبر البريد الإلكتروني (كل جمعة الساعة 8 مساءً). إن لم تعد بحاجة إليها، يمكنك إيقافها بنقرة واحدة من الرابط أسفل كل رسالة.</p>
+          <p class="preview-note">نُعدّ الفصل الأول من التقرير مجانًا انطلاقًا من خريطة ميلادك (يلزم تأكيد البريد الإلكتروني).</p>
         </div>
         <div id="preview-box" aria-live="polite"></div>
 
@@ -448,7 +456,10 @@ window.LJ_I18N = {
     }
 
     // 購入前の無料プレビュー（要約章）。本人確認セッションが必要で、1日の受付数はサーバー側で制限する。
-    const PREVIEW_ENABLED = 'ar' === 'ja';
+    const PREVIEW_ENABLED = true;
+    // EU（GDPR）の言語は週刊メールを条件にできないため、入り口のチェックで同意を取る
+    const PREVIEW_NEWS_CONSENT = ['de', 'fr'].includes('ar');
+    const PREVIEW_NEWS_KEY = 'lj_pdf_preview_news';
     const previewEsc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => (
       { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
     ));
@@ -461,19 +472,19 @@ window.LJ_I18N = {
       'ملحق البيانات'
     ];
     const PREVIEW_ERRORS = {
-      daily_limit: '本日の無料プレビューの受付は終了しました。明日またお試しください。',
-      email_limit: 'このメールアドレスでの本日の無料プレビューは上限に達しました。明日またお試しください。',
-      unknown_birthplace: '出生地が見つかりませんでした。市区町村名まで入力してください。'
+      daily_limit: 'نفدت المعاينات المجانية لهذا اليوم. يُرجى المحاولة مجددًا غدًا.',
+      email_limit: 'بلغ هذا البريد الإلكتروني حدّ المعاينات المجانية لهذا اليوم. يُرجى المحاولة مجددًا غدًا.',
+      unknown_birthplace: 'لم نعثر على مكان الميلاد. يُرجى كتابة اسم المدينة أيضًا.'
     };
 
     function previewTocHtml() {
       const items = PREVIEW_REST.map((t, i) => (i === 0
-        ? `<li class="open">${previewEsc(t)}<span>← 無料公開中</span></li>`
+        ? `<li class="open">${previewEsc(t)}<span>→ معاينة مجانية</span></li>`
         : `<li>${previewEsc(t)}</li>`)).join('');
       return `<section class="pv-page">
         <h2 class="chapter-title">المحتويات</h2>
         <ul class="toc">${items}</ul>
-        <div class="preview-rest-lock"><button type="button" class="btn-purchase" id="btn-preview-buy">続きを読む（完全鑑定書を購入する）</button></div>
+        <div class="preview-rest-lock"><button type="button" class="btn-purchase" id="btn-preview-buy">تابع القراءة (اشترِ التقرير الكامل)</button></div>
       </section>`;
     }
 
@@ -503,7 +514,7 @@ window.LJ_I18N = {
         ? `<div class="fact">الفترة الكبرى الحالية: ${previewEsc(dasha.lordJa)} (${previewEsc(dasha.start)} – ${previewEsc(dasha.end)})
           <span class="reason">محسوب بفيمشوتاري داشا</span></div>`
         : '';
-      return `<p class="pv-label">あなたの完全鑑定書（PDF）より、一部を無料公開</p>
+      return `<p class="pv-label">مقتطف مجاني من تقريرك الكامل (PDF)</p>
       <div class="pv-book">
         ${previewCoverHtml(cover)}
         <section class="pv-page">
@@ -541,6 +552,8 @@ window.LJ_I18N = {
       const fields = readBirthFields();
       if (!fields) return;
       const session = localStorage.getItem('lj_session') || '';
+      const newsOpt = document.getElementById('pv-news-opt');
+      if (newsOpt) sessionStorage.setItem(PREVIEW_NEWS_KEY, newsOpt.checked ? '1' : '');
       if (!window.LJCheckoutGuard.hasSession() || window.LJCheckoutGuard.verifiedEmail().toLowerCase() !== fields.email.trim().toLowerCase()) {
         window.location.href = '/ar/mypage?next=pdf-preview&hint=' + encodeURIComponent(fields.email);
         return;
@@ -548,13 +561,13 @@ window.LJ_I18N = {
       const btn = document.getElementById('btn-preview');
       const box = document.getElementById('preview-box');
       btn.disabled = true;
-      box.innerHTML = '<p class="preview-status">あなたの出生図を読み解いています（30秒ほどかかります）…</p>';
+      box.innerHTML = '<p class="preview-status">نقرأ خريطة ميلادك (نحو 30 ثانية)…</p>';
       box.style.display = 'block';
       try {
         const res = await fetch('/api/pdf-report', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ preview: true, email: fields.email, session, dob: fields.dob, tob: fields.tob, city: fields.city, language: 'ar' })
+          body: JSON.stringify({ preview: true, email: fields.email, session, dob: fields.dob, tob: fields.tob, city: fields.city, language: 'ar', newsletter: Boolean(newsOpt && newsOpt.checked) })
         });
         const data = await res.json().catch(() => ({}));
         if (res.status === 401) {
@@ -569,10 +582,10 @@ window.LJ_I18N = {
           box.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
-        showPreview(`<p class="preview-status">${previewEsc(PREVIEW_ERRORS[data.error] || (data.error ? 'ただいま混み合っています。少し時間をおいてお試しください。' : '読み解きの途中で接続が切れました。もう一度ボタンを押してください。'))}</p>`);
+        showPreview(`<p class="preview-status">${previewEsc(PREVIEW_ERRORS[data.error] || (data.error ? 'الطلب مرتفع حاليًا. يُرجى المحاولة بعد قليل.' : 'انقطع الاتصال أثناء قراءة خريطتك. يُرجى الضغط على الزر مرة أخرى.'))}</p>`);
       } catch (err) {
         console.error('preview failed', err);
-        showPreview('<p class="preview-status">読み解きの途中で接続が切れました。もう一度ボタンを押してください。</p>');
+        showPreview('<p class="preview-status">انقطع الاتصال أثناء قراءة خريطتك. يُرجى الضغط على الزر مرة أخرى.</p>');
       } finally {
         btn.disabled = false;
       }
@@ -623,6 +636,10 @@ window.LJ_I18N = {
       if (savedBirthplace) document.getElementById('user-birthplace').value = savedBirthplace;
 
       if (PREVIEW_ENABLED) {
+        if (PREVIEW_NEWS_CONSENT) {
+          const news = document.querySelector('#preview-cta .pv-news');
+          news.innerHTML = `<label><input type="checkbox" id="pv-news-opt"${sessionStorage.getItem(PREVIEW_NEWS_KEY) ? ' checked' : ''}> <span>${news.innerHTML}</span></label>`;
+        }
         document.getElementById('preview-cta').style.display = 'block';
         document.getElementById('preview-banner').style.display = 'block';
         document.getElementById('btn-preview').addEventListener('click', runPreview);

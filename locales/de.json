@@ -841,6 +841,22 @@
       "tags": "#VedischeAstrologie #Nakshatra",
       "choose": "Wähle, wo du teilen möchtest",
       "copied": "Link kopiert. Füge ihn in einen Link-Sticker deiner Story ein"
-    }
+    },
+    "pdf-purchase.previewBtn": "Ihre „Gebrauchsanleitung“ kostenlos lesen",
+    "pdf-purchase.previewNote": "Wir erstellen das erste Kapitel des Berichts kostenlos aus Ihrem Geburtshoroskop (E-Mail-Bestätigung erforderlich).",
+    "pdf-purchase.previewLoading": "Ihr Geburtshoroskop wird gelesen (etwa 30 Sekunden)…",
+    "pdf-purchase.previewLimit": "Kostenlos · nur für die ersten 100 Personen pro Tag",
+    "pdf-purchase.previewFree": "Lesen Sie vor dem Kauf die erste Seite Ihres eigenen Berichts",
+    "pdf-purchase.previewBanner": "Testen Sie zuerst kostenlos Ihren eigenen Bericht →",
+    "pdf-purchase.previewNews": "Ich möchte „Der Himmel dieser Woche“ erhalten, unseren wöchentlichen Sternenbrief per E-Mail (freitags um 20 Uhr). Abmeldung jederzeit mit einem Klick über den Link unten in jeder E-Mail. (freiwillig)",
+    "pdf-purchase.previewLabel": "Ein kostenloser Auszug aus Ihrem vollständigen Bericht (PDF)",
+    "pdf-purchase.previewOpen": "← kostenlose Vorschau",
+    "pdf-purchase.previewBuy": "Weiterlesen (vollständigen Bericht kaufen)",
+    "pdf-purchase.previewDailyLimit": "Die kostenlosen Vorschauen für heute sind vergeben. Bitte versuchen Sie es morgen erneut.",
+    "pdf-purchase.previewEmailLimit": "Diese E-Mail-Adresse hat das heutige Limit für kostenlose Vorschauen erreicht. Bitte versuchen Sie es morgen erneut.",
+    "pdf-purchase.previewPlace": "Der Geburtsort wurde nicht gefunden. Bitte geben Sie auch die Stadt oder Gemeinde an.",
+    "pdf-purchase.previewError": "Derzeit ist viel los. Bitte versuchen Sie es in Kürze erneut.",
+    "pdf-purchase.previewTimeout": "Die Verbindung wurde während der Deutung unterbrochen. Bitte drücken Sie die Schaltfläche erneut.",
+    "mypage.previewAuthTitle": "🔑 E-Mail-Bestätigung (kostenlose Berichtsvorschau)"
   }
 }

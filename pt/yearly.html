@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/pt/yearly#faq","inLanguage":"pt","mainEntity":[{"@type":"Question","name":"Qual a diferença em relação ao Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"O Lifetime Report (one-off purchase) é um volume que lê o próprio birth chart (Janma Kundali) imutável (natureza, talentos, laços, trabalho, ciclos de vida). O Annual Fortune Calendar lê como os \"planetas deste ano\" tocam esse birth chart (Janma Kundali) ao longo de 12 meses, apontando os meses para executar decisões. É o projeto de vida e o relógio deste ano."}},{"@type":"Question","name":"Mesmo que apareça um \"mês para agir\", ainda não me decidi.","acceptedAnswer":{"@type":"Answer","text":"O mês para agir significa que \"se você se mover naquele mês, as estrelas o apoiarão\", não é algo que o force a agir. Quem decide é você; as estrelas apenas mostram o momento."}},{"@type":"Question","name":"Qual é o período de cobertura?","acceptedAnswer":{"@type":"Answer","text":"São 12 meses, tendo o mês seguinte ao pedido como o 1º mês (ex: pedido em outubro → novembro até outubro do ano seguinte). Não é o ano civil."}},{"@type":"Question","name":"Não sei a minha hora de nascimento.","acceptedAnswer":{"@type":"Answer","text":"Faça o pedido apenas com a data e o local de nascimento. Pode ser criado porque lemos com base na Moon, mas a precisão de alguns capítulos relacionados à determinação da house diminuirá."}},{"@type":"Question","name":"E se houver apenas meses ruins?","acceptedAnswer":{"@type":"Answer","text":"Para os meses em que não se deve agir, escrevemos a base do porquê evitá-los. Ter meses a evitar também significa que os meses para agir se tornam mais claros."}},{"@type":"Question","name":"Em quanto tempo receberei?","acceptedAnswer":{"@type":"Answer","text":"Enviaremos o link de download por e-mail em até 24 horas após a confirmação do pagamento."}}]}</script>
 </head>
 <body>
@@ -173,6 +174,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pedido → Pagamento → PDF em até 24 horas</span>
     <a class="pc-link" href="#samples">Ver amostra ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Grátis · apenas as primeiras 10 pessoas por dia</small><strong>Experimente grátis o seu próprio relatório →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -302,6 +304,14 @@ window.LJ_I18N = {
   <label for="f-place">Local de nascimento (cidade, estado, país)</label>
   <input id="f-place" name="place" type="text" placeholder="ex.: São Paulo, Brasil" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="yearly" data-lang="pt" style="display:none;">
+    <span class="pv-limit">Grátis · apenas as primeiras 10 pessoas por dia</span>
+    <span class="pv-free">Leia a primeira página do seu próprio relatório antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Ler grátis «O seu ano num olhar»</button>
+    <p class="pv-news">A prévia gratuita inclui «O céu desta semana», nossa carta semanal dos astros por e-mail (às sextas, 20h). Se não quiser mais, cancele com um clique no link ao final de cada e-mail.</p>
+    <p class="preview-note">Com os dados de nascimento informados, criamos grátis a primeira página do relatório (O seu ano num olhar) (é preciso confirmar o e-mail).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Prosseguir para o pagamento (USD 49)</button>
     <span class="pc-btn-sub">Cartão de crédito ou PayPal / O pagamento é realizado na página do Gumroad (preço por região. O preço final será exibido na página de pagamento)</span>
@@ -376,5 +386,6 @@ window.LJ_I18N = {
 <a href="/pt/contact">Contato</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

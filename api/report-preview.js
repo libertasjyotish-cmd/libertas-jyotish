@@ -5,10 +5,10 @@ const { reserveReportPreview, saveReportPreview, getReportPreview } = require('.
 const { fetchYearlyData, fetchCareerData, fetchKarmaData, fetchCompatData } = require('./_astrology');
 const { listGeminiModels } = require('./_gemini');
 const { generateChapters } = require('./_report');
-const { normalizeLang } = require('./_terms');
+const { normalizeLang, createTerms } = require('./_terms');
 const { geocodeBirthPlace } = require('./_geocode');
 const { optInFromPreview } = require('./_newsletter');
-const { PREVIEW_PRODUCTS, PREVIEW_LANGS, previewDefs, previewKey, isFresh, maskSummary } = require('./_report-preview');
+const { PREVIEW_PRODUCTS, PREVIEW_LANGS, previewNewsletterOptIn, previewDefs, previewKey, isFresh, maskSummary } = require('./_report-preview');
 
 const DAILY_LIMIT = 10;
 const PER_EMAIL_LIMIT = 3;
@@ -31,11 +31,12 @@ function personCover(p) {
   };
 }
 
-function responseBody(product, relation, astro, summary, source) {
+function responseBody(product, relation, astro, summary, source, lang) {
   const { defs, ids } = previewDefs(product, relation);
-  const toc = ids.map((id) => defs.find((c) => c.id === id)?.title).filter(Boolean);
+  const terms = createTerms(lang);
+  const toc = ids.map((id) => defs.find((c) => c.id === id)).filter(Boolean).map((c) => terms.chapterTitle(`${product}_${c.id}`, c.title));
   const persons = product === 'compat' ? [personCover(astro.personA), personCover(astro.personB)] : [personCover(astro)];
-  const visible = maskSummary(product, summary);
+  const visible = maskSummary(product, summary, lang);
   return { source, summary: visible.summary, locked: visible.locked, toc, cover: { product, period: astro.period || null, persons } };
 }
 
@@ -69,8 +70,8 @@ module.exports = async function handler(req, res) {
   if (!PREVIEW_PRODUCTS.has(product) || !PREVIEW_LANGS.has(lang)) return res.status(404).json({ error: 'preview_unavailable' });
   if (!email || !body.session || !verifySession(email, body.session)) return res.status(401).json({ error: 'invalid_session' });
 
-  // 無料お試しは週刊メール（今週の空）の受け取りが条件（入り口のボタン下に明記）。本人確認済みで申し込んだ人を配信対象にする
-  await optInFromPreview(email, lang).catch((err) => console.error('Newsletter opt-in failed:', err?.message));
+  // 無料お試しは週刊メール（今週の空）の受け取りが条件（入り口のボタン下に明記）。de / fr は入り口のチェックで同意した人だけ
+  if (previewNewsletterOptIn(lang, body.newsletter)) await optInFromPreview(email, lang).catch((err) => console.error('Newsletter opt-in failed:', err?.message));
   const a = person(body, '');
   const b = product === 'compat' ? person(body, '_b') : null;
   const relation = product === 'compat' ? (RELATIONS.has(str(body.relation, 20)) ? str(body.relation, 20) : 'general') : '';
@@ -79,7 +80,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const stored = await getReportPreview(key);
-    if (stored && isFresh(stored.createdAt)) return res.status(200).json(responseBody(product, relation, stored.astro, stored.summary, 'stored'));
+    if (stored && isFresh(stored.createdAt)) return res.status(200).json(responseBody(product, relation, stored.astro, stored.summary, 'stored', lang));
   } catch (err) {
     console.error('Report preview lookup failed:', err?.message);
     return res.status(503).json({ error: 'storage_unavailable' });
@@ -110,5 +111,5 @@ module.exports = async function handler(req, res) {
   const { chapters } = await generateChapters(astro, ['summary'], apiKey, models, { lang, chapters: defs, product, voice, extraViolations });
   if (!chapters.summary) return res.status(503).json({ error: 'preview_failed' });
   await saveReportPreview(slot.row, { astro, summary: chapters.summary }).catch((err) => console.error('Report preview save failed:', err?.message));
-  return res.status(200).json(responseBody(product, relation, astro, chapters.summary, 'generated'));
+  return res.status(200).json(responseBody(product, relation, astro, chapters.summary, 'generated', lang));
 };

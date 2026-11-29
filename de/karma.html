@@ -154,6 +154,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/de/karma#faq","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Ich kenne meine Geburtszeit nicht.","acceptedAnswer":{"@type":"Answer","text":"A. Bitte bestellen Sie nur mit Ihrem Geburtsdatum und Geburtsort. Die Genauigkeit in Bezug auf den Lagna (1. Haus) und die Häuser wird geringer sein, aber wir konzentrieren uns auf den Mond, das Nakshatra, den Atmakaraka, Rahu / Ketu und das Dasha. Dies wird auch deutlich im Report vermerkt."}},{"@type":"Question","name":"Wird etwas über frühere Leben geschrieben?","acceptedAnswer":{"@type":"Answer","text":"A. Es werden keine Behauptungen über Ereignisse aus früheren Leben aufgestellt. Wir lesen aus den tatsächlichen Konstellationen in Ihrem Geburtshoroskop (Janma Kundali) Ihren angeborenen Entwurf, sich wiederholende Aufgaben, Ihre natürlich gegebene Kraft und die Rolle, die Sie in diesem Leben übernehmen werden."}},{"@type":"Question","name":"Was ist der Unterschied zum Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"A. Der Lifetime Report (one-off purchase) ist eine umfassende Version, die Charakter, Karriere, Liebe, Finanzen und Zeiträume abdeckt. Dieser Report konzentriert sich ausschließlich auf die Frage „Warum wurde ich geboren?“ und entschlüsselt Ihre Mission anhand von Elementen wie dem Atmakaraka, der Rahu / Ketu-Achse, dem Navamsha (D9) und den Dharma-Häusern, die in der umfassenden Version nicht so detailliert behandelt werden."}},{"@type":"Question","name":"Werden beängstigende oder negative Dinge geschrieben?","acceptedAnswer":{"@type":"Answer","text":"A. Es gibt keinerlei Aussagen über Schicksalsschläge, Strafen, Flüche oder angsteinflößende Formulierungen. Prüfungen werden als „Lernphasen“ betrachtet, und wir beschreiben die Kraft, die Sie gewinnen, sobald Sie diese gemeistert haben."}},{"@type":"Question","name":"Wie lange dauert die Lieferung?","acceptedAnswer":{"@type":"Answer","text":"A. Wir senden Ihnen den Download-Link per E-Mail innerhalb von 24 Stunden nach erfolgreicher Zahlungsbestätigung."}}]}</script>
 </head>
 <body>
@@ -177,6 +178,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Bestellung → Zahlung → PDF innerhalb von 24 Stunden</span>
     <a class="pc-link" href="#chapters">Kapitelübersicht ansehen ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Kostenlos · nur für die ersten 10 Personen pro Tag</small><strong>Testen Sie zuerst kostenlos Ihren eigenen Bericht →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -244,6 +246,14 @@ window.LJ_I18N = {
   <label for="f-place">Geburtsort (Stadt/Gemeinde, Land)</label>
   <input id="f-place" name="place" type="text" placeholder="z. B.: Berlin, Deutschland" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="de" style="display:none;">
+    <span class="pv-limit">Kostenlos · nur für die ersten 10 Personen pro Tag</span>
+    <span class="pv-free">Lesen Sie vor dem Kauf die erste Seite Ihres eigenen Berichts</span>
+    <button type="button" id="btn-preview" class="btn-preview">„Der Bauplan Ihrer Seele auf einen Blick“ kostenlos lesen</button>
+    <label class="pv-news"><input type="checkbox" id="pv-news-opt"> <span>Ich möchte „Der Himmel dieser Woche“ erhalten, unseren wöchentlichen Sternenbrief per E-Mail (freitags um 20 Uhr). Abmeldung jederzeit mit einem Klick über den Link unten in jeder E-Mail. (freiwillig)</span></label>
+    <p class="preview-note">Aus den eingegebenen Geburtsdaten erstellen wir kostenlos die erste Seite des Berichts (Der Bauplan Ihrer Seele auf einen Blick) (E-Mail-Bestätigung erforderlich).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Zur Zahlung (USD 59)</button>
     <span class="pc-btn-sub">Kreditkarte oder PayPal / Die Zahlung erfolgt auf der Gumroad-Seite (Regionale Preise. Der Endpreis wird auf der Zahlungsseite angezeigt)</span>
@@ -318,5 +328,6 @@ window.LJ_I18N = {
 <a href="/de/contact">Kontakt</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

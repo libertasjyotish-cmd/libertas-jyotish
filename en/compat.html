@@ -161,6 +161,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/en/compat#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"I don't know the other person's birth time.","acceptedAnswer":{"@type":"Answer","text":"Please order using only their date and place of birth. While the accuracy of parts related to the other person's house (Lagna) will be lower, we will focus the reading on their Moon, Nakshatra, and Dasha, and note this clearly in the report."}},{"@type":"Question","name":"Can I order without the other person knowing?","acceptedAnswer":{"@type":"Answer","text":"Yes. The report will only be sent to the email address you provide. We will never contact the other person."}},{"@type":"Question","name":"Is it okay if the other person is of the same sex?","acceptedAnswer":{"@type":"Answer","text":"Yes. No gender input is required. The text uses \"you\" and \"your partner / the other person\" throughout, offering the same structure and quality of reading regardless of whether you are of the same or opposite sex."}},{"@type":"Question","name":"What is the difference between \"Read as romance / marriage\" and \"Leave the relationship open and read the kind of bond\"?","acceptedAnswer":{"@type":"Answer","text":"The basic 10 chapters are the same. \"Read as romance / marriage\" adds a romance / marriage chapter and a traditional 36-point (Ashtakoota) method chapter, while \"Leave the relationship open and read the kind of bond\" reads the form of connection your alignments indicate exactly as it is, without assuming a relationship."}},{"@type":"Question","name":"Will it say we have bad compatibility?","acceptedAnswer":{"@type":"Answer","text":"We do not use scores to declare compatibility \"bad.\" If there are alignments that cause friction, we will write about their true nature and how to face them, focusing on the meaning of the bond and how to nurture it."}},{"@type":"Question","name":"How soon will I receive it?","acceptedAnswer":{"@type":"Answer","text":"We will email you a download link within 24 hours of payment confirmation."}}]}</script>
 </head>
 <body>
@@ -184,6 +185,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Order → Payment → PDF within 24 hours</span>
     <a class="pc-link" href="#chapters">View chapter structure ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Free · limited to the first 10 people each day</small><strong>Try your own report free first →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -276,6 +278,14 @@ window.LJ_I18N = {
   <label for="f-place-b">Place of birth (City, Country)</label>
   <input id="f-place-b" name="place_b" type="text" placeholder="e.g. Los Angeles, USA / Sydney, Australia" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="compat" data-lang="en" style="display:none;">
+    <span class="pv-limit">Free · limited to the first 10 people each day</span>
+    <span class="pv-free">Read the first page of your own report before you buy</span>
+    <button type="button" id="btn-preview" class="btn-preview">Read “Your relationship at a glance” free first</button>
+    <p class="pv-news">Your free preview comes with “This Week’s Sky,” our weekly star letter by email (Fridays, 8 pm). Don’t need it? Stop it in one click from the link at the bottom of any email.</p>
+    <p class="preview-note">From the birth data you enter, we create the first page of the report (Your relationship at a glance) free of charge (email verification required).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Proceed to payment (USD 69)</button>
     <span class="pc-btn-sub">Credit Card, PayPal / Payment is processed on Gumroad's page (Regional pricing. Final price displayed at checkout)</span>
@@ -354,5 +364,6 @@ window.LJ_I18N = {
 <a href="/en/contact">Contact</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

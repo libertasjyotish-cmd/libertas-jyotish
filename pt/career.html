@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/pt/career#faq","inLanguage":"pt","mainEntity":[{"@type":"Question","name":"Qual é a diferença em relação ao capítulo \"Trabalho\" do Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"R. O Lifetime Report (one-off purchase) é um documento que lê toda a sua vida em 13 capítulos, e o trabalho é apenas um deles. Este relatório dedica cerca de 65 páginas exclusivamente ao trabalho e ao dinheiro, aprofundando-se em nomes de profissões, condições para expressar sua força, como você é avaliado, padrões de dinheiro e períodos de mudança."}},{"@type":"Question","name":"E se o meu trabalho atual estiver entre as \"profissões menos adequadas\"?","acceptedAnswer":{"@type":"Answer","text":"R. Isso não significa que você \"não pode\" fazê-lo. Mostramos os motivos pelos quais ele causa desgaste através dos posicionamentos e, em seguida, descrevemos o ambiente e a forma de expressar sua força para alcançar o alinhamento consigo mesmo no mesmo trabalho, bem como as condições a serem preenchidas caso decida mudar a forma de trabalhar."}},{"@type":"Question","name":"Estou pensando em empreender ou buscar a aposentadoria antecipada (FIRE). É possível saber o momento certo?","acceptedAnswer":{"@type":"Answer","text":"No Capítulo 6, detalhamos como será a sua atuação profissional caso escolha trabalhar como empregado, de forma independente ou em parceria, além das condições ideais antes de realizar essa mudança. Os meses mais indicados para dar o passo rumo à independência, aposentadoria antecipada (FIRE) ou transição de carreira são revelados no Capítulo 9 (os próximos 12 meses), enquanto os ciclos de longo prazo são apresentados no Capítulo 8 (Dashas)."}},{"@type":"Question","name":"Não sei a minha hora de nascimento.","acceptedAnswer":{"@type":"Answer","text":"R. Faça o pedido apenas com a data e o local de nascimento. A precisão dos capítulos relacionados à determinação das houses será reduzida, mas o relatório será criado com foco na Moon, Nakshatra, Dasha e na força dos planetas, e isso será claramente indicado no relatório."}},{"@type":"Question","name":"O relatório inclui conselhos sobre investimentos?","acceptedAnswer":{"@type":"Answer","text":"R. Não inclui. Descrevemos os padrões de ganhos, rotas de entrada, hábitos de perda e como proteger, mas não abordamos produtos financeiros específicos, períodos de compra e venda ou rendimentos."}},{"@type":"Question","name":"Em quanto tempo receberei o relatório?","acceptedAnswer":{"@type":"Answer","text":"R. Enviaremos um link de download por e-mail em até 24 horas após a confirmação do pagamento."}}]}</script>
 </head>
 <body>
@@ -174,6 +175,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pedido → Pagamento → PDF em até 24 horas</span>
     <a class="pc-link" href="#samples">Ver amostra ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Grátis · apenas as primeiras 10 pessoas por dia</small><strong>Experimente grátis o seu próprio relatório →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -307,6 +309,14 @@ window.LJ_I18N = {
   <label for="f-place">Local de nascimento (cidade, estado, país)</label>
   <input id="f-place" name="place" type="text" placeholder="Ex: São Paulo, SP, Brasil / Lisboa, Portugal" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="career" data-lang="pt" style="display:none;">
+    <span class="pv-limit">Grátis · apenas as primeiras 10 pessoas por dia</span>
+    <span class="pv-free">Leia a primeira página do seu próprio relatório antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Ler grátis «A sua vocação num relance»</button>
+    <p class="pv-news">A prévia gratuita inclui «O céu desta semana», nossa carta semanal dos astros por e-mail (às sextas, 20h). Se não quiser mais, cancele com um clique no link ao final de cada e-mail.</p>
+    <p class="preview-note">Com os dados de nascimento informados, criamos grátis a primeira página do relatório (A sua vocação num relance) (é preciso confirmar o e-mail).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Prosseguir para o pagamento (USD 33)</button>
     <span class="pc-btn-sub">Cartão de crédito ou PayPal / O pagamento é realizado na página do Gumroad (preço por região. O preço final será exibido na página de pagamento)</span>
@@ -381,5 +391,6 @@ window.LJ_I18N = {
 <a href="/pt/contact">Contato</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

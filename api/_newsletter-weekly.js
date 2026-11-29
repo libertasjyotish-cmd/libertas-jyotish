@@ -163,6 +163,8 @@ const TEXT = {
     button: 'Join Premium',
     refund: 'Cancel anytime from My Page. Refunds are available within 30 days of payment.',
     reportTitle: 'Report of the week',
+    preview: (n) => `Before you buy, read the first page of the report made from your own birth chart, free (first ${n} people each day).`,
+    previewButton: "Try it free first →",
     more: 'See details →',
     banner: (range) => `This Week's Sky · ${range}`,
     bullet: '- ',
@@ -205,6 +207,8 @@ const TEXT = {
     button: "Hazte miembro Premium",
     refund: "Puedes cancelar cuando quieras desde tu página de miembro. Reembolsamos dentro de los 30 días posteriores al pago.",
     reportTitle: "Informe de la semana",
+    preview: (n) => `Antes de comprar, lee gratis la primera página del informe hecho con tu carta natal (solo las primeras ${n} personas cada día).`,
+    previewButton: "Pruébalo gratis →",
     more: "Ver detalles →",
     banner: (range) => `El cielo de esta semana · ${range}`
   }),
@@ -245,6 +249,8 @@ const TEXT = {
     button: "Torne-se membro Premium",
     refund: "Cancele quando quiser na sua página de membro. Reembolsamos em até 30 dias após o pagamento.",
     reportTitle: "Relatório da semana",
+    preview: (n) => `Antes de comprar, leia grátis a primeira página do relatório feito com o seu mapa natal (apenas as primeiras ${n} pessoas por dia).`,
+    previewButton: "Experimente grátis →",
     more: "Ver detalhes →",
     banner: (range) => `O céu desta semana · ${range}`
   }),
@@ -285,6 +291,8 @@ const TEXT = {
     button: "Jadi anggota Premium",
     refund: "Bisa berhenti kapan saja dari halaman anggota. Dana dikembalikan jika diminta dalam 30 hari setelah pembayaran.",
     reportTitle: "Laporan minggu ini",
+    preview: (n) => `Sebelum membeli, baca gratis halaman pertama laporan yang dibuat dari peta kelahiran Anda (${n} orang pertama setiap hari).`,
+    previewButton: "Coba gratis dulu →",
     more: "Lihat detail →",
     banner: (range) => `Langit Minggu Ini · ${range}`
   }),
@@ -325,6 +333,8 @@ const TEXT = {
     button: "Devenir membre Premium",
     refund: "Résiliable à tout moment depuis votre page membre. Remboursement possible dans les 30 jours suivant le paiement.",
     reportTitle: "Le rapport de la semaine",
+    preview: (n) => `Avant d’acheter, lisez gratuitement la première page du rapport établi à partir de votre thème natal (réservé aux ${n} premières personnes chaque jour).`,
+    previewButton: "Essayer gratuitement →",
     more: "Voir le détail →",
     banner: (range) => `Le ciel de la semaine · ${range}`
   }),
@@ -365,6 +375,8 @@ const TEXT = {
     button: "Premium-Mitglied werden",
     refund: "Jederzeit über Ihre Mitgliederseite kündbar. Innerhalb von 30 Tagen nach der Zahlung erstatten wir den Betrag.",
     reportTitle: "Bericht der Woche",
+    preview: (n) => `Lesen Sie vor dem Kauf kostenlos die erste Seite des Berichts aus Ihrem eigenen Geburtshoroskop (nur die ersten ${n} Personen pro Tag).`,
+    previewButton: "Kostenlos testen →",
     more: "Details ansehen →",
     banner: (range) => `Der Himmel dieser Woche · ${range}`
   }),
@@ -406,6 +418,8 @@ const TEXT = {
     button: "انضم إلى العضوية المميزة",
     refund: "يمكنك الإلغاء في أي وقت من صفحة العضو، ونردّ المبلغ خلال 30 يومًا من الدفع.",
     reportTitle: "تقرير الأسبوع",
+    preview: (n) => `قبل الشراء، اقرأ مجانًا الصفحة الأولى من التقرير المُعدّ من خريطة ميلادك (لأول ${n} شخص فقط كل يوم).`,
+    previewButton: "جرّبه مجانًا ←",
     more: "عرض التفاصيل ←",
     banner: (range) => `سماء هذا الأسبوع · ${range}`
   })
@@ -496,7 +510,7 @@ function buildIssue(lang, { events, nextEvent, first, last, reportIndex }) {
     ...cards.map((c) => `\n■ ${c.full}　${c.title}\n${c.question}\n${c.body}`),
     `\n■ ${heading}\n${why}`,
     `\n■ ${T.premiumTitle}\n${T.points.map((x) => `${T.bullet}${x}`).join('\n')}\n${T.button}${T.colon}${premiumUrl}\n${T.refund}`,
-    `\n■ ${T.reportTitle}\n${reportName}\n${reportDesc}${previewLimit ? `\n${T.preview(previewLimit)}\n${T.previewButton.replace(' →', '')}${T.colon}${previewUrl}` : ''}\n${reportUrl}`
+    `\n■ ${T.reportTitle}\n${reportName}\n${reportDesc}${previewLimit ? `\n${T.preview(previewLimit)}\n${T.previewButton.replace(/ [→←]$/, '')}${T.colon}${previewUrl}` : ''}\n${reportUrl}`
   ].join('\n');
 
   return { subject, html, text, banner: T.banner(range) };

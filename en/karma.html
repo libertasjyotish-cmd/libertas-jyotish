@@ -154,6 +154,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/en/karma#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"I do not know my time of birth.","acceptedAnswer":{"@type":"Answer","text":"Please apply with just your date and place of birth. The accuracy of parts relating to your Lagna (1st house) and houses will be reduced, but we will focus on reading your Moon, Nakshatra, Atmakaraka, Rahu / Ketu, and Dasha, and this will be clearly stated in the report."}},{"@type":"Question","name":"Will past lives be mentioned?","acceptedAnswer":{"@type":"Answer","text":"We do not make definitive statements about past life events. We read your innate design, the challenges you tend to repeat, your naturally expressed strengths, and the roles you take on in this life from the actual placements in your birth chart (Janma Kundali)."}},{"@type":"Question","name":"How is this different from the Lifetime Report?","acceptedAnswer":{"@type":"Answer","text":"The Lifetime Report is a comprehensive version that covers personality, career, romance, wealth, and timing. This report focuses solely on \"why you were born,\" utilizing elements such as your Atmakaraka, your Rahu / Ketu axis, your Navamsha (D9), and the houses of Dharma—which are not deeply covered in the comprehensive version—to decipher your mission."}},{"@type":"Question","name":"Will scary or bad things be written?","acceptedAnswer":{"@type":"Answer","text":"There are no definitive statements about fate, punishment, or curses, nor any fear-mongering expressions. Trials are treated as \"periods of what to learn,\" and we even write about the power you will gain once you overcome them."}},{"@type":"Question","name":"How long will it take to arrive?","acceptedAnswer":{"@type":"Answer","text":"We will email you a download link within 24 hours of your payment confirmation."}}]}</script>
 </head>
 <body>
@@ -177,6 +178,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Apply → Payment → PDF within 24 hours</span>
     <a class="pc-link" href="#chapters">View chapter structure ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Free · limited to the first 10 people each day</small><strong>Try your own report free first →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -244,6 +246,14 @@ window.LJ_I18N = {
   <label for="f-place">Place of birth (City, Country)</label>
   <input id="f-place" name="place" type="text" placeholder="e.g. New York, USA / London, UK" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="en" style="display:none;">
+    <span class="pv-limit">Free · limited to the first 10 people each day</span>
+    <span class="pv-free">Read the first page of your own report before you buy</span>
+    <button type="button" id="btn-preview" class="btn-preview">Read “Your soul's blueprint at a glance” free first</button>
+    <p class="pv-news">Your free preview comes with “This Week’s Sky,” our weekly star letter by email (Fridays, 8 pm). Don’t need it? Stop it in one click from the link at the bottom of any email.</p>
+    <p class="preview-note">From the birth data you enter, we create the first page of the report (Your soul's blueprint at a glance) free of charge (email verification required).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Proceed to payment (USD 59)</button>
     <span class="pc-btn-sub">Credit Card / PayPal (Payment will be processed on the Gumroad page. Regional pricing applies; the final price is displayed on the checkout page.)</span>
@@ -318,5 +328,6 @@ window.LJ_I18N = {
 <a href="/en/contact">Contact</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

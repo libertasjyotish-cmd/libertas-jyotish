@@ -154,6 +154,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/fr/karma#faq","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Je ne connais pas mon heure de naissance.","acceptedAnswer":{"@type":"Answer","text":"Vous pouvez passer commande en fournissant uniquement votre date et lieu de naissance. Bien que la précision concernant le Lagna (maison 1) et les autres maisons soit réduite, nous centrerons l'analyse sur la Lune, les Nakshatras, l'Atmakaraka, Rahu et Ketu, ainsi que les Dashas. Cela sera clairement indiqué dans votre rapport."}},{"@type":"Question","name":"Le rapport parle-t-il de mes vies antérieures ?","acceptedAnswer":{"@type":"Answer","text":"Nous n'affirmons aucun événement spécifique lié à vos vies antérieures. À partir des configurations réelles de votre thème astral (Janma Kundali), nous décryptons votre nature innée, les défis que vous avez tendance à répéter, la force qui s'exprime naturellement en vous et le rôle que vous assumez dans cette vie."}},{"@type":"Question","name":"Quelle est la différence avec le Rapport à vie (achat unique) ?","acceptedAnswer":{"@type":"Answer","text":"Le Rapport à vie (achat unique) est une version complète couvrant la personnalité, le travail, l'amour, les finances et les périodes de vie. Ce rapport-ci se concentre uniquement sur la question « Pourquoi êtes-vous né(e) ? » et interprète votre mission en utilisant des éléments moins approfondis dans la version globale, tels que l'Atmakaraka, l'axe Rahu / Ketu, le Navamsha (D9) et les maisons du Dharma."}},{"@type":"Question","name":"Y a-t-il des prédictions effrayantes ou négatives ?","acceptedAnswer":{"@type":"Answer","text":"Nous n'utilisons aucune expression anxiogène ni aucune affirmation évoquant la fatalité, une punition ou une malédiction. Les épreuves sont abordées comme « une période d'apprentissage » et nous détaillons la force que vous en retirerez une fois franchies."}},{"@type":"Question","name":"Quel est le délai de livraison ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevrez un lien de téléchargement par e-mail dans les 24 heures suivant la confirmation de votre paiement."}}]}</script>
 </head>
 <body>
@@ -177,6 +178,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Commande → Paiement → PDF sous 24 heures</span>
     <a class="pc-link" href="#chapters">Voir la structure des chapitres ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratuit · réservé aux 10 premières personnes chaque jour</small><strong>Essayez d’abord gratuitement votre propre rapport →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -244,6 +246,14 @@ window.LJ_I18N = {
   <label for="f-place">Lieu de naissance (Ville, Pays)</label>
   <input id="f-place" name="place" type="text" placeholder="Ex : Paris, France / Montréal, Canada" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="fr" style="display:none;">
+    <span class="pv-limit">Gratuit · réservé aux 10 premières personnes chaque jour</span>
+    <span class="pv-free">Lisez la première page de votre propre rapport avant d’acheter</span>
+    <button type="button" id="btn-preview" class="btn-preview">Lire gratuitement « Le plan de votre âme en un coup d'œil »</button>
+    <label class="pv-news"><input type="checkbox" id="pv-news-opt"> <span>Je souhaite recevoir « Le ciel de la semaine », notre lettre hebdomadaire des astres par e-mail (le vendredi à 20 h). Désinscription en un clic via le lien en bas de chaque e-mail. (facultatif)</span></label>
+    <p class="preview-note">À partir des données de naissance saisies, nous créons gratuitement la première page du rapport (Le plan de votre âme en un coup d'œil) (vérification de l’e-mail requise).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Procéder au paiement (USD 59)</button>
     <span class="pc-btn-sub">Carte bancaire ou PayPal / Le paiement sera effectué sur la page Gumroad (Les prix varient selon les régions. Le tarif final sera affiché sur la page de paiement)</span>
@@ -318,5 +328,6 @@ window.LJ_I18N = {
 <a href="/fr/contact">Contact</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

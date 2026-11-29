@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/es/career#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cuál es la diferencia con el capítulo de \"Trabajo\" del Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"El Lifetime Report (one-off purchase) es un volumen que lee toda su vida en 13 capítulos, y el trabajo es solo uno de ellos. Este informe dedica unas 65 páginas exclusivamente al trabajo y al dinero, profundizando en nombres de profesiones, condiciones para rendir al máximo, cómo le evalúan, su estilo financiero y los momentos de movimiento."}},{"@type":"Question","name":"¿Qué pasa si mi trabajo actual está entre las \"profesiones menos compatibles\"?","acceptedAnswer":{"@type":"Answer","text":"No significa que \"no pueda hacerlo\". Tras mostrar con las posiciones astrológicas las razones por las que le agota fácilmente, detallamos el entorno y la forma de rendir al máximo para lograr la coherencia dentro del mismo trabajo, así como las condiciones que debe cumplir si decide cambiar su forma de trabajar."}},{"@type":"Question","name":"Estoy considerando independizarme o el retiro temprano (FIRE). ¿Es posible saber el momento adecuado?","acceptedAnswer":{"@type":"Answer","text":"En el capítulo 6 se detalla la forma de trabajar si eliges ser empleado, independizarte o asociarte, así como las condiciones a cumplir antes de hacer la transición. Los meses específicos para dar el paso hacia la independencia, el retiro temprano (FIRE) o el cambio de empleo se explican en el capítulo 9 (próximos 12 meses), mientras que las tendencias a mayor plazo se abordan en el capítulo 8 (Dashas)."}},{"@type":"Question","name":"No sé mi hora de nacimiento.","acceptedAnswer":{"@type":"Answer","text":"Solicítelo solo con su fecha y lugar de nacimiento. La precisión de los capítulos relacionados con la determinación de las houses disminuirá, pero lo crearemos centrándonos en la Moon, los Nakshatra, los Dasha y la fuerza de los planetas, y lo indicaremos claramente en el informe."}},{"@type":"Question","name":"¿Incluye asesoramiento sobre inversiones?","acceptedAnswer":{"@type":"Answer","text":"No lo incluye. Detallamos su estilo de ingresos, vías de entrada, hábitos de pérdida y cómo protegerlo, pero no tratamos productos financieros específicos, momentos de compra/venta ni rendimientos."}},{"@type":"Question","name":"¿Cuánto tarda en llegar?","acceptedAnswer":{"@type":"Answer","text":"Le enviaremos un enlace de descarga por correo electrónico en menos de 24 horas tras la confirmación del pago."}}]}</script>
 </head>
 <body>
@@ -174,6 +175,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Solicitud → Pago → PDF en menos de 24 horas</span>
     <a class="pc-link" href="#samples">Ver muestra ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · solo las primeras 10 personas cada día</small><strong>Prueba gratis tu propio informe →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -307,6 +309,14 @@ window.LJ_I18N = {
   <label for="f-place">Lugar de nacimiento (ciudad y país)</label>
   <input id="f-place" name="place" type="text" placeholder="Ej: Madrid, España / Ciudad de México, México" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="career" data-lang="es" style="display:none;">
+    <span class="pv-limit">Gratis · solo las primeras 10 personas cada día</span>
+    <span class="pv-free">Lee la primera página de tu propio informe antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Leer gratis «Tu vocación de un vistazo»</button>
+    <p class="pv-news">La prueba gratuita incluye «El cielo de esta semana», nuestra carta semanal de los astros por correo (los viernes a las 20:00). Si no la necesitas, puedes darte de baja con un clic desde el enlace al final de cada correo.</p>
+    <p class="preview-note">Con los datos de nacimiento que introduzcas, creamos gratis la primera página del informe (Tu vocación de un vistazo) (es necesario verificar tu correo).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Proceder al pago (USD 33)</button>
     <span class="pc-btn-sub">Tarjeta de crédito o PayPal / El pago se realiza en la página de Gumroad (Precio por región. El precio final se mostrará en la página de pago)</span>
@@ -381,5 +391,6 @@ window.LJ_I18N = {
 <a href="/es/contact">Contacto</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

@@ -161,6 +161,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/pt/compat#faq","inLanguage":"pt","mainEntity":[{"@type":"Question","name":"Não sei o horário de nascimento de your partner / the other person.","acceptedAnswer":{"@type":"Answer","text":"Você pode fazer o pedido apenas com a data de nascimento e a cidade natal. Embora a precisão nas áreas associadas à house (Lagna) da outra pessoa sofra uma leve redução, conduziremos a análise mantendo o foco em Moon, Nakshatra e Dasha, e descreveremos isso claramente no relatório."}},{"@type":"Question","name":"Posso solicitar sem que your partner / the other person saiba?","acceptedAnswer":{"@type":"Answer","text":"Sim. O relatório será enviado estritamente ao e-mail informado. Não entraremos em nenhum tipo de contato com your partner / the other person."}},{"@type":"Question","name":"É possível solicitar para um(a) parceiro(a) do mesmo sexo?","acceptedAnswer":{"@type":"Answer","text":"Sim. Não inserimos o gênero na análise. Os termos usados no texto serão unificados como \"you\" e \"your partner / the other person\", oferecendo a mesma estrutura e a mesma qualidade independentemente de o relacionamento ser com alguém do mesmo sexo ou de sexo oposto."}},{"@type":"Question","name":"Qual é a diferença entre \"Read as romance / marriage\" e \"Leave the relationship open and read the kind of bond\"?","acceptedAnswer":{"@type":"Answer","text":"Os 10 capítulos básicos são idênticos em ambos. A abordagem \"Read as romance / marriage\" adiciona o capítulo focado no romance e casamento e o capítulo do tradicional 36-point (Ashtakoota) method. Por outro lado, a abordagem \"Leave the relationship open and read the kind of bond\" avalia de modo direto o formato de vínculo que os alinhamentos de vocês mostram, sem estigmatizar a relação."}},{"@type":"Question","name":"Vocês dirão que a compatibilidade é ruim?","acceptedAnswer":{"@type":"Answer","text":"Nós não julgaremos sua compatibilidade como \"ruim\" baseando-nos num sistema de notas. Se houver alinhamentos propensos a conflitos, abordaremos suas raízes e como lidar com eles, centrando o foco fundamental no significado que este laço possui e na maneira de nutri-lo."}},{"@type":"Question","name":"Em quanto tempo eu receberei o relatório?","acceptedAnswer":{"@type":"Answer","text":"Em até 24 horas após a confirmação do pagamento, enviaremos o link de download por e-mail."}}]}</script>
 </head>
 <body>
@@ -184,6 +185,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pedido → Pagamento → PDF em até 24 horas</span>
     <a class="pc-link" href="#chapters">Ver a estrutura dos capítulos ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Grátis · apenas as primeiras 10 pessoas por dia</small><strong>Experimente grátis o seu próprio relatório →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -276,6 +278,14 @@ window.LJ_I18N = {
   <label for="f-place-b">Local de nascimento (cidade, estado e país)</label>
   <input id="f-place-b" name="place_b" type="text" placeholder="Ex: Rio de Janeiro, RJ, Brasil / Porto, Portugal" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="compat" data-lang="pt" style="display:none;">
+    <span class="pv-limit">Grátis · apenas as primeiras 10 pessoas por dia</span>
+    <span class="pv-free">Leia a primeira página do seu próprio relatório antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Ler grátis «A relação de vocês num olhar»</button>
+    <p class="pv-news">A prévia gratuita inclui «O céu desta semana», nossa carta semanal dos astros por e-mail (às sextas, 20h). Se não quiser mais, cancele com um clique no link ao final de cada e-mail.</p>
+    <p class="preview-note">Com os dados de nascimento informados, criamos grátis a primeira página do relatório (A relação de vocês num olhar) (é preciso confirmar o e-mail).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Ir para pagamento (USD 69)</button>
     <span class="pc-btn-sub">Cartão de crédito ou PayPal / O pagamento é processado na página do Gumroad (Preços variam por região. O valor final constará na página de pagamento)</span>
@@ -354,5 +364,6 @@ window.LJ_I18N = {
 <a href="/pt/contact">Contato</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

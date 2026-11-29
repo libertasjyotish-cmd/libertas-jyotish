@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/es/yearly#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cuál es la diferencia con el Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"El Lifetime Report (one-off purchase) es un volumen que lee su birth chart (Janma Kundali) inmutable en sí (naturaleza, talentos, vínculos, trabajo, ciclos de vida). El Annual Fortune Calendar lee cómo los \"planetas de este año\" influyen en ese birth chart (Janma Kundali) durante 12 meses, y especifica el mes para ejecutar decisiones. Son el plano general y el reloj de este año."}},{"@type":"Question","name":"Aunque indique un \"mes para actuar\", aún no me he decidido.","acceptedAnswer":{"@type":"Answer","text":"El mes para actuar significa que \"si se mueve en ese mes, las estrellas le respaldan\", pero no le obliga a moverse. Usted es quien decide, las estrellas solo indican el momento."}},{"@type":"Question","name":"¿De cuándo a cuándo es el período?","acceptedAnswer":{"@type":"Answer","text":"Son 12 meses, tomando como primer mes el mes siguiente a su solicitud (ejemplo: si se inscribe en octubre → de noviembre a octubre del año siguiente). No es un año calendario."}},{"@type":"Question","name":"No sé mi hora de nacimiento.","acceptedAnswer":{"@type":"Answer","text":"Solicítelo solo con su fecha y lugar de nacimiento. Se puede crear porque se lee tomando como referencia la Moon, pero la precisión de algunos capítulos relacionados con la determinación de la house disminuirá."}},{"@type":"Question","name":"¿Qué pasa si solo hay meses malos?","acceptedAnswer":{"@type":"Answer","text":"En los meses en los que no debe actuar, escribiremos los fundamentos de por qué evitarlos. Tener meses que evitar también significa que los meses para moverse se vuelven más claros."}},{"@type":"Question","name":"¿Cuánto tarda en llegar?","acceptedAnswer":{"@type":"Answer","text":"Le enviaremos un enlace de descarga por correo electrónico dentro de las 24 horas posteriores a la confirmación del pago."}}]}</script>
 </head>
 <body>
@@ -173,6 +174,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Solicitud → Pago → PDF en 24 horas</span>
     <a class="pc-link" href="#samples">Ver muestra ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · solo las primeras 10 personas cada día</small><strong>Prueba gratis tu propio informe →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -302,6 +304,14 @@ window.LJ_I18N = {
   <label for="f-place">Lugar de nacimiento (ciudad, país)</label>
   <input id="f-place" name="place" type="text" placeholder="p. ej., Madrid, España" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="yearly" data-lang="es" style="display:none;">
+    <span class="pv-limit">Gratis · solo las primeras 10 personas cada día</span>
+    <span class="pv-free">Lee la primera página de tu propio informe antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Leer gratis «Tu año de un vistazo»</button>
+    <p class="pv-news">La prueba gratuita incluye «El cielo de esta semana», nuestra carta semanal de los astros por correo (los viernes a las 20:00). Si no la necesitas, puedes darte de baja con un clic desde el enlace al final de cada correo.</p>
+    <p class="preview-note">Con los datos de nacimiento que introduzcas, creamos gratis la primera página del informe (Tu año de un vistazo) (es necesario verificar tu correo).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Proceder al pago (USD 49)</button>
     <span class="pc-btn-sub">Tarjeta de crédito o PayPal / El pago se realiza en la página de Gumroad (Precio por región. El precio final se mostrará en la página de pago)</span>
@@ -376,5 +386,6 @@ window.LJ_I18N = {
 <a href="/es/contact">Contacto</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

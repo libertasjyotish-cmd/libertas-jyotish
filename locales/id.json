@@ -841,6 +841,22 @@
       "tags": "#AstrologiVeda #Nakshatra",
       "choose": "Pilih tempat berbagi",
       "copied": "Tautan disalin. Tempel di stiker tautan pada Story Anda"
-    }
+    },
+    "pdf-purchase.previewBtn": "Baca gratis “buku panduan” diri Anda",
+    "pdf-purchase.previewNote": "Kami membuat bab pertama laporan dari peta kelahiran Anda secara gratis (perlu verifikasi email).",
+    "pdf-purchase.previewLoading": "Membaca peta kelahiran Anda (sekitar 30 detik)…",
+    "pdf-purchase.previewLimit": "Gratis · hanya 100 orang pertama setiap hari",
+    "pdf-purchase.previewFree": "Baca halaman pertama laporan Anda sendiri sebelum membeli",
+    "pdf-purchase.previewBanner": "Coba gratis laporan Anda sendiri →",
+    "pdf-purchase.previewNews": "Pratinjau gratis ini sudah termasuk “Langit Minggu Ini”, surat bintang mingguan kami lewat email (setiap Jumat pukul 20.00). Jika tidak perlu lagi, hentikan dengan satu klik dari tautan di bagian bawah email.",
+    "pdf-purchase.previewLabel": "Cuplikan gratis dari laporan lengkap Anda (PDF)",
+    "pdf-purchase.previewOpen": "← pratinjau gratis",
+    "pdf-purchase.previewBuy": "Baca selanjutnya (beli laporan lengkap)",
+    "pdf-purchase.previewDailyLimit": "Kuota pratinjau gratis hari ini sudah habis. Silakan coba lagi besok.",
+    "pdf-purchase.previewEmailLimit": "Email ini sudah mencapai batas pratinjau gratis hari ini. Silakan coba lagi besok.",
+    "pdf-purchase.previewPlace": "Tempat lahir tidak ditemukan. Silakan masukkan juga nama kota atau kabupaten.",
+    "pdf-purchase.previewError": "Sedang ramai saat ini. Silakan coba lagi sebentar lagi.",
+    "pdf-purchase.previewTimeout": "Koneksi terputus saat membaca peta Anda. Silakan tekan tombolnya lagi.",
+    "mypage.previewAuthTitle": "🔑 Verifikasi email (pratinjau gratis laporan)"
   }
 }
