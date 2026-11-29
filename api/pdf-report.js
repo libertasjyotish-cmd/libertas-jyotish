@@ -45,10 +45,10 @@ const previewBody = (summary, astro) => ({
   }
 });
 
-async function handlePreview(res, { email, member, dob, tob, city, lang, newsletter }) {
+async function handlePreview(res, { email, member, dob, tob, city, lang }) {
   if (!PREVIEW_LANGS.includes(lang)) return res.status(404).json({ error: 'preview_unavailable' });
-  // プレビューの入り口のチェック（お知らせメールを受け取る）に同意した人だけ配信対象にする
-  if (newsletter === true) await optInFromPreview(email, lang).catch((err) => console.error('Newsletter opt-in failed:', err?.message));
+  // 無料お試しは週刊メール（今週の空）の受け取りが条件（入り口のボタン下に明記）。本人確認済みで申し込んだ人を配信対象にする
+  await optInFromPreview(email, lang).catch((err) => console.error('Newsletter opt-in failed:', err?.message));
   if (member?.pdfPurchased) return res.status(200).json({ purchased: true });
   if (!dob || !city) return res.status(400).json({ error: 'missing_birth_data' });
 
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { email, session, dob, tob, city, language, preview, newsletter } = req.body || {};
+  const { email, session, dob, tob, city, language, preview } = req.body || {};
   const lang = normalizeLang(language);
   if (!email || !session) return res.status(400).json({ error: 'missing_credentials' });
 
@@ -120,7 +120,7 @@ module.exports = async function handler(req, res) {
     console.error('Member lookup failed:', err?.message);
     return res.status(503).json({ error: 'member_lookup_failed' });
   }
-  if (preview) return handlePreview(res, { email, member, dob, tob: tob || '12:00', city, lang, newsletter });
+  if (preview) return handlePreview(res, { email, member, dob, tob: tob || '12:00', city, lang });
   if (!member || !member.pdfPurchased) return res.status(403).json({ error: 'not_purchased' });
 
   const finalDob = dob || member.dob;
