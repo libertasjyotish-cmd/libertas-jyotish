@@ -154,6 +154,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/es/karma#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"No sé mi hora de nacimiento.","acceptedAnswer":{"@type":"Answer","text":"Puede solicitar el reporte solo con su fecha y lugar de nacimiento. Aunque la precisión disminuirá en las partes relacionadas con el Lagna (casa 1) y las casas, la lectura se centrará en la Luna, el Nakshatra, el Atmakaraka, Rahu y Ketu, y el Dasha, lo cual se especificará claramente en el reporte."}},{"@type":"Question","name":"¿Se mencionan vidas pasadas?","acceptedAnswer":{"@type":"Answer","text":"No afirmamos eventos de vidas pasadas. A partir de las posiciones reales en su carta natal (Janma Kundali), leemos su diseño innato, los desafíos recurrentes, los poderes que se manifiestan naturalmente y los roles que asumirá en esta vida."}},{"@type":"Question","name":"¿En qué se diferencia del Reporte de por vida?","acceptedAnswer":{"@type":"Answer","text":"El Reporte de por vida es una versión integral que cubre su personalidad, trabajo, amor, finanzas y períodos. Este reporte, por su parte, se enfoca exclusivamente en \"para qué nació\", descifrando su misión a través de elementos como el Atmakaraka, el eje Rahu / Ketu, el Navamsha (D9) y las casas del Dharma, los cuales no se tratan en profundidad en la versión integral."}},{"@type":"Question","name":"¿Se escriben cosas malas o que den miedo?","acceptedAnswer":{"@type":"Answer","text":"No hay afirmaciones sobre el destino, castigos o maldiciones, ni expresiones que infundan miedo. Tratamos las pruebas como \"un período para aprender algo\" e incluimos el poder que obtendrá al superarlas."}},{"@type":"Question","name":"¿Cuánto tarda en llegar?","acceptedAnswer":{"@type":"Answer","text":"Le enviaremos un enlace de descarga por correo electrónico en menos de 24 horas tras la confirmación de su pago."}}]}</script>
 </head>
 <body>
@@ -177,6 +178,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Solicitud → Pago → PDF en menos de 24 horas</span>
     <a class="pc-link" href="#chapters">Ver la estructura de los capítulos ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · solo las primeras 10 personas cada día</small><strong>Prueba gratis tu propio informe →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -244,6 +246,14 @@ window.LJ_I18N = {
   <label for="f-place">Lugar de nacimiento (Ciudad, País)</label>
   <input id="f-place" name="place" type="text" placeholder="Ej: Madrid, España / Ciudad de México, México" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="es" style="display:none;">
+    <span class="pv-limit">Gratis · solo las primeras 10 personas cada día</span>
+    <span class="pv-free">Lee la primera página de tu propio informe antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Leer gratis «El plano de tu alma de un vistazo»</button>
+    <p class="pv-news">La prueba gratuita incluye «El cielo de esta semana», nuestra carta semanal de los astros por correo (los viernes a las 20:00). Si no la necesitas, puedes darte de baja con un clic desde el enlace al final de cada correo.</p>
+    <p class="preview-note">Con los datos de nacimiento que introduzcas, creamos gratis la primera página del informe (El plano de tu alma de un vistazo) (es necesario verificar tu correo).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Proceder al pago (USD 59)</button>
     <span class="pc-btn-sub">Tarjeta de crédito / PayPal. El pago se realizará en la página de Gumroad (precios regionales. El precio final se mostrará en la página de pago)</span>
@@ -318,5 +328,6 @@ window.LJ_I18N = {
 <a href="/es/contact">Contacto</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

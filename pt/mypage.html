@@ -1117,7 +1117,7 @@ if (box) box.style.display = 'block';
 const title = box ? box.querySelector('.card-title') : null;
 const titleText = pendingAction === 'pdf-report'
 ? '🔑 Confirmação de identidade (para abrir o Relatório Vitalício)'
-: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 本人確認（鑑定書の無料プレビュー）' : '🔑 Confirmação de identidade (para gerenciar ou cancelar o plano)';
+: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 Confirme seu e-mail (prévia gratuita do relatório)' : '🔑 Confirmação de identidade (para gerenciar ou cancelar o plano)';
 if (title) title.textContent = titleText;
 const input = document.getElementById('login-email');
 if (input) {

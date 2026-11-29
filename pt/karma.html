@@ -154,6 +154,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/pt/karma#faq","inLanguage":"pt","mainEntity":[{"@type":"Question","name":"Não sei o meu horário de nascimento.","acceptedAnswer":{"@type":"Answer","text":"Faça o pedido apenas com a sua data e local de nascimento. A precisão nas partes relacionadas ao Lagna (house 1) e às houses diminuirá, mas focaremos a leitura na Moon, Nakshatra, Atmakaraka, Rahu / Ketu e Dasha, o que estará claramente indicado no report."}},{"@type":"Question","name":"O report falará sobre vidas passadas?","acceptedAnswer":{"@type":"Answer","text":"Não fazemos afirmações definitivas sobre acontecimentos de vidas passadas. Lemos o seu design inato, os desafios que costuma repetir, a força que se manifesta naturalmente e o papel que assume nesta vida, baseando-nos exclusivamente nos posicionamentos reais no seu birth chart (Janma Kundali)."}},{"@type":"Question","name":"Qual é a diferença para o Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"O Lifetime Report (one-off purchase) é uma versão abrangente que cobre personalidade, carreira, romance, finanças e previsões temporais. Este report foca exclusivamente em \"por que você nasceu?\", desvendando a sua missão através de elementos não aprofundados na versão completa, como o Atmakaraka, o eixo Rahu / Ketu, o Navamsha (D9) e as houses do Dharma."}},{"@type":"Question","name":"Haverá algo assustador ou ruim escrito?","acceptedAnswer":{"@type":"Answer","text":"Não existem declarações definitivas sobre destino, punições ou maldições, nem expressões que causem medo. Tratamos as provações como \"períodos de aprendizado\" e descrevemos a força que adquire ao superá-las."}},{"@type":"Question","name":"Em quanto tempo receberei o report?","acceptedAnswer":{"@type":"Answer","text":"O link de download será enviado por e-mail em até 24 horas após a confirmação do pagamento."}}]}</script>
 </head>
 <body>
@@ -177,6 +178,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pedido → Pagamento → PDF em até 24 horas</span>
     <a class="pc-link" href="#chapters">Ver a estrutura dos capítulos ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Grátis · apenas as primeiras 10 pessoas por dia</small><strong>Experimente grátis o seu próprio relatório →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -244,6 +246,14 @@ window.LJ_I18N = {
   <label for="f-place">Local de nascimento (Cidade, Estado, País)</label>
   <input id="f-place" name="place" type="text" placeholder="Ex: São Paulo, SP, Brasil / Lisboa, Portugal" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="pt" style="display:none;">
+    <span class="pv-limit">Grátis · apenas as primeiras 10 pessoas por dia</span>
+    <span class="pv-free">Leia a primeira página do seu próprio relatório antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Ler grátis «O plano da sua alma num olhar»</button>
+    <p class="pv-news">A prévia gratuita inclui «O céu desta semana», nossa carta semanal dos astros por e-mail (às sextas, 20h). Se não quiser mais, cancele com um clique no link ao final de cada e-mail.</p>
+    <p class="preview-note">Com os dados de nascimento informados, criamos grátis a primeira página do relatório (O plano da sua alma num olhar) (é preciso confirmar o e-mail).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Avançar para o pagamento (USD 59)</button>
     <span class="pc-btn-sub">Cartão de Crédito ou PayPal / O pagamento é realizado na página do Gumroad (preços ajustados por região. O valor final é exibido na página de pagamento)</span>
@@ -318,5 +328,6 @@ window.LJ_I18N = {
 <a href="/pt/contact">Contato</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

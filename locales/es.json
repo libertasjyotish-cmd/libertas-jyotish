@@ -841,6 +841,22 @@
       "tags": "#AstrologíaVédica #Nakshatra",
       "choose": "Elige dónde compartir",
       "copied": "Enlace copiado. Pégalo en un sticker de enlace de tu historia"
-    }
+    },
+    "pdf-purchase.previewBtn": "Leer gratis tu «manual de instrucciones»",
+    "pdf-purchase.previewNote": "Creamos gratis el primer capítulo del informe a partir de tu carta natal (es necesario verificar tu correo).",
+    "pdf-purchase.previewLoading": "Leyendo tu carta natal (unos 30 segundos)…",
+    "pdf-purchase.previewLimit": "Gratis · solo las primeras 100 personas cada día",
+    "pdf-purchase.previewFree": "Lee la primera página de tu propio informe antes de comprar",
+    "pdf-purchase.previewBanner": "Prueba gratis tu propio informe →",
+    "pdf-purchase.previewNews": "La prueba gratuita incluye «El cielo de esta semana», nuestra carta semanal de los astros por correo (los viernes a las 20:00). Si no la necesitas, puedes darte de baja con un clic desde el enlace al final de cada correo.",
+    "pdf-purchase.previewLabel": "Un fragmento gratuito de tu informe completo (PDF)",
+    "pdf-purchase.previewOpen": "← vista previa gratis",
+    "pdf-purchase.previewBuy": "Seguir leyendo (comprar el informe completo)",
+    "pdf-purchase.previewDailyLimit": "Las vistas previas gratuitas de hoy se han agotado. Vuelve a intentarlo mañana.",
+    "pdf-purchase.previewEmailLimit": "Este correo ha alcanzado el límite de vistas previas gratuitas de hoy. Vuelve a intentarlo mañana.",
+    "pdf-purchase.previewPlace": "No encontramos ese lugar de nacimiento. Indica también la ciudad o el municipio.",
+    "pdf-purchase.previewError": "Ahora mismo hay mucha demanda. Inténtalo de nuevo en un rato.",
+    "pdf-purchase.previewTimeout": "La conexión se cortó mientras leíamos tu carta. Pulsa el botón otra vez.",
+    "mypage.previewAuthTitle": "🔑 Verifica tu correo (vista previa gratuita del informe)"
   }
 }

@@ -161,6 +161,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/es/compat#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"No sé la hora de nacimiento de la otra persona.","acceptedAnswer":{"@type":"Answer","text":"Por favor, envíe su solicitud solo con la fecha y el lugar de nacimiento. La precisión disminuirá en las partes relacionadas con la casa (Lagna) de la otra persona, pero centraremos la lectura en la Luna, el Nakshatra y el Dasha, y lo indicaremos claramente en el Informe de Compatibilidad."}},{"@type":"Question","name":"¿Puedo solicitarlo sin que la otra persona se entere?","acceptedAnswer":{"@type":"Answer","text":"Sí. El Informe de Compatibilidad se enviará únicamente a la dirección de correo electrónico que introduzca. No nos pondremos en contacto con la otra persona en ningún caso."}},{"@type":"Question","name":"¿Es válido para una pareja del mismo sexo?","acceptedAnswer":{"@type":"Answer","text":"Sí. No es necesario introducir el género. En el texto utilizaremos términos neutros como \"usted\" y \"la otra persona\", ofreciendo la misma estructura y la misma calidad en la lectura independientemente de si son del mismo o de distinto sexo."}},{"@type":"Question","name":"¿Cuál es la diferencia entre \"Leer como romance / matrimonio\" y \"No definir la relación y leer el tipo de vínculo\"?","acceptedAnswer":{"@type":"Answer","text":"Los 10 capítulos básicos son comunes. En \"Leer como romance / matrimonio\" se añaden el capítulo de romance / matrimonio y el del indicador tradicional (Método de 36 puntos (Ashtakoota)), mientras que en \"No definir la relación y leer el tipo de vínculo\" leemos la forma de vínculo que indica la configuración de ambos tal y como es, sin presuponer un tipo de relación."}},{"@type":"Question","name":"¿Escribirán si la compatibilidad es mala?","acceptedAnswer":{"@type":"Answer","text":"No sacaremos conclusiones de que es \"mala\" basándonos en una puntuación. Si hay una configuración que genera fricción, explicaremos su origen y cómo afrontarla, poniendo el foco en el significado del vínculo y en cómo cultivarlo."}},{"@type":"Question","name":"¿Cuánto tardará en llegar?","acceptedAnswer":{"@type":"Answer","text":"Le enviaremos un enlace de descarga por correo electrónico en un plazo de 24 horas a partir de la confirmación del pago."}}]}</script>
 </head>
 <body>
@@ -184,6 +185,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Solicitud → Pago → PDF en menos de 24 horas</span>
     <a class="pc-link" href="#chapters">Ver la estructura de los capítulos ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · solo las primeras 10 personas cada día</small><strong>Prueba gratis tu propio informe →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -276,6 +278,14 @@ window.LJ_I18N = {
   <label for="f-place-b">Lugar de nacimiento (Ciudad, País)</label>
   <input id="f-place-b" name="place_b" type="text" placeholder="Ej: Buenos Aires, Argentina / Bogotá, Colombia" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="compat" data-lang="es" style="display:none;">
+    <span class="pv-limit">Gratis · solo las primeras 10 personas cada día</span>
+    <span class="pv-free">Lee la primera página de tu propio informe antes de comprar</span>
+    <button type="button" id="btn-preview" class="btn-preview">Leer gratis «Vuestra relación de un vistazo»</button>
+    <p class="pv-news">La prueba gratuita incluye «El cielo de esta semana», nuestra carta semanal de los astros por correo (los viernes a las 20:00). Si no la necesitas, puedes darte de baja con un clic desde el enlace al final de cada correo.</p>
+    <p class="preview-note">Con los datos de nacimiento que introduzcas, creamos gratis la primera página del informe (Vuestra relación de un vistazo) (es necesario verificar tu correo).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Continuar con el pago (USD 69)</button>
     <span class="pc-btn-sub">Tarjeta de crédito o PayPal / El pago se realizará en la página de Gumroad (Precios regionales. El precio final se mostrará en la página de pago)</span>
@@ -354,5 +364,6 @@ window.LJ_I18N = {
 <a href="/es/contact">Contacto</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

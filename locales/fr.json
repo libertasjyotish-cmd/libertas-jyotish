@@ -841,6 +841,22 @@
       "tags": "#AstrologieVédique #Nakshatra",
       "choose": "Choisissez où partager",
       "copied": "Lien copié. Collez-le dans un sticker lien de votre story"
-    }
+    },
+    "pdf-purchase.previewBtn": "Lire gratuitement votre « mode d’emploi »",
+    "pdf-purchase.previewNote": "Nous créons gratuitement le premier chapitre du rapport à partir de votre thème natal (vérification de l’e-mail requise).",
+    "pdf-purchase.previewLoading": "Lecture de votre thème natal (environ 30 secondes)…",
+    "pdf-purchase.previewLimit": "Gratuit · réservé aux 100 premières personnes chaque jour",
+    "pdf-purchase.previewFree": "Lisez la première page de votre propre rapport avant d’acheter",
+    "pdf-purchase.previewBanner": "Essayez d’abord gratuitement votre propre rapport →",
+    "pdf-purchase.previewNews": "Je souhaite recevoir « Le ciel de la semaine », notre lettre hebdomadaire des astres par e-mail (le vendredi à 20 h). Désinscription en un clic via le lien en bas de chaque e-mail. (facultatif)",
+    "pdf-purchase.previewLabel": "Un extrait gratuit de votre rapport complet (PDF)",
+    "pdf-purchase.previewOpen": "← aperçu gratuit",
+    "pdf-purchase.previewBuy": "Lire la suite (acheter le rapport complet)",
+    "pdf-purchase.previewDailyLimit": "Les aperçus gratuits du jour sont épuisés. Veuillez réessayer demain.",
+    "pdf-purchase.previewEmailLimit": "Cette adresse e-mail a atteint la limite d’aperçus gratuits du jour. Veuillez réessayer demain.",
+    "pdf-purchase.previewPlace": "Lieu de naissance introuvable. Veuillez indiquer aussi la ville ou la commune.",
+    "pdf-purchase.previewError": "Le service est très sollicité. Veuillez réessayer dans un instant.",
+    "pdf-purchase.previewTimeout": "La connexion a été interrompue pendant la lecture. Veuillez appuyer de nouveau sur le bouton.",
+    "mypage.previewAuthTitle": "🔑 Vérification de l’e-mail (aperçu gratuit du rapport)"
   }
 }

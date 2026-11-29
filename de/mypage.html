@@ -1117,7 +1117,7 @@ if (box) box.style.display = 'block';
 const title = box ? box.querySelector('.card-title') : null;
 const titleText = pendingAction === 'pdf-report'
 ? '🔑 Identitätsprüfung (um den Lifetime-Report zu öffnen)'
-: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 本人確認（鑑定書の無料プレビュー）' : '🔑 Identitätsprüfung (um Ihren Plan zu verwalten oder zu kündigen)';
+: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 E-Mail-Bestätigung (kostenlose Berichtsvorschau)' : '🔑 Identitätsprüfung (um Ihren Plan zu verwalten oder zu kündigen)';
 if (title) title.textContent = titleText;
 const input = document.getElementById('login-email');
 if (input) {

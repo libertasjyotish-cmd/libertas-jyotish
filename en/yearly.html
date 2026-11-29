@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/en/yearly#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference from the Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"The Lifetime Report (one-off purchase) is a book that reads the unchanging birth chart (Janma Kundali) itself (nature, talents, connections, work, life cycles). The Annual Fortune Calendar reads how \"this year's planets\" touch that birth chart (Janma Kundali) for 12 months, naming the months to execute decisions. It is the blueprint and this year's clock."}},{"@type":"Question","name":"Even if a \"month to execute\" is indicated, my mind is not yet made up.","acceptedAnswer":{"@type":"Answer","text":"The month to execute means \"if you move in that month, the stars are pushing you,\" and it does not force you to move. You are the one who decides; the stars indicate the timing."}},{"@type":"Question","name":"What is the period?","acceptedAnswer":{"@type":"Answer","text":"It covers 12 months, with the month following your application as the first month (e.g., October → November to next October). It is not a calendar year."}},{"@type":"Question","name":"I don't know my time of birth.","acceptedAnswer":{"@type":"Answer","text":"Please apply with just your date and place of birth. It can be created because it is read based on the Moon, but the accuracy of some chapters involving house determination will decrease."}},{"@type":"Question","name":"What if there are only bad months?","acceptedAnswer":{"@type":"Answer","text":"For months not to execute, we write the basis for why they should be avoided. Having months to avoid also means the months to move become clearer."}},{"@type":"Question","name":"How long does it take to arrive?","acceptedAnswer":{"@type":"Answer","text":"We will send a download link via email within 24 hours of payment confirmation."}}]}</script>
 </head>
 <body>
@@ -173,6 +174,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Apply → Payment → PDF within 24 hours</span>
     <a class="pc-link" href="#samples">View samples ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Free · limited to the first 10 people each day</small><strong>Try your own report free first →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -302,6 +304,14 @@ window.LJ_I18N = {
   <label for="f-place">Place of birth (City, Country)</label>
   <input id="f-place" name="place" type="text" placeholder="e.g., New York, USA" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="yearly" data-lang="en" style="display:none;">
+    <span class="pv-limit">Free · limited to the first 10 people each day</span>
+    <span class="pv-free">Read the first page of your own report before you buy</span>
+    <button type="button" id="btn-preview" class="btn-preview">Read “Your year at a glance” free first</button>
+    <p class="pv-news">Your free preview comes with “This Week’s Sky,” our weekly star letter by email (Fridays, 8 pm). Don’t need it? Stop it in one click from the link at the bottom of any email.</p>
+    <p class="preview-note">From the birth data you enter, we create the first page of the report (Your year at a glance) free of charge (email verification required).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Proceed to payment (USD 49)</button>
     <span class="pc-btn-sub">Credit card / PayPal / Payment is processed on the Gumroad page (Prices vary by region. Final price displayed on checkout page)</span>
@@ -376,5 +386,6 @@ window.LJ_I18N = {
 <a href="/en/contact">Contact</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

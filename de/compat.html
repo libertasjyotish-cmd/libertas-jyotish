@@ -161,6 +161,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/de/compat#faq","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Ich kenne die Geburtszeit der anderen Person nicht.","acceptedAnswer":{"@type":"Answer","text":"Bitte melden Sie sich nur mit Geburtsdatum und Geburtsort an. Die Genauigkeit in den Bereichen, die sich auf die Häuser (Lagna) der anderen Person beziehen, wird geringer sein, aber das Gutachten konzentriert sich auf Mond, Nakshatra sowie Dasha und weist deutlich auf diesen Umstand hin."}},{"@type":"Question","name":"Kann ich das Gutachten beantragen, ohne dass die andere Person davon erfährt?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das Gutachten wird ausschließlich an die von Ihnen eingegebene E-Mail-Adresse gesendet. Es erfolgt keinerlei Kontaktaufnahme mit der anderen Person."}},{"@type":"Question","name":"Ist es auch für Personen gleichen Geschlechts geeignet?","acceptedAnswer":{"@type":"Answer","text":"Ja. Es wird kein Geschlecht eingegeben. Im Text werden „Sie“ und „die andere Person“ verwendet. Das Gutachten hat die gleiche Struktur und Qualität, unabhängig davon, ob es sich um dasselbe oder das andere Geschlecht handelt."}},{"@type":"Question","name":"Was ist der Unterschied zwischen „Als Liebe / Ehe lesen“ und „Die Beziehung offen lassen und die Art der Bindung lesen“?","acceptedAnswer":{"@type":"Answer","text":"Die 10 Grundkapitel sind identisch. Bei „Als Liebe / Ehe lesen“ kommen das Kapitel über Liebe und Ehe sowie das traditionelle Kapitel zur 36-Punkte-Methode (Ashtakoota) hinzu. Bei „Die Beziehung offen lassen und die Art der Bindung lesen“ wird die Form der Verbindung, wie sie in Ihren Konstellationen steht, gelesen, ohne sich auf eine bestimmte Beziehung festzulegen."}},{"@type":"Question","name":"Wird geschrieben, dass die Kompatibilität schlecht ist?","acceptedAnswer":{"@type":"Answer","text":"Ich lege mich nicht auf eine „schlechte“ Punktzahl fest. Sollte es Konstellationen geben, die zu Reibungen führen, schreibe ich über deren Ursache und wie man damit umgeht. Der Schwerpunkt liegt auf der Bedeutung der Bindung und darauf, wie man sie pflegt."}},{"@type":"Question","name":"Wie lange dauert die Lieferung?","acceptedAnswer":{"@type":"Answer","text":"Innerhalb von 24 Stunden nach der Zahlungsbestätigung sende ich Ihnen den Download-Link per E-Mail."}}]}</script>
 </head>
 <body>
@@ -184,6 +185,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Anmeldung → Zahlung → PDF innerhalb von 24 Stunden</span>
     <a class="pc-link" href="#chapters">Kapitelübersicht ansehen ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Kostenlos · nur für die ersten 10 Personen pro Tag</small><strong>Testen Sie zuerst kostenlos Ihren eigenen Bericht →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -276,6 +278,14 @@ window.LJ_I18N = {
   <label for="f-place-b">Geburtsort (Stadt, Land)</label>
   <input id="f-place-b" name="place_b" type="text" placeholder="z. B.: München, Deutschland" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="compat" data-lang="de" style="display:none;">
+    <span class="pv-limit">Kostenlos · nur für die ersten 10 Personen pro Tag</span>
+    <span class="pv-free">Lesen Sie vor dem Kauf die erste Seite Ihres eigenen Berichts</span>
+    <button type="button" id="btn-preview" class="btn-preview">„Ihre Beziehung auf einen Blick“ kostenlos lesen</button>
+    <label class="pv-news"><input type="checkbox" id="pv-news-opt"> <span>Ich möchte „Der Himmel dieser Woche“ erhalten, unseren wöchentlichen Sternenbrief per E-Mail (freitags um 20 Uhr). Abmeldung jederzeit mit einem Klick über den Link unten in jeder E-Mail. (freiwillig)</span></label>
+    <p class="preview-note">Aus den eingegebenen Geburtsdaten erstellen wir kostenlos die erste Seite des Berichts (Ihre Beziehung auf einen Blick) (E-Mail-Bestätigung erforderlich).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Zur Zahlung (USD 69)</button>
     <span class="pc-btn-sub">Kreditkarte / PayPal ／ Die Zahlung erfolgt über die Seite von Gumroad (Regionale Preise. Der Endpreis wird auf der Zahlungsseite angezeigt)</span>
@@ -354,5 +364,6 @@ window.LJ_I18N = {
 <a href="/de/contact">Kontakt</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

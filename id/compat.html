@@ -161,6 +161,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/id/compat#faq","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Saya tidak mengetahui waktu kelahiran pasangan.","acceptedAnswer":{"@type":"Answer","text":"Silakan pesan hanya dengan tanggal dan tempat kelahiran. Akurasi pada bagian yang berkaitan dengan rumah (Lagna) pasangan akan menurun, namun kami akan berfokus pada Bulan, Nakshatra, dan Dasha, serta mencantumkan hal tersebut dengan jelas di dalam laporan."}},{"@type":"Question","name":"Bisakah memesan tanpa sepengetahuan pasangan?","acceptedAnswer":{"@type":"Answer","text":"Ya. Laporan hanya dikirim ke alamat email yang Anda berikan. Tidak akan ada kontak apa pun ke pasangan Anda."}},{"@type":"Question","name":"Apakah bisa untuk pasangan sesama jenis?","acceptedAnswer":{"@type":"Answer","text":"Ya. Jenis kelamin tidak perlu diisi. Sebutan di dalam teks menggunakan \"Anda\" dan \"pasangan Anda / orang tersebut\", disusun dengan struktur dan kualitas yang sama baik untuk pasangan sesama maupun lawan jenis."}},{"@type":"Question","name":"Apa bedanya \"Baca sebagai asmara / pernikahan\" dengan \"Biarkan hubungan terbuka dan baca jenis ikatannya\"?","acceptedAnswer":{"@type":"Answer","text":"Kesepuluh bab dasar adalah sama. \"Baca sebagai asmara / pernikahan\" ditambahkan bab asmara / pernikahan dan bab metode 36 poin (Ashtakoota) tradisional. \"Biarkan hubungan terbuka dan baca jenis ikatannya\" tidak memberikan batasan dan membaca bentuk ikatan sesuai dengan yang ditunjukkan oleh konfigurasi Anda berdua."}},{"@type":"Question","name":"Apakah akan tertulis jika kecocokannya buruk?","acceptedAnswer":{"@type":"Answer","text":"Kami tidak memberikan penghakiman \"buruk\" menggunakan skor. Jika ada konfigurasi yang menimbulkan gesekan, kami akan menuliskan sifat aslinya dan cara menghadapinya, serta menitikberatkan pada makna dan cara memelihara ikatan."}},{"@type":"Question","name":"Berapa lama laporan akan tiba?","acceptedAnswer":{"@type":"Answer","text":"Kami akan mengirimkan tautan unduhan melalui email dalam waktu 24 jam setelah pembayaran dikonfirmasi."}}]}</script>
 </head>
 <body>
@@ -184,6 +185,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pemesanan → Pembayaran → PDF dalam 24 jam</span>
     <a class="pc-link" href="#chapters">Lihat struktur bab ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · hanya 10 orang pertama setiap hari</small><strong>Coba gratis laporan Anda sendiri →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -276,6 +278,14 @@ window.LJ_I18N = {
   <label for="f-place-b">Tempat lahir (Kota/Kabupaten, Negara)</label>
   <input id="f-place-b" name="place_b" type="text" placeholder="Contoh: Surabaya, Indonesia / Medan, Indonesia" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="compat" data-lang="id" style="display:none;">
+    <span class="pv-limit">Gratis · hanya 10 orang pertama setiap hari</span>
+    <span class="pv-free">Baca halaman pertama laporan Anda sendiri sebelum membeli</span>
+    <button type="button" id="btn-preview" class="btn-preview">Baca gratis “Hubungan Anda berdua dalam sekilas”</button>
+    <p class="pv-news">Pratinjau gratis ini sudah termasuk “Langit Minggu Ini”, surat bintang mingguan kami lewat email (setiap Jumat pukul 20.00). Jika tidak perlu lagi, hentikan dengan satu klik dari tautan di bagian bawah email.</p>
+    <p class="preview-note">Dari data kelahiran yang Anda isi, kami membuat halaman pertama laporan (Hubungan Anda berdua dalam sekilas) secara gratis (perlu verifikasi email).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Lanjutkan ke pembayaran (USD 69)</button>
     <span class="pc-btn-sub">Kartu kredit, PayPal / Pembayaran diproses di halaman Gumroad (Harga bervariasi berdasarkan wilayah. Harga akhir ditampilkan di halaman pembayaran)</span>
@@ -354,5 +364,6 @@ window.LJ_I18N = {
 <a href="/id/contact">Hubungi Kami</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

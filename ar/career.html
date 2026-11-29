@@ -152,6 +152,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/ar/career#faq","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"ما الفرق بين هذا التقرير وفصل \"العمل\" في Lifetime Report (one-off purchase)؟","acceptedAnswer":{"@type":"Answer","text":"ج. Lifetime Report (one-off purchase) هو كتاب يقرأ حياتك بأكملها في 13 فصلاً، والعمل هو أحد هذه الفصول. أما هذا التقرير فيخصص حوالي 65 صفحة للعمل والمال فقط، ويتعمق في أسماء المهن، وظروف إبراز القدرات، وكيفية التقييم، ونمط المال، وفترات التغيير."}},{"@type":"Question","name":"ماذا لو كان عملي الحالي ضمن \"المهن غير المناسبة\"؟","acceptedAnswer":{"@type":"Answer","text":"ج. هذا لا يعني أنك \"لا تستطيع القيام به\". سنوضح سبب استنزافه لطاقتك بناءً على المواقع الفلكية، ثم نذكر البيئة وكيفية إبراز قدراتك لتحقيق التوافق الذاتي في نفس العمل، والشروط التي يجب استيفاؤها إذا كنت ترغب في تغيير طريقة عملك."}},{"@type":"Question","name":"أفكر في الاستقلال المهني أو التقاعد المبكر (FIRE). هل يمكنني معرفة التوقيت المناسب؟","acceptedAnswer":{"@type":"Answer","text":"في الفصل 6، نوضح طبيعة العمل عند اختيار كل من «الوظيفة، أو العمل الحر، أو الشراكة»، والشروط التي يُفضل تحقيقها قبل اتخاذ خطوة التغيير. أما الأشهر المناسبة للتحرك نحو الاستقلال المهني، أو التقاعد المبكر (FIRE)، أو تغيير الوظيفة فستجدها في الفصل 9 (خلال الـ 12 شهراً القادمة)، بينما يتناول الفصل 8 (فترات الدشا) المسار الأوسع على المدى الطويل."}},{"@type":"Question","name":"لا أعرف وقت ميلادي.","acceptedAnswer":{"@type":"Answer","text":"ج. يرجى الطلب باستخدام تاريخ الميلاد ومكان الميلاد فقط. ستنخفض دقة الفصول المتعلقة بتحديد البيوت، ولكن سيتم إعداد التقرير بالتركيز على القمر، وناكشاترا (Nakshatra)، وداشا (Dasha)، وقوة الكواكب، وسيتم توضيح ذلك بوضوح في التقرير."}},{"@type":"Question","name":"هل يتضمن التقرير نصائح استثمارية؟","acceptedAnswer":{"@type":"Answer","text":"ج. لا يتضمن ذلك. نوضح أنماط كسب المال، ومسارات الدخل، وعادات التسرب، وطرق الحماية، لكننا لا نتناول منتجات مالية محددة، أو أوقات البيع والشراء، أو العوائد."}},{"@type":"Question","name":"كم من الوقت يستغرق استلام التقرير؟","acceptedAnswer":{"@type":"Answer","text":"ج. سنرسل رابط التنزيل عبر البريد الإلكتروني خلال 24 ساعة من تأكيد الدفع."}}]}</script>
 </head>
 <body>
@@ -175,6 +176,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">الطلب ← الدفع ← استلام ملف PDF خلال 24 ساعة</span>
     <a class="pc-link" href="#samples">عرض النموذج ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>مجانًا · لأول 10 شخص فقط كل يوم</small><strong>جرّب تقريرك الخاص مجانًا أولًا ←</strong></a>
 </section>
 
 <div class="pc-body">
@@ -308,6 +310,14 @@ window.LJ_I18N = {
   <label for="f-place">مكان الميلاد (المدينة/البلد)</label>
   <input id="f-place" name="place" type="text" placeholder="مثال: القاهرة، مصر / دبي، الإمارات" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="career" data-lang="ar" style="display:none;">
+    <span class="pv-limit">مجانًا · لأول 10 شخص فقط كل يوم</span>
+    <span class="pv-free">اقرأ الصفحة الأولى من تقريرك الخاص قبل الشراء</span>
+    <button type="button" id="btn-preview" class="btn-preview">اقرأ «رسالتك في العمل بلمحة» مجانًا</button>
+    <p class="pv-news">تأتي المعاينة المجانية مع «سماء هذا الأسبوع»، رسالتنا الأسبوعية عن النجوم عبر البريد الإلكتروني (كل جمعة الساعة 8 مساءً). إن لم تعد بحاجة إليها، يمكنك إيقافها بنقرة واحدة من الرابط أسفل كل رسالة.</p>
+    <p class="preview-note">انطلاقًا من بيانات الميلاد التي تُدخلها، نُعدّ مجانًا الصفحة الأولى من التقرير (رسالتك في العمل بلمحة) (يلزم تأكيد البريد الإلكتروني).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">المتابعة إلى الدفع (USD 33)</button>
     <span class="pc-btn-sub">بطاقة الائتمان أو PayPal / يتم الدفع على صفحة Gumroad (تختلف الأسعار حسب المنطقة. سيتم عرض السعر النهائي في صفحة الدفع)</span>
@@ -382,5 +392,6 @@ window.LJ_I18N = {
 <a href="/ar/contact">اتصل بنا</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ const { optInFromPreview } = require('./_newsletter');
 // 残りは pending として返し、画面側が続けて要求する。
 const CHAPTERS_PER_REQUEST = 4;
 // 購入前の無料プレビュー（要約章のみ）。新しく作る件数だけを数え、保存済みの再表示は数えない。
-const PREVIEW_LANGS = ['ja'];
+const { PREVIEW_LANGS, previewNewsletterOptIn } = require('./_report-preview');
 const PREVIEW_DAILY_LIMIT = 100;
 const PREVIEW_PER_EMAIL_LIMIT = 3;
 const BODY_CHAPTERS = CHAPTER_IDS.filter((id) => id !== 'summary');
@@ -45,10 +45,10 @@ const previewBody = (summary, astro) => ({
   }
 });
 
-async function handlePreview(res, { email, member, dob, tob, city, lang }) {
-  if (!PREVIEW_LANGS.includes(lang)) return res.status(404).json({ error: 'preview_unavailable' });
-  // 無料お試しは週刊メール（今週の空）の受け取りが条件（入り口のボタン下に明記）。本人確認済みで申し込んだ人を配信対象にする
-  await optInFromPreview(email, lang).catch((err) => console.error('Newsletter opt-in failed:', err?.message));
+async function handlePreview(res, { email, member, dob, tob, city, lang, newsletter }) {
+  if (!PREVIEW_LANGS.has(lang)) return res.status(404).json({ error: 'preview_unavailable' });
+  // 無料お試しは週刊メール（今週の空）の受け取りが条件（入り口のボタン下に明記）。de / fr は入り口のチェックで同意した人だけ
+  if (previewNewsletterOptIn(lang, newsletter)) await optInFromPreview(email, lang).catch((err) => console.error('Newsletter opt-in failed:', err?.message));
   if (member?.pdfPurchased) return res.status(200).json({ purchased: true });
   if (!dob || !city) return res.status(400).json({ error: 'missing_birth_data' });
 
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { email, session, dob, tob, city, language, preview } = req.body || {};
+  const { email, session, dob, tob, city, language, preview, newsletter } = req.body || {};
   const lang = normalizeLang(language);
   if (!email || !session) return res.status(400).json({ error: 'missing_credentials' });
 
@@ -120,7 +120,7 @@ module.exports = async function handler(req, res) {
     console.error('Member lookup failed:', err?.message);
     return res.status(503).json({ error: 'member_lookup_failed' });
   }
-  if (preview) return handlePreview(res, { email, member, dob, tob: tob || '12:00', city, lang });
+  if (preview) return handlePreview(res, { email, member, dob, tob: tob || '12:00', city, lang, newsletter });
   if (!member || !member.pdfPurchased) return res.status(403).json({ error: 'not_purchased' });
 
   const finalDob = dob || member.dob;

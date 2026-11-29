@@ -151,6 +151,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/fr/career#faq","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Quelle est la différence avec le chapitre « Carrière » du Lifetime Report (one-off purchase) ?","acceptedAnswer":{"@type":"Answer","text":"Le Lifetime Report (one-off purchase) est un ouvrage qui analyse l'ensemble de votre vie en 13 chapitres, dont la carrière n'est qu'un seul chapitre. Ce rapport consacre environ 65 pages uniquement à la carrière et aux finances, approfondissant les noms de professions, les conditions pour exprimer votre potentiel, la façon dont vous êtes évalué, votre modèle financier et les périodes d'action."}},{"@type":"Question","name":"Que faire si mon travail actuel figure parmi les « professions moins adaptées » ?","acceptedAnswer":{"@type":"Answer","text":"Cela ne signifie pas que vous en êtes « incapable ». Après avoir expliqué les raisons de cet épuisement potentiel par les configurations planétaires, nous décrivons l'environnement et la façon d'exprimer votre potentiel pour atteindre l'alignement avec vous-même dans ce même travail, ainsi que les conditions à remplir si vous souhaitez changer de mode de travail."}},{"@type":"Question","name":"J'envisage de me mettre à mon compte ou de prendre une retraite anticipée (FIRE). Puis-je connaître le moment idéal ?","acceptedAnswer":{"@type":"Answer","text":"Le chapitre 6 détaille les modes de travail selon que vous choisissiez le salariat, l'indépendance ou le partenariat, ainsi que les conditions à réunir avant de franchir le pas. Les mois propices pour se lancer à son compte, viser la retraite anticipée (FIRE) ou changer d'emploi sont indiqués au chapitre 9 (les 12 prochains mois), tandis que les grandes tendances à plus long terme sont abordées au chapitre 8 (Dashas)."}},{"@type":"Question","name":"Je ne connais pas mon heure de naissance.","acceptedAnswer":{"@type":"Answer","text":"Veuillez passer commande avec uniquement votre date et lieu de naissance. La précision des chapitres liés à la détermination des maisons sera réduite, mais le rapport sera créé en se concentrant sur la Lune, les Nakshatra, les Dasha et la force des planètes, ce qui sera clairement indiqué dans le rapport."}},{"@type":"Question","name":"Y a-t-il des conseils en investissement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Nous décrivons votre modèle de revenus, les canaux d'entrée, vos habitudes de dépenses et vos moyens de protection, mais nous ne traitons pas de produits financiers spécifiques, de périodes d'achat/vente ou de rendements."}},{"@type":"Question","name":"En combien de temps le recevrai-je ?","acceptedAnswer":{"@type":"Answer","text":"Dans les 24 heures suivant la confirmation du paiement, nous vous enverrons un lien de téléchargement par e-mail."}}]}</script>
 </head>
 <body>
@@ -174,6 +175,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Commande → Paiement → PDF sous 24 heures</span>
     <a class="pc-link" href="#samples">Voir un exemple ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratuit · réservé aux 10 premières personnes chaque jour</small><strong>Essayez d’abord gratuitement votre propre rapport →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -307,6 +309,14 @@ window.LJ_I18N = {
   <label for="f-place">Lieu de naissance (Ville, Pays)</label>
   <input id="f-place" name="place" type="text" placeholder="Ex : Paris, France / Montréal, Canada" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="career" data-lang="fr" style="display:none;">
+    <span class="pv-limit">Gratuit · réservé aux 10 premières personnes chaque jour</span>
+    <span class="pv-free">Lisez la première page de votre propre rapport avant d’acheter</span>
+    <button type="button" id="btn-preview" class="btn-preview">Lire gratuitement « Votre vocation en un coup d'œil »</button>
+    <label class="pv-news"><input type="checkbox" id="pv-news-opt"> <span>Je souhaite recevoir « Le ciel de la semaine », notre lettre hebdomadaire des astres par e-mail (le vendredi à 20 h). Désinscription en un clic via le lien en bas de chaque e-mail. (facultatif)</span></label>
+    <p class="preview-note">À partir des données de naissance saisies, nous créons gratuitement la première page du rapport (Votre vocation en un coup d'œil) (vérification de l’e-mail requise).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Passer au paiement (USD 33)</button>
     <span class="pc-btn-sub">Carte de crédit / PayPal (Le paiement s'effectue sur la page de Gumroad. Prix selon la région. Le prix final sera affiché sur la page de paiement)</span>
@@ -381,5 +391,6 @@ window.LJ_I18N = {
 <a href="/fr/contact">Contact</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

@@ -1117,7 +1117,7 @@ if (box) box.style.display = 'block';
 const title = box ? box.querySelector('.card-title') : null;
 const titleText = pendingAction === 'pdf-report'
 ? '🔑 تأكيد الهوية (لفتح تقرير العمر)'
-: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 本人確認（鑑定書の無料プレビュー）' : '🔑 تأكيد الهوية (لإدارة الخطة أو إلغائها)';
+: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 تأكيد البريد الإلكتروني (معاينة مجانية للتقرير)' : '🔑 تأكيد الهوية (لإدارة الخطة أو إلغائها)';
 if (title) title.textContent = titleText;
 const input = document.getElementById('login-email');
 if (input) {

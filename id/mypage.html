@@ -1117,7 +1117,7 @@ if (box) box.style.display = 'block';
 const title = box ? box.querySelector('.card-title') : null;
 const titleText = pendingAction === 'pdf-report'
 ? '🔑 Konfirmasi identitas (untuk membuka Laporan Seumur Hidup)'
-: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 本人確認（鑑定書の無料プレビュー）' : '🔑 Konfirmasi identitas (untuk mengelola atau membatalkan paket)';
+: pendingAction === 'pdf-preview' || String(pendingAction).indexOf('report-preview:') === 0 ? '🔑 Verifikasi email (pratinjau gratis laporan)' : '🔑 Konfirmasi identitas (untuk mengelola atau membatalkan paket)';
 if (title) title.textContent = titleText;
 const input = document.getElementById('login-email');
 if (input) {

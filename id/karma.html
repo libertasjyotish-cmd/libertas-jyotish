@@ -154,6 +154,7 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script src="/js/play-billing.js"></script>
+<link rel="stylesheet" href="/css/report-preview.css">
 <script type="application/ld+json" data-faq-ld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.libertas-jyotish.com/id/karma#faq","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Saya tidak tahu waktu kelahiran saya.","acceptedAnswer":{"@type":"Answer","text":"Silakan pesan hanya dengan tanggal lahir dan tempat kelahiran. Akurasi untuk bagian yang berkaitan dengan Lagna (house ke-1) dan house akan menurun, namun kami akan berfokus menganalisis Moon, Nakshatra, Atmakaraka, Rahu / Ketu, dan Dasha, serta menjelaskannya dengan jelas di dalam laporan."}},{"@type":"Question","name":"Apakah laporan ini menulis tentang kehidupan masa lalu?","acceptedAnswer":{"@type":"Answer","text":"Kami tidak pernah membuat pernyataan pasti mengenai peristiwa di kehidupan masa lalu. Kami membaca rancangan bawaan, tantangan yang sering berulang, kekuatan yang terpancar secara alami, dan peran yang diemban di kehidupan ini berdasarkan penempatan nyata dalam birth chart (Janma Kundali) Anda."}},{"@type":"Question","name":"Apa bedanya dengan Lifetime Report (one-off purchase)?","acceptedAnswer":{"@type":"Answer","text":"Lifetime Report (one-off purchase) adalah versi komprehensif yang mencakup kepribadian, karier, asmara, kekayaan, dan penentuan waktu. Laporan ini berfokus secara eksklusif pada \"untuk apa Anda dilahirkan,\" dan mengungkap misi menggunakan elemen yang tidak dibahas secara mendalam di versi komprehensif, seperti Atmakaraka, poros Rahu / Ketu, Navamsha (D9), dan house Dharma."}},{"@type":"Question","name":"Apakah ada hal-hal menakutkan atau buruk yang ditulis?","acceptedAnswer":{"@type":"Answer","text":"Tidak ada pernyataan pasti tentang takdir yang tak terhindarkan, hukuman, atau kutukan, maupun ungkapan yang memicu ketakutan. Kami menganggap ujian sebagai \"periode untuk mempelajari sesuatu\" dan turut menulis kekuatan yang akan diperoleh saat Anda berhasil melewatinya."}},{"@type":"Question","name":"Berapa lama waktu pengirimannya?","acceptedAnswer":{"@type":"Answer","text":"Dalam waktu 24 jam setelah pembayaran dikonfirmasi, kami akan mengirimkan tautan unduhan melalui email."}}]}</script>
 </head>
 <body>
@@ -177,6 +178,7 @@ window.LJ_I18N = {
     <span class="pc-btn-sub">Pemesanan → Pembayaran → PDF dalam waktu 24 jam</span>
     <a class="pc-link" href="#chapters">Lihat susunan bab ↓</a>
   </div>
+  <a class="pv-banner" href="#preview-cta"><small>Gratis · hanya 10 orang pertama setiap hari</small><strong>Coba gratis laporan Anda sendiri →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -244,6 +246,14 @@ window.LJ_I18N = {
   <label for="f-place">Tempat Kelahiran (Kota/Kabupaten, Negara)</label>
   <input id="f-place" name="place" type="text" placeholder="Contoh: Jakarta, Indonesia / Bandung, Indonesia" required>
   <div class="pc-err" id="form-error"></div>
+  <div id="preview-cta" class="preview-cta" data-product="karma" data-lang="id" style="display:none;">
+    <span class="pv-limit">Gratis · hanya 10 orang pertama setiap hari</span>
+    <span class="pv-free">Baca halaman pertama laporan Anda sendiri sebelum membeli</span>
+    <button type="button" id="btn-preview" class="btn-preview">Baca gratis “Cetak biru jiwa Anda sekilas”</button>
+    <p class="pv-news">Pratinjau gratis ini sudah termasuk “Langit Minggu Ini”, surat bintang mingguan kami lewat email (setiap Jumat pukul 20.00). Jika tidak perlu lagi, hentikan dengan satu klik dari tautan di bagian bawah email.</p>
+    <p class="preview-note">Dari data kelahiran yang Anda isi, kami membuat halaman pertama laporan (Cetak biru jiwa Anda sekilas) secara gratis (perlu verifikasi email).</p>
+  </div>
+  <div id="preview-box" aria-live="polite"></div>
   <div class="pc-cta">
     <button class="pc-btn" type="button" id="btn-order">Lanjut ke Pembayaran (USD 59)</button>
     <span class="pc-btn-sub">Kartu Kredit · PayPal / Pembayaran diproses di halaman Gumroad (Harga disesuaikan dengan wilayah. Harga akhir ditampilkan di halaman pembayaran)</span>
@@ -318,5 +328,6 @@ window.LJ_I18N = {
 <a href="/id/contact">Hubungi Kami</a>
 <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
 </footer>
+<script src="/js/report-preview.js"></script>
 </body>
 </html>

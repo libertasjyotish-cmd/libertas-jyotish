@@ -841,6 +841,22 @@
       "tags": "#VedicAstrology #Nakshatra",
       "choose": "Choose where to share",
       "copied": "Link copied. Paste it into a link sticker on your Story"
-    }
+    },
+    "pdf-purchase.previewBtn": "Read your “owner’s manual” page free",
+    "pdf-purchase.previewNote": "We create the first chapter of the report from your birth chart, free of charge (email verification required).",
+    "pdf-purchase.previewLoading": "Reading your birth chart (about 30 seconds)…",
+    "pdf-purchase.previewLimit": "Free · limited to the first 100 people each day",
+    "pdf-purchase.previewFree": "Read the first page of your own report before you buy",
+    "pdf-purchase.previewBanner": "Try your own report free first →",
+    "pdf-purchase.previewNews": "Your free preview comes with “This Week’s Sky,” our weekly star letter by email (Fridays, 8 pm). Don’t need it? Stop it in one click from the link at the bottom of any email.",
+    "pdf-purchase.previewLabel": "A free excerpt from your complete report (PDF)",
+    "pdf-purchase.previewOpen": "← free preview",
+    "pdf-purchase.previewBuy": "Read the rest (buy the complete report)",
+    "pdf-purchase.previewDailyLimit": "Today’s free previews are all taken. Please try again tomorrow.",
+    "pdf-purchase.previewEmailLimit": "This email address has reached today’s free preview limit. Please try again tomorrow.",
+    "pdf-purchase.previewPlace": "We couldn’t find that birthplace. Please include the city or town.",
+    "pdf-purchase.previewError": "We’re busy right now. Please try again in a little while.",
+    "pdf-purchase.previewTimeout": "The connection dropped while reading your chart. Please press the button again.",
+    "mypage.previewAuthTitle": "🔑 Verify your email (free report preview)"
   }
 }
