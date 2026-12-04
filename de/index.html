@@ -157,6 +157,8 @@ box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 
 display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;
 }
 .submit-btn:hover { transform: translateY(-1px); }
+.hero-cta { display: block; box-sizing: border-box; text-decoration: none; text-align: center; margin: -12px 0 28px; }
+#jyotish-form { scroll-margin-top: 80px; }
 
 /* 有料会員登録枠（Gumroad導線） */
 .paid-member-box {
@@ -353,6 +355,7 @@ window.LJ_I18N = {
 <span class="badge">Libertas Jyotish</span>
 <h1 class="main-title">Libertas Jyotish<br><span style="font-size: 1.15rem; line-height: 1.7; display: block; margin-top: 8px;">Jyotish, die seit der Antike überlieferte Weisheit, liest das in den Sternen geschriebene Schicksal und befreit Ihr wahres Ich</span></h1>
 <p class="main-description">Ein umfassender persönlicher Analyse-Service, der den Bauplan Ihrer Seele (Ihr Kundali) nach der siderischen Methode des alten Indiens berechnet und interpretiert.</p>
+<a href="#jyotish-form" class="submit-btn hero-cta">Mein Mondzeichen kostenlos ermitteln</a>
 
 <div class="lead-block">
 <p class="lead-catch">Ihre verborgenen Instinkte könnten zu einem anderen Sternzeichen gehören.</p>
@@ -362,14 +365,6 @@ window.LJ_I18N = {
 <p class="main-description lead-cta">Geben Sie Ihre Geburtsdaten ein und lassen Sie uns Ihr astronomisch genaues, wahres Sternzeichen berechnen.</p>
 
 <form id="jyotish-form"><div class="form-grid">
-<div class="form-group full-width">
-<label for="user-email">E-Mail-Adresse <span class="label-note">(wird verwendet, um Ihre Analyse zu speichern und mit Ihrer Mitgliederseite zu verknüpfen)</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" ><span>Neue Deutungen & Angebote per E-Mail erhalten (jederzeit abmeldbar)</span></label>
-</div>
-
 <div class="form-group">
 <label for="birth-date">Geburtsdatum</label>
 <input type="date" id="birth-date" required>
@@ -381,6 +376,13 @@ window.LJ_I18N = {
 <div class="form-group full-width">
 <label for="birth-place">Geburtsort (Stadt, Region)</label>
 <input type="text" id="birth-place" placeholder="z. B. London, Vereinigtes Königreich" required>
+</div>
+<div class="form-group full-width">
+<label for="user-email">E-Mail-Adresse <span class="label-note">(wird verwendet, um Ihre Analyse zu speichern und mit Ihrer Mitgliederseite zu verknüpfen)</span></label>
+<input type="email" id="user-email" placeholder="example@gmail.com" required>
+</div>
+<div class="form-group full-width">
+<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" ><span>Neue Deutungen & Angebote per E-Mail erhalten (jederzeit abmeldbar)</span></label>
 </div>
 </div>
 

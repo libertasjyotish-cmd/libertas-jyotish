@@ -157,6 +157,8 @@ box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 
 display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;
 }
 .submit-btn:hover { transform: translateY(-1px); }
+.hero-cta { display: block; box-sizing: border-box; text-decoration: none; text-align: center; margin: -12px 0 28px; }
+#jyotish-form { scroll-margin-top: 80px; }
 
 /* 有料会員登録枠（Gumroad導線） */
 .paid-member-box {
@@ -353,6 +355,7 @@ window.LJ_I18N = {
 <span class="badge">Libertas Jyotish</span>
 <h1 class="main-title">Libertas Jyotish<br><span style="font-size: 1.15rem; line-height: 1.7; display: block; margin-top: 8px;">O Jyotish, sabedoria transmitida desde a Antiguidade, lê o destino escrito nas estrelas e liberta quem você realmente é</span></h1>
 <p class="main-description">Um serviço completo de leitura pessoal que calcula e interpreta o mapa da sua alma (o seu kundali) pelo método sideral da Índia antiga.</p>
+<a href="#jyotish-form" class="submit-btn hero-cta">Descubra seu signo lunar grátis</a>
 
 <div class="lead-block">
 <p class="lead-catch">Os seus instintos ocultos podem pertencer a outro signo.</p>
@@ -362,14 +365,6 @@ window.LJ_I18N = {
 <p class="main-description lead-cta">Informe os seus dados de nascimento e calcularemos o seu signo verdadeiro com precisão astronômica.</p>
 
 <form id="jyotish-form"><div class="form-grid">
-<div class="form-group full-width">
-<label for="user-email">Endereço de e-mail <span class="label-note">(usado para guardar a sua leitura e vinculá-la à sua página de membro)</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Receber novos mapas e novidades por e-mail (cancele quando quiser)</span></label>
-</div>
-
 <div class="form-group">
 <label for="birth-date">Data de nascimento</label>
 <input type="date" id="birth-date" required>
@@ -381,6 +376,13 @@ window.LJ_I18N = {
 <div class="form-group full-width">
 <label for="birth-place">Local de nascimento (cidade, região)</label>
 <input type="text" id="birth-place" placeholder="ex.: São Paulo, Brasil" required>
+</div>
+<div class="form-group full-width">
+<label for="user-email">Endereço de e-mail <span class="label-note">(usado para guardar a sua leitura e vinculá-la à sua página de membro)</span></label>
+<input type="email" id="user-email" placeholder="example@gmail.com" required>
+</div>
+<div class="form-group full-width">
+<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Receber novos mapas e novidades por e-mail (cancele quando quiser)</span></label>
 </div>
 </div>
 

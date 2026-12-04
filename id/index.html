@@ -157,6 +157,8 @@ box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 
 display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;
 }
 .submit-btn:hover { transform: translateY(-1px); }
+.hero-cta { display: block; box-sizing: border-box; text-decoration: none; text-align: center; margin: -12px 0 28px; }
+#jyotish-form { scroll-margin-top: 80px; }
 
 /* 有料会員登録枠（Gumroad導線） */
 .paid-member-box {
@@ -353,6 +355,7 @@ window.LJ_I18N = {
 <span class="badge">Libertas Jyotish</span>
 <h1 class="main-title">Libertas Jyotish<br><span style="font-size: 1.15rem; line-height: 1.7; display: block; margin-top: 8px;">Jyotish, kebijaksanaan yang diwariskan sejak zaman kuno, membaca takdir yang tertulis di bintang dan membebaskan diri Anda yang sesungguhnya</span></h1>
 <p class="main-description">Layanan pembacaan pribadi menyeluruh yang menghitung dan menafsirkan peta jiwa Anda (kundali) dengan metode sidereal dari India kuno.</p>
+<a href="#jyotish-form" class="submit-btn hero-cta">Cek zodiak bulan saya gratis</a>
 
 <div class="lead-block">
 <p class="lead-catch">Naluri tersembunyi Anda mungkin milik zodiak yang lain.</p>
@@ -362,14 +365,6 @@ window.LJ_I18N = {
 <p class="main-description lead-cta">Masukkan data kelahiran Anda dan kami akan menghitung zodiak Anda yang sebenarnya dengan ketepatan astronomis.</p>
 
 <form id="jyotish-form"><div class="form-grid">
-<div class="form-group full-width">
-<label for="user-email">Alamat email <span class="label-note">(digunakan untuk menyimpan hasil pembacaan dan menautkannya ke halaman anggota Anda)</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Dapatkan bacaan baru & info menarik via email (bisa berhenti kapan saja)</span></label>
-</div>
-
 <div class="form-group">
 <label for="birth-date">Tanggal lahir</label>
 <input type="date" id="birth-date" required>
@@ -381,6 +376,13 @@ window.LJ_I18N = {
 <div class="form-group full-width">
 <label for="birth-place">Tempat lahir (kota, wilayah)</label>
 <input type="text" id="birth-place" placeholder="mis. Jakarta, Indonesia" required>
+</div>
+<div class="form-group full-width">
+<label for="user-email">Alamat email <span class="label-note">(digunakan untuk menyimpan hasil pembacaan dan menautkannya ke halaman anggota Anda)</span></label>
+<input type="email" id="user-email" placeholder="example@gmail.com" required>
+</div>
+<div class="form-group full-width">
+<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Dapatkan bacaan baru & info menarik via email (bisa berhenti kapan saja)</span></label>
 </div>
 </div>
 
