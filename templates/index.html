@@ -246,6 +246,8 @@ font-size: 1.02rem; font-weight: 700; color: var(--color-gold-dark);
 line-height: 1.6; margin-bottom: 10px; text-align: center;
 }
 .lead-body { font-size: 0.87rem; line-height: 1.9; color: #4a3e36; text-align: justify; }
+.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.8; color: #3D322C; margin-bottom: 12px; text-align: left; }
+.lead-bridge:empty { display: none; }
 .lead-cta { font-weight: 600; color: #3D322C; }
 
 .site-footer {
@@ -299,6 +301,7 @@ transition: color 0.3s, border-color 0.3s;
 <a href="#jyotish-form" class="submit-btn hero-cta">{{t.index.heroCta}}</a>
 
 <div class="lead-block">
+<p class="lead-bridge">{{t.index.leadBridge}}</p>
 <p class="lead-catch">{{t.index.text04}}</p>
 <p class="lead-body">{{t.index.text05}}</p>
 </div>
