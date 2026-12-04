@@ -157,6 +157,8 @@ box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 
 display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;
 }
 .submit-btn:hover { transform: translateY(-1px); }
+.hero-cta { display: block; box-sizing: border-box; text-decoration: none; text-align: center; margin: -12px 0 28px; }
+#jyotish-form { scroll-margin-top: 80px; }
 
 /* 有料会員登録枠（Gumroad導線） */
 .paid-member-box {
@@ -353,6 +355,7 @@ window.LJ_I18N = {
 <span class="badge">Libertas Jyotish</span>
 <h1 class="main-title">Libertas Jyotish<br><span style="font-size: 1.15rem; line-height: 1.7; display: block; margin-top: 8px;">Jyotish, the wisdom handed down since antiquity, reads the destiny written in the stars and sets the real you free</span></h1>
 <p class="main-description">A full personal reading service that calculates and interprets the blueprint of your soul (your kundali) using the sidereal method of ancient India.</p>
+<a href="#jyotish-form" class="submit-btn hero-cta">Find my Moon sign for free</a>
 
 <div class="lead-block">
 <p class="lead-catch">Your hidden instincts may belong to a different sign.</p>
@@ -362,14 +365,6 @@ window.LJ_I18N = {
 <p class="main-description lead-cta">Enter your birth details and let us calculate your astronomically accurate true sign.</p>
 
 <form id="jyotish-form"><div class="form-grid">
-<div class="form-group full-width">
-<label for="user-email">Email address <span class="label-note">(used to save your reading and link it to your member page)</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Receive new readings and special offers by email (Unsubscribe anytime)</span></label>
-</div>
-
 <div class="form-group">
 <label for="birth-date">Date of birth</label>
 <input type="date" id="birth-date" required>
@@ -381,6 +376,13 @@ window.LJ_I18N = {
 <div class="form-group full-width">
 <label for="birth-place">Place of birth (city, region)</label>
 <input type="text" id="birth-place" placeholder="e.g. London, United Kingdom" required>
+</div>
+<div class="form-group full-width">
+<label for="user-email">Email address <span class="label-note">(used to save your reading and link it to your member page)</span></label>
+<input type="email" id="user-email" placeholder="example@gmail.com" required>
+</div>
+<div class="form-group full-width">
+<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Receive new readings and special offers by email (Unsubscribe anytime)</span></label>
 </div>
 </div>
 

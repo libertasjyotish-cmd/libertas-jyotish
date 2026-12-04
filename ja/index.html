@@ -157,6 +157,8 @@ box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 
 display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;
 }
 .submit-btn:hover { transform: translateY(-1px); }
+.hero-cta { display: block; box-sizing: border-box; text-decoration: none; text-align: center; margin: -12px 0 28px; }
+#jyotish-form { scroll-margin-top: 80px; }
 
 /* 有料会員登録枠（Gumroad導線） */
 .paid-member-box {
@@ -353,6 +355,7 @@ window.LJ_I18N = {
 <span class="badge">Libertas Jyotish</span>
 <h1 class="main-title">Libertas Jyotish<br><span style="font-size: 1.15rem; line-height: 1.7; display: block; margin-top: 8px;">古代より受け継がれる叡智「インド占星術」が星の宿命を紐解き、本当のあなたを解き放つ</span></h1>
 <p class="main-description">古代インドの叡智「サイデリアル式」で、あなたの魂の設計図（クンダリー）を算術・分析する本格個人鑑定サービスです。</p>
+<a href="#jyotish-form" class="submit-btn hero-cta">無料で月星座を調べる</a>
 
 <div class="lead-block">
 <p class="lead-catch">あなたの「隠された本能」は、別の星座かもしれない。</p>
@@ -362,14 +365,6 @@ window.LJ_I18N = {
 <p class="main-description lead-cta">それでは、出生日時を入力して、天文学的に正確な「真の星座」を算出しましょう。</p>
 
 <form id="jyotish-form"><div class="form-grid">
-<div class="form-group full-width">
-<label for="user-email">メールアドレス <span class="label-note">（診断結果の保存・マイページ連携に使用）</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>新しい鑑定書やお得なお知らせをメールで受け取る（いつでも解除できます）</span></label>
-</div>
-
 <div class="form-group">
 <label for="birth-date">生年月日</label>
 <input type="date" id="birth-date" required>
@@ -381,6 +376,13 @@ window.LJ_I18N = {
 <div class="form-group full-width">
 <label for="birth-place">出生地（都道府県・市区町村）</label>
 <input type="text" id="birth-place" placeholder="例: 東京都千代田区" required>
+</div>
+<div class="form-group full-width">
+<label for="user-email">メールアドレス <span class="label-note">（診断結果の保存・マイページ連携に使用）</span></label>
+<input type="email" id="user-email" placeholder="example@gmail.com" required>
+</div>
+<div class="form-group full-width">
+<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>新しい鑑定書やお得なお知らせをメールで受け取る（いつでも解除できます）</span></label>
 </div>
 </div>
 
