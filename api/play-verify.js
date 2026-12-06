@@ -4,7 +4,7 @@
 // Android アプリ（TWA）内で PaymentRequest（https://play.google.com/billing）が完了した直後に呼ばれる。
 // クライアントの申告は信用せず、Play Developer API でトークンを照会してから Sheets に書き、承認（acknowledge）する。
 const { verifySession } = require('./_auth');
-const { PLAY_PRODUCTS, playEnabled, getProductPurchase, acknowledgeProduct, consumeProduct } = require('./_play');
+const { PLAY_PRODUCTS, playEnabled, getProductPurchase, acknowledgeProduct, consumeProduct, isTestProductPurchase } = require('./_play');
 const { linkSubscription, linkPdf, savePending, isTransient } = require('./_play-link');
 const { normalizeLang } = require('./_terms');
 const ledger = require('./_etsy-ledger');
@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
       const purchase = await getProductPurchase(productId, purchaseToken);
       if (purchase.purchaseState !== 0) return res.status(402).json({ error: 'not_purchased' });
       // 同じ購入トークンを別の注文に使い回せないよう、確定時に台帳へ Play の注文番号を残す
-      const ref = `play:${purchase.orderId || purchaseToken.slice(0, 40)}`;
+      const ref = `${isTestProductPurchase(purchase) ? 'play-test' : 'play'}:${purchase.orderId || purchaseToken.slice(0, 40)}`;
       if (order.status === ledger.STATUS.AWAITING_PAYMENT) {
         await ledger.upsertOrder(orderId, { transaction_id: ref });
         await ledger.confirmWebOrder(orderId);

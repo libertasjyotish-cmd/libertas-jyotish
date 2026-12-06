@@ -23,7 +23,8 @@ const truthy = (v) => String(v || '').trim().toLowerCase() === 'true';
 // Etsy注文: サイト直販は決済確定で awaiting_payment を抜ける。Etsy の注文は取り込んだ時点で支払い済み。
 function orderLabel(order) {
   const id = String(order.receipt_id || '');
-  if (id.startsWith('web-test-') || isOwner(order.buyer_email, order.buyer_name)) return 'テスト';
+  if (id.startsWith('web-test-') || String(order.transaction_id || '').startsWith('play-test:')) return 'テスト';
+  if (isOwner(order.buyer_email, order.buyer_name)) return 'テスト';
   if (order.status === 'refunded') return '返金';
   if (order.status === 'awaiting_payment') {
     return UNPAID_TEST_EMAILS.includes(String(order.buyer_email || '').trim().toLowerCase()) ? 'テスト' : '未払い';
@@ -32,12 +33,22 @@ function orderLabel(order) {
 }
 
 // 会員データ: 生涯鑑定書（pdf_purchased）とプレミアム（status=paid）の購入状態。
+// Play のライセンステスターの購入（pdf_play_test / play_test）は購入に数えない。
 function memberLabel(member) {
   if (isOwner(member.email)) return 'テスト';
   const bought = [];
-  if (truthy(member.pdf_purchased)) bought.push('生涯鑑定書');
-  if (String(member.status || '').trim().toLowerCase() === 'paid') bought.push('プレミアム');
-  return bought.length ? `購入（${bought.join('・')}）` : '無料';
+  let tested = false;
+  if (truthy(member.pdf_purchased)) {
+    if (truthy(member.pdf_play_test)) tested = true;
+    else bought.push('生涯鑑定書');
+  }
+  if (String(member.status || '').trim().toLowerCase() === 'paid') {
+    const playTest = String(member.billing || '').trim().toLowerCase() === 'play' && truthy(member.play_test);
+    if (playTest) tested = true;
+    else bought.push('プレミアム');
+  }
+  if (bought.length) return `購入（${bought.join('・')}）`;
+  return tested ? 'テスト' : '無料';
 }
 
 // PDF鑑定書: 無料プレビューは要約章まで、購入後は全章が保存される。購入済みかどうかは会員データで判定する。

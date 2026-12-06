@@ -103,6 +103,11 @@ const ACTIVE_SUB_STATES = new Set([
   'SUBSCRIPTION_STATE_CANCELED' // 解約予約中は expiryTime まで利用可
 ]);
 
+// 買い切り商品の purchaseType 0 はライセンステスターの購入（課金されない）
+function isTestProductPurchase(purchase) {
+  return Boolean(purchase) && purchase.purchaseType === 0;
+}
+
 function subscriptionSummary(sub) {
   const items = Array.isArray(sub.lineItems) ? sub.lineItems : [];
   const expiry = items.map(i => i.expiryTime).filter(Boolean).sort().pop() || '';
@@ -116,7 +121,9 @@ function subscriptionSummary(sub) {
     entitled: ACTIVE_SUB_STATES.has(state) && (!expiry || Date.parse(expiry) > Date.now()),
     // 自動更新が続くか（解約予約・期限切れは false）
     renewing: state === 'SUBSCRIPTION_STATE_ACTIVE' || state === 'SUBSCRIPTION_STATE_IN_GRACE_PERIOD',
-    acknowledged: sub.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED'
+    acknowledged: sub.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED',
+    // ライセンステスターの購入（課金されない）
+    test: Boolean(sub.testPurchase)
   };
 }
 
@@ -129,6 +136,7 @@ module.exports = {
   getSubscription,
   acknowledgeSubscription,
   subscriptionSummary,
+  isTestProductPurchase,
   listVoidedPurchases,
   consumeProduct
 };
