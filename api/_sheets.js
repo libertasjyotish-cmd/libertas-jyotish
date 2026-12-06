@@ -217,11 +217,11 @@ async function getMemberRecord(email) {
   };
 }
 
-const PLAY_COLUMNS = ['billing', 'play_purchase_token', 'play_renewing', 'paid_until'];
+const PLAY_COLUMNS = ['billing', 'play_purchase_token', 'play_renewing', 'paid_until', 'play_test'];
 const PLAY_PENDING_COLUMNS = ['play_pending_token', 'play_pending_since', 'play_pending_attempts', 'play_pending_lang', 'play_pending_product'];
 
 // Google Play の定期購入を会員行に紐づけ、有料化する。purchaseToken は RTDN（状態通知）から会員を逆引きする鍵。
-async function setPlaySubscription(email, { purchaseToken, paidUntil, renewing, language }) {
+async function setPlaySubscription(email, { purchaseToken, paidUntil, renewing, test, language }) {
   if (!email) return false;
   const sheet = await getMemberSheet();
   if (!sheet) return false;
@@ -234,6 +234,7 @@ async function setPlaySubscription(email, { purchaseToken, paidUntil, renewing, 
     play_purchase_token: purchaseToken || '',
     play_renewing: renewing ? 'true' : 'false',
     paid_until: paidUntil || '',
+    play_test: test ? 'true' : 'false',
     play_pending_token: '',
     play_pending_since: '',
     play_pending_attempts: '',
@@ -326,7 +327,8 @@ async function listPlayMembers() {
       token,
       status: String(r.get('status') || '').trim().toLowerCase(),
       renewing: String(r.get('play_renewing') || '').trim().toLowerCase() === 'true',
-      paidUntil: r.get('paid_until') || ''
+      paidUntil: r.get('paid_until') || '',
+      test: String(r.get('play_test') || '').trim().toLowerCase() === 'true'
     });
   }
   return out;
@@ -382,7 +384,7 @@ async function findMemberByPlayToken(purchaseToken) {
 }
 
 // Play 定期購入の状態変化（更新・解約予約・失効）を反映する。entitled=false なら無料へ戻す。
-async function updatePlaySubscription(email, { entitled, renewing, paidUntil, purchaseToken }) {
+async function updatePlaySubscription(email, { entitled, renewing, paidUntil, purchaseToken, test }) {
   const row = await findMemberRow(email);
   if (!row) return false;
   const sheet = await getMemberSheet();
@@ -392,6 +394,7 @@ async function updatePlaySubscription(email, { entitled, renewing, paidUntil, pu
   if (renewing !== undefined) row.set('play_renewing', renewing ? 'true' : 'false');
   if (paidUntil !== undefined) row.set('paid_until', paidUntil || '');
   if (entitled !== undefined) row.set('status', entitled ? 'paid' : 'free');
+  if (test !== undefined) row.set('play_test', test ? 'true' : 'false');
   row.set('updated_at', new Date().toISOString());
   await row.save();
   return true;
@@ -500,11 +503,11 @@ async function revokePdfPurchase(email) {
 }
 
 // 買い切り決済の完了を記録する。会員行が無ければ最小限の行を作る。
-async function setPdfPurchased(email, { playToken, provider } = {}) {
+async function setPdfPurchased(email, { playToken, playTest, provider } = {}) {
   if (!email) return false;
   const sheet = await getMemberSheet();
   if (!sheet) return false;
-  await ensureColumns(sheet, ['pdf_purchased', 'pdf_purchased_at', ...(playToken ? ['pdf_play_token'] : [])]);
+  await ensureColumns(sheet, ['pdf_purchased', 'pdf_purchased_at', ...(playToken ? ['pdf_play_token', 'pdf_play_test'] : [])]);
 
   const nowStr = new Date().toISOString();
   const row = await findMemberRow(email);
@@ -513,7 +516,10 @@ async function setPdfPurchased(email, { playToken, provider } = {}) {
   if (row) {
     row.set('pdf_purchased', 'true');
     row.set('pdf_purchased_at', nowStr);
-    if (playToken) row.set('pdf_play_token', playToken);
+    if (playToken) {
+      row.set('pdf_play_token', playToken);
+      row.set('pdf_play_test', playTest ? 'true' : 'false');
+    }
     row.set('updated_at', nowStr);
     await row.save();
   } else {
@@ -523,7 +529,7 @@ async function setPdfPurchased(email, { playToken, provider } = {}) {
       auth_provider: 'gumroad',
       pdf_purchased: 'true',
       pdf_purchased_at: nowStr,
-      ...(playToken ? { pdf_play_token: playToken } : {}),
+      ...(playToken ? { pdf_play_token: playToken, pdf_play_test: playTest ? 'true' : 'false' } : {}),
       created_at: nowStr,
       updated_at: nowStr,
       language: 'ja'
@@ -682,7 +688,8 @@ async function labelMemberAndReportSales() {
     .filter(r => String(r.get('pdf_purchased') || '').trim().toLowerCase() === 'true')
     .map(r => normalizeEmail(r.get('email'))));
   const labeledMembers = await saleLabels.writeLabels(members, memberRows, r => saleLabels.memberLabel({
-    email: r.get('email'), status: r.get('status'), pdf_purchased: r.get('pdf_purchased')
+    email: r.get('email'), status: r.get('status'), pdf_purchased: r.get('pdf_purchased'),
+    billing: r.get('billing'), play_test: r.get('play_test'), pdf_play_test: r.get('pdf_play_test')
   }));
 
   const reports = await getReportSheet();

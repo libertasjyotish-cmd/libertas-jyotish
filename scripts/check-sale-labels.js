@@ -17,6 +17,12 @@ assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'free', pdf_purchased
 assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'paid', pdf_purchased: 'TRUE' }), '購入（生涯鑑定書・プレミアム）');
 assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'paid', pdf_purchased: 'false' }), '購入（プレミアム）');
 assert.strictEqual(memberLabel({ email: 'Sanokoichi@gmail.com', status: 'paid' }), 'テスト');
+assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'paid', billing: 'play', play_test: 'true' }), 'テスト');
+assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'paid', billing: 'play', play_test: 'false' }), '購入（プレミアム）');
+assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'paid', billing: 'play', play_test: 'true', pdf_purchased: 'TRUE' }), '購入（生涯鑑定書）');
+assert.strictEqual(memberLabel({ email: 'a@b.com', status: 'free', pdf_purchased: 'TRUE', pdf_play_test: 'true' }), 'テスト');
+assert.strictEqual(orderLabel({ receipt_id: 'web-3', status: 'new', buyer_email: 'a@b.com', transaction_id: 'play-test:GPA.1' }), 'テスト');
+assert.strictEqual(orderLabel({ receipt_id: 'web-3', status: 'new', buyer_email: 'a@b.com', transaction_id: 'play:GPA.1' }), '購入');
 
 assert.strictEqual(reportLabel({ email: 'a@b.com', hasChapters: false }, false), 'お試し（無料プレビュー）');
 assert.strictEqual(reportLabel({ email: 'a@b.com', hasChapters: true }, true), '購入');

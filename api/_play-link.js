@@ -1,6 +1,6 @@
 // Play 定期購入を会員に紐づける処理と、Google 側の一時的な失敗で紐づけられなかった購入の自動再試行。
 // 再試行は etsy-cron（10分ごと）から呼ばれる。1回あたり件数、1件あたり回数・期間に上限がある。
-const { playEnabled, getSubscription, acknowledgeSubscription, subscriptionSummary, listVoidedPurchases, getProductPurchase, acknowledgeProduct } = require('./_play');
+const { playEnabled, getSubscription, acknowledgeSubscription, subscriptionSummary, listVoidedPurchases, getProductPurchase, acknowledgeProduct, isTestProductPurchase } = require('./_play');
 const {
   setPlaySubscription,
   setPlayPending,
@@ -36,6 +36,7 @@ async function linkSubscription(email, purchaseToken, { productId, language } = 
     purchaseToken,
     paidUntil: summary.expiryTime,
     renewing: summary.renewing,
+    test: summary.test,
     language
   });
   if (!ok) throw new Error('sheet_write_failed');
@@ -80,8 +81,9 @@ async function syncPlayMembers({ deadline } = {}) {
       const next = { ...q, paidUntil: q.paidUntil || m.paidUntil };
       result.checked++;
       const wasPaid = m.status === 'paid';
-      if (wasPaid === next.entitled && m.renewing === next.renewing && m.paidUntil === next.paidUntil) continue;
-      await updatePlaySubscription(m.email, { entitled: next.entitled, renewing: next.renewing, paidUntil: next.paidUntil });
+      const sameTest = next.test === undefined || m.test === next.test;
+      if (wasPaid === next.entitled && m.renewing === next.renewing && m.paidUntil === next.paidUntil && sameTest) continue;
+      await updatePlaySubscription(m.email, { entitled: next.entitled, renewing: next.renewing, paidUntil: next.paidUntil, test: next.test });
       result.changed++;
       if (wasPaid && !next.entitled) {
         result.revoked++;
@@ -106,7 +108,7 @@ async function querySubscription(token) {
     const s = subscriptionSummary(await getSubscription(token));
     // 紐づけ時の承認が何かの理由で漏れていても、3日以内の自動返金を防ぐ
     if (s.entitled && !s.acknowledged && s.productId) await acknowledgeSubscription(s.productId, token);
-    return { entitled: s.entitled, renewing: s.renewing, paidUntil: s.expiryTime, state: s.state };
+    return { entitled: s.entitled, renewing: s.renewing, paidUntil: s.expiryTime, state: s.state, test: s.test };
   } catch (err) {
     // 410: 期限切れから時間がたち Google 側で照会できなくなった購入
     if (err.status !== 410) throw err;
@@ -132,7 +134,7 @@ async function revokeVoidedPdf() {
 async function linkPdf(email, purchaseToken, { language } = {}) {
   const purchase = await getProductPurchase('report_pdf', purchaseToken);
   if (purchase.purchaseState !== 0) return { ok: false };
-  if (!(await setPdfPurchased(email, { playToken: purchaseToken }))) throw new Error('sheet_write_failed');
+  if (!(await setPdfPurchased(email, { playToken: purchaseToken, playTest: isTestProductPurchase(purchase) }))) throw new Error('sheet_write_failed');
   if (purchase.acknowledgementState === 0) {
     await acknowledgeProduct('report_pdf', purchaseToken);
     await notifyOwner('新しい生涯鑑定書の購入', [`email: ${email}`, 'product: report_pdf', `language: ${language || ''}`]);
