@@ -3,6 +3,7 @@ const { GoogleSpreadsheet } = require('google-spreadsheet');
 const { JWT } = require('google-auth-library');
 const { normalizeLang } = require('./_terms');
 const sheetBlob = require('./_sheet-blob');
+const saleLabels = require('./_sale-labels');
 const notifySaleLazy = (...a) => require('./_owner-mail').notifySale(...a);
 
 const SHEET_TITLE = process.env.GOOGLE_SHEETS_MEMBER_TAB || '会員データ';
@@ -671,6 +672,30 @@ async function externalizePdfReports({ maxRows = 20 } = {}) {
   return moved;
 }
 
+// 会員データと PDF鑑定書の「区分」列を埋める（購入・お試し・テストの見分け用）。
+async function labelMemberAndReportSales() {
+  const members = await getMemberSheet();
+  if (!members) return { members: 0, reports: 0 };
+  await ensureColumns(members, [saleLabels.LABEL_COLUMN]);
+  const memberRows = await members.getRows();
+  const purchased = new Set(memberRows
+    .filter(r => String(r.get('pdf_purchased') || '').trim().toLowerCase() === 'true')
+    .map(r => normalizeEmail(r.get('email'))));
+  const labeledMembers = await saleLabels.writeLabels(members, memberRows, r => saleLabels.memberLabel({
+    email: r.get('email'), status: r.get('status'), pdf_purchased: r.get('pdf_purchased')
+  }));
+
+  const reports = await getReportSheet();
+  if (!reports) return { members: labeledMembers, reports: 0 };
+  await ensureColumns(reports, [saleLabels.LABEL_COLUMN]);
+  const reportRows = await reports.getRows();
+  const labeledReports = await saleLabels.writeLabels(reports, reportRows, r => saleLabels.reportLabel(
+    { email: r.get('email'), hasChapters: Boolean(rawChunks(r, 'ch1')) },
+    purchased.has(normalizeEmail(r.get('email')))
+  ));
+  return { members: labeledMembers, reports: labeledReports };
+}
+
 // 完全鑑定書の無料プレビュー（要約章）の受付記録。1件 1 行、追記のみ（行の書き換え・途中削除はしない）。
 const PREVIEW_SHEET_TITLE = process.env.GOOGLE_SHEETS_PREVIEW_TAB || 'PDFプレビュー';
 const PREVIEW_HEADERS = ['date_jst', 'email', 'created_at'];
@@ -767,6 +792,7 @@ module.exports = {
   getReportPreview,
   prunePdfPreviews,
   externalizePdfReports,
+  labelMemberAndReportSales,
   getMemberSheet,
   setMemberStatus,
   downgradeMember,
