@@ -14,6 +14,10 @@ function isOwner(email, name) {
   return OWNER_NAMES.includes(String(name || '').trim().toLowerCase());
 }
 
+// 購入ボタンの動作確認で未払い行だけを大量に作ったアドレス。本人の支払い済み注文は購入のまま数える。
+const UNPAID_TEST_EMAILS = (process.env.UNPAID_TEST_EMAILS || 'lordnorioyamaguchi@gmail.com')
+  .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+
 const truthy = (v) => String(v || '').trim().toLowerCase() === 'true';
 
 // Etsy注文: サイト直販は決済確定で awaiting_payment を抜ける。Etsy の注文は取り込んだ時点で支払い済み。
@@ -21,7 +25,9 @@ function orderLabel(order) {
   const id = String(order.receipt_id || '');
   if (id.startsWith('web-test-') || isOwner(order.buyer_email, order.buyer_name)) return 'テスト';
   if (order.status === 'refunded') return '返金';
-  if (order.status === 'awaiting_payment') return '未払い';
+  if (order.status === 'awaiting_payment') {
+    return UNPAID_TEST_EMAILS.includes(String(order.buyer_email || '').trim().toLowerCase()) ? 'テスト' : '未払い';
+  }
   return '購入';
 }
 

@@ -8,6 +8,8 @@ assert.strictEqual(orderLabel({ receipt_id: '4166659391', status: 'ready', buyer
 assert.strictEqual(orderLabel({ receipt_id: 'web-test-45e8', status: 'delivered', buyer_email: 'a@b.com' }), 'テスト');
 assert.strictEqual(orderLabel({ receipt_id: 'web-1', status: 'awaiting_payment', buyer_email: 'a@b.com' }), '未払い');
 assert.strictEqual(orderLabel({ receipt_id: 'web-1', status: 'new', buyer_email: 'a@b.com' }), '購入');
+assert.strictEqual(orderLabel({ receipt_id: 'web-2', status: 'awaiting_payment', buyer_email: 'LordNorioYamaguchi@gmail.com' }), 'テスト');
+assert.strictEqual(orderLabel({ receipt_id: 'web-2', status: 'new', buyer_email: 'lordnorioyamaguchi@gmail.com' }), '購入');
 assert.strictEqual(orderLabel({ receipt_id: 'web-1', status: 'refunded', buyer_email: 'a@b.com' }), '返金');
 assert.strictEqual(orderLabel({ receipt_id: 'web-1', status: 'delivered', buyer_email: 'probe@libertas-jyotish.com' }), 'テスト');
 
