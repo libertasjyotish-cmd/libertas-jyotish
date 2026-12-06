@@ -7,7 +7,7 @@ const { runCycle } = require('./_etsy-fulfill');
 const { parsePersonalization } = require('./_etsy-parse');
 const ledger = require('./_etsy-ledger');
 const { retryPending } = require('./_play-link');
-const { externalizePdfReports } = require('./_sheets');
+const { externalizePdfReports, labelMemberAndReportSales } = require('./_sheets');
 
 const MAX_DURATION_S = 300;
 const SAFETY_MS = 8000;
@@ -53,8 +53,14 @@ module.exports = async function handler(req, res) {
       reports: await externalizePdfReports().catch((e) => `error: ${e.message}`)
     };
     if (slimmed.orders || slimmed.reports) console.log('sheet cells moved to blob', slimmed);
+    // 各タブの「区分」列（購入・お試し・テスト）を行の状態に合わせる。失敗しても注文処理は止めない
+    const labeled = {
+      orders: await ledger.labelOrderSales().catch((e) => `error: ${e.message}`),
+      ...(await labelMemberAndReportSales().catch((e) => ({ error: e.message })))
+    };
+    if (labeled.orders || labeled.members || labeled.reports || labeled.error) console.log('sale labels updated', labeled);
     const summary = await runCycle({ deadline });
-    res.status(200).json({ ok: true, ...summary, play, slimmed });
+    res.status(200).json({ ok: true, ...summary, play, slimmed, labeled });
   } catch (err) {
     console.error('etsy-cron failed:', err.message);
     res.status(500).json({ ok: false, error: String(err.message || err).slice(0, 300) });

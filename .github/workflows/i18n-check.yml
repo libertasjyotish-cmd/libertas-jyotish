@@ -42,3 +42,4 @@ jobs:
       - run: npm run check:reading-facts
       - run: npm run check:newsletter
       - run: npm run check:sheet-blob
+      - run: npm run check:sale-labels

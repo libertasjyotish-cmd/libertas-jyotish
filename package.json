@@ -21,6 +21,7 @@
     "check:newsletter": "node scripts/check-newsletter.mjs",
     "check:prompt": "node scripts/check-reading-prompt.mjs",
     "check:sheet-blob": "node scripts/check-sheet-blob.js",
+    "check:sale-labels": "node scripts/check-sale-labels.js",
     "check:reading-facts": "node scripts/check-reading-facts.js",
     "build:share-cards": "node scripts/build-share-cards.mjs",
     "check:share-cards": "node scripts/build-share-cards.mjs --check"

@@ -3,6 +3,7 @@
 const { GoogleSpreadsheet } = require('google-spreadsheet');
 const { JWT } = require('google-auth-library');
 const sheetBlob = require('./_sheet-blob');
+const saleLabels = require('./_sale-labels');
 
 const STATE_TAB = process.env.GOOGLE_SHEETS_ETSY_STATE_TAB || 'Etsy設定';
 const ORDER_TAB = process.env.GOOGLE_SHEETS_ETSY_ORDER_TAB || 'Etsy注文';
@@ -16,6 +17,7 @@ const ORDER_HEADERS = [
   'status', 'attempts', 'last_error', 'created_at', 'updated_at', 'delivered_at', 'email_id', 'shipped',
   'pdf_url', 'download_url', 'delivery',
   'hand', 'photo_right', 'photo_left', 'palm', 'upload_mailed_at', 'photos_deleted_at', 'astro_cache',
+  saleLabels.LABEL_COLUMN,
   ...REPORT_FIELDS
 ];
 // 長文になる列。シートには Blob の参照だけを置き、処理直前に hydrateOrder で本文に戻す。
@@ -191,6 +193,12 @@ async function externalizeLongCells({ maxRows = 20 } = {}) {
   return moved;
 }
 
+// 「区分」列（購入・未払い・返金・テスト）を埋める。
+async function labelOrderSales() {
+  const { sheet, rows } = await loadOrders();
+  return saleLabels.writeLabels(sheet, rows, (row) => saleLabels.orderLabel(rowToOrder(row)));
+}
+
 async function findOrder(receiptId) {
   const { rows } = await loadOrders();
   const row = rows.find((r) => String(r.get('receipt_id')) === String(receiptId));
@@ -230,4 +238,4 @@ async function refundWebOrder(orderId) {
   return 'refunded';
 }
 
-module.exports = { STATUS, WEB_PREFIX, isWebOrder, confirmWebOrder, refundWebOrder, ORDER_HEADERS, REPORT_FIELDS, getState, setState, upsertOrder, findOrder, listOrders, hydrateOrder, externalizeLongCells };
+module.exports = { STATUS, WEB_PREFIX, isWebOrder, confirmWebOrder, refundWebOrder, ORDER_HEADERS, REPORT_FIELDS, getState, setState, upsertOrder, findOrder, listOrders, hydrateOrder, externalizeLongCells, labelOrderSales };
