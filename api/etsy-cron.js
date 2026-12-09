@@ -8,6 +8,7 @@ const { parsePersonalization } = require('./_etsy-parse');
 const ledger = require('./_etsy-ledger');
 const { retryPending } = require('./_play-link');
 const { externalizePdfReports, labelMemberAndReportSales } = require('./_sheets');
+const { syncActivitySummary } = require('./_activity-summary');
 
 const MAX_DURATION_S = 300;
 const SAFETY_MS = 8000;
@@ -59,8 +60,13 @@ module.exports = async function handler(req, res) {
       ...(await labelMemberAndReportSales().catch((e) => ({ error: e.message })))
     };
     if (labeled.orders || labeled.members || labeled.reports || labeled.error) console.log('sale labels updated', labeled);
+    // 先頭の閲覧専用タブ「利用・売上一覧」を自動同期する。失敗しても注文処理は止めない
+    const activity = await ledger.getDoc()
+      .then((doc) => syncActivitySummary(doc))
+      .catch((e) => ({ error: e.message }));
+    if (activity.written || activity.error) console.log('activity summary synced', activity);
     const summary = await runCycle({ deadline });
-    res.status(200).json({ ok: true, ...summary, play, slimmed, labeled });
+    res.status(200).json({ ok: true, ...summary, play, slimmed, labeled, activity });
   } catch (err) {
     console.error('etsy-cron failed:', err.message);
     res.status(500).json({ ok: false, error: String(err.message || err).slice(0, 300) });

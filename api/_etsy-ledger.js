@@ -238,4 +238,4 @@ async function refundWebOrder(orderId) {
   return 'refunded';
 }
 
-module.exports = { STATUS, WEB_PREFIX, isWebOrder, confirmWebOrder, refundWebOrder, ORDER_HEADERS, REPORT_FIELDS, getState, setState, upsertOrder, findOrder, listOrders, hydrateOrder, externalizeLongCells, labelOrderSales };
+module.exports = { STATUS, WEB_PREFIX, isWebOrder, confirmWebOrder, refundWebOrder, ORDER_HEADERS, REPORT_FIELDS, getDoc, getState, setState, upsertOrder, findOrder, listOrders, hydrateOrder, externalizeLongCells, labelOrderSales };
