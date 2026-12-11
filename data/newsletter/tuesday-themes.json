@@ -1,0 +1,1158 @@
+{
+  "ui": {
+    "ja": {
+      "label": "【インド占星術コラム】",
+      "banner": "インド占星術の読み物",
+      "kicker": "今夜のテーマ",
+      "intro": "こんばんは、インド占星術の Libertas Jyotish（リベルタス ジョーティシュ）です。",
+      "pointLabel": "今夜のポイント",
+      "ctaBridge": "ご自身の出生図で詳しく読み解きたい方へ、今夜はこちらの鑑定書をご紹介します。",
+      "reportTitle": "今夜のおすすめ鑑定書",
+      "chartTitle": "まずは自分の月星座を無料で確認",
+      "chartDesc": "生年月日と出生時刻から、インド占星術の月星座・ナクシャトラをその場で計算できます。",
+      "chartButton": "無料で自分の星を見る →"
+    },
+    "en": {
+      "label": "[Jyotish Column] ",
+      "banner": "Vedic Astrology Column",
+      "kicker": "TONIGHT'S TOPIC",
+      "intro": "Hello from Libertas Jyotish, Vedic astrology.",
+      "pointLabel": "Key Insight",
+      "ctaBridge": "If you would like to explore this in your own birth chart, here is tonight's featured reading.",
+      "reportTitle": "Tonight's Featured Report",
+      "chartTitle": "Check Your Vedic Moon Sign for Free",
+      "chartDesc": "Enter your birth date and time to calculate your sidereal Moon sign and Nakshatra right away.",
+      "chartButton": "See Your Free Chart →"
+    },
+    "es": {
+      "label": "[Columna Jyotish] ",
+      "banner": "Lectura de Astrología Védica",
+      "kicker": "TEMA DE HOY",
+      "intro": "Hola, te saluda Libertas Jyotish, astrología védica.",
+      "pointLabel": "Punto clave",
+      "ctaBridge": "Si deseas descubrir cómo aparece esto en tu propia carta natal, te presentamos el informe destacado de hoy.",
+      "reportTitle": "Informe destacado de hoy",
+      "chartTitle": "Consulta gratis tu signo lunar védico",
+      "chartDesc": "Con tu fecha y hora de nacimiento puedes calcular al instante tu signo lunar sideral y tu Nakshatra.",
+      "chartButton": "Ver mi carta gratis →"
+    },
+    "pt": {
+      "label": "[Coluna Jyotish] ",
+      "banner": "Leitura de Astrologia Védica",
+      "kicker": "TEMA DE HOJE",
+      "intro": "Olá, aqui é a Libertas Jyotish, astrologia védica.",
+      "pointLabel": "Ponto principal",
+      "ctaBridge": "Se quiser ver como isso aparece no seu próprio mapa natal, confira o relatório em destaque de hoje.",
+      "reportTitle": "Relatório em destaque de hoje",
+      "chartTitle": "Descubra grátis seu signo lunar védico",
+      "chartDesc": "Com sua data e hora de nascimento, você calcula na hora seu signo lunar sideral e seu Nakshatra.",
+      "chartButton": "Ver meu mapa grátis →"
+    },
+    "fr": {
+      "label": "[Chronique Jyotish] ",
+      "banner": "Chronique d'Astrologie Védique",
+      "kicker": "THÈME DU SOIR",
+      "intro": "Bonsoir, ici Libertas Jyotish, astrologie védique.",
+      "pointLabel": "À retenir",
+      "ctaBridge": "Pour explorer ce thème dans votre propre thème natal, voici le rapport mis à l'honneur ce soir.",
+      "reportTitle": "Rapport du soir",
+      "chartTitle": "Vérifiez gratuitement votre signe lunaire védique",
+      "chartDesc": "Calculez immédiatement votre signe lunaire sidéral et votre Nakshatra à partir de votre naissance.",
+      "chartButton": "Voir mon thème gratuit →"
+    },
+    "de": {
+      "label": "[Jyotish-Kolumne] ",
+      "banner": "Vedische Astrologie · Kolumne",
+      "kicker": "THEMA DES ABENDS",
+      "intro": "Hallo, hier ist Libertas Jyotish, vedische Astrologie.",
+      "pointLabel": "Kurzpunkt",
+      "ctaBridge": "Wenn Sie dieses Thema in Ihrem eigenen Geburtshoroskop vertiefen möchten, empfehlen wir heute diesen Bericht.",
+      "reportTitle": "Empfohlener Bericht heute",
+      "chartTitle": "Ihr vedisches Mondzeichen kostenlos prüfen",
+      "chartDesc": "Berechnen Sie Ihr siderisches Mondzeichen und Ihr Nakshatra direkt aus Ihren Geburtsdaten.",
+      "chartButton": "Kostenloses Horoskop ansehen →"
+    },
+    "id": {
+      "label": "[Kolom Jyotish] ",
+      "banner": "Bacaan Astrologi Veda",
+      "kicker": "TOPIK MALAM INI",
+      "intro": "Halo dari Libertas Jyotish, astrologi Veda.",
+      "pointLabel": "Poin Utama",
+      "ctaBridge": "Jika Anda ingin melihat bagaimana hal ini muncul di peta kelahiran Anda sendiri, berikut laporan pilihan malam ini.",
+      "reportTitle": "Laporan Pilihan Malam Ini",
+      "chartTitle": "Cek Zodiak Bulan Veda Anda Gratis",
+      "chartDesc": "Masukkan tanggal dan waktu lahir untuk mengetahui zodiak bulan sidereal dan Nakshatra Anda secara langsung.",
+      "chartButton": "Lihat Peta Lahir Gratis →"
+    },
+    "ar": {
+      "label": "[مقال جيوتيش] ",
+      "banner": "قراءة في التنجيم الفيدي",
+      "kicker": "موضوع الليلة",
+      "intro": "مرحبًا من Libertas Jyotish للتنجيم الفيدي.",
+      "pointLabel": "الخلاصة",
+      "ctaBridge": "إذا أردت قراءة هذا الجانب في خريطة ميلادك أنت، إليك التقرير المختار لهذه الليلة.",
+      "reportTitle": "التقرير المختار لهذه الليلة",
+      "chartTitle": "اعرف برجك القمري الفيدي مجانًا",
+      "chartDesc": "أدخل تاريخ ووقت ميلادك لحساب برجك القمري الفلكي والنكشاترا الخاصة بك فورًا.",
+      "chartButton": "اعرض خريطتك مجانًا ←"
+    }
+  },
+  "themes": [
+    {
+      "id": "moon-sign-vs-sun-sign",
+      "reportIndex": 0,
+      "image": "/img/mandala-moon-sun.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "なぜインド占星術は「月星座」を主役にするのか",
+          "title": "なぜインド占星術は「月星座」を主役にするのか",
+          "hook": "「西洋占星術の星座占いが、どこかピンとこない」と感じたことはありませんか。",
+          "paragraphs": [
+            "西洋占星術が「太陽」の星座を中心に読むのに対し、インド占星術では生まれた瞬間の「月」の星座（ラーシ）を主役として読み解きます。さらに実際の星空のズレを補正するため、太陽星座とは1つ手前の星座になる方も多くいらっしゃいます。",
+            "月が表すのは、外向きの顔ではなく、心のクセ・安心する環境・無意識の判断基準です。人生の転機や毎日の運気の流れも、すべてあなたの月星座を起点にどの分野（ハウス）へ星が巡るかで決まります。"
+          ],
+          "takeaway": "自分の「月星座」を知ると、なぜ同じ場面で迷いやすいのか、どんな環境で本来の力を出せるのかが腑に落ちやすくなります。"
+        },
+        "en": {
+          "subject": "Why Vedic astrology puts your Moon sign first",
+          "title": "Why Vedic Astrology Puts Your Moon Sign First",
+          "hook": "Have you ever read your usual Sun-sign horoscope and felt it only half-fit you?",
+          "paragraphs": [
+            "While Western astrology centers on the Sun sign, Vedic astrology (Jyotish) places your sidereal Moon sign (Rashi) at the heart of the chart. Because it accounts for the real alignment of the stars, your Vedic sign often shifts one sign back from your Western sign.",
+            "The Moon reflects your inner rhythm: how you react under pressure, what makes you feel safe, and how you naturally make choices. Major life phases and daily transits are all read from your Moon sign outward."
+          ],
+          "takeaway": "Knowing your sidereal Moon sign reveals why certain environments drain you and where your natural strengths flow effortlessly."
+        },
+        "es": {
+          "subject": "Por qué la astrología védica pone tu signo lunar primero",
+          "title": "Por qué la astrología védica pone tu signo lunar primero",
+          "hook": "¿Alguna vez leíste tu horóscopo solar y sentiste que solo encajaba a medias?",
+          "paragraphs": [
+            "Mientras la astrología occidental se centra en el Sol, la astrología védica (Jyotish) coloca tu signo lunar sideral (Rashi) en el centro. Al corregir la posición real de las estrellas, tu signo védico suele retroceder un signo respecto al occidental.",
+            "La Luna muestra tu ritmo interior: cómo reaccionas ante la presión, qué te da calma y cómo decides sin darte cuenta. Tanto los grandes ciclos de vida como los tránsitos diarios se leen desde tu signo lunar."
+          ],
+          "takeaway": "Conocer tu signo lunar sideral te ayuda a entender qué entornos te desgastan y dónde fluye mejor tu verdadero potencial."
+        },
+        "pt": {
+          "subject": "Por que a astrologia védica coloca o signo lunar em primeiro lugar",
+          "title": "Por que a astrologia védica coloca o signo lunar em primeiro lugar",
+          "hook": "Você já leu o horóscopo do seu signo solar e sentiu que ele só combinava pela metade?",
+          "paragraphs": [
+            "Enquanto a astrologia ocidental foca no signo solar, a astrologia védica (Jyotish) coloca o signo lunar sideral (Rashi) no centro da leitura. Como acompanha a posição real das estrelas, seu signo védico costuma voltar um signo em relação ao ocidental.",
+            "A Lua revela seu ritmo interno: como você reage sob pressão, o que traz segurança e como toma decisões no dia a dia. As viradas da vida e os trânsitos diários são lidos a partir do seu signo lunar."
+          ],
+          "takeaway": "Conhecer seu signo lunar sideral mostra em quais ambientes você se esgota e onde sua força natural aparece com facilidade."
+        },
+        "fr": {
+          "subject": "Pourquoi l'astrologie védique place votre signe lunaire au centre",
+          "title": "Pourquoi l'astrologie védique place votre signe lunaire au centre",
+          "hook": "Avez-vous déjà eu l'impression que votre horoscope solaire ne vous ressemblait qu'à moitié ?",
+          "paragraphs": [
+            "Alors que l'astrologie occidentale s'appuie surtout sur le Soleil, l'astrologie védique (Jyotish) place votre signe lunaire sidéral (Rashi) au cœur du thème. En suivant la position réelle des étoiles, votre signe recule souvent d'un cran par rapport au zodiaque occidental.",
+            "La Lune décrit votre rythme intérieur : vos réactions face à la pression, ce qui vous apaise et vos choix spontanés. Les grandes étapes de vie comme les transits quotidiens se lisent depuis votre signe lunaire."
+          ],
+          "takeaway": "Connaître votre signe lunaire sidéral éclaire ce qui vous fatigue au quotidien et les cadres où vos talents s'expriment naturellement."
+        },
+        "de": {
+          "subject": "Warum die vedische Astrologie Ihr Mondzeichen in den Mittelpunkt stellt",
+          "title": "Warum die vedische Astrologie Ihr Mondzeichen in den Mittelpunkt stellt",
+          "hook": "Hatten Sie schon einmal das Gefühl, dass Ihr gewohntes Sonnenzeichen nur halb zu Ihnen passt?",
+          "paragraphs": [
+            "Während die westliche Astrologie das Sonnenzeichen betont, stellt die vedische Astrologie (Jyotish) das siderische Mondzeichen (Rashi) in den Mittelpunkt. Durch die reale Sternenposition liegt es oft ein Zeichen vor dem westlichen Zeichen.",
+            "Der Mond zeigt Ihren inneren Rhythmus: wie Sie auf Druck reagieren, was Ihnen Ruhe gibt und wie Sie intuitiv entscheiden. Sowohl große Lebensphasen als auch tägliche Transite werden vom Mondzeichen aus gelesen."
+          ],
+          "takeaway": "Ihr siderisches Mondzeichen macht sichtbar, welche Umgebungen Ihnen Kraft rauben und wo Ihre Stärken wie von selbst wirken."
+        },
+        "id": {
+          "subject": "Mengapa astrologi Veda menempatkan zodiak bulan di posisi utama",
+          "title": "Mengapa Astrologi Veda Menempatkan Zodiak Bulan di Posisi Utama",
+          "hook": "Pernahkah Anda membaca ramalan zodiak matahari dan merasa hanya setengah cocok?",
+          "paragraphs": [
+            "Jika astrologi Barat berpusat pada zodiak matahari, astrologi Veda (Jyotish) menjadikan zodiak bulan sidereal (Rashi) sebagai inti bacaan. Karena mengikuti posisi bintang yang sesungguhnya, zodiak Veda Anda sering bergeser satu tanda ke belakang.",
+            "Bulan mencerminkan ritme batin Anda: cara bereaksi saat tertekan, hal yang membuat Anda tenang, dan pola mengambil keputusan. Fase hidup besar maupun pergerakan harian semuanya dibaca dari zodiak bulan Anda."
+          ],
+          "takeaway": "Mengetahui zodiak bulan sidereal membantu Anda memahami lingkungan yang menguras energi dan tempat kekuatan asli Anda bersinar."
+        },
+        "ar": {
+          "subject": "لماذا يضع التنجيم الفيدي برجك القمري في الصدارة؟",
+          "title": "لماذا يضع التنجيم الفيدي برجك القمري في الصدارة؟",
+          "hook": "هل قرأت يومًا توقعات برجك الشمسي وشعرت أنها لا تعبّر عنك إلا جزئيًا؟",
+          "paragraphs": [
+            "بينما يركّز التنجيم الغربي على البرج الشمسي، يضع التنجيم الفيدي (جيوتيش) برجك القمري الفلكي (راشي) في قلب القراءة. وبسبب اعتماد الموقع الحقيقي للنجوم، غالبًا ما يتراجع برجك الفيدي برجًا واحدًا عن الغربي.",
+            "يعكس القمر إيقاعك الداخلي: كيف تتفاعل تحت الضغط، وما الذي يمنحك الطمأنينة، وكيف تتخذ قراراتك تلقائيًا. وتُقرأ تحولات الحياة الكبرى والعبور اليومي انطلاقًا من برجك القمري."
+          ],
+          "takeaway": "معرفة برجك القمري الفلكي تكشف لك البيئات التي تستنزفك، والأماكن التي تتدفق فيها قوتك الطبيعية بسهولة."
+        }
+      }
+    },
+    {
+      "id": "dasha-seasons-of-life",
+      "reportIndex": 1,
+      "image": "/img/celestial-planets.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "同じ努力でも結果が変わる理由 ― 人生の季節「ダシャー」",
+          "title": "同じ努力でも結果が変わる理由 ― 人生の季節「ダシャー」",
+          "hook": "同じように頑張っているのに、不思議と追い風が吹く年と、空回りしやすい年がありませんか。",
+          "paragraphs": [
+            "インド占星術には、生まれた瞬間の月の位置から120年分の惑星周期を割り出す「ヴィムショッタリ・ダシャー」という仕組みがあります。今はどの惑星があなたの人生の主役を務めているかで、伸びやすい分野と整えるべき課題が変わります。",
+            "冬の季節に種をまいても芽が出にくいように、拡大に向く時期と土台を固める時期にはそれぞれの役割があります。今の周期を知っておくだけで、焦りや無駄な消耗をぐっと減らせます。"
+          ],
+          "takeaway": "自分の「今のダシャー」と次の切り替わり時期を知ることが、1年の予定を立てる一番の道しるべになります。"
+        },
+        "en": {
+          "subject": "Why the same effort brings different results: your Dasha cycle",
+          "title": "Why the Same Effort Brings Different Results: Your Dasha Cycle",
+          "hook": "Have you noticed how the exact same effort flows effortlessly in some years and feels uphill in others?",
+          "paragraphs": [
+            "Vedic astrology maps a 120-year planetary timeline called Vimshottari Dasha from the exact position of your Moon at birth. Whichever planet leads your current period shapes which areas of life expand and which ask for patience.",
+            "Just as every season has its own work—planting, growing, harvesting, or resting—knowing your current planetary season keeps you from forcing the wrong move at the wrong time."
+          ],
+          "takeaway": "Seeing which Dasha you are in now—and when the next shift arrives—turns timing into your quiet advantage."
+        },
+        "es": {
+          "subject": "Por qué el mismo esfuerzo da resultados distintos: tu ciclo Dasha",
+          "title": "Por qué el mismo esfuerzo da resultados distintos: tu ciclo Dasha",
+          "hook": "¿Has notado que el mismo esfuerzo fluye con facilidad en ciertos años y cuesta el doble en otros?",
+          "paragraphs": [
+            "La astrología védica traza una línea de 120 años llamada Vimshottari Dasha desde la posición exacta de tu Luna al nacer. El planeta que gobierna tu etapa actual marca qué áreas crecen y cuáles piden orden y paciencia.",
+            "Igual que cada estación tiene su tarea, conocer tu periodo planetario actual evita desgastarte empujando una puerta que aún no se abre."
+          ],
+          "takeaway": "Conocer tu Dasha actual y la fecha del próximo cambio te permite planificar el año con mucha más claridad."
+        },
+        "pt": {
+          "subject": "Por que o mesmo esforço gera resultados diferentes: o ciclo Dasha",
+          "title": "Por que o mesmo esforço gera resultados diferentes: o ciclo Dasha",
+          "hook": "Você já reparou que o mesmo esforço flui fácil em certos anos e parece travar em outros?",
+          "paragraphs": [
+            "A astrologia védica calcula uma linha de 120 anos chamada Vimshottari Dasha a partir da posição exata da sua Lua ao nascer. O planeta que conduz sua fase atual mostra quais áreas se expandem e quais pedem base sólida.",
+            "Assim como cada estação tem seu papel, conhecer o seu período planetário atual evita ansiedade e gasto de energia na hora errada."
+          ],
+          "takeaway": "Saber em qual Dasha você está hoje — e quando entra a próxima fase — é o melhor guia para planejar os próximos meses."
+        },
+        "fr": {
+          "subject": "Pourquoi un même effort donne des résultats différents : votre cycle Dasha",
+          "title": "Pourquoi un même effort donne des résultats différents : votre cycle Dasha",
+          "hook": "Avez-vous remarqué qu'un même effort porte ses fruits certaines années et semble patiner à d'autres moments ?",
+          "paragraphs": [
+            "L'astrologie védique calcule une frise de 120 ans appelée Vimshottari Dasha à partir de votre Lune natale. La planète qui dirige votre période actuelle indique les domaines en essor et ceux qui demandent de consolider vos bases.",
+            "Comme chaque saison a son rythme, connaître votre cycle planétaire actuel vous évite de vous épuiser à contretemps."
+          ],
+          "takeaway": "Connaître votre Dasha actuelle et la prochaine bascule vous aide à placer vos décisions au moment le plus porteur."
+        },
+        "de": {
+          "subject": "Warum derselbe Einsatz unterschiedlich wirkt: Ihr Dasha-Zyklus",
+          "title": "Warum derselbe Einsatz unterschiedlich wirkt: Ihr Dasha-Zyklus",
+          "hook": "Haben Sie schon bemerkt, dass derselbe Einsatz in manchen Jahren leicht fließt und in anderen zäh bleibt?",
+          "paragraphs": [
+            "Die vedische Astrologie berechnet aus Ihrer Geburtsmond-Position einen 120-Jahres-Zeitplan namens Vimshottari Dasha. Der Planet Ihrer aktuellen Phase zeigt, welche Lebensbereiche wachsen und wo Geduld gefragt ist.",
+            "Wie bei den Jahreszeiten hat jede Phase ihre Aufgabe. Wer seinen aktuellen Zyklus kennt, spart Kraft und trifft klarere Entscheidungen."
+          ],
+          "takeaway": "Zu wissen, in welchem Dasha Sie stehen und wann der nächste Wechsel kommt, ist der beste Kompass für die nächsten 12 Monate."
+        },
+        "id": {
+          "subject": "Mengapa usaha yang sama memberi hasil berbeda: siklus Dasha Anda",
+          "title": "Mengapa Usaha yang Sama Memberi Hasil Berbeda: Siklus Dasha Anda",
+          "hook": "Pernahkah Anda merasa usaha yang sama terasa mulus di satu tahun, tetapi terasa berat di tahun lain?",
+          "paragraphs": [
+            "Astrologi Veda memetakan linimasa planet 120 tahun bernama Vimshottari Dasha dari posisi bulan saat lahir. Planet yang memimpin periode Anda saat ini menentukan bidang mana yang melaju dan mana yang perlu ditata.",
+            "Seperti musim yang berganti, memahami periode planet Anda membantu menghindari langkah terburu-buru di waktu yang belum tepat."
+          ],
+          "takeaway": "Mengetahui Dasha Anda saat ini dan kapan pergantian berikutnya tiba membuat rencana 12 bulan ke depan jauh lebih terarah."
+        },
+        "ar": {
+          "subject": "لماذا يعطي الجهد نفسه نتائج مختلفة؟ سر دورة الداشا",
+          "title": "لماذا يعطي الجهد نفسه نتائج مختلفة؟ سر دورة الداشا",
+          "hook": "هل لاحظت أن الجهد نفسه يفتح لك الأبواب بسهولة في بعض السنوات، بينما يبدو شاقًا في سنوات أخرى؟",
+          "paragraphs": [
+            "يرسم التنجيم الفيدي جدولًا كوكبيًا يمتد لـ 120 عامًا يُسمى فيمشوتاري داشا انطلاقًا من موقع القمر عند ميلادك. والكوكب الذي يقود مرحلتك الحالية يحدد أي مجالات حياتك تتوسع وأيها يحتاج إلى بناء هادئ.",
+            "كما أن لكل فصل عمله، فإن معرفة مرحلتك الكوكبية الحالية تجنّبك الاستنزاف وتساعدك على اختيار التوقيت الأنسب."
+          ],
+          "takeaway": "معرفة الداشا الحالية وموعد التحول القادم تمنحك بوصلة واضحة لتخطيط الأشهر الـ 12 القادمة."
+        }
+      }
+    },
+    {
+      "id": "career-10th-house-artha",
+      "reportIndex": 2,
+      "image": "/img/mandala-zodiac.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "天職とお金の器を映す「10室」と「アルタ・トリコーナ」",
+          "title": "天職とお金の器を映す「10室」と「アルタ・トリコーナ」",
+          "hook": "「今の仕事は合っているのか」「もっと自分に向く稼ぎ方があるのではないか」と迷うことはありませんか。",
+          "paragraphs": [
+            "インド占星術で仕事と収入を読むときは、社会での役割を表す「10室」だけでなく、蓄財の「2室」、実務と競争力の「6室」を合わせた「アルタ・トリコーナ（富の三角形）」をセットで見ます。",
+            "組織の中で力を発揮して収入を伸ばす人、専門技術で独立する人、人脈や仕組みで財を築く人――出生図には、あなたにとって一番無理なくお金が巡るルートが刻まれています。"
+          ],
+          "takeaway": "自分の「富の三角形」の型を知ると、向かない働き方で消耗せず、評価と収入が伸びやすい場所を選べます。"
+        },
+        "en": {
+          "subject": "The 10th house and Artha Trikona: your blueprint for work and wealth",
+          "title": "The 10th House and Artha Trikona: Your Blueprint for Work and Wealth",
+          "hook": "Have you ever wondered whether your current career path truly matches how you are meant to earn and grow?",
+          "paragraphs": [
+            "In Vedic astrology, career and income are read not only through the 10th house of vocation, but together with the 2nd house of wealth and the 6th house of daily craft—forming the Artha Trikona, the triangle of material prosperity.",
+            "Some charts thrive inside structured leadership, others through independent expertise, and others through networks or creative assets. Your chart shows the path where effort turns into lasting value most naturally."
+          ],
+          "takeaway": "Understanding your Artha Trikona helps you stop forcing ill-fitting roles and focus where your talent and income align."
+        },
+        "es": {
+          "subject": "La casa 10 y Artha Trikona: tu mapa de vocación y prosperidad",
+          "title": "La casa 10 y Artha Trikona: tu mapa de vocación y prosperidad",
+          "hook": "¿Te has preguntado si tu trabajo actual encaja de verdad con la forma en que mejor generas valor?",
+          "paragraphs": [
+            "En la astrología védica, el trabajo y el dinero se leen uniendo la casa 10 (vocación), la casa 2 (recursos) y la casa 6 (oficio diario), lo que forma el Artha Trikona o triángulo de la prosperidad.",
+            "Hay cartas que brillan liderando dentro de una empresa y otras al emprender con un talento propio. Tu mapa muestra por qué vía fluyen con menos fricción tu reconocimiento y tus ingresos."
+          ],
+          "takeaway": "Conocer tu Artha Trikona te ayuda a elegir una forma de trabajar que multiplique tu talento sin desgastarte."
+        },
+        "pt": {
+          "subject": "Casa 10 e Artha Trikona: o mapa da sua vocação e prosperidade",
+          "title": "Casa 10 e Artha Trikona: o mapa da sua vocação e prosperidade",
+          "hook": "Você já se perguntou se o trabalho atual combina de verdade com a maneira como você mais prospera?",
+          "paragraphs": [
+            "Na astrologia védica, carreira e finanças são lidas pela união da casa 10 (vocação), casa 2 (patrimônio) e casa 6 (rotina profissional), formando o Artha Trikona — o triângulo da prosperidade.",
+            "Alguns mapas florescem em grandes equipes, outros na atuação independente ou na criação de projetos próprios. Seu mapa mostra onde seu esforço se converte em retorno com mais naturalidade."
+          ],
+          "takeaway": "Entender seu Artha Trikona evita insistir em formatos que não combinam com você e aponta onde sua carreira cresce melhor."
+        },
+        "fr": {
+          "subject": "Maison 10 et Artha Trikona : votre signature de vocation et de réussite",
+          "title": "Maison 10 et Artha Trikona : votre signature de vocation et de réussite",
+          "hook": "Vous demandez-vous parfois si votre activité actuelle correspond vraiment à votre manière naturelle de réussir ?",
+          "paragraphs": [
+            "En astrologie védique, le métier et les revenus se lisent en reliant la maison 10 (vocation), la maison 2 (ressources) et la maison 6 (savoir-faire quotidien) : c'est l'Artha Trikona, le triangle de la prospérité.",
+            "Certains thèmes s'épanouissent dans une structure, d'autres dans l'indépendance ou l'expertise. Votre carte indique la voie où votre engagement porte le plus de fruits."
+          ],
+          "takeaway": "Décoder votre Artha Trikona vous permet de concentrer votre énergie là où talent et revenus avancent ensemble."
+        },
+        "de": {
+          "subject": "10. Haus und Artha Trikona: Ihr Bauplan für Berufung und Wohlstand",
+          "title": "10. Haus und Artha Trikona: Ihr Bauplan für Berufung und Wohlstand",
+          "hook": "Fragen Sie sich manchmal, ob Ihr aktueller Berufsweg wirklich zu Ihrer natürlichen Stärke passt?",
+          "paragraphs": [
+            "In der vedischen Astrologie werden Beruf und Einkommen über das 10. Haus (Berufung), das 2. Haus (Vermögen) und das 6. Haus (Praxis) zusammen gelesen — das Artha Trikona, das Dreieck des Wohlstands.",
+            "Manche Horoskope blühen in Führungsrollen auf, andere in der Selbstständigkeit oder Spezialisierung. Ihr Horoskop zeigt, auf welchem Weg sich Einsatz am stimmigsten auszahlt."
+          ],
+          "takeaway": "Ihr Artha Trikona hilft Ihnen, Rollen zu wählen, in denen Leistung und Einkommen im Einklang wachsen."
+        },
+        "id": {
+          "subject": "Rumah ke-10 dan Artha Trikona: peta karier dan rezeki Anda",
+          "title": "Rumah ke-10 dan Artha Trikona: Peta Karier dan Rezeki Anda",
+          "hook": "Pernahkah Anda bertanya apakah pekerjaan saat ini benar-benar cocok dengan cara terbaik Anda berkembang?",
+          "paragraphs": [
+            "Dalam astrologi Veda, karier dan keuangan dibaca dari gabungan rumah ke-10 (karier), rumah ke-2 (harta), dan rumah ke-6 (keahlian harian) yang disebut Artha Trikona, segitiga kemakmuran.",
+            "Ada peta lahir yang kuat saat memimpin di organisasi, ada pula yang melesat lewat usaha mandiri atau keahlian khusus. Peta lahir Anda menunjukkan jalur rezeki yang paling alami."
+          ],
+          "takeaway": "Memahami Artha Trikona membantu Anda fokus pada jalur kerja di mana bakat dan penghasilan tumbuh sejalan."
+        },
+        "ar": {
+          "subject": "البيت العاشر وأرثا تريكونا: خريطتك للمهنة والوفرة",
+          "title": "البيت العاشر وأرثا تريكونا: خريطتك للمهنة والوفرة",
+          "hook": "هل تساءلت يومًا إن كان عملك الحالي يناسب حقًا الطريقة التي تزدهر بها موهبتك ورزقك؟",
+          "paragraphs": [
+            "في التنجيم الفيدي، لا يُقرأ العمل والمال من البيت العاشر وحده، بل مع البيت الثاني (الثروة) والبيت السادس (المهارة اليومية)، لتشكيل مثلث الوفرة المعروف باسم أرثا تريكونا.",
+            "بعض الخرائط تتألق في القيادة المؤسسية، وأخرى في العمل الحر أو التخصص الدقيق. وتكشف خريطتك المسار الذي يتحول فيه جهدك إلى قيمة مستدامة بأقل احتكاك."
+          ],
+          "takeaway": "فهم مثلث أرثا تريكونا يساعدك على اختيار أسلوب العمل الذي ينمو فيه تقديرك ودخلك معًا."
+        }
+      }
+    },
+    {
+      "id": "heaven-chart-earth-palm",
+      "reportIndex": 3,
+      "image": "/img/palm/hero-hands.jpg",
+      "imageStyle": "photo",
+      "langs": {
+        "ja": {
+          "subject": "「出生図（天）」と「手相（地）」を照合する古典の作法",
+          "title": "「出生図（天）」と「手相（地）」を照合する古典の作法",
+          "hook": "同じ生年月日・同じ時刻に生まれた人でも、歩む人生が違うのはなぜだと思いますか。",
+          "paragraphs": [
+            "インドの古典手相学「ハスタ・サムドリカ」では、出生図を「生まれ持った設計図（天）」、手のひらを「これまでの選択と今の状態が刻まれた地図（地）」として照らし合わせます。",
+            "手のひらにある太陽丘・木星丘・土星丘などの丘は、インド占星術の惑星とそのまま対応しています。出生図の強みが今どれだけ手相に現れているかを見ることで、これから伸ばすべき運がくっきり見えてきます。"
+          ],
+          "takeaway": "出生図と手相を重ねて読むと、「生まれ持った素質」と「いま実際に動き出している運」の両方がわかります。"
+        },
+        "en": {
+          "subject": "Heaven (birth chart) and Earth (palms): why reading both matters",
+          "title": "Heaven (Birth Chart) and Earth (Palms): Why Reading Both Matters",
+          "hook": "Have you ever wondered why two people born at the exact same moment still walk very different lives?",
+          "paragraphs": [
+            "In classical Indian palmistry (Hasta Samudrika), your birth chart is the blueprint of Heaven you were born with, while your palms are the living map of Earth shaped by your choices and habits.",
+            "Each mount on your palm—Sun, Jupiter, Saturn, Mercury—corresponds directly to the planets in Vedic astrology. Reading both together reveals which innate gifts are already active and which are ready to awaken."
+          ],
+          "takeaway": "Comparing your birth chart with your palms shows both the potential you were born with and the path your hands are building now."
+        },
+        "es": {
+          "subject": "El cielo (carta natal) y la tierra (palmas): por qué leer ambos",
+          "title": "El cielo (carta natal) y la tierra (palmas): por qué leer ambos",
+          "hook": "¿Te has preguntado por qué dos personas nacidas en el mismo instante viven caminos distintos?",
+          "paragraphs": [
+            "En la quiromancia clásica india (Hasta Samudrika), la carta natal representa el diseño del cielo con el que naciste, mientras que tus palmas muestran el mapa vivo de la tierra moldeado por tus decisiones.",
+            "Cada monte de la palma corresponde a un planeta de la astrología védica. Leer ambos juntos revela qué talentos innatos ya están activos hoy y cuáles esperan despertarse."
+          ],
+          "takeaway": "Unir tu carta natal con tus manos te muestra tanto tu potencial de origen como el rumbo que estás construyendo ahora."
+        },
+        "pt": {
+          "subject": "O céu (mapa natal) e a terra (palmas): por que ler os dois juntos",
+          "title": "O céu (mapa natal) e a terra (palmas): por que ler os dois juntos",
+          "hook": "Já pensou por que duas pessoas nascidas no mesmo instante constroem histórias tão diferentes?",
+          "paragraphs": [
+            "Na quiromancia clássica indiana (Hasta Samudrika), o mapa natal é o desenho do céu com o qual você nasceu, e as palmas das mãos são o mapa vivo da terra moldado pelas suas escolhas.",
+            "Cada monte da palma corresponde a um planeta da astrologia védica. Cruzar os dois revela quais dons de nascença já estão ativos hoje e quais podem ser despertados."
+          ],
+          "takeaway": "Ler o mapa natal junto com as mãos une o potencial com que você nasceu ao caminho que está construindo hoje."
+        },
+        "fr": {
+          "subject": "Le ciel (thème natal) et la terre (paumes) : pourquoi les lire ensemble",
+          "title": "Le ciel (thème natal) et la terre (paumes) : pourquoi les lire ensemble",
+          "hook": "Vous êtes-vous demandé pourquoi deux personnes nées au même instant vivent des parcours si différents ?",
+          "paragraphs": [
+            "Dans la chiromancie indienne classique (Hasta Samudrika), le thème natal est le plan céleste de votre naissance, tandis que vos paumes sont la carte vivante façonnée par vos choix.",
+            "Chaque mont de la main correspond à une planète védique. Les croiser révèle quels dons innés s'expriment déjà et lesquels sont prêts à s'ouvrir."
+          ],
+          "takeaway": "Relier votre thème natal à vos mains éclaire à la fois vos dispositions de naissance et l'élan que vous construisez aujourd'hui."
+        },
+        "de": {
+          "subject": "Himmel (Geburtshoroskop) und Erde (Hände): warum beides zusammengehört",
+          "title": "Himmel (Geburtshoroskop) und Erde (Hände): Warum beides zusammengehört",
+          "hook": "Haben Sie sich schon gefragt, warum zwei Menschen mit derselben Geburtszeit ganz verschiedene Wege gehen?",
+          "paragraphs": [
+            "In der klassischen indischen Handlesekunst (Hasta Samudrika) ist das Geburtshoroskop der Bauplan des Himmels, während die Handflächen die lebendige Karte der Erde zeigen, geprägt von Ihren Entscheidungen.",
+            "Jeder Hügel der Hand entspricht einem Planeten der vedischen Astrologie. Gemeinsam gelesen zeigen sie, welche Anlagen bereits aktiv sind und welche nun entfaltet werden können."
+          ],
+          "takeaway": "Geburtshoroskop und Handlinien zusammen verbinden Ihr angeborenes Potenzial mit dem Weg, den Sie heute gehen."
+        },
+        "id": {
+          "subject": "Langit (peta lahir) dan Bumi (telapak tangan): mengapa dibaca bersama",
+          "title": "Langit (Peta Lahir) dan Bumi (Telapak Tangan): Mengapa Dibaca Bersama",
+          "hook": "Pernahkah Anda bertanya mengapa dua orang yang lahir di saat yang sama tetap menjalani hidup yang berbeda?",
+          "paragraphs": [
+            "Dalam seni baca tangan klasik India (Hasta Samudrika), peta kelahiran adalah rancangan langit sejak lahir, sedangkan telapak tangan adalah peta bumi yang terus terbentuk oleh pilihan hidup Anda.",
+            "Setiap bukit di telapak tangan terhubung dengan planet dalam astrologi Veda. Membaca keduanya bersama memperlihatkan bakat mana yang sudah aktif dan mana yang siap berkembang."
+          ],
+          "takeaway": "Memadukan peta kelahiran dan telapak tangan menunjukkan potensi bawaan sekaligus arah hidup yang sedang Anda bangun."
+        },
+        "ar": {
+          "subject": "السماء (خريطة الميلاد) والأرض (الكفّان): لماذا تُقرآن معًا؟",
+          "title": "السماء (خريطة الميلاد) والأرض (الكفّان): لماذا تُقرآن معًا؟",
+          "hook": "هل تساءلت يومًا لماذا يسلك شخصان وُلدا في اللحظة نفسها مسارين مختلفين في الحياة؟",
+          "paragraphs": [
+            "في علم الكف الهندي الكلاسيكي (هاستا سامودريكا)، تمثل خريطة الميلاد مخطط السماء الذي وُلدت به، بينما تمثل الكفّان خريطة الأرض الحية التي تشكلها اختياراتك.",
+            "كل تلّ في الكف يقابل كوكبًا في التنجيم الفيدي. وعند قراءتهما معًا يتضح أي المواهب الفطرية نشطة اليوم وأيها مستعد للانطلاق."
+          ],
+          "takeaway": "الجمع بين خريطة الميلاد وقراءة الكف يكشف لك موهبتك الفطرية والمسار الذي تصنعه بيديك الآن."
+        }
+      }
+    },
+    {
+      "id": "ashtakoota-36-points",
+      "reportIndex": 4,
+      "image": "/img/mandala-wheel.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "36点満点の相性診断「アシュタクータ」が本当に見ているもの",
+          "title": "36点満点の相性診断「アシュタクータ」が本当に見ているもの",
+          "hook": "「最初は強く惹かれたのに、長く一緒にいるとすれ違う」――その理由は相性の種類にあります。",
+          "paragraphs": [
+            "インド占星術の伝統的な相性法「アシュタクータ」は、二人の月とナクシャトラから8つの角度（合計36点満点）で縁を測ります。そこには恋愛のときめきだけでなく、心の波長・生活リズム・価値観・支え合う力まで含まれています。",
+            "点数の高低だけで良い・悪いを決めるのではなく、「どこが自然に噛み合い、どこを言葉で補えば長く続くか」がわかるのがアシュタクータの本当の強みです。"
+          ],
+          "takeaway": "縁の「強み」と「すれ違いやすい点」を先に知っておくだけで、大切な人との関係は驚くほど穏やかになります。"
+        },
+        "en": {
+          "subject": "Ashtakoota (36 points): what Vedic compatibility really measures",
+          "title": "Ashtakoota (36 Points): What Vedic Compatibility Really Measures",
+          "hook": "Why do some connections spark intensely at first, while others quietly grow stronger year after year?",
+          "paragraphs": [
+            "Ashtakoota, the traditional 36-point Vedic compatibility system, compares both people's Moon signs and Nakshatras across eight dimensions—from emotional rhythm and affection to communication, stability, and long-term harmony.",
+            "Its real value is not a simple pass-or-fail score. It shows where you naturally understand each other and where a little awareness keeps small misunderstandings from growing."
+          ],
+          "takeaway": "Knowing both the natural harmony and the friction points of a bond helps you nurture the relationship with clarity."
+        },
+        "es": {
+          "subject": "Ashtakoota (36 puntos): lo que realmente mide la compatibilidad védica",
+          "title": "Ashtakoota (36 puntos): lo que realmente mide la compatibilidad védica",
+          "hook": "¿Por qué algunas relaciones arden rápido al inicio y otras se fortalecen con serenidad año tras año?",
+          "paragraphs": [
+            "Ashtakoota, el sistema tradicional védico de 36 puntos, compara la Luna y el Nakshatra de ambas personas en ocho dimensiones: sintonía emocional, afecto, ritmo diario y estabilidad a largo plazo.",
+            "Más que dar una nota rígida, revela dónde se entienden sin esfuerzo y en qué puntos conviene cuidarse para construir una relación duradera."
+          ],
+          "takeaway": "Conocer los puntos fuertes y los roces posibles de un vínculo hace mucho más fácil cuidar a quien quieres."
+        },
+        "pt": {
+          "subject": "Ashtakoota (36 pontos): o que a compatibilidade védica realmente mede",
+          "title": "Ashtakoota (36 pontos): o que a compatibilidade védica realmente mede",
+          "hook": "Por que algumas conexões encantam no começo e depois desgastam, enquanto outras só amadurecem?",
+          "paragraphs": [
+            "O Ashtakoota, sistema tradicional védico de 36 pontos, compara a Lua e o Nakshatra das duas pessoas em oito dimensões: sintonia emocional, afeto, ritmo de vida e estabilidade.",
+            "Seu maior valor não é uma nota fechada, mas mostrar onde o entendimento é natural e onde pequenos cuidados mantêm o vínculo forte."
+          ],
+          "takeaway": "Conhecer a força e os pontos sensíveis de uma relação ajuda você a cultivá-la com muito mais tranquilidade."
+        },
+        "fr": {
+          "subject": "Ashtakoota (36 points) : ce que mesure vraiment la compatibilité védique",
+          "title": "Ashtakoota (36 points) : ce que mesure vraiment la compatibilité védique",
+          "hook": "Pourquoi certaines rencontres s'enflamment vite puis s'essoufflent, tandis que d'autres gagnent en profondeur ?",
+          "paragraphs": [
+            "L'Ashtakoota, méthode védique traditionnelle sur 36 points, compare la Lune et le Nakshatra de deux personnes sur huit axes : harmonie émotionnelle, rythme quotidien, valeurs et solidité dans le temps.",
+            "Au-delà du score, il montre où l'entente est spontanée et quels points méritent de l'attention pour durer sereinement."
+          ],
+          "takeaway": "Identifier les accords naturels et les zones sensibles d'un lien aide à faire grandir la relation avec justesse."
+        },
+        "de": {
+          "subject": "Ashtakoota (36 Punkte): was vedische Kompatibilität wirklich zeigt",
+          "title": "Ashtakoota (36 Punkte): Was vedische Kompatibilität wirklich zeigt",
+          "hook": "Warum funken manche Verbindungen sofort stark, während andere leise über Jahre immer tiefer werden?",
+          "paragraphs": [
+            "Ashtakoota, das traditionelle 36-Punkte-System der vedischen Astrologie, vergleicht Mondzeichen und Nakshatra zweier Menschen in acht Bereichen — von emotionaler Nähe bis zu Alltag und Beständigkeit.",
+            "Es geht nicht um ein starres Urteil, sondern darum zu sehen, wo Harmonie von selbst entsteht und wo Achtsamkeit hilft."
+          ],
+          "takeaway": "Wer die Stärken und Reibungspunkte einer Verbindung kennt, kann sie bewusster und gelassener pflegen."
+        },
+        "id": {
+          "subject": "Ashtakoota (36 poin): apa yang sebenarnya diukur dalam kecocokan Veda",
+          "title": "Ashtakoota (36 Poin): Apa yang Sebenarnya Diukur dalam Kecocokan Veda",
+          "hook": "Mengapa ada hubungan yang langsung hangat di awal lalu renggang, sementara yang lain makin kokoh seiring waktu?",
+          "paragraphs": [
+            "Ashtakoota, sistem kecocokan Veda tradisional bernilai 36 poin, membandingkan bulan dan Nakshatra dua orang pada delapan aspek: irama emosi, kasih sayang, komunikasi, hingga ketahanan jangka panjang.",
+            "Nilainya bukan sekadar lulus atau tidak, melainkan menunjukkan di mana kalian selaras alami dan bagian mana yang perlu saling dijaga."
+          ],
+          "takeaway": "Memahami kekuatan sekaligus titik rawan sebuah ikatan membantu menjaga hubungan tetap hangat dan langgeng."
+        },
+        "ar": {
+          "subject": "أشتاكوتا (36 نقطة): ماذا يقيس التوافق الفيدي فعلًا؟",
+          "title": "أشتاكوتا (36 نقطة): ماذا يقيس التوافق الفيدي فعلًا؟",
+          "hook": "لماذا تشتعل بعض العلاقات بسرعة ثم تفتر، بينما تزداد أخرى عمقًا واستقرارًا مع الزمن؟",
+          "paragraphs": [
+            "يقارن نظام أشتاكوتا الفيدي التقليدي (من 36 نقطة) القمر والنكشاترا بين شخصين عبر ثمانية محاور: الانسجام العاطفي، والإيقاع اليومي، والتفاهم، والاستقرار طويل الأمد.",
+            "قيمته الحقيقية ليست مجرد رقم، بل في توضيح مواطن الانسجام الطبيعي والجوانب التي تحتاج إلى وعي وحوار لتدوم العلاقة."
+          ],
+          "takeaway": "معرفة نقاط القوة ومواطن الاختلاف في العلاقة تجعل الحفاظ عليها أكثر هدوءًا ووضوحًا."
+        }
+      }
+    },
+    {
+      "id": "rahu-ketu-karma-dharma",
+      "reportIndex": 5,
+      "image": "/img/celestial-planets.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "ラーフとケートゥが示す「今世の課題（カルマ）」と「使命（ダルマ）」",
+          "title": "ラーフとケートゥが示す「今世の課題（カルマ）」と「使命（ダルマ）」",
+          "hook": "「なぜか同じようなテーマに何度も向き合う」「どうしても惹かれてしまう分野がある」と感じることはありませんか。",
+          "paragraphs": [
+            "インド占星術では、太陽と月の軌道が交わる2つの点「ラーフ」と「ケートゥ」を特別な星として重視します。ケートゥはすでに身につけている感覚や手放すべき執着を、ラーフは今世で新しく挑戦し、大きく伸びるテーマを映します。",
+            "ケートゥの安心領域に留まり続けると停滞しやすく、ラーフが示す未経験の領域へ一歩踏み出すことで、人生が不思議と動き始めます。"
+          ],
+          "takeaway": "ラーフとケートゥの配置を知ると、自分が「手放してよい癖」と「今世で挑むべき方向」がはっきり見えてきます。"
+        },
+        "en": {
+          "subject": "Rahu and Ketu: your compass for Karma and Dharma",
+          "title": "Rahu and Ketu: Your Compass for Karma and Dharma",
+          "hook": "Have you noticed certain life themes repeating—or a pull toward a path you cannot quite explain?",
+          "paragraphs": [
+            "Vedic astrology gives special weight to Rahu and Ketu, the two lunar nodes. Ketu shows what already feels familiar—skills you carry effortlessly yet can outgrow—while Rahu points to the unfamiliar frontier where your greatest growth waits.",
+            "Staying only in Ketu's comfort zone can feel stale over time, whereas stepping into Rahu's house often unlocks surprising momentum."
+          ],
+          "takeaway": "Reading your Rahu-Ketu axis clarifies what to let go of and where your life is calling you to grow next."
+        },
+        "es": {
+          "subject": "Rahu y Ketu: tu brújula de Karma y Dharma",
+          "title": "Rahu y Ketu: tu brújula de Karma y Dharma",
+          "hook": "¿Has notado temas que se repiten en tu vida o una atracción hacia un camino difícil de explicar?",
+          "paragraphs": [
+            "La astrología védica da un lugar clave a Rahu y Ketu, los dos nodos lunares. Ketu muestra lo que ya dominas y te resulta cómodo, mientras Rahu señala el territorio nuevo donde te espera tu mayor evolución.",
+            "Quedarse solo en la zona cómoda de Ketu suele estancar; dar un paso hacia el área de Rahu abre un impulso inesperado."
+          ],
+          "takeaway": "Conocer tu eje Rahu-Ketu te muestra qué patrones puedes soltar y hacia dónde te llama tu propósito."
+        },
+        "pt": {
+          "subject": "Rahu e Ketu: a bússola do seu Karma e do seu Dharma",
+          "title": "Rahu e Ketu: a bússola do seu Karma e do seu Dharma",
+          "hook": "Você já percebeu temas que se repetem na sua vida ou uma atração por um caminho difícil de explicar?",
+          "paragraphs": [
+            "Na astrologia védica, Rahu e Ketu — os nodos lunares — têm papel central. Ketu representa o que já é familiar e natural para você, enquanto Rahu aponta o território novo onde está o seu maior crescimento.",
+            "Ficar apenas no conforto de Ketu pode estagnar, mas dar um passo na direção de Rahu costuma destravar a vida."
+          ],
+          "takeaway": "Entender seu eixo Rahu-Ketu esclarece o que já cumpriu seu papel e qual direção merece sua coragem agora."
+        },
+        "fr": {
+          "subject": "Rahu et Ketu : votre boussole entre Karma et Dharma",
+          "title": "Rahu et Ketu : votre boussole entre Karma et Dharma",
+          "hook": "Avez-vous remarqué certains thèmes qui reviennent dans votre vie, ou un attrait fort vers une voie nouvelle ?",
+          "paragraphs": [
+            "En astrologie védique, Rahu et Ketu — les nœuds lunaires — occupent une place essentielle. Ketu reflète vos acquis familiers, tandis que Rahu désigne le domaine neuf où vous êtes appelé à grandir.",
+            "Rester uniquement dans le confort de Ketu finit par lasser ; oser un pas vers la maison de Rahu relance souvent tout un cycle."
+          ],
+          "takeaway": "Lire votre axe Rahu-Ketu clarifie ce que vous pouvez dépasser et la direction qui donne du sens à votre parcours."
+        },
+        "de": {
+          "subject": "Rahu und Ketu: Ihr Kompass für Karma und Dharma",
+          "title": "Rahu und Ketu: Ihr Kompass für Karma und Dharma",
+          "hook": "Kennen Sie das Gefühl, dass sich bestimmte Lebensthemen wiederholen oder ein ungewohnter Weg Sie magisch anzieht?",
+          "paragraphs": [
+            "Die vedische Astrologie misst den Mondknoten Rahu und Ketu besondere Bedeutung bei. Ketu steht für vertraute Stärken, während Rahu das neue Feld zeigt, in dem Ihr größtes Wachstum wartet.",
+            "In Ketus Komfortzone zu verharren führt oft zu Stillstand — ein Schritt in Rahus Richtung bringt neue Bewegung ins Leben."
+          ],
+          "takeaway": "Ihre Rahu-Ketu-Achse macht klar, welche alten Muster Sie loslassen dürfen und wohin Ihre Berufung führt."
+        },
+        "id": {
+          "subject": "Rahu dan Ketu: kompas Karma dan Dharma dalam hidup Anda",
+          "title": "Rahu dan Ketu: Kompas Karma dan Dharma dalam Hidup Anda",
+          "hook": "Pernahkah Anda merasa ada tema hidup yang terus berulang, atau ketertarikan kuat pada bidang tertentu?",
+          "paragraphs": [
+            "Astrologi Veda memberi perhatian khusus pada Rahu dan Ketu, dua simpul bulan. Ketu menggambarkan kebiasaan dan bakat lama yang terasa nyaman, sedangkan Rahu menunjuk wilayah baru tempat pertumbuhan terbesar Anda berada.",
+            "Bertahan hanya di zona nyaman Ketu sering membuat stagnan, sementara melangkah ke arah Rahu kerap membuka babak baru."
+          ],
+          "takeaway": "Memahami poros Rahu-Ketu memperjelas pola lama yang perlu dilepas dan arah panggilan hidup Anda."
+        },
+        "ar": {
+          "subject": "راهو وكيتو: بوصلتك نحو الكارما والدارما",
+          "title": "راهو وكيتو: بوصلتك نحو الكارما والدارما",
+          "hook": "هل لاحظت أن بعض المواضيع تتكرر في حياتك، أو أن مجالًا جديدًا يجذبك بقوة لا تفسير لها؟",
+          "paragraphs": [
+            "يولي التنجيم الفيدي أهمية خاصة لعقدتي القمر راهو وكيتو. يعبّر كيتو عمّا تألفه وتتقنه بطبيعتك، بينما يشير راهو إلى المساحة الجديدة التي ينتظرك فيها أعظم نمو.",
+            "البقاء داخل منطقة راحة كيتو قد يسبب الركود، أما الخطوة نحو بيت راهو فغالبًا ما تفتح طاقة جديدة في حياتك."
+          ],
+          "takeaway": "فهم محور راهو وكيتو يوضح لك ما يمكنك تجاوزه والاتجاه الذي تتحقق فيه رسالتك."
+        }
+      }
+    },
+    {
+      "id": "nakshatra-27-lunar-mansions",
+      "reportIndex": 0,
+      "image": "/img/mandala-moon-sun.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "同じ月星座でも性格が違う理由 ― 27の月の宿「ナクシャトラ」",
+          "title": "同じ月星座でも性格が違う理由 ― 27の月の宿「ナクシャトラ」",
+          "hook": "同じ星座のはずなのに、驚くほど雰囲気や価値観が違う人に出会ったことはありませんか。",
+          "paragraphs": [
+            "インド占星術では、12の星座をさらに細かく27等分した「ナクシャトラ（月の宿）」を使います。1つの星座の中にも2〜3種類のナクシャトラが入っており、それぞれに固有の象徴・神話・気質があります。",
+            "たとえば同じ牡羊座の月でも、突破力とスピードに優れた宿なのか、繊細な美意識と粘り強さを持つ宿なのかで、人柄や才能の出方が大きく変わります。"
+          ],
+          "takeaway": "12星座から一歩進んだ「27分の1の自分の宿」を知ると、自分の気質や才能の輪郭がぐっと鮮明になります。"
+        },
+        "en": {
+          "subject": "Why two people with the same Moon sign feel so different: the 27 Nakshatras",
+          "title": "Why Two People With the Same Moon Sign Feel So Different: The 27 Nakshatras",
+          "hook": "Have you ever met someone who shares your sign yet feels completely different in temperament?",
+          "paragraphs": [
+            "Vedic astrology divides the sky into 27 lunar mansions called Nakshatras—finer than the 12 zodiac signs. Each sign spans two to three Nakshatras, and each carries its own symbol, myth, and emotional style.",
+            "Even within the same Moon sign, one Nakshatra may bring bold initiative while the next brings quiet artistry and endurance."
+          ],
+          "takeaway": "Discovering your 1-in-27 Nakshatra brings your true temperament and hidden talents into sharp focus."
+        },
+        "es": {
+          "subject": "Por qué dos personas del mismo signo son distintas: los 27 Nakshatras",
+          "title": "Por qué dos personas del mismo signo son distintas: los 27 Nakshatras",
+          "hook": "¿Conoces a alguien de tu mismo signo cuya forma de ser parece completamente diferente?",
+          "paragraphs": [
+            "La astrología védica divide el cielo en 27 mansiones lunares llamadas Nakshatras, mucho más detalladas que los 12 signos. Cada signo abarca dos o tres Nakshatras, cada uno con su símbolo y carácter propio.",
+            "Incluso dentro del mismo signo lunar, un Nakshatra impulsa la acción directa mientras el siguiente aporta sensibilidad y constancia."
+          ],
+          "takeaway": "Descubrir tu Nakshatra —uno entre 27— define con precisión tu carácter real y tus talentos más finos."
+        },
+        "pt": {
+          "subject": "Por que duas pessoas do mesmo signo são tão diferentes: os 27 Nakshatras",
+          "title": "Por que duas pessoas do mesmo signo são tão diferentes: os 27 Nakshatras",
+          "hook": "Você já conheceu alguém do mesmo signo que parece ter um jeito totalmente diferente do seu?",
+          "paragraphs": [
+            "A astrologia védica divide o céu em 27 mansões lunares chamadas Nakshatras — um nível muito mais fino que os 12 signos. Cada signo abriga dois ou três Nakshatras, com símbolos e temperamentos próprios.",
+            "Mesmo no mesmo signo lunar, um Nakshatra traz iniciativa rápida, enquanto outro traz sensibilidade artística e persistência."
+          ],
+          "takeaway": "Conhecer seu Nakshatra entre os 27 revela nuances do seu temperamento que os 12 signos sozinhos não mostram."
+        },
+        "fr": {
+          "subject": "Pourquoi deux personnes du même signe diffèrent tant : les 27 Nakshatras",
+          "title": "Pourquoi deux personnes du même signe diffèrent tant : les 27 Nakshatras",
+          "hook": "Avez-vous déjà rencontré quelqu'un du même signe que vous, au tempérament pourtant très différent ?",
+          "paragraphs": [
+            "L'astrologie védique découpe le ciel en 27 demeures lunaires appelées Nakshatras, bien plus fines que les 12 signes. Chaque signe en recouvre deux ou trois, chacun doté de son mythe et de sa sensibilité.",
+            "Dans un même signe lunaire, un Nakshatra peut donner l'élan d'un pionnier, et le suivant une patience créative."
+          ],
+          "takeaway": "Découvrir votre Nakshatra parmi les 27 révèle la finesse réelle de votre caractère et de vos talents."
+        },
+        "de": {
+          "subject": "Warum Menschen desselben Zeichens so verschieden sind: die 27 Nakshatras",
+          "title": "Warum Menschen desselben Zeichens so verschieden sind: Die 27 Nakshatras",
+          "hook": "Kennen Sie Menschen mit demselben Sternzeichen, die dennoch ganz anders wirken als Sie?",
+          "paragraphs": [
+            "Die vedische Astrologie unterteilt den Himmel in 27 Mondhäuser, die Nakshatras — feiner als die 12 Tierkreiszeichen. Jedes Zeichen umfasst zwei bis drei Nakshatras mit eigenem Symbol und eigenem Charakter.",
+            "Selbst im selben Mondzeichen steht das eine Nakshatra für Tatkraft, das nächste für feines Gespür und Ausdauer."
+          ],
+          "takeaway": "Ihr persönliches Nakshatra aus 27 macht Ihre echte Wesensart und Ihre Talente deutlich greifbarer."
+        },
+        "id": {
+          "subject": "Mengapa orang berzodiak sama bisa sangat berbeda: 27 Nakshatra",
+          "title": "Mengapa Orang Berzodiak Sama Bisa Sangat Berbeda: 27 Nakshatra",
+          "hook": "Pernahkah Anda bertemu orang yang zodiaknya sama, tetapi sifatnya terasa jauh berbeda?",
+          "paragraphs": [
+            "Astrologi Veda membagi langit menjadi 27 rumah bulan bernama Nakshatra—jauh lebih rinci daripada 12 zodiak. Satu zodiak mencakup dua hingga tiga Nakshatra dengan simbol dan watak masing-masing.",
+            "Bahkan di zodiak bulan yang sama, satu Nakshatra penuh dorongan cepat, sedangkan lainnya lembut, artistik, dan tekun."
+          ],
+          "takeaway": "Mengenali Nakshatra Anda di antara 27 rumah bulan membuat gambaran karakter dan bakat Anda jauh lebih tajam."
+        },
+        "ar": {
+          "subject": "لماذا يختلف شخصان من البرج نفسه؟ سر الـ 27 نكشاترا",
+          "title": "لماذا يختلف شخصان من البرج نفسه؟ سر الـ 27 نكشاترا",
+          "hook": "هل قابلت شخصًا يشاركك البرج نفسه لكنك شعرت أن طباعه مختلفة تمامًا عنك؟",
+          "paragraphs": [
+            "يقسّم التنجيم الفيدي السماء إلى 27 منزلة قمرية تُسمى النكشاترا، وهي أدق بكثير من الأبراج الاثني عشر. ويضم كل برج منزلتين أو ثلاثًا، لكل منها رمزها وطباعها الخاصة.",
+            "حتى داخل البرج القمري نفسه، قد تمنح منزلةٌ جرأة المبادرة، بينما تمنح التي تليها حسًا فنيًا وصبرًا عميقًا."
+          ],
+          "takeaway": "اكتشاف النكشاترا الخاصة بك من بين 27 منزلة يكشف ملامح شخصيتك ومواهبك بدقة لافتة."
+        }
+      }
+    },
+    {
+      "id": "sade-sati-saturn-7-5-years",
+      "reportIndex": 1,
+      "image": "/img/celestial-planets.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "土星の7年半「サデサティ」は怖い時期ではない",
+          "title": "土星の7年半「サデサティ」は怖い時期ではない",
+          "hook": "「サデサティ」と聞くと、つい身構えてしまう方も多いのではないでしょうか。",
+          "paragraphs": [
+            "サデサティとは、土星があなたの月星座の前後と真上を通過する約7年半の期間です。確かに責任が増えたり、古いやり方が通用しなくなったりと、試される場面は増えます。",
+            "けれど土星は「本物だけを残す星」でもあります。この7年半に丁寧に土台を作り直した人ほど、抜けたあとに揺るがない仕事・信頼・生活基盤を手にしています。"
+          ],
+          "takeaway": "サデサティは運が落ちる時期ではなく、人生の土台を組み替えて次の10年を強くする鍛錬の季節です。"
+        },
+        "en": {
+          "subject": "Sade Sati: why Saturn's 7.5 years are not something to fear",
+          "title": "Sade Sati: Why Saturn's 7.5 Years Are Not Something to Fear",
+          "hook": "Have you ever heard the phrase Sade Sati and immediately felt uneasy?",
+          "paragraphs": [
+            "Sade Sati is the 7.5-year period when Saturn crosses the sign before, on, and after your Moon sign. It often brings heavier responsibilities and asks you to let go of shortcuts that no longer hold up.",
+            "Yet Saturn only strips away what is fragile so something lasting can take its place. Many people build their most solid career, character, and stability during or right after Sade Sati."
+          ],
+          "takeaway": "Sade Sati is not bad luck—it is a season of rebuilding that strengthens your foundation for the decade ahead."
+        },
+        "es": {
+          "subject": "Sade Sati: por qué no hay que temer los 7 años y medio de Saturno",
+          "title": "Sade Sati: por qué no hay que temer los 7 años y medio de Saturno",
+          "hook": "¿Alguna vez escuchaste hablar de Sade Sati y sentiste inquietud de inmediato?",
+          "paragraphs": [
+            "Sade Sati es el periodo de unos 7 años y medio en el que Saturno transita antes, sobre y después de tu signo lunar. Suele traer más responsabilidad y pedirte soltar lo que ya no funciona.",
+            "Sin embargo, Saturno solo quita lo frágil para dejar lo sólido. Quien construye con constancia en esta etapa suele salir con una base mucho más firme."
+          ],
+          "takeaway": "Sade Sati no es mala suerte: es una etapa de reordenamiento que fortalece tu vida para la próxima década."
+        },
+        "pt": {
+          "subject": "Sade Sati: por que os 7 anos e meio de Saturno não precisam assustar",
+          "title": "Sade Sati: por que os 7 anos e meio de Saturno não precisam assustar",
+          "hook": "Você já ouviu falar em Sade Sati e sentiu um frio na barriga na hora?",
+          "paragraphs": [
+            "Sade Sati é o período de cerca de 7 anos e meio em que Saturno passa antes, sobre e depois do seu signo lunar. Ele costuma trazer mais responsabilidade e pedir o fim de atalhos frágeis.",
+            "Mas Saturno não destrói o que é verdadeiro: ele consolida. Muitas conquistas duradouras nascem da disciplina construída nessa travessia."
+          ],
+          "takeaway": "Sade Sati não é azar — é um tempo de reconstrução que deixa sua base muito mais forte para os próximos anos."
+        },
+        "fr": {
+          "subject": "Sade Sati : pourquoi les 7 ans et demi de Saturne ne sont pas à craindre",
+          "title": "Sade Sati : pourquoi les 7 ans et demi de Saturne ne sont pas à craindre",
+          "hook": "Le nom « Sade Sati » vous a-t-il déjà inspiré une pointe d'inquiétude ?",
+          "paragraphs": [
+            "Sade Sati désigne la période d'environ 7 ans et demi où Saturne traverse le signe avant, sur et après votre signe lunaire. Elle apporte souvent davantage de responsabilités et invite à abandonner ce qui ne tient plus.",
+            "Pourtant, Saturne ne retire que le fragile pour bâtir du durable. Beaucoup consolident durant cette période leurs plus belles réussites."
+          ],
+          "takeaway": "Sade Sati n'est pas une fatalité : c'est une saison de structuration qui renforce vos fondations pour la décennie suivante."
+        },
+        "de": {
+          "subject": "Sade Sati: warum Saturns 7,5 Jahre kein Grund zur Angst sind",
+          "title": "Sade Sati: Warum Saturns 7,5 Jahre kein Grund zur Angst sind",
+          "hook": "Haben Sie beim Wort Sade Sati schon einmal sofort ein mulmiges Gefühl bekommen?",
+          "paragraphs": [
+            "Sade Sati ist die etwa 7,5-jährige Phase, in der Saturn vor, über und nach Ihrem Mondzeichen wandert. Sie bringt oft mehr Verantwortung und trennt Sie von Wegen, die nicht mehr tragen.",
+            "Doch Saturn nimmt nur das Brüchige, damit Beständiges wachsen kann. Wer in dieser Zeit ruhig aufbaut, steht danach deutlich stabiler."
+          ],
+          "takeaway": "Sade Sati ist kein Pech, sondern eine Zeit des Umbaus, die Ihr Fundament für das nächste Jahrzehnt stärkt."
+        },
+        "id": {
+          "subject": "Sade Sati: mengapa 7,5 tahun Saturnus tidak perlu ditakuti",
+          "title": "Sade Sati: Mengapa 7,5 Tahun Saturnus Tidak Perlu Ditakuti",
+          "hook": "Pernahkah Anda mendengar istilah Sade Sati lalu langsung merasa cemas?",
+          "paragraphs": [
+            "Sade Sati adalah masa sekitar 7,5 tahun saat Saturnus melintas sebelum, tepat di, dan setelah zodiak bulan Anda. Tanggung jawab memang sering bertambah dan cara lama diuji.",
+            "Namun Saturnus hanya menyaring hal yang rapuh agar yang kokoh bertahan. Banyak orang justru membangun fondasi karier dan hidup terkuatnya di fase ini."
+          ],
+          "takeaway": "Sade Sati bukan nasib buruk, melainkan masa penataan ulang yang membuat pijakan Anda jauh lebih kuat."
+        },
+        "ar": {
+          "subject": "سادي ساتي: لماذا لا يجب أن تخاف من سنوات زحل السبع والنصف؟",
+          "title": "سادي ساتي: لماذا لا يجب أن تخاف من سنوات زحل السبع والنصف؟",
+          "hook": "هل سمعت مصطلح «سادي ساتي» من قبل فشعرت ببعض القلق؟",
+          "paragraphs": [
+            "سادي ساتي هي فترة تمتد لنحو 7 سنوات ونصف يعبر فيها زحل قبل برجك القمري وعليه وبعده. وغالبًا ما تزيد فيها المسؤوليات وتُختبر الطرق القديمة.",
+            "لكن زحل لا يزيل إلا ما هو هشّ ليترك ما يدوم. وكثير من الناس يبنون خلال هذه المرحلة أمتن أساس لعملهم واستقرارهم."
+          ],
+          "takeaway": "سادي ساتي ليست سوء حظ، بل موسم لإعادة البناء يقوّي أساسك للعقد القادم."
+        }
+      }
+    },
+    {
+      "id": "career-tailwind-timing",
+      "reportIndex": 2,
+      "image": "/img/elephant-lotus.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "転職・独立の「追い風」が吹く年と、力を蓄える年の見分け方",
+          "title": "転職・独立の「追い風」が吹く年と、力を蓄える年の見分け方",
+          "hook": "「動くべきか、もう少し待つべきか」――仕事の転機ほどタイミングに迷うものはありません。",
+          "paragraphs": [
+            "インド占星術で仕事の転機を読むときは、拡大をもたらす木星と、結果をもたらす土星があなたの10室（社会・仕事）や11室（収入・成果）にどう関わるかを、ダシャー周期と重ねて見ます。",
+            "追い風が吹く年は少しの行動でも話が広がりやすく、逆に準備の年は資格・人脈・貯蓄を固めるほど次の飛躍が大きくなります。"
+          ],
+          "takeaway": "「今すぐ動く年」か「次の飛躍に備える年」かがわかると、転職や独立の迷いがスッと晴れます。"
+        },
+        "en": {
+          "subject": "Career timing: how to tell a year to leap from a year to prepare",
+          "title": "Career Timing: How to Tell a Year to Leap From a Year to Prepare",
+          "hook": "Should you make your move now, or wait a little longer? Career timing is one of life's hardest calls.",
+          "paragraphs": [
+            "In Vedic astrology, career turning points appear when Jupiter (expansion) and Saturn (lasting results) activate your 10th house of work or 11th house of gains alongside a supportive Dasha.",
+            "In a tailwind year, a single conversation can open doors; in a preparation year, building skills, savings, and relationships multiplies what comes next."
+          ],
+          "takeaway": "Knowing whether this year favors action or preparation removes the guesswork from career and income decisions."
+        },
+        "es": {
+          "subject": "Cambiar de trabajo o emprender: distinguir el año de impulso del año de preparación",
+          "title": "Cambiar de trabajo o emprender: distinguir el año de impulso del año de preparación",
+          "hook": "¿Dar el salto ahora o esperar un poco más? Elegir el momento laboral suele ser la duda más difícil.",
+          "paragraphs": [
+            "En la astrología védica, los giros laborales se ven cuando Júpiter (expansión) y Saturno (logros duraderos) activan tu casa 10 o tu casa 11 junto con un Dasha favorable.",
+            "En un año de viento a favor, un pequeño paso abre puertas; en un año de preparación, pulir habilidades y contactos multiplica tu próximo avance."
+          ],
+          "takeaway": "Saber si este año es para actuar o para preparar te da serenidad al decidir sobre tu carrera."
+        },
+        "pt": {
+          "subject": "Mudar de trabalho ou empreender: o ano de agir e o ano de preparar",
+          "title": "Mudar de trabalho ou empreender: o ano de agir e o ano de preparar",
+          "hook": "Dar o passo agora ou esperar um pouco mais? Acertar o momento na carreira é sempre um desafio.",
+          "paragraphs": [
+            "Na astrologia védica, as viradas profissionais aparecem quando Júpiter (expansão) e Saturno (resultados sólidos) ativam sua casa 10 ou 11 junto de um Dasha favorável.",
+            "Num ano de vento a favor, uma iniciativa simples rende longe; num ano de preparo, fortalecer habilidades e reservas multiplica o salto seguinte."
+          ],
+          "takeaway": "Saber se o momento é de avançar ou de se preparar tira o peso da dúvida nas decisões profissionais."
+        },
+        "fr": {
+          "subject": "Changer de cap professionnel : reconnaître l'année d'élan et l'année de préparation",
+          "title": "Changer de cap professionnel : reconnaître l'année d'élan et l'année de préparation",
+          "hook": "Faut-il agir maintenant ou patienter encore un peu ? Le bon moment professionnel est souvent le plus délicat à juger.",
+          "paragraphs": [
+            "En astrologie védique, les tournants de carrière se dessinent lorsque Jupiter (expansion) et Saturne (résultats durables) activent la maison 10 ou 11 en accord avec votre Dasha.",
+            "En année d'élan, une démarche ouvre vite des portes ; en année de préparation, renforcer vos compétences et votre réseau décuple la suite."
+          ],
+          "takeaway": "Savoir si cette année appelle l'action ou la préparation vous aide à décider sans précipitation."
+        },
+        "de": {
+          "subject": "Berufliches Timing: ein Jahr zum Handeln von einem Jahr der Vorbereitung unterscheiden",
+          "title": "Berufliches Timing: Ein Jahr zum Handeln von einem Jahr der Vorbereitung unterscheiden",
+          "hook": "Jetzt wechseln oder noch etwas warten? Beim beruflichen Timing fällt die Entscheidung oft am schwersten.",
+          "paragraphs": [
+            "In der vedischen Astrologie zeigen sich berufliche Wendepunkte, wenn Jupiter (Wachstum) und Saturn (Beständigkeit) Ihr 10. oder 11. Haus im Zusammenspiel mit Ihrem Dasha anregen.",
+            "In einem Jahr mit Rückenwind öffnen kleine Schritte große Türen; in einem Vorbereitungsjahr zahlen sich Weiterbildung und Rücklagen doppelt aus."
+          ],
+          "takeaway": "Zu wissen, ob jetzt Rückenwind herrscht oder Vorbereitung klüger ist, nimmt Ihren Karriereentscheidungen die Unsicherheit."
+        },
+        "id": {
+          "subject": "Waktu tepat pindah kerja atau mandiri: membedakan tahun melaju dan tahun bersiap",
+          "title": "Waktu Tepat Pindah Kerja atau Mandiri: Tahun Melaju vs Tahun Bersiap",
+          "hook": "Melangkah sekarang atau menunggu sedikit lagi? Menentukan waktu perubahan karier sering membuat ragu.",
+          "paragraphs": [
+            "Dalam astrologi Veda, titik balik karier tampak saat Jupiter (ekspansi) dan Saturnus (hasil nyata) mengaktifkan rumah ke-10 atau ke-11 bersama Dasha yang mendukung.",
+            "Di tahun berangin baik, langkah kecil cepat membuka peluang; di tahun persiapan, mengasah keahlian dan relasi melipatgandakan lompatan berikutnya."
+          ],
+          "takeaway": "Mengetahui apakah tahun ini saatnya melaju atau menyiapkan bekal membuat keputusan karier jauh lebih mantap."
+        },
+        "ar": {
+          "subject": "توقيت القرار المهني: كيف تميّز عام الانطلاق من عام الاستعداد؟",
+          "title": "توقيت القرار المهني: كيف تميّز عام الانطلاق من عام الاستعداد؟",
+          "hook": "هل تتحرك الآن أم تنتظر قليلًا؟ اختيار توقيت الخطوة المهنية من أصعب القرارات.",
+          "paragraphs": [
+            "في التنجيم الفيدي، تظهر نقاط التحول المهني عندما ينشّط المشتري (التوسع) وزحل (النتائج الثابتة) بيتك العاشر أو الحادي عشر بالتوازي مع داشا داعمة.",
+            "في عام الرياح المواتية تفتح خطوة بسيطة أبوابًا واسعة؛ وفي عام الاستعداد يضاعف بناء المهارات والعلاقات حجم القفزة التالية."
+          ],
+          "takeaway": "معرفة هل هذا العام للانطلاق أم للاستعداد تزيل الحيرة عن قرارات العمل والدخل."
+        }
+      }
+    },
+    {
+      "id": "palm-left-right-hands",
+      "reportIndex": 3,
+      "image": "/img/palm/sample-planet-map.jpg",
+      "imageStyle": "photo",
+      "langs": {
+        "ja": {
+          "subject": "右手と左手、手相が語る「生まれ持った線」と「書き換わった線」",
+          "title": "右手と左手、手相が語る「生まれ持った線」と「書き換わった線」",
+          "hook": "ご自身の右手と左手を見比べて、「線の形がずいぶん違う」と気づいたことはありませんか。",
+          "paragraphs": [
+            "手相は一生変わらないものではありません。一般的に非利き手には生まれ持った素質や内面の傾向が出やすく、利き手にはこれまでの行動や環境によって書き換わってきた「今の運気」が表れます。",
+            "だからこそ、両手と出生図を合わせて見ると、「もともと持っていた強みを活かせてきているか」「これからどんな流れに切り替わりつつあるか」が手に取るようにわかります。"
+          ],
+          "takeaway": "両手の違いは、あなたが自分の選択で運を動かしてきた証拠。出生図と照らすと次の一歩が見えてきます。"
+        },
+        "en": {
+          "subject": "Your two hands: what stays innate and what your choices rewrite",
+          "title": "Your Two Hands: What Stays Innate and What Your Choices Rewrite",
+          "hook": "Have you ever looked at both of your palms side by side and noticed how different the lines look?",
+          "paragraphs": [
+            "Palm lines are not frozen at birth. Your non-dominant hand reflects innate tendencies and inner temperament, while your dominant hand records how your choices, habits, and focus have reshaped your path.",
+            "Reading both palms alongside your birth chart reveals which inborn strengths you are already activating—and where a new chapter is quietly forming."
+          ],
+          "takeaway": "The difference between your two palms is proof that your choices shape your life—and paired with your chart, it shows what comes next."
+        },
+        "es": {
+          "subject": "Tus dos manos: lo que traes al nacer y lo que tus decisiones reescriben",
+          "title": "Tus dos manos: lo que traes al nacer y lo que tus decisiones reescriben",
+          "hook": "¿Alguna vez comparaste tus dos palmas y notaste lo distintas que son sus líneas?",
+          "paragraphs": [
+            "Las líneas de la mano no son fijas. La mano no dominante refleja tus tendencias innatas, mientras que la mano dominante muestra cómo tus decisiones y hábitos han ido moldeando tu presente.",
+            "Leer ambas palmas junto con tu carta natal muestra qué talentos de origen ya están despiertos y qué nueva etapa comienza a dibujarse."
+          ],
+          "takeaway": "La diferencia entre tus dos manos demuestra que tus elecciones transforman tu camino."
+        },
+        "pt": {
+          "subject": "Suas duas mãos: o que nasce com você e o que suas escolhas reescrevem",
+          "title": "Suas duas mãos: o que nasce com você e o que suas escolhas reescrevem",
+          "hook": "Você já comparou as duas palmas das mãos e reparou como as linhas são diferentes?",
+          "paragraphs": [
+            "As linhas da mão não ficam congeladas para sempre. A mão não dominante reflete suas tendências de nascença, enquanto a mão dominante registra o caminho que suas escolhas construíram.",
+            "Ler as duas mãos junto com o mapa natal revela quais forças naturais você já ativou e qual nova fase começa a se formar."
+          ],
+          "takeaway": "A diferença entre as duas palmas prova que suas atitudes remodelam sua trajetória."
+        },
+        "fr": {
+          "subject": "Vos deux mains : ce qui est inné et ce que vos choix transforment",
+          "title": "Vos deux mains : ce qui est inné et ce que vos choix transforment",
+          "hook": "Avez-vous déjà comparé vos deux paumes en remarquant à quel point leurs lignes diffèrent ?",
+          "paragraphs": [
+            "Les lignes de la main évoluent avec vous. La main non dominante reflète vos dispositions innées, tandis que la main dominante inscrit la manière dont vos choix ont façonné votre parcours.",
+            "Comparer les deux mains à votre thème natal montre quels atouts d'origine vous activez déjà et quel nouvel élan se dessine."
+          ],
+          "takeaway": "L'écart entre vos deux paumes témoigne de la part vivante que vos décisions jouent dans votre destinée."
+        },
+        "de": {
+          "subject": "Ihre beiden Hände: was angeboren ist und was Ihre Entscheidungen neu zeichnen",
+          "title": "Ihre beiden Hände: Was angeboren ist und was Ihre Entscheidungen neu zeichnen",
+          "hook": "Haben Sie schon einmal beide Handflächen verglichen und bemerkt, wie unterschiedlich die Linien verlaufen?",
+          "paragraphs": [
+            "Handlinien sind nicht unveränderlich. Die nicht-dominante Hand spiegelt Ihre angeborenen Anlagen wider, während die dominante Hand zeigt, wie Entscheidungen und Gewohnheiten Ihren Weg geprägt haben.",
+            "Beide Hände zusammen mit dem Geburtshoroskop zeigen, welche Stärken bereits wirken und welches neue Kapitel sich abzeichnet."
+          ],
+          "takeaway": "Der Unterschied zwischen beiden Händen zeigt, wie aktiv Sie Ihren Weg selbst mitgestalten."
+        },
+        "id": {
+          "subject": "Dua telapak tangan Anda: garis bawaan dan garis yang berubah oleh pilihan",
+          "title": "Dua Telapak Tangan Anda: Garis Bawaan dan Garis yang Berubah",
+          "hook": "Pernahkah Anda membandingkan telapak tangan kanan dan kiri, lalu melihat garisnya cukup berbeda?",
+          "paragraphs": [
+            "Garis tangan tidak berhenti berubah seumur hidup. Tangan non-dominan mencerminkan sifat bawaan, sedangkan tangan dominan merekam bagaimana pilihan dan kebiasaan Anda membentuk jalan hidup saat ini.",
+            "Membaca kedua tangan bersama peta lahir memperlihatkan potensi bawaan yang sudah aktif dan arah baru yang sedang tumbuh."
+          ],
+          "takeaway": "Perbedaan kedua telapak tangan adalah bukti bahwa pilihan Anda ikut membentuk arah masa depan."
+        },
+        "ar": {
+          "subject": "يداك الاثنتان: ما وُلدتَ به وما تعيد اختياراتك رسمه",
+          "title": "يداك الاثنتان: ما وُلدتَ به وما تعيد اختياراتك رسمه",
+          "hook": "هل قارنت يومًا بين كفّيك ولاحظت مدى اختلاف الخطوط بينهما؟",
+          "paragraphs": [
+            "خطوط الكف ليست جامدة مدى الحياة. فالكف غير المهيمنة تعكس طباعك الفطرية، بينما تسجّل الكف المهيمنة كيف أعادت اختياراتك وعاداتك تشكيل مسارك الحالي.",
+            "قراءة الكفّين معًا إلى جانب خريطة الميلاد تكشف أي نقاط قوتك الفطرية نشطة الآن، وأي فصل جديد يبدأ بالتشكل."
+          ],
+          "takeaway": "الاختلاف بين كفّيك دليل حي على أن قراراتك تصنع فرقًا حقيقيًا في مسار حياتك."
+        }
+      }
+    },
+    {
+      "id": "moon-resonance-relationships",
+      "reportIndex": 4,
+      "image": "/img/mandala-wheel.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "なぜ「この人とは不思議と安心する」と感じるのか ― 月の距離の秘密",
+          "title": "なぜ「この人とは不思議と安心する」と感じるのか ― 月の距離の秘密",
+          "hook": "出会って間もないのに、昔から知っているような安心感を覚える相手はいませんか。",
+          "paragraphs": [
+            "インド占星術の相性読みでは、二人の月星座がどの位置関係（距離）にあるかをとても大切にします。同じ星座や3・5・9番目に位置する月は、言葉が少なくても呼吸や安心感が合いやすい縁です。",
+            "一方で、向かい合う配置（7番目）は正反対だからこそ強く惹かれ合い、お互いに足りない視点を補い合う深いパートナーシップになりやすいと言われます。"
+          ],
+          "takeaway": "二人の月の配置を知ると、惹かれ合う理由だけでなく、長く心地よく付き合う距離感も見えてきます。"
+        },
+        "en": {
+          "subject": "Why some people instantly feel like home: the distance between two Moons",
+          "title": "Why Some People Instantly Feel Like Home: The Distance Between Two Moons",
+          "hook": "Have you ever met someone new and felt an immediate, quiet sense of ease—as if you had known them for years?",
+          "paragraphs": [
+            "In Vedic compatibility, the geometric distance between two people's Moon signs speaks volumes. Moons in the same sign or in trine (5th/9th) share an effortless emotional wavelength.",
+            "Opposite Moons (7th from each other) create a magnetic complement—different on the surface, yet balancing each other's blind spots."
+          ],
+          "takeaway": "Seeing how your two Moons relate explains both the spark you feel and the rhythm that keeps the bond comfortable."
+        },
+        "es": {
+          "subject": "Por qué con ciertas personas sientes calma al instante: la distancia entre dos Lunas",
+          "title": "Por qué con ciertas personas sientes calma al instante: la distancia entre dos Lunas",
+          "hook": "¿Te ha pasado conocer a alguien y sentir enseguida una calma familiar, como si lo conocieras de siempre?",
+          "paragraphs": [
+            "En la compatibilidad védica, la distancia entre los signos lunares de dos personas dice muchísimo. Las Lunas en el mismo signo o en trígono (5ª/9ª) comparten una sintonía emocional natural.",
+            "Las Lunas opuestas (7ª entre sí) generan una atracción magnética donde cada uno equilibra lo que al otro le falta."
+          ],
+          "takeaway": "Ver cómo se relacionan sus dos Lunas aclara tanto la chispa inicial como la forma de cuidarse en el día a día."
+        },
+        "pt": {
+          "subject": "Por que algumas pessoas trazem paz na hora: a distância entre duas Luas",
+          "title": "Por que algumas pessoas trazem paz na hora: a distância entre duas Luas",
+          "hook": "Você já conheceu alguém e sentiu na hora uma sensação tranquila de familiaridade?",
+          "paragraphs": [
+            "Na compatibilidade védica, a distância entre os signos lunares de duas pessoas revela muito. Luas no mesmo signo ou em trígono (5ª/9ª) costumam ter sintonia emocional sem esforço.",
+            "Já Luas opostas (7ª entre si) criam forte atração complementar, equilibrando os pontos cegos um do outro."
+          ],
+          "takeaway": "Entender a relação entre as duas Luas esclarece o encanto do encontro e o ritmo ideal para a convivência."
+        },
+        "fr": {
+          "subject": "Pourquoi certaines personnes apaisent aussitôt : la distance entre deux Lunes",
+          "title": "Pourquoi certaines personnes apaisent aussitôt : la distance entre deux Lunes",
+          "hook": "Avez-vous déjà ressenti auprès d'un inconnu une impression immédiate de calme et de familiarité ?",
+          "paragraphs": [
+            "En astrologie védique, la distance entre les signes lunaires de deux personnes est très parlante. Deux Lunes dans le même signe ou en trigone (5e/9e) partagent une même longueur d'onde émotionnelle.",
+            "Des Lunes opposées (7e l'une de l'autre) créent une complémentarité magnétique où chacun éclaire ce que l'autre ne voit pas."
+          ],
+          "takeaway": "Observer la relation entre vos deux Lunes explique l'attirance ressentie et le juste équilibre pour durer."
+        },
+        "de": {
+          "subject": "Warum sich manche Menschen sofort vertraut anfühlen: der Abstand zweier Monde",
+          "title": "Warum sich manche Menschen sofort vertraut anfühlen: Der Abstand zweier Monde",
+          "hook": "Haben Sie schon einmal jemanden kennengelernt und sofort eine ruhige Vertrautheit gespürt?",
+          "paragraphs": [
+            "In der vedischen Kompatibilität verrät der Abstand zweier Mondzeichen viel. Monde im selben Zeichen oder im Trigon (5./9.) schwingen emotional oft ganz mühelos auf einer Welle.",
+            "Gegenüberliegende Monde (7. zueinander) ziehen sich stark an und ergänzen einander genau dort, wo dem anderen etwas fehlt."
+          ],
+          "takeaway": "Der Blick auf beide Monde zeigt, warum Sie sich angezogen fühlen und welcher Rhythmus Ihrer Beziehung guttut."
+        },
+        "id": {
+          "subject": "Mengapa ada orang yang langsung terasa akrab: rahasia jarak dua Bulan",
+          "title": "Mengapa Ada Orang yang Langsung Terasa Akrab: Rahasia Jarak Dua Bulan",
+          "hook": "Pernahkah Anda baru mengenal seseorang, tetapi langsung merasa nyaman seolah sudah lama akrab?",
+          "paragraphs": [
+            "Dalam kecocokan Veda, jarak antara dua zodiak bulan sangat menentukan. Bulan di tanda yang sama atau berjarak trine (ke-5/ke-9) biasanya memiliki gelombang emosi yang selaras.",
+            "Sementara Bulan yang berhadapan (ke-7) menciptakan daya tarik kuat karena saling melengkapi sudut pandang."
+          ],
+          "takeaway": "Melihat posisi dua Bulan menjelaskan alasan ketertarikan sekaligus jarak yang nyaman agar hubungan tetap awet."
+        },
+        "ar": {
+          "subject": "لماذا تشعر بالطمأنينة فورًا مع بعض الأشخاص؟ سر المسافة بين القمرين",
+          "title": "لماذا تشعر بالطمأنينة فورًا مع بعض الأشخاص؟ سر المسافة بين القمرين",
+          "hook": "هل قابلت شخصًا لأول مرة وشعرت فورًا براحة وألفة وكأنك تعرفه منذ سنوات؟",
+          "paragraphs": [
+            "في التوافق الفيدي، تكشف المسافة بين البرجين القمريين الكثير. فالقمران في البرج نفسه أو في تثليث (الخامس/التاسع) يتشاركان تناغمًا عاطفيًا عفويًا.",
+            "أما القمران المتقابلان (السابع) فيخلقان جاذبية قوية، إذ يكمّل كل طرف ما ينقص الآخر."
+          ],
+          "takeaway": "معرفة العلاقة بين قمريكما توضّح سر الانجذاب والإيقاع الذي يحفظ دفء العلاقة."
+        }
+      }
+    },
+    {
+      "id": "rahu-18-year-period",
+      "reportIndex": 5,
+      "image": "/img/mandala-zodiac.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "18年間の「ラーフ期」が人生を大きく動かす理由",
+          "title": "18年間の「ラーフ期」が人生を大きく動かす理由",
+          "hook": "それまでの延長線上にない転機や、思いもよらない出会いが続く時期はありませんか。",
+          "paragraphs": [
+            "インド占星術のダシャー周期の中でも、18年間続く「ラーフ・マハダシャー」はもっとも変化が大きい時期として知られます。ラーフは常識や枠を飛び越える星であり、海外・新しい仕事・未知の環境など、人生のスケールを一気に広げるきっかけを運びます。",
+            "勢いが強いぶん迷いも出やすい時期ですが、自分の出生図でラーフがどのハウスにあるかを知っておくと、波に振り回されず大きな飛躍に変えられます。"
+          ],
+          "takeaway": "大きな変化の波は、自分のラーフの位置を知ることで「不安」から「飛躍のチャンス」に変わります。"
+        },
+        "en": {
+          "subject": "The 18-year Rahu period: why it brings life's biggest plot twists",
+          "title": "The 18-Year Rahu Period: Why It Brings Life's Biggest Plot Twists",
+          "hook": "Have you ever entered a chapter where unexpected doors open and life refuses to stay on the old script?",
+          "paragraphs": [
+            "Among all Dasha periods in Vedic astrology, the 18-year Rahu Mahadasha is famous for bold reinvention. Rahu pushes past old boundaries—often bringing new cities, unconventional careers, or rapid breakthroughs.",
+            "Because Rahu's energy moves fast, it can feel intense at first. Knowing which house Rahu sits in your birth chart turns sudden change into intentional momentum."
+          ],
+          "takeaway": "Understanding your Rahu placement turns big, unexpected shifts from uncertainty into breakthroughs."
+        },
+        "es": {
+          "subject": "Los 18 años de Rahu: por qué traen los mayores giros de la vida",
+          "title": "Los 18 años de Rahu: por qué traen los mayores giros de la vida",
+          "hook": "¿Has vivido una etapa llena de giros inesperados donde la vida se sale por completo del guion habitual?",
+          "paragraphs": [
+            "Entre todos los ciclos Dasha, el periodo de 18 años de Rahu es conocido por transformar el rumbo con fuerza. Rahu rompe viejos límites y suele abrir caminos nuevos: otros lugares, proyectos distintos o saltos rápidos.",
+            "Su ritmo intenso puede desorientar al principio, pero saber en qué casa está tu Rahu natal convierte ese impulso en un gran avance."
+          ],
+          "takeaway": "Conocer la posición de tu Rahu transforma los cambios bruscos en oportunidades claras de crecimiento."
+        },
+        "pt": {
+          "subject": "Os 18 anos de Rahu: por que trazem as maiores viradas da vida",
+          "title": "Os 18 anos de Rahu: por que trazem as maiores viradas da vida",
+          "hook": "Você já entrou em uma fase cheia de reviravoltas, em que a vida foge totalmente do roteiro antigo?",
+          "paragraphs": [
+            "Entre todos os ciclos Dasha, o período de 18 anos de Rahu é famoso pelas grandes reinvenções. Rahu quebra fronteiras antigas e costuma trazer novos ambientes, caminhos inesperados e saltos rápidos.",
+            "Como essa energia se move depressa, saber em qual casa Rahu está no seu mapa ajuda a transformar mudanças intensas em conquistas reais."
+          ],
+          "takeaway": "Conhecer a posição do seu Rahu transforma grandes viradas de incerteza em oportunidade."
+        },
+        "fr": {
+          "subject": "La période de 18 ans de Rahu : pourquoi elle bouscule tout",
+          "title": "La période de 18 ans de Rahu : pourquoi elle bouscule tout",
+          "hook": "Avez-vous déjà traversé une période pleine de tournants imprévus où l'ancien scénario ne suffit plus ?",
+          "paragraphs": [
+            "Parmi les grands cycles Dasha, la période de 18 ans de Rahu est réputée pour ses réinventions spectaculaires. Rahu dépasse les cadres habituels et ouvre souvent vers l'ailleurs, de nouveaux métiers ou des avancées rapides.",
+            "Son rythme vif peut surprendre, mais savoir dans quelle maison se trouve votre Rahu natal permet de transformer cet élan en vraie réussite."
+          ],
+          "takeaway": "Comprendre la place de votre Rahu change les grands bouleversements en tremplins choisis."
+        },
+        "de": {
+          "subject": "Die 18-jährige Rahu-Phase: warum sie die größten Wendungen bringt",
+          "title": "Die 18-jährige Rahu-Phase: Warum sie die größten Wendungen bringt",
+          "hook": "Kennen Sie Lebensphasen voller überraschender Wendungen, in denen der alte Plan plötzlich nicht mehr passt?",
+          "paragraphs": [
+            "Unter allen Dasha-Zyklen ist das 18-jährige Rahu-Mahadasha bekannt für mutige Neuanfänge. Rahu sprengt gewohnte Grenzen und bringt oft neue Orte, ungewöhnliche Wege oder schnelle Durchbrüche.",
+            "Weil diese Energie intensiv wirkt, hilft der Blick auf Rahus Haus im Geburtshoroskop, den Wandel gezielt für sich zu nutzen."
+          ],
+          "takeaway": "Wer seine Rahu-Position kennt, verwandelt plötzliche Umbrüche von Unruhe in echten Fortschritt."
+        },
+        "id": {
+          "subject": "Periode 18 tahun Rahu: mengapa membawa perubahan terbesar dalam hidup",
+          "title": "Periode 18 Tahun Rahu: Mengapa Membawa Perubahan Terbesar dalam Hidup",
+          "hook": "Pernahkah Anda memasuki masa penuh kejutan, saat hidup bergerak jauh di luar rencana lama?",
+          "paragraphs": [
+            "Di antara semua siklus Dasha, periode 18 tahun Rahu dikenal sebagai masa perubahan paling besar. Rahu melampaui batas lama—sering membawa lingkungan baru, karier tak terduga, atau lompatan cepat.",
+            "Energinya yang kuat bisa terasa intens, namun mengetahui rumah Rahu di peta lahir Anda mengubah gelombang besar menjadi terobosan."
+          ],
+          "takeaway": "Memahami letak Rahu mengubah perubahan mendadak dari rasa cemas menjadi peluang besar."
+        },
+        "ar": {
+          "subject": "فترة راهو (18 عامًا): لماذا تصنع أكبر التحولات في الحياة؟",
+          "title": "فترة راهو (18 عامًا): لماذا تصنع أكبر التحولات في الحياة؟",
+          "hook": "هل مررت بمرحلة مليئة بالمنعطفات المفاجئة تخرج فيها الحياة تمامًا عن المسار المألوف؟",
+          "paragraphs": [
+            "بين جميع فترات الداشا، تشتهر فترة راهو الممتدة لـ 18 عامًا بالتجديد الجريء. يتجاوز راهو الحدود القديمة، وغالبًا ما يفتح أبواب السفر أو مسارات مهنية جديدة أو قفزات سريعة.",
+            "ولأن طاقته سريعة وقوية، فإن معرفة بيت راهو في خريطة ميلادك تحوّل التغيرات المفاجئة إلى انطلاقة واعية."
+          ],
+          "takeaway": "معرفة موقع راهو في خريطتك تحوّل التحولات الكبرى من قلق إلى فرصة حقيقية."
+        }
+      }
+    }
+  ]
+}

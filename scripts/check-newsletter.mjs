@@ -2,7 +2,7 @@
 //   npm run check:newsletter
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 process.env.AUTH_SECRET = process.env.AUTH_SECRET || 'check-secret';
 const require = createRequire(import.meta.url);
@@ -135,7 +135,7 @@ assert.deepEqual(nl.dueCampaigns([camp('future', '2026-11-02T00:00:00Z'), camp('
   // 送信時刻のすべてに Vercel Cron が動くこと
   {
     const crons = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).crons.filter((c) => c.path.startsWith('/api/newsletter?run=1'));
-    const fires = (d) => crons.some((c) => { const [min, hour, , , dow] = c.schedule.split(' '); return Number(min) === d.getUTCMinutes() && hour.split(',').map(Number).includes(d.getUTCHours()) && Number(dow) === d.getUTCDay(); });
+    const fires = (d) => crons.some((c) => { const [min, hour, , , dow] = c.schedule.split(' '); return Number(min) === d.getUTCMinutes() && hour.split(',').map(Number).includes(d.getUTCHours()) && dow.split(',').map(Number).includes(d.getUTCDay()); });
     for (const iso of ['2026-10-23T11:00:00Z', '2026-11-06T11:00:00Z', '2027-03-12T11:00:00Z', '2027-03-26T11:00:00Z']) {
       for (const [l, v] of Object.entries(at(iso).langs)) assert.ok(fires(new Date(v.sendAfter)), `${iso} ${l} の送信時刻 ${v.sendAfter} に cron がありません`);
     }
@@ -205,8 +205,65 @@ assert.deepEqual(nl.dueCampaigns([camp('future', '2026-11-02T00:00:00Z'), camp('
     assert.ok(mail.html.includes(`href="https://www.libertas-jyotish.com/${l}/"`) && mail.html.includes(nl.unsubscribeUrl('a@gmail.com', l).replace(/&/g, '&amp;')), `${l} の枠が違います`);
   }
   assert.ok(nl.buildMail({ email: 'a@gmail.com', lang: 'ar', content: w.langs.ar }).html.startsWith('<div dir="rtl"'));
-  // 実行時: 決まった原稿に「今週の空」が加わる
+  // 実行時: 決まった原稿に「今週の空」と火曜コラムが加わる
   assert.ok(nl.currentCampaigns(Date.parse('2026-10-23T11:00:00Z')).some((c) => c.id === 'weekly-2026-10-24'));
+}
+
+// 火曜「インド占星術コラム」: 毎週火曜20時（現地時間）に12テーマを8言語で順番に配信
+{
+  const weekly = require('../api/_newsletter-weekly.js');
+  const tuesday = require('../api/_newsletter-tuesday.js');
+  const at = (iso) => tuesday.tuesdayCampaign(Date.parse(iso));
+  // 火曜20時（JST）より前は前の週の号、後はその週の号
+  assert.equal(at('2026-12-15T10:59:00Z').id, 'tuesday-2026-12-08');
+  assert.equal(at('2026-12-15T11:00:00Z').id, 'tuesday-2026-12-15');
+  assert.equal(at('2026-12-18T11:00:00Z').id, 'tuesday-2026-12-15');
+  // 画像ファイルがすべて実在すること
+  for (const theme of tuesday.THEMES) {
+    assert.ok(existsSync(new URL(`..${theme.image}`, import.meta.url)), `画像がありません: ${theme.image}`);
+  }
+  // 送信時刻のすべてに Vercel Cron が動くこと（夏時間前後を含む）
+  {
+    const crons = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).crons.filter((c) => c.path.startsWith('/api/newsletter?run=1'));
+    const fires = (d) => crons.some((c) => { const [min, hour, , , dow] = c.schedule.split(' '); return Number(min) === d.getUTCMinutes() && hour.split(',').map(Number).includes(d.getUTCHours()) && dow.split(',').map(Number).includes(d.getUTCDay()); });
+    for (const iso of ['2026-10-20T11:00:00Z', '2026-11-03T11:00:00Z', '2027-03-09T11:00:00Z', '2027-03-30T11:00:00Z']) {
+      for (const [l, v] of Object.entries(at(iso).langs)) assert.ok(fires(new Date(v.sendAfter)), `火曜 ${iso} ${l} の送信時刻 ${v.sendAfter} に cron がありません`);
+    }
+  }
+  // 12週で12テーマすべてが1回ずつ回り、2年分のどの週も同週の金曜おすすめ鑑定書と被らないこと
+  const seenThemes = new Set();
+  for (let i = 0; i < 104; i += 1) {
+    const tueMs = Date.parse('2026-12-15T11:00:00Z') + i * 7 * 86400000;
+    const friMs = tueMs + 3 * 86400000;
+    const tc = tuesday.tuesdayCampaign(tueMs);
+    const wc = weekly.weeklyCampaign(friMs);
+    if (i < 12) seenThemes.add(tc.themeId);
+    const friReportPath = weekly.REPORT_PATHS.find((p) => wc.langs.ja.html.includes(`/ja${p}"`));
+    const tueReportPath = weekly.REPORT_PATHS[tc.reportIndex];
+    assert.notEqual(tueReportPath, friReportPath, `${tc.id} のおすすめ鑑定書が同週金曜と重複しています`);
+    for (const [l, prefix] of Object.entries({ ja: '【インド占星術コラム】', en: '[Jyotish Column] ', es: '[Columna Jyotish] ', pt: '[Coluna Jyotish] ', fr: '[Chronique Jyotish] ', de: '[Jyotish-Kolumne] ', id: '[Kolom Jyotish] ', ar: '[مقال جيوتيش] ' })) {
+      const v = tc.langs[l];
+      assert.ok(v.subject.startsWith(prefix) && v.html && v.text, `${tc.id}/${l} が組み立てられません`);
+      assert.ok(v.html.includes('<img '), `${tc.id}/${l} に画像がありません`);
+      assert.ok(!/undefined|NaN|null/.test(v.subject + v.html + v.text), `${tc.id}/${l} に未定義の値があります`);
+      if (l !== 'ja') assert.ok(!/[$¥€]|\bUSD\b|円/.test(v.subject + v.html + v.text), `${tc.id}/${l} に価格があります`);
+      if (l === 'ja') assert.ok(!/言い切る|名指し|根拠つき|一手|局面/.test(v.subject + v.html + v.text), `${tc.id}/ja に禁止語があります`);
+    }
+  }
+  assert.equal(seenThemes.size, 12);
+  // 火曜実行時に先週金曜の号が混ざらず、火曜コラムだけが送られること
+  {
+    const { memberSheet } = fakeSheets(members);
+    const sent = [];
+    const mailer = async (m) => { sent.push(`${m.to}|${m.subject}`); };
+    await nl.runCampaigns({ now: Date.parse('2026-12-15T11:00:00Z'), mailer, gap: 0, memberSheet });
+    assert.equal(sent.length, 1);
+    assert.match(sent[0], /^a@gmail\.com\|【インド占星術コラム】/);
+    await nl.runCampaigns({ now: Date.parse('2026-12-18T11:00:00Z'), mailer, gap: 0, memberSheet });
+    assert.equal(sent.length, 2);
+    assert.match(sent[1], /^a@gmail\.com\|【今週の空】/);
+  }
+  assert.ok(nl.buildMail({ email: 'a@gmail.com', lang: 'ar', content: at('2026-12-15T11:00:00Z').langs.ar }).html.startsWith('<div dir="rtl"'));
 }
 
 // キャンペーン定義: 各言語に subject / html / text がそろっていること

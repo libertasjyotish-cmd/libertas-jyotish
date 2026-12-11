@@ -153,13 +153,18 @@ function loadCampaigns() {
   }
 }
 
-// 決まった原稿（campaigns.json）と、その週の「今週の空」（星の計算から自動で作る）
+// 決まった原稿（campaigns.json）と、金曜「今週の空」・火曜「インド占星術コラム」
 function currentCampaigns(now) {
   const list = [...loadCampaigns()];
   try {
     list.push(require('./_newsletter-weekly').weeklyCampaign(now));
   } catch (err) {
     console.error('[newsletter] weekly build failed', err.message);
+  }
+  try {
+    list.push(require('./_newsletter-tuesday').tuesdayCampaign(now));
+  } catch (err) {
+    console.error('[newsletter] tuesday build failed', err.message);
   }
   return list;
 }
@@ -169,7 +174,8 @@ function langDue(campaign, lang, now) {
   const content = campaign.langs && campaign.langs[lang];
   if (!content) return false;
   const at = Date.parse(content.sendAfter || campaign.sendAfter);
-  return Number.isFinite(at) && at <= now && now - at < CAMPAIGN_WINDOW_MS;
+  const windowMs = Number.isFinite(campaign.windowMs) ? campaign.windowMs : CAMPAIGN_WINDOW_MS;
+  return Number.isFinite(at) && at <= now && now - at < windowMs;
 }
 
 function dueCampaigns(campaigns, now) {
