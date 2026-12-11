@@ -530,6 +530,7 @@ function weeklyCampaign(now = Date.now()) {
   return {
     id: `weekly-${new Date(start.getTime() + 9 * 3600000).toISOString().slice(0, 10)}`,
     sendAfter: new Date(sendAt).toISOString(),
+    windowMs: 2 * DAY,
     weekly: true,
     langs: Object.fromEntries(Object.keys(TEXT).map((l) => [l, {
       ...buildIssue(l, week),
@@ -538,4 +539,4 @@ function weeklyCampaign(now = Date.now()) {
   };
 }
 
-module.exports = { weeklyCampaign, sendTimeFor, localFridayAt, REPORT_PATHS, TEXT };
+module.exports = { weeklyCampaign, sendTimeFor, localFridayAt, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT };

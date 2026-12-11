@@ -14,6 +14,8 @@ on:
       - 'api/_newsletter.js'
       - 'api/newsletter.js'
       - 'api/_newsletter-weekly.js'
+      - 'api/_newsletter-tuesday.js'
+      - 'vercel.json'
       - 'api/_sky-events.js'
       - 'api/_sky-events-intl.js'
       - 'api/jyotish.js'
