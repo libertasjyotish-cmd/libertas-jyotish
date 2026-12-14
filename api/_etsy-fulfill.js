@@ -212,7 +212,7 @@ function isFinal(order) {
 }
 
 // 出生地の判定ロジックを直したら上げる。古い版で「特定できない」になった注文は新しい版で 1 回だけ自動で再判定する。
-const GEOCODER_VERSION = 'g2';
+const GEOCODER_VERSION = 'g3';
 const UNKNOWN_PLACE = /^unknown_birthplace(?:\[(\w+)\])?:/;
 
 function isPending(order) {

@@ -48,41 +48,50 @@ async function lookupPlace(query, lang) {
 
 const JA_ADDRESS = /[\u3040-\u30ff\u4e00-\u9fff]/;
 const JA_PREFECTURE = /^(北海道|東京都|京都府|大阪府|[\u4e00-\u9fff]{2,3}県)/;
-const JA_BLOCK_TAIL = /(?:[0-9０-９一二三四五六七八九十〇]+\s*(?:丁目|番地|番|号)|[0-9０-９\-－‐−]+)\s*$/;
+const JA_BLOCK = /\d|[一二三四五六七八九十〇]+丁目/;
+const POSTAL_CODE = /〒?\s*\d{3}-?\d{4}(?!\d)/g;
+const MAX_CANDIDATES = 8;
 
-// 日本の住所は区切りなしで「県市区＋丁目・番地」まで書かれ、Nominatim は丁目以下で外れる。
-// 丁目・番地を落とし、市区町村の境目ごとに短くした候補（市区町村レベル＝通常の精度）と、都道府県（概算）を足す。
+// 日本の住所はどんな書き方でも市区町村まで拾う（郵便番号・丁目番地・建物名・空白や読点・「日本」つき）。
+// 番地以降を落とし、市区町村の境目ごとに短くした候補（市区町村レベル＝通常の精度）と、都道府県（概算）を返す。
 function japaneseAddressCandidates(text) {
-  let base = text.replace(/\s+/g, '');
-  for (let i = 0; i < 4 && JA_BLOCK_TAIL.test(base); i++) base = base.replace(JA_BLOCK_TAIL, '');
+  const base = text.replace(/日本国?|japan/gi, '').replace(/[\s,、，/／;；・]+/g, '');
   const pref = (JA_PREFECTURE.exec(base) || [])[1] || '';
-  const exact = [];
-  if (base.length > pref.length) exact.push(base);
-  for (let i = base.length - 2; i > pref.length; i--) {
-    if ('市区町村郡'.includes(base[i])) exact.push(base.slice(0, i + 1));
+  const block = JA_BLOCK.exec(base.slice(pref.length));
+  const head = block ? base.slice(0, pref.length + block.index) : base;
+  const exact = [base, head];
+  const cuts = [];
+  let segStart = pref.length;
+  for (let i = pref.length; i < head.length; i++) {
+    if ('市区町村郡'.includes(head[i]) && i - segStart >= 1) {
+      cuts.push(head.slice(0, i + 1));
+      segStart = i + 1;
+    }
   }
-  return { exact, broad: pref ? [pref] : [] };
+  exact.push(...cuts.reverse());
+  return { exact: exact.filter((q) => q.length > pref.length), broad: pref ? [pref] : [] };
 }
 
 // 入力どおり → 各語を単独で（「日本、東京」のように国が先でも都市を拾う）→ 先頭の語から落として州・国レベルまで緩める。
 function buildCandidates(raw) {
-  const cleaned = raw.replace(/[。．.!！?？]+$/g, '').trim();
+  const cleaned = raw.normalize('NFKC').replace(POSTAL_CODE, ' ').replace(/[。．.!！?？]+$/g, '').replace(/\s+/g, ' ').trim();
   const parts = cleaned.split(/[,、，/／;；\n]/).map((s) => s.trim()).filter(Boolean);
   const exact = [cleaned];
   const broad = [];
+  const isJa = JA_ADDRESS.test(cleaned);
+  if (isJa) {
+    const ja = japaneseAddressCandidates(cleaned);
+    exact.push(...ja.exact);
+    broad.push(...ja.broad);
+  }
   if (parts.length > 1) {
     exact.push(parts.slice().reverse().join(', '));
     if (parts.length === 2) exact.push(parts[0], parts[1]);
     for (let i = 1; i < parts.length - 1; i++) broad.push(parts.slice(i).join(', '));
     broad.push(parts[parts.length - 1]);
-  } else if (/\s/.test(cleaned)) {
+  } else if (!isJa && /\s/.test(cleaned)) {
     const words = cleaned.split(/\s+/);
     for (let i = 1; i < words.length; i++) broad.push(words.slice(i).join(' '));
-  }
-  if (parts.length === 1 && JA_ADDRESS.test(cleaned)) {
-    const ja = japaneseAddressCandidates(cleaned);
-    exact.push(...ja.exact);
-    broad.push(...ja.broad);
   }
   const seen = new Set();
   const out = [];
@@ -93,7 +102,7 @@ function buildCandidates(raw) {
       out.push({ query: q, broad: isBroad });
     }
   }
-  return out;
+  return out.slice(0, MAX_CANDIDATES);
 }
 
 // 戻り値: { lat, lon, precision: 'exact' | 'approximate', notice } / 特定できなければ null
