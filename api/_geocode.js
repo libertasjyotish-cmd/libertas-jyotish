@@ -46,6 +46,24 @@ async function lookupPlace(query, lang) {
   };
 }
 
+const JA_ADDRESS = /[\u3040-\u30ff\u4e00-\u9fff]/;
+const JA_PREFECTURE = /^(北海道|東京都|京都府|大阪府|[\u4e00-\u9fff]{2,3}県)/;
+const JA_BLOCK_TAIL = /(?:[0-9０-９一二三四五六七八九十〇]+\s*(?:丁目|番地|番|号)|[0-9０-９\-－‐−]+)\s*$/;
+
+// 日本の住所は区切りなしで「県市区＋丁目・番地」まで書かれ、Nominatim は丁目以下で外れる。
+// 丁目・番地を落とし、市区町村の境目ごとに短くした候補（市区町村レベル＝通常の精度）と、都道府県（概算）を足す。
+function japaneseAddressCandidates(text) {
+  let base = text.replace(/\s+/g, '');
+  for (let i = 0; i < 4 && JA_BLOCK_TAIL.test(base); i++) base = base.replace(JA_BLOCK_TAIL, '');
+  const pref = (JA_PREFECTURE.exec(base) || [])[1] || '';
+  const exact = [];
+  if (base.length > pref.length) exact.push(base);
+  for (let i = base.length - 2; i > pref.length; i--) {
+    if ('市区町村郡'.includes(base[i])) exact.push(base.slice(0, i + 1));
+  }
+  return { exact, broad: pref ? [pref] : [] };
+}
+
 // 入力どおり → 各語を単独で（「日本、東京」のように国が先でも都市を拾う）→ 先頭の語から落として州・国レベルまで緩める。
 function buildCandidates(raw) {
   const cleaned = raw.replace(/[。．.!！?？]+$/g, '').trim();
@@ -60,6 +78,11 @@ function buildCandidates(raw) {
   } else if (/\s/.test(cleaned)) {
     const words = cleaned.split(/\s+/);
     for (let i = 1; i < words.length; i++) broad.push(words.slice(i).join(' '));
+  }
+  if (parts.length === 1 && JA_ADDRESS.test(cleaned)) {
+    const ja = japaneseAddressCandidates(cleaned);
+    exact.push(...ja.exact);
+    broad.push(...ja.broad);
   }
   const seen = new Set();
   const out = [];
@@ -98,4 +121,4 @@ async function geocodeBirthPlace(city, lang) {
   return null;
 }
 
-module.exports = { geocodeBirthPlace };
+module.exports = { geocodeBirthPlace, buildCandidates };

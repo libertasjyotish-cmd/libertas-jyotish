@@ -211,8 +211,16 @@ function isFinal(order) {
   return order.status === STATUS.DELIVERED || order.status === STATUS.READY;
 }
 
+// 出生地の判定ロジックを直したら上げる。古い版で「特定できない」になった注文は新しい版で 1 回だけ自動で再判定する。
+const GEOCODER_VERSION = 'g2';
+const UNKNOWN_PLACE = /^unknown_birthplace(?:\[(\w+)\])?:/;
+
 function isPending(order) {
   if (order.status === STATUS.NEW) return true;
+  if (order.status === STATUS.NEEDS_INFO) {
+    const m = UNKNOWN_PLACE.exec(order.last_error || '');
+    return Boolean(m) && m[1] !== GEOCODER_VERSION;
+  }
   if (order.status === STATUS.GENERATING) return Date.now() - Date.parse(order.updated_at || 0) > IN_PROGRESS_LOCK_MS;
   if (order.status === STATUS.ERROR) return order.attempts < MAX_ATTEMPTS;
   return false;
@@ -279,11 +287,12 @@ async function advanceOrder(rawOrder, ctx) {
     if (!astro) {
       useEndpointCache(astroCache);
       const needsInfo = async (place, missingKey) => {
-        if (ctx.mail) {
+        const alreadyAsked = order.status === STATUS.NEEDS_INFO && UNKNOWN_PLACE.test(order.last_error || '') && (order.last_error || '').endsWith(`: ${place}`);
+        if (ctx.mail && !alreadyAsked) {
           if (order.buyer_email) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: order.personalization, missing: [missingKey], notes: [] });
           await mail.notifyOwner(`Etsy: needs info (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `unknown birthplace: ${place}`]);
         }
-        await save({ status: STATUS.NEEDS_INFO, last_error: `unknown_birthplace: ${place}` });
+        await save({ status: STATUS.NEEDS_INFO, last_error: `unknown_birthplace[${GEOCODER_VERSION}]: ${place}` });
         return 'needs_info';
       };
       const geo = await geocodeBirthPlace(order.place, language);
