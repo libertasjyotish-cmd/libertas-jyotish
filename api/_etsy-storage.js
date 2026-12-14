@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const BLOB_API = 'https://blob.vercel-storage.com';
 const LINK_TTL_DAYS = Number(process.env.ETSY_DOWNLOAD_TTL_DAYS || 90);
 const UPLOAD_TTL_DAYS = 60;
+const FIX_TTL_DAYS = 30;
 const SITE = (process.env.SITE_URL || 'https://www.libertas-jyotish.com').replace(/\/$/, '');
 
 function signingKey() {
@@ -127,4 +128,25 @@ function verifyUploadToken(t) {
   return { receiptId };
 }
 
-module.exports = { storePdf, storePhoto, storeAstroCache, storeText, loadText, loadJson, deleteBlobs, downloadUrl, verifyToken, uploadToken, uploadUrl, verifyUploadToken, LINK_TTL_DAYS, UPLOAD_TTL_DAYS };
+// 出生データの補完画面への URL。t = fx.receipt_id.expires.signature（注文番号と生年月日の照合なしで開ける）
+function fixToken(receiptId, ttlDays = FIX_TTL_DAYS) {
+  const expires = Math.floor(Date.now() / 1000) + ttlDays * 86400;
+  const payload = `fx.${receiptId}.${expires}`;
+  return `${payload}.${sign(payload)}`;
+}
+
+function fixUrl(receiptId) {
+  return `${SITE}/etsy/download?fix=${fixToken(receiptId)}`;
+}
+
+function verifyFixToken(t) {
+  const m = String(t || '').match(/^fx\.([\w-]+)\.(\d+)\.([A-Za-z0-9_-]+)$/);
+  if (!m) return null;
+  const [, receiptId, expires, sig] = m;
+  const expected = sign(`fx.${receiptId}.${expires}`);
+  if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  if (Number(expires) * 1000 < Date.now()) return null;
+  return { receiptId };
+}
+
+module.exports = { storePdf, storePhoto, storeAstroCache, storeText, loadText, loadJson, deleteBlobs, downloadUrl, verifyToken, uploadToken, uploadUrl, verifyUploadToken, fixToken, fixUrl, verifyFixToken, LINK_TTL_DAYS, UPLOAD_TTL_DAYS };

@@ -158,11 +158,10 @@ function parsePersonalization(raw) {
     out.tob = time.value;
     consumed.push(time.match);
   } else {
-    out.missing.push('tob');
-    if (time && time.ambiguous) {
-      out.notes.push('time_needs_am_pm');
-      consumed.push(time.match);
-    }
+    // 時刻が無い・午前午後が分からないときは止めずに正午で計算する（ラグナとハウスは概算と注記される）
+    out.tob = '12:00';
+    out.tobUnknown = true;
+    if (time && time.ambiguous) consumed.push(time.match);
   }
 
   const language = parseLanguage(text);
@@ -250,7 +249,7 @@ function parseCompatPersonalization(raw) {
   };
   out.a = person(linesA, 'a');
   out.b = linesB.length ? person(linesB, 'b') : { label: 'b', dob: null, tob: null, tobUnknown: false, place: null, gender: null };
-  if (!linesB.length) out.missing.push('b.dob', 'b.tob', 'b.place');
+  if (!linesB.length) out.missing.push('b.dob', 'b.place');
   return out;
 }
 

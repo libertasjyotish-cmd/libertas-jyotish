@@ -38,11 +38,9 @@ function missingFields(order) {
   const compat = order.product === 'compat';
   const missing = [];
   if (!order.dob) missing.push('dob');
-  if (!order.tob && order.tob_unknown !== 'true') missing.push('tob');
   if (!order.place || /^unknown_birthplace/.test(order.last_error || '')) missing.push('place');
   if (compat) {
     if (!order.dob_b) missing.push('dob_b');
-    if (!order.tob_b && order.tob_unknown_b !== 'true') missing.push('tob_b');
     if (!order.place_b || /unknown_birthplace/.test(order.last_error || '')) missing.push('place_b');
   }
   return missing;
@@ -91,22 +89,22 @@ function completion(body, order) {
   const f = body.fields && typeof body.fields === 'object' ? body.fields : {};
   const dob = normalizeDob(f.dob) || order.dob || '';
   const tobUnknown = f.tob_unknown === true || f.tob_unknown === 'true';
-  const tob = tobUnknown ? '12:00' : normalizeTob(f.tob) || order.tob || '';
+  // 時刻が分からなければ止めずに正午で計算する
+  const tobGiven = tobUnknown ? '' : normalizeTob(f.tob) || (order.tob_unknown === 'true' ? '' : order.tob) || '';
+  const tob = tobGiven || '12:00';
   const place = clean(f.place) || order.place || '';
   const language = f.language ? normalizeLang(f.language) : normalizeLang(order.language || 'en');
-  const update = { dob, tob, tob_unknown: tobUnknown ? 'true' : 'false', place, language };
+  const update = { dob, tob, tob_unknown: tobGiven ? 'false' : 'true', place, language };
   const errors = [];
   if (!dob) errors.push('dob');
-  if (!tob) errors.push('tob');
   if (!place) errors.push('place');
   if (compat) {
     const dobB = normalizeDob(f.dob_b) || order.dob_b || '';
     const tobUnknownB = f.tob_unknown_b === true || f.tob_unknown_b === 'true';
-    const tobB = tobUnknownB ? '12:00' : normalizeTob(f.tob_b) || order.tob_b || '';
+    const tobGivenB = tobUnknownB ? '' : normalizeTob(f.tob_b) || (order.tob_unknown_b === 'true' ? '' : order.tob_b) || '';
     const placeB = clean(f.place_b) || order.place_b || '';
-    Object.assign(update, { dob_b: dobB, tob_b: tobB, tob_unknown_b: tobUnknownB ? 'true' : 'false', place_b: placeB });
+    Object.assign(update, { dob_b: dobB, tob_b: tobGivenB || '12:00', tob_unknown_b: tobGivenB ? 'false' : 'true', place_b: placeB });
     if (!dobB) errors.push('dob_b');
-    if (!tobB) errors.push('tob_b');
     if (!placeB) errors.push('place_b');
   }
   return { update, errors };
@@ -119,9 +117,11 @@ module.exports = async function handler(req, res) {
     return;
   }
   const body = readBody(req);
-  const receiptId = String(body.receipt || '').replace(/[^\d]/g, '');
+  // メールの補完リンク（署名付き）なら注文番号・生年月日の照合なしで開ける。サイト直販の注文もこの経路で補完する
+  const fix = storage.verifyFixToken(body.token);
+  const receiptId = fix ? fix.receiptId : String(body.receipt || '').replace(/[^\d]/g, '');
   const dob = normalizeDob(body.dob);
-  if (!receiptId || !dob) {
+  if (!receiptId || (!fix && !dob)) {
     res.status(400).json({ ok: false, error: 'invalid_input' });
     return;
   }
@@ -129,7 +129,7 @@ module.exports = async function handler(req, res) {
     const order = await ledger.findOrder(receiptId);
     // 出生日が読めなかった注文は台帳側が空なので、注文番号だけで照合し入力された出生日を採る
     const dobOpen = !order?.dob && order?.status === ledger.STATUS.NEEDS_INFO;
-    if (!order || ledger.isWebOrder(receiptId) || (!dobOpen && String(order.dob || '') !== dob)) {
+    if (!order || (!fix && (ledger.isWebOrder(receiptId) || (!dobOpen && String(order.dob || '') !== dob)))) {
       res.status(404).json({ ok: false, error: 'not_found' });
       return;
     }
@@ -138,7 +138,7 @@ module.exports = async function handler(req, res) {
         respond(res, receiptId, order);
         return;
       }
-      const { update, errors } = completion({ ...body, fields: { ...(body.fields || {}), dob: body.fields?.dob || dob } }, order);
+      const { update, errors } = completion({ ...body, fields: { ...(body.fields || {}), dob: body.fields?.dob || dob || '' } }, order);
       if (errors.length) {
         res.status(400).json({ ok: false, error: 'missing_fields', missing: errors });
         return;

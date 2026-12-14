@@ -145,16 +145,17 @@ async function registerReceipt(receipt, ctx) {
   if (ctx.mail) await mail.notifyOwner(`[売上] 新しい注文（${product || 'natal'}, receipt ${receiptId}）`, [`buyer: ${buyerName} <${buyerEmail || 'no email'}>`, `product: ${product || 'natal'}`, `language: ${base.language}`]).catch((err) => ctx.log(`  ${receiptId}: sale notify failed: ${err.message}`));
 
   if (parsed.missing.length) {
+    const fixUrl = storage.fixUrl(receiptId);
     if (ctx.mail) {
-      if (buyerEmail) await mail.sendNeedsInfo({ to: buyerEmail, name: buyerName, personalization, missing: parsed.missing, notes: parsed.notes });
+      if (buyerEmail) await mail.sendNeedsInfo({ to: buyerEmail, name: buyerName, personalization, missing: parsed.missing, notes: parsed.notes, language: base.language, fixUrl });
       await mail.notifyOwner(`Etsy: needs info (receipt ${receiptId})`, [
         `buyer: ${buyerName} <${buyerEmail || 'no email — ask via Etsy Messages'}>`,
         `missing: ${parsed.missing.join(', ')}`,
         `input: ${personalization}`,
-        ...(buyerEmail ? [] : ['', 'Message to send on Etsy:', mail.needsInfoText({ name: buyerName, missing: parsed.missing, notes: parsed.notes })])
+        ...(buyerEmail ? [] : ['', 'Message to send on Etsy:', mail.needsInfoText({ name: buyerName, missing: parsed.missing, notes: parsed.notes, fixUrl })])
       ]);
     }
-    ctx.orders.push(await ctx.store.upsertOrder(receiptId, { ...base, status: STATUS.NEEDS_INFO, last_error: `missing:${parsed.missing.join(',')}` }));
+    ctx.orders.push(await ctx.store.upsertOrder(receiptId, { ...base, status: STATUS.NEEDS_INFO, last_error: `missing:${parsed.missing.join(',')}`, ...infoAsked() }));
     return 'needs_info';
   }
   // 手相×出生図は写真が揃うまで待つ（アップロード案内は sendUploadLinks が送る）
@@ -202,6 +203,67 @@ async function deleteExpiredPhotos(ctx) {
       count += 1;
     } catch (err) {
       ctx.log(`  ${order.receipt_id}: photo delete failed: ${err.message}`);
+    }
+  }
+  return count;
+}
+
+// 入力待ち（needs_info）の催促: 最初の依頼から 24 時間後と 72 時間後に 1 回ずつ再送し、7 日たっても入力が無ければ運営者に 1 回だけ知らせて止めておく。
+const INFO_REMIND_AFTER_H = [24, 72];
+const INFO_OWNER_AFTER_H = 24 * 7;
+
+function infoAsked() {
+  return { info_asked_at: new Date().toISOString(), info_reminders: '0', info_owner_notified_at: '' };
+}
+
+function infoMissing(order) {
+  const err = order.last_error || '';
+  if (err.startsWith('missing:')) return err.slice('missing:'.length).split(',').filter(Boolean);
+  if (UNKNOWN_PLACE.test(err)) {
+    if (order.product !== 'compat') return ['place'];
+    return [order.place_b && order.place_b !== order.place && err.endsWith(`: ${order.place_b}`) ? 'b.place' : 'a.place'];
+  }
+  return [];
+}
+
+async function sendInfoReminders(ctx) {
+  let count = 0;
+  if (!ctx.mail) return count;
+  for (const order of ctx.orders) {
+    if (order.status !== STATUS.NEEDS_INFO || !order.info_asked_at) continue;
+    const ageH = (Date.now() - Date.parse(order.info_asked_at)) / 3600000;
+    if (!Number.isFinite(ageH)) continue;
+    const id = order.receipt_id;
+    const language = normalizeLang(order.language || 'en');
+    const photos = /^unreadable_photos/.test(order.last_error || '');
+    const link = photos ? storage.uploadUrl(id, language) : storage.fixUrl(id);
+    const sent = Number(order.info_reminders || 0);
+    try {
+      if (order.buyer_email && sent < INFO_REMIND_AFTER_H.length && ageH >= INFO_REMIND_AFTER_H[sent]) {
+        // 送る前に回数を進める（送信に失敗しても同じ回の再送を繰り返さない）
+        order.info_reminders = String(sent + 1);
+        await ctx.store.upsertOrder(id, { info_reminders: order.info_reminders });
+        if (photos) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: link, language, retake: true, reminder: true });
+        else {
+          const missing = infoMissing(order);
+          const entered = UNKNOWN_PLACE.test(order.last_error || '') ? (order.last_error || '').replace(UNKNOWN_PLACE, '').trim() : order.personalization;
+          if (missing.length) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: entered, missing, language, fixUrl: link, reminder: true });
+        }
+        count += 1;
+      }
+      if (ageH >= INFO_OWNER_AFTER_H && !order.info_owner_notified_at) {
+        order.info_owner_notified_at = new Date().toISOString();
+        await ctx.store.upsertOrder(id, { info_owner_notified_at: order.info_owner_notified_at });
+        await mail.notifyOwner(`【7日間入力なし・停止中】receipt ${id}`, [
+          `buyer: ${order.buyer_name} <${order.buyer_email || 'no email'}>`,
+          `product: ${order.product || 'natal'}`,
+          `状態: ${order.last_error}`,
+          `催促メール: ${order.info_reminders || 0} 回送信済み`,
+          `入力ページ: ${link}`
+        ]);
+      }
+    } catch (err) {
+      ctx.log(`  ${id}: needs-info reminder failed: ${err.message}`);
     }
   }
   return count;
@@ -288,11 +350,12 @@ async function advanceOrder(rawOrder, ctx) {
       useEndpointCache(astroCache);
       const needsInfo = async (place, missingKey) => {
         const alreadyAsked = order.status === STATUS.NEEDS_INFO && UNKNOWN_PLACE.test(order.last_error || '') && (order.last_error || '').endsWith(`: ${place}`);
+        const fixUrl = storage.fixUrl(receiptId);
         if (ctx.mail && !alreadyAsked) {
-          if (order.buyer_email) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: order.personalization, missing: [missingKey], notes: [] });
-          await mail.notifyOwner(`Etsy: needs info (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `unknown birthplace: ${place}`]);
+          if (order.buyer_email) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: place, missing: [missingKey], language, fixUrl });
+          await mail.notifyOwner(`Etsy: needs info (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `unknown birthplace: ${place}`, ...(order.buyer_email ? [] : ['', 'Message to send on Etsy:', mail.needsInfoText({ name: order.buyer_name, missing: [missingKey], notes: [], fixUrl })])]);
         }
-        await save({ status: STATUS.NEEDS_INFO, last_error: `unknown_birthplace[${GEOCODER_VERSION}]: ${place}` });
+        await save({ status: STATUS.NEEDS_INFO, last_error: `unknown_birthplace[${GEOCODER_VERSION}]: ${place}`, ...(alreadyAsked ? {} : infoAsked()) });
         return 'needs_info';
       };
       const geo = await geocodeBirthPlace(order.place, language);
@@ -339,7 +402,7 @@ async function advanceOrder(rawOrder, ctx) {
             if (order.buyer_email) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: url, language, retake: true });
             await mail.notifyOwner(`${ledger.isWebOrder(receiptId) ? 'Web' : 'Etsy'}: palm photos unreadable (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `notes: ${palm.image_quality.notes}`, ...(order.buyer_email ? [] : ['', 'Message to send on Etsy:', mail.uploadText({ name: order.buyer_name, uploadUrl: url, retake: true })])]);
           }
-          await save({ status: STATUS.NEEDS_INFO, last_error: 'unreadable_photos (retake requested)' });
+          await save({ status: STATUS.NEEDS_INFO, last_error: 'unreadable_photos (retake requested)', ...infoAsked() });
           return 'needs_info';
         }
         await save({ palm: JSON.stringify(palm) });
@@ -540,6 +603,7 @@ async function runCycle({ deadline, store = ledger, receipts = null, mail: sendM
 
   summary.shipped = await markShippedIfNeeded(ctx);
   summary.uploadLinks = await sendUploadLinks(ctx);
+  summary.infoReminders = await sendInfoReminders(ctx);
   summary.photosDeleted = await deleteExpiredPhotos(ctx);
 
   const pending = ctx.orders.filter(isPending).sort((a, b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
@@ -554,4 +618,4 @@ async function runCycle({ deadline, store = ledger, receipts = null, mail: sendM
   return summary;
 }
 
-module.exports = { runCycle, personalizationOf, productOf, connectEtsy };
+module.exports = { runCycle, personalizationOf, productOf, connectEtsy, sendInfoReminders };
