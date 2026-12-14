@@ -139,16 +139,53 @@ const NOTE_LABELS = {
   time_needs_am_pm: 'The time you entered could be morning or afternoon, so please add AM/PM or use 24-hour format.'
 };
 
-function needsInfoHtml({ name, personalization, missing, notes }) {
+const MISSING_LABELS_JA = {
+  dob: '生年月日',
+  tob: '出生時刻（分からなければ「時刻不明」にチェック）',
+  place: '出生地（市区町村まで。例: 東京都千代田区）',
+  'a.dob': '1人目の生年月日',
+  'a.tob': '1人目の出生時刻（分からなければ「時刻不明」にチェック）',
+  'a.place': '1人目の出生地（市区町村まで。例: 東京都千代田区）',
+  'b.dob': '2人目の生年月日',
+  'b.tob': '2人目の出生時刻（分からなければ「時刻不明」にチェック）',
+  'b.place': '2人目の出生地（市区町村まで。例: 東京都千代田区）'
+};
+const NOTE_LABELS_JA = {
+  date_ambiguous_day_month: '日付が「日/月」とも「月/日」とも読めるため、生年月日をあらためてご入力ください。'
+};
+
+function fixButton(fixUrl, label, fallback) {
+  return `<p style="text-align:center; margin:20px 0;"><a href="${esc(fixUrl)}" style="display:inline-block; padding:12px 26px; background:#8B6B1B; color:#fff; text-decoration:none; border-radius:6px;">${label}</a></p>
+    <p style="font-size:13px; color:#7a6a58; word-break:break-all;">${fallback}: <a href="${esc(fixUrl)}">${esc(fixUrl)}</a></p>`;
+}
+
+// reminder=true は未入力のまま日数が経った注文への再送。日本語の注文は日本語、それ以外は英語。
+function needsInfoHtml({ name, personalization, missing, notes, language, fixUrl, reminder }) {
+  if (language === 'ja') {
+    const items = missing.map((m) => `<li>${esc(MISSING_LABELS_JA[m] || MISSING_LABELS_JA[m.replace(/^a\./, '')] || m)}</li>`).join('');
+    const hints = notes.map((n) => NOTE_LABELS_JA[NOTE_KEY(n)]).filter(Boolean).map((t) => `<p style="font-size:14px;">${esc(t)}</p>`).join('');
+    return wrap(`
+      <p>${esc(name || 'お客さま')} さま</p>
+      <p>${reminder ? '先日お願いした出生データのご入力がまだのため、鑑定書の作成を止めてお待ちしています。お手数ですが、次の項目をご入力ください。' : 'ご購入ありがとうございます。ご入力いただいた出生データのうち、次の項目を読み取れなかったため、鑑定書の作成を一時停止しています。'}</p>
+      <ul>${items}</ul>
+      ${hints}
+      ${fixButton(fixUrl, '出生データを入力する', 'ボタンが開かない場合はこちら')}
+      <p style="font-size:13px; color:#7a6a58;">（このリンクはご注文専用です。他の方に共有しないでください）</p>
+      <p style="font-size:14px; color:#7a6a58;">ご入力内容: <em>${esc(personalization || '（空欄）')}</em></p>
+      <p>入力いただくと自動で作成を再開し、通常 24 時間以内にメールでお届けします。</p>
+      <p>Libertas Jyotish</p>`);
+  }
   const items = missing.map((m) => `<li>${esc(MISSING_LABELS[m] || m)}</li>`).join('');
   const hints = notes.map((n) => `<p style="font-size:14px;">${esc(NOTE_LABELS[NOTE_KEY(n)] || n)}</p>`).join('');
   return wrap(`
     <p>Dear ${esc(name || 'friend')},</p>
-    <p>Thank you for your order. Before we can calculate your chart we need one more detail. Please reply to this email with:</p>
+    <p>${reminder ? 'A quick reminder: your report is on hold until we receive one more detail:' : 'Thank you for your order. Before we can calculate your chart we need one more detail:'}</p>
     <ul>${items}</ul>
     ${hints}
+    ${fixButton(fixUrl, 'Enter my birth details', 'If the button does not open')}
+    <p style="font-size:13px; color:#7a6a58;">(This link is private to your order. Please do not share it.)</p>
     <p style="font-size:14px; color:#7a6a58;">What you entered at checkout: <em>${esc(personalization || '(empty)')}</em></p>
-    <p>As soon as we hear from you, your report will be prepared and sent within one business day.</p>
+    <p>Once you submit, your report is prepared automatically and sent by email within 24 hours.</p>
     <p>With gratitude,<br>Libertas Jyotish</p>`);
 }
 
@@ -176,15 +213,17 @@ function deliveryText({ name, product, dob, tob, tobUnknown, place, dobB, tobB, 
   ].join('\n');
 }
 
-function needsInfoText({ name, missing, notes }) {
+function needsInfoText({ name, missing, notes, fixUrl }) {
   return [
     `Dear ${name || 'friend'},`,
     '',
-    'Thank you for your order. Before we can calculate your chart we need one more detail. Please reply with:',
+    'Thank you for your order. Before we can calculate your chart we need one more detail:',
     ...missing.map((m) => `- ${MISSING_LABELS[m] || m}`),
     ...notes.map((n) => NOTE_LABELS[NOTE_KEY(n)] || n),
     '',
-    'As soon as we hear from you, your report will be prepared and sent within one business day.',
+    `Please enter it here (private link for your order): ${fixUrl}`,
+    '',
+    'Once you submit, your report is prepared automatically within 24 hours.',
     '',
     'With gratitude,',
     'Libertas Jyotish'
@@ -200,22 +239,25 @@ async function sendReport({ to, name, pdf, filename, meta }) {
   });
 }
 
-async function sendUploadLink({ to, name, uploadUrl, language, retake = false }) {
+async function sendUploadLink({ to, name, uploadUrl, language, retake = false, reminder = false }) {
   const ja = language === 'ja';
+  const subject = ja
+    ? (retake ? '【カル・クンダリ】手の写真の撮り直しのお願い' : '【カル・クンダリ】両手の写真をお送りください')
+    : (retake ? 'Kar-Kundali: please re-take your palm photos' : 'Kar-Kundali: please upload your palm photos');
   return send({
     to,
-    subject: ja
-      ? (retake ? '【カル・クンダリ】手の写真の撮り直しのお願い' : '【カル・クンダリ】両手の写真をお送りください')
-      : (retake ? 'Kar-Kundali: please re-take your palm photos' : 'Kar-Kundali: please upload your palm photos'),
+    subject: reminder ? `${ja ? '【再送】' : 'Reminder: '}${subject}` : subject,
     html: uploadHtml({ name, uploadUrl, language, retake })
   });
 }
 
-async function sendNeedsInfo({ to, name, personalization, missing, notes }) {
+async function sendNeedsInfo({ to, name, personalization, missing, notes = [], language, fixUrl, reminder = false }) {
+  const ja = language === 'ja';
+  const subject = ja ? '【Libertas Jyotish】鑑定書の作成に出生データの入力をお願いします' : 'One more detail needed for your Vedic Astrology Report';
   return send({
     to,
-    subject: 'One more detail needed for your Vedic Astrology Report',
-    html: needsInfoHtml({ name, personalization, missing, notes })
+    subject: reminder ? `${ja ? '【再送】' : 'Reminder: '}${subject}` : subject,
+    html: needsInfoHtml({ name, personalization, missing, notes, language, fixUrl, reminder })
   });
 }
 
@@ -229,4 +271,4 @@ async function notifyOwner(subject, lines) {
   });
 }
 
-module.exports = { send, sendReport, sendNeedsInfo, sendUploadLink, notifyOwner, deliveryText, needsInfoText, uploadText, LANGUAGE_NAMES };
+module.exports = { send, sendReport, sendNeedsInfo, needsInfoHtml, sendUploadLink, notifyOwner, deliveryText, needsInfoText, uploadText, LANGUAGE_NAMES };

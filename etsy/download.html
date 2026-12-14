@@ -83,6 +83,7 @@
       var f = document.getElementById('f'), btn = document.getElementById('btn'), out = document.getElementById('result');
       var q = new URLSearchParams(location.search);
       if (q.get('order')) document.getElementById('receipt').value = q.get('order').replace(/\D/g, '');
+      var FIX = q.get('fix') || '';
       var MSG = {
         ready: 'Your report is ready.<br><a class="dl" href="{url}">Download PDF</a><br><span style="font-size:.78rem;color:#7a6a58">The link is valid for 7 days. Please save the file.<br>ダウンロードリンクは 7 日間有効です。ファイルを保存してください。</span>',
         preparing: 'Your order is confirmed and your report is being calculated. It is normally ready within 24 hours — please come back a little later.<br><span style="font-size:.8rem">注文は受け付けられており、鑑定書を作成中です。通常 24 時間以内に完成しますので、しばらく後にもう一度お試しください。</span>',
@@ -90,14 +91,25 @@
         needs_info: 'We could not read part of the birth data you typed at checkout. Please fill in the missing items below and your report will be generated automatically.<br><span class="sub">購入時に入力された出生データの一部が読み取れませんでした。下の項目を入力すると、鑑定書が自動で作成されます。</span>',
         completed: 'Thank you — your data is complete and your report is now being calculated. It is normally ready within 24 hours; come back to this page with your order number and date of birth to download it.<br><span class="sub">ありがとうございます。データが揃い、鑑定書の作成を開始しました。通常 24 時間以内に完成します。注文番号と生年月日でこのページから受け取れます。</span>',
         missing_fields: 'Please fill in all the required items.<br><span class="sub">必要な項目をすべて入力してください。</span>',
-        place_not_found: 'We could not find “{place}” on the map. Please enter the nearest large city and the country, e.g. “Tokyo, Japan” or “New York, USA”.<br><span class="sub">「{place}」が地図で見つかりませんでした。近くの大きな都市と国を入力してください（例: 東京, 日本）。</span>',
-        place_hint: 'The place of birth you typed could not be found on the map. Please enter the nearest large city and the country.<br><span class="sub">入力された出生地が地図で見つかりませんでした。近くの大きな都市と国を入力してください。</span>',
+        place_not_found: 'We could not find “{place}” on the map. Please enter the nearest large city and the country, e.g. “Tokyo, Japan” or “New York, USA”.<br><span class="sub">「{place}」が地図で見つかりませんでした。市区町村まで入力してください（例: 兵庫県神戸市）。海外の場合は都市と国を入力してください。</span>',
+        place_hint: 'The place of birth you typed could not be found on the map. Please enter the nearest large city and the country.<br><span class="sub">入力された出生地が地図で見つかりませんでした。市区町村まで入力してください（例: 兵庫県神戸市）。</span>',
         error: 'Something went wrong while preparing your report. Please message us on Etsy and we will fix it right away.',
         not_found: 'No order matched that number and date of birth. Please check both and try again. If you just purchased, allow up to 15 minutes for the order to appear.<br><span style="font-size:.8rem">注文番号と生年月日が一致する注文が見つかりません。ご購入直後の場合は 15 分ほどお待ちください。</span>',
         invalid_input: 'Please enter your order number and date of birth.<br><span style="font-size:.8rem">注文番号と生年月日の両方を入力してください。</span>',
         checking: 'Checking your order&hellip;',
         server_error: 'Temporary error. Please try again in a minute.'
       };
+      // 日本語の注文は入力画面を日本語だけで表示する
+      var MSG_JA = {
+        needs_info: 'ご入力いただいた出生データの一部を読み取れなかったため、鑑定書の作成を一時停止しています。下の項目を確認・入力して送信すると、自動で作成を再開します。',
+        place_hint: '出生地が地図で見つかりませんでした。市区町村まで入力してください（例: 兵庫県神戸市）。海外の場合は都市と国を入力してください。',
+        place_not_found: '「{place}」が地図で見つかりませんでした。市区町村まで入力してください（例: 兵庫県神戸市）。',
+        missing_fields: '必要な項目をすべて入力してください。',
+        completed: 'ありがとうございます。データが揃い、鑑定書の作成を再開しました。通常 24 時間以内にメールでお届けします。',
+        submit: '送信して鑑定書を作成する'
+      };
+      var JA = false;
+      function msg(k) { return JA && MSG_JA[k] ? MSG_JA[k] : MSG[k]; }
       var LANGS = [['en', 'English'], ['ja', '日本語'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية'], ['id', 'Bahasa Indonesia'], ['fr', 'Français'], ['de', 'Deutsch']];
       function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       function personBlock(sfx, v, title) {
@@ -106,25 +118,26 @@
           '<label>Date of birth <small>/ 生年月日</small></label><input type="date" name="dob' + s + '" value="' + esc(v['dob' + s]) + '" required>' +
           '<label>Time of birth <small>/ 出生時刻</small></label><input type="time" name="tob' + s + '" value="' + esc(v['tob_unknown' + s] ? '' : v['tob' + s]) + '">' +
           '<label class="chk"><input type="checkbox" name="tob_unknown' + s + '"' + (v['tob_unknown' + s] ? ' checked' : '') + '> I don\'t know the time <small>/ 時刻不明</small></label>' +
-          '<label>Place of birth <small>/ 出生地（市・国）</small></label><input type="text" name="place' + s + '" value="' + esc(v['place' + s]) + '" placeholder="City, Country" required>';
+          '<label>Place of birth <small>/ 出生地（市・国）</small></label><input type="text" name="place' + s + '" value="' + esc(v['place' + s]) + '" placeholder="City, Country / 例: 兵庫県神戸市" required>';
       }
       function renderNeedsInfo(d, typed) {
         var v = typed || d.fields || {};
-        var html = MSG.needs_info + (d.place_unresolved && !typed ? '<p class="sub" style="color:#8a3a2a">' + MSG.place_hint + '</p>' : '') + '<form id="cf" novalidate>' + personBlock(false, v, d.product === 'compat' ? 'Person 1 <small>/ 1人目</small>' : '');
+        JA = Boolean(FIX) && (d.fields || {}).language === 'ja';
+        var html = msg('needs_info') + (d.place_unresolved && !typed ? '<p class="sub" style="color:#8a3a2a">' + msg('place_hint') + '</p>' : '') + '<form id="cf" novalidate>' + personBlock(false, v, d.product === 'compat' ? 'Person 1 <small>/ 1人目</small>' : '');
         if (d.product === 'compat') html += personBlock(true, v, 'Person 2 <small>/ 2人目</small>');
         html += '<label>Report language <small>/ 鑑定書の言語</small></label><select name="language">' + LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === v.language ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>' +
-          '<button type="submit">Submit and generate my report</button></form>';
+          '<button type="submit">' + (JA ? MSG_JA.submit : 'Submit and generate my report') + '</button></form>';
         out.className = 'ok'; out.innerHTML = html;
         document.getElementById('cf').addEventListener('submit', function (e) {
           e.preventDefault();
           var cf = e.target, fields = {}, els = cf.elements;
           for (var i = 0; i < els.length; i++) { var el = els[i]; if (!el.name) continue; fields[el.name] = el.type === 'checkbox' ? el.checked : el.value; }
           cf.querySelector('button').disabled = true;
-          claim({ receipt: document.getElementById('receipt').value.replace(/\D/g, ''), dob: document.getElementById('dob').value, action: 'complete', fields: fields }, function (err) {
+          claim({ receipt: document.getElementById('receipt').value.replace(/\D/g, ''), dob: document.getElementById('dob').value, token: FIX, action: 'complete', fields: fields }, function (err) {
             renderNeedsInfo(d, fields);
             var cf = document.getElementById('cf');
             var p = document.createElement('p'); p.className = 'sub'; p.style.color = '#8a3a2a';
-            p.innerHTML = err.error === 'place_not_found' ? MSG.place_not_found.split('{place}').join(esc((err.places || [])[0] || '')) : MSG.missing_fields;
+            p.innerHTML = err.error === 'place_not_found' ? msg('place_not_found').split('{place}').join(esc((err.places || [])[0] || '')) : msg('missing_fields');
             out.insertBefore(p, out.firstChild);
             (err.missing || []).forEach(function (n) { var el = cf.elements[n]; if (el) { el.style.borderColor = '#8a3a2a'; } });
             var first = cf.elements[(err.missing || [])[0]]; if (first) first.focus();
@@ -135,7 +148,7 @@
         if (d.ok && d.state === 'ready') { out.className = 'ok'; out.innerHTML = MSG.ready.replace('{url}', d.url); }
         else if (d.ok && d.state === 'needs_info') { renderNeedsInfo(d); }
         else if (d.ok && d.state === 'awaiting_photos') { out.className = 'ok'; out.innerHTML = MSG.awaiting_photos.replace('{url}', d.upload); }
-        else if (d.ok) { out.className = 'ok'; out.innerHTML = d.completed ? MSG.completed : (MSG[d.state] || MSG.preparing); }
+        else if (d.ok) { out.className = 'ok'; out.innerHTML = d.completed ? msg('completed') : (MSG[d.state] || MSG.preparing); }
         else if (onError && (d.error === 'missing_fields' || d.error === 'place_not_found')) { onError(d); }
         else { out.className = 'err'; out.innerHTML = MSG[d.error] || MSG.server_error; }
       }
@@ -155,6 +168,12 @@
         out.className = 'ok'; out.innerHTML = MSG.checking; out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         claim({ receipt: receipt, dob: dob });
       });
+      if (FIX) {
+        f.style.display = 'none';
+        document.querySelector('.lead').style.display = 'none';
+        out.className = 'ok'; out.innerHTML = MSG.checking;
+        claim({ token: FIX });
+      }
     })();
   </script>
 </body>

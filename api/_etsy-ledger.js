@@ -17,6 +17,7 @@ const ORDER_HEADERS = [
   'status', 'attempts', 'last_error', 'created_at', 'updated_at', 'delivered_at', 'email_id', 'shipped',
   'pdf_url', 'download_url', 'delivery',
   'hand', 'photo_right', 'photo_left', 'palm', 'upload_mailed_at', 'photos_deleted_at', 'astro_cache',
+  'info_asked_at', 'info_reminders', 'info_owner_notified_at',
   saleLabels.LABEL_COLUMN,
   ...REPORT_FIELDS
 ];
