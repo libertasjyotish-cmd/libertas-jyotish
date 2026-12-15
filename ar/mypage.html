@@ -138,14 +138,26 @@ opacity: 0.72;
 .hero-container > * { position: relative; z-index: 1; }
 
 .status-bar {
-display: flex; justify-content: space-between; align-items: center;padding-bottom: 15px; margin-bottom: 25px; border-bottom: 1px dashed rgba(139, 107, 27, 0.35);
+display: flex; flex-direction: column; padding-bottom: 15px; margin-bottom: 25px; border-bottom: 1px dashed rgba(139, 107, 27, 0.35);
 }
-.user-badge { font-size: 0.78rem; font-weight: 600; padding: 4px 14px; border-radius: 20px; }
+.status-bar-top {
+display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.status-identity {
+text-align: start; min-width: 0; flex: 1;
+}
+.status-email {
+display: block; font-weight: 600; font-size: 0.95rem; color: var(--color-text-dark); overflow-wrap: anywhere;
+}
+.status-actions {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+}
+.user-badge { font-size: 0.78rem; font-weight: 600; padding: 4px 14px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
 .user-badge.free { background: rgba(139, 107, 27, 0.15); color: var(--color-gold-dark); border: 1px solid rgba(139, 107, 27, 0.4); }
 .user-badge.paid { background: linear-gradient(135deg, #C59B27 0%, var(--color-gold-dark) 100%); color: #FFFDF9; }
 
 .btn-logout {
-font-size: 0.75rem; color: #8B6B1B; text-decoration: underline; cursor: pointer; margin-left: 10px; transition: color 0.2s;
+font-size: 0.75rem; color: #8B6B1B; text-decoration: underline; cursor: pointer; margin-top: 8px; white-space: nowrap; transition: color 0.2s;
 }
 .btn-logout:hover { color: #5A4E48; }
 
@@ -347,16 +359,18 @@ window.LJ_I18N = {
 
 <!-- ステータス表示エリア -->
 <div class="status-bar">
-<div style="text-align:left;">
+<div class="status-bar-top">
+<div class="status-identity">
 <div style="font-size:0.75rem; color:#7a6a58; font-family:var(--font-en);">MEMBERSHIP PORTAL</div>
-<div style="display:flex; align-items:center;">
-<span id="user-display-email" style="font-weight:600; font-size:0.95rem; color:var(--color-text-dark);">غير مسجَّل الدخول (زائر)</span>
+<span id="user-display-email" class="status-email">غير مسجَّل الدخول (زائر)</span>
+</div>
+<span id="user-status-badge" class="user-badge free">الخطة المجانية</span>
+</div>
+<div class="status-actions">
 <span id="btn-logout" class="btn-logout" style="display:none;" onclick="logout()">تسجيل الخروج</span>
 <span id="btn-billing-portal" class="btn-logout" style="display:none;" onclick="openBillingPortal()">إدارة الخطة</span>
 <a id="btn-open-pdf-report" class="btn-logout" style="display:none; text-decoration:none;" href="/ar/pdf-report">فتح تقرير العمر</a>
 </div>
-</div>
-<span id="user-status-badge" class="user-badge free">الخطة المجانية</span>
 </div>
 
 <!-- ログイン・端末連携カード -->
@@ -1074,12 +1088,20 @@ const input = document.getElementById('newsletter-opt-in');
 const msg = document.getElementById('newsletter-msg');
 const invite = document.getElementById('newsletter-invite');
 const showInvite = () => { if (invite) invite.style.display = input.checked ? 'none' : 'block'; };
+const placeBox = (optIn) => {
+const anchor = document.getElementById(optIn ? 'premium-gatekeeper' : 'auth-box');
+if (!anchor) return;
+anchor.insertAdjacentElement('afterend', box);
+box.style.marginTop = optIn ? '22px' : '';
+box.style.marginBottom = optIn ? '0' : '';
+};
 const call = (extra) => fetch(JYOTISH_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
 body: JSON.stringify({ action: 'newsletter', email, session, ...extra }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 try {
 const data = await call({});
 input.checked = Boolean(data.opt_in);
 showInvite();
+placeBox(input.checked);
 box.style.display = 'block';
 } catch (e) { return; }
 if (input.dataset.bound) return;
