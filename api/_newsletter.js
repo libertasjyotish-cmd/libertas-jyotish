@@ -282,7 +282,8 @@ function buildSocialFeed(now = Date.now()) {
             due: langDue(c, lang, now),
             imageUrl: v.social.imageUrl,
             postText: v.social.postText,
-            replyText: v.social.replyText
+            replyText: v.social.replyText,
+            x: v.social.x || null
           }])
       )
     }))

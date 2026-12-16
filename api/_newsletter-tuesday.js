@@ -4,7 +4,7 @@
 //          (3) 該当しない週は12テーマの読み物を週替わり配信
 // 金曜「今週の空」とは別の鑑定書を1本紹介する（Gemini は使わない）。
 const { DAY, calendarEvents } = require('./_sky-events');
-const { localFridayAt, trimForThreads, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT: WEEKLY_TEXT } = require('./_newsletter-weekly');
+const { localFridayAt, trimForThreads, trimProseForX, trimForXWithUrl, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT: WEEKLY_TEXT } = require('./_newsletter-weekly');
 const DATA = require('../data/newsletter/tuesday-themes.json');
 const TIMELY = require('../data/newsletter/tuesday-timely.json');
 
@@ -175,10 +175,23 @@ function buildTuesdaySocial(lang, theme, t, ui, { reportName, reportUrl, preview
     targetUrl,
     chartUrl
   ].filter((x, i, a) => x || (i > 0 && a[i - 1])).join('\n'), 500);
+  const xTargetUrl = previewLimit
+    ? `${reportUrl}?utm_source=x&utm_medium=social&utm_campaign=newsletter_tuesday#preview-cta`
+    : `${reportUrl}?utm_source=x&utm_medium=social&utm_campaign=newsletter_tuesday`;
+  const xChartUrl = `${BASE_URL}/${lang}/?utm_source=x&utm_medium=social&utm_campaign=newsletter_tuesday`;
+  const xPosts = [
+    trimProseForX([`✦ ${t.title}`, '', t.hook].join('\n'), 280),
+    trimProseForX([t.paragraphs[0] || '', '', `✦ ${ui.pointLabel}`, t.takeaway].filter(Boolean).join('\n'), 280),
+    trimForXWithUrl(`▸ ${reportName}\n${xTargetUrl}`, xChartUrl, 280)
+  ].filter(Boolean);
   return {
     imageUrl: `${BASE_URL}${theme.image}`,
     postText,
-    replyText
+    replyText,
+    x: {
+      imageUrl: `${BASE_URL}${theme.image}`,
+      posts: xPosts
+    }
   };
 }
 
