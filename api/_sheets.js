@@ -68,6 +68,23 @@ async function saveRows(rows) {
   });
 }
 
+let cachedAuth = null;
+let cachedAuthKey = '';
+const SHEET_CACHE_TTL_MS = 5 * 60 * 1000;
+let memberSheetCache = { at: 0, sheetId: '', sheet: null };
+
+function getJwtAuth(clientEmail, privateKey) {
+  const key = `${clientEmail}:${privateKey.length}:${privateKey.slice(0, 32)}:${privateKey.slice(-32)}`;
+  if (cachedAuth && cachedAuthKey === key) return cachedAuth;
+  cachedAuth = new JWT({
+    email: clientEmail,
+    key: normalizePrivateKey(privateKey),
+    scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+  });
+  cachedAuthKey = key;
+  return cachedAuth;
+}
+
 async function getSpreadsheet() {
   const sheetId = process.env.GOOGLE_SHEETS_ID;
   const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
@@ -85,11 +102,7 @@ async function getSpreadsheet() {
     return null;
   }
 
-  const auth = new JWT({
-    email: clientEmail,
-    key: normalizePrivateKey(privateKey),
-    scopes: ['https://www.googleapis.com/auth/spreadsheets'],
-  });
+  const auth = getJwtAuth(clientEmail, privateKey);
 
   const doc = new GoogleSpreadsheet(sheetId, auth);
   try {
@@ -107,6 +120,11 @@ async function getSpreadsheet() {
 }
 
 async function getMemberSheet() {
+  const sheetId = process.env.GOOGLE_SHEETS_ID || '';
+  if (memberSheetCache.sheet && memberSheetCache.sheetId === sheetId && Date.now() - memberSheetCache.at < SHEET_CACHE_TTL_MS) {
+    lastSheetIssue = 'none';
+    return memberSheetCache.sheet;
+  }
   const doc = await getSpreadsheet();
   if (!doc) return null;
 
@@ -126,6 +144,7 @@ async function getMemberSheet() {
     );
     return null;
   }
+  memberSheetCache = { at: Date.now(), sheetId, sheet };
   return sheet;
 }
 
@@ -195,25 +214,130 @@ async function findMemberRow(email) {
   return matched.find(r => String(r.get('status') || '').trim().toLowerCase() === 'paid') || matched[0] || null;
 }
 
-// 会員行の生データ（PDF購入フラグの判定に使う）
+function colToA1(index) {
+  let n = index + 1;
+  let out = '';
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    out = String.fromCharCode(65 + rem) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
+}
+
+function escapeSheetTitle(title) {
+  return `'${String(title || '').replace(/'/g, "''")}'`;
+}
+
+// email と status の 2 列だけを取得して該当行番号を特定し、その 1 行だけを読み込む。
+// 全会員分の last_reading 巨大 JSON を毎回転送する負荷を避ける。
+async function findMemberRowData(email) {
+  const normalized = normalizeEmail(email);
+  if (!normalized) return null;
+  const sheet = await getMemberSheet();
+  if (!sheet) return null;
+
+  try {
+    if (!sheet.headerValues || !sheet.headerValues.length) await sheet.loadHeaderRow();
+    const headers = sheet.headerValues || [];
+    const emailIdx = headers.indexOf('email');
+    const statusIdx = headers.indexOf('status');
+    if (emailIdx >= 0 && statusIdx >= 0) {
+      const tab = escapeSheetTitle(sheet.title);
+      const emailColA1 = colToA1(emailIdx);
+      const statusColA1 = colToA1(statusIdx);
+      const qs = new URLSearchParams();
+      qs.append('ranges', `${tab}!${emailColA1}2:${emailColA1}`);
+      qs.append('ranges', `${tab}!${statusColA1}2:${statusColA1}`);
+      qs.append('majorDimension', 'COLUMNS');
+      const colRes = await sheet._spreadsheet.sheetsApi.request({
+        method: 'get',
+        url: `/values:batchGet?${qs.toString()}`
+      });
+      const vrs = (colRes && colRes.data && colRes.data.valueRanges) || [];
+      const emails = (vrs[0] && vrs[0].values && vrs[0].values[0]) || [];
+      const statuses = (vrs[1] && vrs[1].values && vrs[1].values[0]) || [];
+      let matchedRowNum = null;
+      for (let i = 0; i < emails.length; i += 1) {
+        if (normalizeEmail(emails[i]) !== normalized) continue;
+        const rowNum = i + 2;
+        if (String(statuses[i] || '').trim().toLowerCase() === 'paid') {
+          matchedRowNum = rowNum;
+          break;
+        }
+        if (matchedRowNum === null) matchedRowNum = rowNum;
+      }
+      if (matchedRowNum === null) return { found: false, rowNumber: null, data: null, sheet, headers };
+
+      const lastCol = colToA1(Math.max(headers.length - 1, 0));
+      const rowRange = encodeURIComponent(`${tab}!A${matchedRowNum}:${lastCol}${matchedRowNum}`);
+      const rowRes = await sheet._spreadsheet.sheetsApi.request({
+        method: 'get',
+        url: `/values/${rowRange}`
+      });
+      const vals = (rowRes && rowRes.data && rowRes.data.values && rowRes.data.values[0]) || [];
+      const data = {};
+      for (let c = 0; c < headers.length; c += 1) {
+        data[headers[c]] = vals[c] !== undefined ? vals[c] : '';
+      }
+      return { found: true, rowNumber: matchedRowNum, data, sheet, headers };
+    }
+  } catch (err) {
+    console.warn('Fast member lookup failed, falling back to getRows:', err?.message);
+    memberSheetCache.at = 0;
+  }
+
+  const rows = await sheet.getRows();
+  const matched = rows.filter(r => normalizeEmail(r.get('email')) === normalized);
+  const row = matched.find(r => String(r.get('status') || '').trim().toLowerCase() === 'paid') || matched[0] || null;
+  if (!row) return { found: false, rowNumber: null, data: null, sheet, headers: sheet.headerValues || [] };
+  const headers = sheet.headerValues || [];
+  const data = {};
+  for (const h of headers) data[h] = row.get(h) || '';
+  return { found: true, rowNumber: row.rowNumber || null, data, sheet, headers };
+}
+
+// 特定済みの行番号に対して指定列だけ直接書き込む（全行再読込を省く）
+async function updateMemberRowFields(sheet, headers, rowNumber, updates) {
+  if (!sheet || !rowNumber || !headers || !headers.length) return false;
+  const tab = escapeSheetTitle(sheet.title);
+  const data = [];
+  for (const [col, value] of Object.entries(updates)) {
+    const idx = headers.indexOf(col);
+    if (idx < 0) continue;
+    const colA1 = colToA1(idx);
+    data.push({ range: `${tab}!${colA1}${rowNumber}`, majorDimension: 'ROWS', values: [[value === undefined || value === null ? '' : value]] });
+  }
+  if (!data.length) return false;
+  await sheet._spreadsheet.sheetsApi.request({
+    method: 'post',
+    url: '/values:batchUpdate',
+    data: { valueInputOption: 'USER_ENTERED', data }
+  });
+  return true;
+}
+
+// 会員行の生データ（PDF購入フラグ・購読状態・お知らせ同意の判定に使う）
 async function getMemberRecord(email) {
-  const row = await findMemberRow(email);
-  if (!row) return null;
+  const result = await findMemberRowData(email);
+  if (!result || !result.found || !result.data) return null;
+  const d = result.data;
   return {
-    email: row.get('email'),
-    status: String(row.get('status') || 'free').trim().toLowerCase(),
-    dob: row.get('dob') || '',
-    tob: row.get('tob') || '',
-    city: row.get('city') || '',
-    language: row.get('language') || 'ja',
-    pdfPurchased: String(row.get('pdf_purchased') || '').trim().toLowerCase() === 'true',
-    pdfPurchasedAt: row.get('pdf_purchased_at') || '',
-    billing: String(row.get('billing') || '').trim().toLowerCase(),
-    komojuCustomerId: row.get('komoju_customer_id') || '',
-    komojuSubscriptionId: row.get('komoju_subscription_id') || '',
-    playPurchaseToken: row.get('play_purchase_token') || '',
-    playRenewing: String(row.get('play_renewing') || '').trim().toLowerCase() === 'true',
-    paidUntil: row.get('paid_until') || ''
+    email: d.email || '',
+    status: String(d.status || 'free').trim().toLowerCase(),
+    dob: d.dob || '',
+    tob: d.tob || '',
+    city: d.city || '',
+    language: d.language || 'ja',
+    pdfPurchased: String(d.pdf_purchased || '').trim().toLowerCase() === 'true',
+    pdfPurchasedAt: d.pdf_purchased_at || '',
+    billing: String(d.billing || '').trim().toLowerCase(),
+    komojuCustomerId: d.komoju_customer_id || '',
+    komojuSubscriptionId: d.komoju_subscription_id || '',
+    playPurchaseToken: d.play_purchase_token || '',
+    playRenewing: String(d.play_renewing || '').trim().toLowerCase() === 'true',
+    paidUntil: d.paid_until || '',
+    newsletterOptIn: String(d.newsletter_opt_in || '').trim().toLowerCase() === 'yes'
   };
 }
 
@@ -801,6 +925,8 @@ module.exports = {
   externalizePdfReports,
   labelMemberAndReportSales,
   getMemberSheet,
+  findMemberRowData,
+  updateMemberRowFields,
   setMemberStatus,
   downgradeMember,
   revokePdfPurchase,

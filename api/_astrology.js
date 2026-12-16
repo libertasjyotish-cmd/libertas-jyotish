@@ -81,10 +81,13 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
   }
 }
 
+let tokenCache = { token: '', expiresAt: 0 };
+
 async function getAccessToken() {
   const clientId = process.env.PROKERALA_CLIENT_ID;
   const clientSecret = process.env.PROKERALA_CLIENT_SECRET;
   if (!clientId || !clientSecret) throw new Error('prokerala_not_configured');
+  if (tokenCache.token && Date.now() < tokenCache.expiresAt) return tokenCache.token;
 
   const res = await fetchWithTimeout(`${API_BASE}/token`, {
     method: 'POST',
@@ -97,6 +100,8 @@ async function getAccessToken() {
   }, 10000);
   if (!res.ok) throw new Error(`prokerala_token_${res.status}`);
   const data = await res.json();
+  const ttlSec = Math.max(60, Number(data.expires_in || 3600) - 60);
+  if (data.access_token) tokenCache = { token: data.access_token, expiresAt: Date.now() + ttlSec * 1000 };
   return data.access_token;
 }
 
