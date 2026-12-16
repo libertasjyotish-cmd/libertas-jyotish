@@ -1,6 +1,6 @@
 // Vercel Serverless Function 統合API: /api/jyotish.js (CommonJS 完全自律救済版)
 const crypto = require('crypto');
-const { getMemberSheet, getLastSheetIssue, getMemberRecord, saveRows } = require('./_sheets');
+const { getMemberSheet, getLastSheetIssue, getMemberRecord, findMemberRowData, updateMemberRowFields, saveRows } = require('./_sheets');
 const { listGeminiModels, generateWithGemini } = require('./_gemini');
 const { findViolations } = require('./_report');
 const { auditReading, stripFabricated, SIGN_LORD_JA } = require('./_reading-facts');
@@ -9,7 +9,7 @@ const GOOGLE_CLIENT_ID = '789459066589-2tla7ubk127eic0g5aekql75ohdejnto.apps.goo
 const { getOptIn, setOptIn } = require('./_newsletter');
 const { createTerms } = require('./_terms');
 const { composeReadingIntl } = require('./_compose-intl');
-const { nakshatraFromLongitude } = require('./_astrology');
+const { nakshatraFromLongitude, getAccessToken } = require('./_astrology');
 const { geocodeBirthPlace } = require('./_geocode');
 const { DEFAULT_ZONE, isValidZone, zoneForCoordinates, localDateTimeToIso, nowIsoIn, todayIn } = require('./_tz');
 
@@ -312,13 +312,17 @@ module.exports = async function handler(req, res) {
       }
       try {
         const member = await getMemberRecord(email);
-        return res.status(200).json({
+        const payload = {
           status: member ? member.status : 'free',
           pdf_purchased: Boolean(member && member.pdfPurchased),
           billing: (member && member.billing) || null,
           subscription_active: Boolean(member && (member.komojuSubscriptionId || (member.billing === 'play' && member.playRenewing))),
           paid_until: (member && member.paidUntil) || null
-        });
+        };
+        if (req.body.session && verifySession(email, req.body.session)) {
+          payload.newsletter_opt_in = Boolean(member && member.newsletterOptIn);
+        }
+        return res.status(200).json(payload);
       } catch (err) {
         console.error('Purchase status lookup failed:', err?.message);
         return res.status(503).json({ error: 'member_lookup_failed' });
@@ -395,55 +399,33 @@ module.exports = async function handler(req, res) {
         let fallbackDetail = null;
         let geminiMeta = null;
         try {
-          const prokeralaClientId = process.env.PROKERALA_CLIENT_ID;
-          const prokeralaClientSecret = process.env.PROKERALA_CLIENT_SECRET;
-          if (!prokeralaClientId || !prokeralaClientSecret) {
-            fallbackReason = 'prokerala_not_configured';
-            throw new Error('PROKERALA_CLIENT_ID / PROKERALA_CLIENT_SECRET are not configured.');
+          const accessToken = await getAccessToken();
+          // 出生時刻は出生地の現地時刻として扱う
+          const isoDatetime = localDateTimeToIso(finalDob, finalTob, zoneForCoordinates(lat, lon));
+          const positionUrl = `https://api.prokerala.com/v2/astrology/planet-position?datetime=${encodeURIComponent(isoDatetime)}&coordinates=${lat},${lon}&ayanamsa=1`;
+          // 出生図（natal）だけでは毎日同じ鑑定になるため、当日のトランジット天体も併せて取得する。
+          // 2本は独立しているので直列にせず同時に投げる（応答時間を約半分にする）。
+          const transitUrl = `https://api.prokerala.com/v2/astrology/planet-position?datetime=${encodeURIComponent(nowIsoIn(viewerZone))}&coordinates=${lat},${lon}&ayanamsa=1`;
+          const authHeaders = { headers: { 'Authorization': `Bearer ${accessToken}` } };
+          const [positionRes, transitRes] = await Promise.all([
+            fetchWithTimeout(positionUrl, authHeaders, 15000),
+            fetchWithTimeout(transitUrl, authHeaders, 15000).catch(() => null)
+          ]);
+
+          if (positionRes.ok) {
+            prokeralaData = await positionRes.json();
+          } else {
+            fallbackReason = `prokerala_position_${positionRes.status}`;
+            const errText = await positionRes.text().catch(() => '');
+            console.error(`Prokerala position error ${positionRes.status}: ${errText.slice(0, 300)}`);
+            fallbackDetail = extractProkeralaMessage(errText);
           }
 
-          const tokenRes = await fetchWithTimeout('https://api.prokerala.com/token', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-              grant_type: 'client_credentials',
-              client_id: prokeralaClientId,
-              client_secret: prokeralaClientSecret
-            })
-          }, 10000);
-          if (!tokenRes.ok) {
-            fallbackReason = `prokerala_token_${tokenRes.status}`;
-          } else {
-            const tokenData = await tokenRes.json();
-            const accessToken = tokenData.access_token;
-
-            // 出生時刻は出生地の現地時刻として扱う
-            const isoDatetime = localDateTimeToIso(finalDob, finalTob, zoneForCoordinates(lat, lon));
-            const positionUrl = `https://api.prokerala.com/v2/astrology/planet-position?datetime=${encodeURIComponent(isoDatetime)}&coordinates=${lat},${lon}&ayanamsa=1`;
-            // 出生図（natal）だけでは毎日同じ鑑定になるため、当日のトランジット天体も併せて取得する。
-            // 2本は独立しているので直列にせず同時に投げる（応答時間を約半分にする）。
-            const transitUrl = `https://api.prokerala.com/v2/astrology/planet-position?datetime=${encodeURIComponent(nowIsoIn(viewerZone))}&coordinates=${lat},${lon}&ayanamsa=1`;
-            const authHeaders = { headers: { 'Authorization': `Bearer ${accessToken}` } };
-            const [positionRes, transitRes] = await Promise.all([
-              fetchWithTimeout(positionUrl, authHeaders, 15000),
-              fetchWithTimeout(transitUrl, authHeaders, 15000).catch(() => null)
-            ]);
-
-            if (positionRes.ok) {
-              prokeralaData = await positionRes.json();
-            } else {
-              fallbackReason = `prokerala_position_${positionRes.status}`;
-              const errText = await positionRes.text().catch(() => '');
-              console.error(`Prokerala position error ${positionRes.status}: ${errText.slice(0, 300)}`);
-              fallbackDetail = extractProkeralaMessage(errText);
-            }
-
-            if (transitRes && transitRes.ok) {
-              transitData = await transitRes.json();
-            }
+          if (transitRes && transitRes.ok) {
+            transitData = await transitRes.json();
           }
         } catch (proErr) {
-          fallbackReason = fallbackReason || 'prokerala_error';
+          fallbackReason = fallbackReason || (proErr && proErr.message && proErr.message.startsWith('prokerala_') ? proErr.message : 'prokerala_error');
           console.error("Prokerala API failed, trigger fallback content:", proErr);
         }
         const tProkerala = elapsed();
@@ -575,7 +557,7 @@ module.exports = async function handler(req, res) {
         // Sheetsへの保存処理（落ちても気にせず継続）。マイページの fetch_profile も保存して当日分を固定する。
         // 残り時間が乏しいときに保存を待つと応答ごと打ち切られるため、その場合は待たずに返す。
         if (finalEmail && profileSource !== 'sheet_error') {
-          const save = saveProfileToSheets(finalEmail, finalStatus, finalDob, finalTob, finalCity, cleanJsonResult, finalLang)
+          const save = saveProfileToSheets(finalEmail, finalStatus, finalDob, finalTob, finalCity, cleanJsonResult, finalLang, sheetsProfile && sheetsProfile._row)
             .catch((sheetSaveErr) => console.error("Google Sheets save error, skipped:", sheetSaveErr))
             .then(() => formOptIn && setOptIn(finalEmail, true))
             .catch((err) => console.error('Newsletter opt-in save error:', err?.message));
@@ -1412,27 +1394,28 @@ async function fetchProfileFromSheets(email) {
   lastLookupSource = 'none';
   try {
     if (!email) return null;
-    const sheet = await getMemberSheet();
-    if (!sheet) {
+    const result = await findMemberRowData(email);
+    if (!result) {
       lastLookupSource = `sheet_unavailable:${getLastSheetIssue()}`;
       return null;
     }
 
-    const rows = await sheet.getRows();
-    const matched = findMemberRows(rows, email);
-    // 大文字小文字違いなどで行が重複した場合は paid を優先する
-    const userRow = matched.find(r => String(r.get('status') || '').trim().toLowerCase() === 'paid') || matched[0];
-
-    if (userRow) {
+    if (result.found && result.data) {
       lastLookupSource = 'sheets';
+      const d = result.data;
+      let lastResult = null;
+      if (d.last_reading) {
+        try { lastResult = JSON.parse(d.last_reading); } catch (e) {}
+      }
       return {
-        email: userRow.get('email'),
-        status: String(userRow.get('status') || 'free').trim().toLowerCase(),
-        dob: userRow.get('dob'),
-        tob: userRow.get('tob'),
-        city: userRow.get('city'),
-        language: userRow.get('language') || 'ja',
-        lastResult: userRow.get('last_reading') ? JSON.parse(userRow.get('last_reading')) : null
+        email: d.email,
+        status: String(d.status || 'free').trim().toLowerCase(),
+        dob: d.dob,
+        tob: d.tob,
+        city: d.city,
+        language: d.language || 'ja',
+        lastResult,
+        _row: { rowNumber: result.rowNumber, sheet: result.sheet, headers: result.headers }
       };
     }
     lastLookupSource = 'row_not_found';
@@ -1479,42 +1462,54 @@ async function saveSurveyToSheets(email, picks, optIn) {
   }
 }
 
-async function saveProfileToSheets(email, status, dob, tob, city, readingData, lang) {
+async function saveProfileToSheets(email, status, dob, tob, city, readingData, lang, knownRow) {
   try {
-    const sheet = await getMemberSheet();
-    if (!sheet) return;
-
-    const rows = await sheet.getRows();
-    const matchedRows = findMemberRows(rows, email);
-    const existingRow =
-      matchedRows.find(r => String(r.get('status') || '').trim().toLowerCase() === 'paid') || matchedRows[0];
-
     const nowStr = new Date().toISOString();
-    const rowPayload = {
-      email: email,
-      status: status || 'free',
-      auth_provider: 'email',
-      dob: dob,
-      tob: tob || '12:00',
-      city: city,
-      last_reading: JSON.stringify(readingData),
-      created_at: existingRow ? existingRow.get('created_at') : nowStr,
-      updated_at: nowStr,
-      language: lang || 'ja'
-    };
+    const serializedReading = JSON.stringify(readingData);
 
-    if (existingRow) {
+    // 読み込み時に行番号が特定済みなら、全行再読込せず対象セルだけ直接更新する
+    if (knownRow && knownRow.rowNumber && knownRow.sheet && knownRow.headers && knownRow.headers.length) {
+      const updated = await updateMemberRowFields(knownRow.sheet, knownRow.headers, knownRow.rowNumber, {
+        dob: dob,
+        tob: tob || '12:00',
+        city: city,
+        last_reading: serializedReading,
+        updated_at: nowStr,
+        language: lang || 'ja'
+      });
+      if (updated) {
+        console.log(`Sheet record updated for: ${email}`);
+        return;
+      }
+    }
+
+    const found = await findMemberRowData(email);
+    if (!found || !found.sheet) return;
+
+    if (found.found && found.rowNumber && found.headers && found.headers.length) {
       // 課金状態は決済 Webhook のみが書く。鑑定保存で既存行の status は触らない。
-      existingRow.set('dob', rowPayload.dob);
-      existingRow.set('tob', rowPayload.tob);
-      existingRow.set('city', rowPayload.city);
-      existingRow.set('last_reading', rowPayload.last_reading);
-      existingRow.set('updated_at', rowPayload.updated_at);
-      existingRow.set('language', rowPayload.language);
-      await existingRow.save();
+      await updateMemberRowFields(found.sheet, found.headers, found.rowNumber, {
+        dob: dob,
+        tob: tob || '12:00',
+        city: city,
+        last_reading: serializedReading,
+        updated_at: nowStr,
+        language: lang || 'ja'
+      });
       console.log(`Sheet record updated for: ${email}`);
     } else {
-      await sheet.addRow(rowPayload);
+      await found.sheet.addRow({
+        email: email,
+        status: status || 'free',
+        auth_provider: 'email',
+        dob: dob,
+        tob: tob || '12:00',
+        city: city,
+        last_reading: serializedReading,
+        created_at: nowStr,
+        updated_at: nowStr,
+        language: lang || 'ja'
+      });
       console.log(`Sheet record appended for: ${email}`);
     }
   } catch (err) {

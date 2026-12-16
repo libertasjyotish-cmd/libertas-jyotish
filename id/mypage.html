@@ -343,11 +343,11 @@ window.LJ_I18N = {
 </script>
 <script defer src="/js/site-menu.js"></script>
 <script defer src="/js/today-sky.js"></script>
-<script src="/js/checkout-links.js"></script>
-<script src="/js/play-billing.js"></script>
-<script src="/js/checkout-guard.js"></script>
-<script src="/js/nakshatra-intro.js"></script>
-<script src="/js/share-card.js"></script>
+<script defer src="/js/checkout-links.js"></script>
+<script defer src="/js/play-billing.js"></script>
+<script defer src="/js/checkout-guard.js"></script>
+<script defer src="/js/nakshatra-intro.js"></script>
+<script defer src="/js/share-card.js"></script>
 </head>
 <body>
 
@@ -626,9 +626,6 @@ function isTodaysReading(result) {
 return Boolean(result && result.reading_date === getJstDateString());
 }
 
-// 鑑定は生成に数十秒かかるので、同じ日の結果は一定時間使い回す（日付が変われば必ず再取得）。
-const READING_TTL_MS = 30 * 60 * 1000;
-
 // 決済からの戻り。Gumroad の遷移先に入れるパラメータは購入者に見えるので、意味の読めない c=1 を正とし、
 // 既存リンク（success ページなど）の status=paid も引き続き受け付ける。
 function isPostCheckoutReturn() {
@@ -636,30 +633,77 @@ const query = new URLSearchParams(location.search);
 return query.get('c') === '1' || query.get('status') === 'paid';
 }
 
-// 購入直後はキャッシュ済みの鑑定が free のまま残るので、軽い purchase_status で差分だけ見る。
-// 変化していれば鑑定ごと取り直す（Prokerala を呼ぶのはこのときだけ）。
-async function verifyPurchaseState(email, cachedUser) {
+// 課金状態・完全鑑定書購入・お知らせ受信設定を 1 回の軽量 API でまとめて確認する。
+// キャッシュ表示中に購入・解約が反映された場合は鑑定ごと取り直す。
+async function syncMemberStatus(email, cachedUser, { checkPlanChange = false } = {}) {
+if (!email) return;
 try {
+const session = localStorage.getItem('lj_session') || '';
+const payload = { action: 'purchase_status', email: email };
+if (session) payload.session = session;
 const res = await fetch(JYOTISH_API_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ action: 'purchase_status', email: email })
+body: JSON.stringify(payload)
 });
 if (!res.ok) return;
-const state = await res.json();
+const state = await res.json().catch(() => null);
+if (!state) return;
+ljBilling = state;
+if (state.pdf_purchased) {
+const link = document.getElementById('btn-open-pdf-report');
+if (link) link.style.display = 'inline';
+}
+if (typeof state.newsletter_opt_in === 'boolean') {
+applyNewsletterSetting(email, state.newsletter_opt_in);
+}
+if (checkPlanChange) {
 const cachedStatus = String((cachedUser && cachedUser.status) || 'free');
-if (String(state.status || 'free') === cachedStatus) return;
+if (String(state.status || 'free') !== cachedStatus) {
 const freshness = document.getElementById('reading-freshness');
 if (freshness) freshness.remove();
 fetchUserDataAndRender(email, true);
-} catch (e) {}
+}
+}
+} catch (e) {
+console.error('member status sync failed', e);
+}
 }
 
+// サーバー側と同じく、当日生成の正常な鑑定結果は日付が変わるまで再利用する（障害時の退避鑑定は再取得）。
 function isFreshReading(user) {
 if (!user || !user.lastResult || !isTodaysReading(user.lastResult)) return false;
+if (user.lastResult.is_fallback) return false;
 if (user.lastResult.status === 'paid' && !user.lastResult.premium_reading) return false;
-const fetchedAt = Number(user.lastFetchedAt || 0);
-return fetchedAt > 0 && Date.now() - fetchedAt < READING_TTL_MS;
+return true;
+}
+
+// 前日以前のキャッシュがある場合、出生図ベースの固定項目（太陽・月星座・ナクシャトラ・惑星配置表）だけ先に表示する。
+// 前日の運勢本文は絶対に出さない。
+function renderStaticProfilePreview(data) {
+if (!data) return;
+if (data.sunSign || data.moonSign || data.nakshatra) {
+const summary = document.getElementById('sign-summary');
+if (summary) {
+summary.style.display = 'flex';
+document.getElementById('sun-sign-text').textContent = data.sunSign || '-';
+document.getElementById('moon-sign-text').textContent = data.moonSign || '-';
+document.getElementById('nakshatra-text').textContent = data.nakshatra || '-';
+}
+const medallion = document.getElementById('nakshatra-medallion');
+if (medallion && /^[a-z-]+$/.test(data.nakshatra_slug || '')) {
+medallion.src = `/img/nakshatra/${data.nakshatra_slug}.webp`;
+medallion.alt = data.nakshatra || '';
+medallion.hidden = false;
+const sealTitle = document.getElementById('nakshatra-seal-title');
+if (sealTitle && sealTitle.textContent.trim()) sealTitle.hidden = false;
+}
+}
+if (data.status === 'paid') {
+if (data.dashaTitle) document.getElementById('dasha-period-title').textContent = data.dashaTitle;
+if (data.dashaDesc) document.getElementById('dasha-description').textContent = data.dashaDesc;
+if (data.planets && Array.isArray(data.planets)) renderPlanetTable(data.planets);
+}
 }
 
 // キャッシュを表示していることと、手動で取り直せることを明示する。
@@ -810,16 +854,19 @@ const pageQuery = new URLSearchParams(window.location.search);
 const forceRefresh = pageQuery.get('refresh') === '1' || isPostCheckoutReturn();
 
 if (!forceRefresh && isFreshReading(cachedUser)) {
-console.log("Fresh cached reading reused (within TTL).");
+console.log("Fresh cached reading reused (same day).");
 renderUserData(cachedUser.lastResult);
 showReadingFreshness(cachedUser.lastFetchedAt, savedEmail);
-// キャッシュ表示中に購入が反映されると取り残されるため、課金状態だけは毎回サーバへ確認する
-verifyPurchaseState(savedEmail, cachedUser);
+// キャッシュ表示中に購入・解約が反映されると取り残されるため、課金状態・PDF・お知らせ設定を 1 回で確認する
+syncMemberStatus(savedEmail, cachedUser, { checkPlanChange: true });
 } else {
 if (cachedUser && cachedUser.lastResult && isTodaysReading(cachedUser.lastResult)) {
 console.log("Cached diagnostic data restored immediately.");
 renderUserData(cachedUser.lastResult);
 } else {
+if (cachedUser && cachedUser.lastResult) {
+renderStaticProfilePreview(cachedUser.lastResult);
+}
 const savedResult = sessionStorage.getItem('lj_diagnosis_result');
 // トップの無料鑑定結果は無料版の文面なので、有料会員には先行表示しない（ロック表示に戻ってしまう）
 if (savedResult && !(cachedUser && cachedUser.status === 'paid')) {
@@ -830,19 +877,18 @@ if (isTodaysReading(parsed)) renderUserData(parsed);
 }
 }
 fetchUserDataAndRender(savedEmail);
+syncMemberStatus(savedEmail, cachedUser, { checkPlanChange: false });
 }
 } else {
 // 端末に出生データが無くても、サーバ側（Sheets）に登録済みなら別端末でもそのまま表示できる。
 // サーバにも無いときだけ 400 が返り、入力フォームに切り替わる。
 document.getElementById('birth-setup-box').style.display = 'none';
 fetchUserDataAndRender(savedEmail);
+syncMemberStatus(savedEmail, cachedUser, { checkPlanChange: false });
 }
 } else {
 setLoggedOutState();
 }
-
-// 買い切りの完全鑑定書を購入済みなら、マイページから直接開けるようにする
-if (savedEmail) showPdfReportLinkIfPurchased(savedEmail);
 
 // 鑑定書ページなど、本人確認セッションが必要なページから ?next= 付きで戻ってきた場合
 const nextTarget = new URLSearchParams(window.location.search).get('next');
@@ -1069,6 +1115,7 @@ localStorage.setItem('jyotish_user', JSON.stringify(savedUser));
 localStorage.setItem('lj_user_email', email);
 setLoggedInState(email);
 fetchUserDataAndRender(email);
+syncMemberStatus(email, savedUser, { checkPlanChange: false });
 }
 
 function setLoggedInState(email) {
@@ -1076,11 +1123,10 @@ syncPlayPurchases(email);
 document.getElementById('user-display-email').textContent = email;
 document.getElementById('btn-logout').style.display = 'inline';
 document.getElementById('auth-box').style.display = 'none';
-loadNewsletterSetting(email);
 }
 
-// お知らせメールの受信設定（会員シートの newsletter_opt_in）
-async function loadNewsletterSetting(email) {
+// お知らせメールの受信設定（会員シートの newsletter_opt_in）を画面に反映する
+function applyNewsletterSetting(email, optIn) {
 const box = document.getElementById('newsletter-box');
 const session = localStorage.getItem('lj_session');
 if (!box || !session || !email) return;
@@ -1088,22 +1134,17 @@ const input = document.getElementById('newsletter-opt-in');
 const msg = document.getElementById('newsletter-msg');
 const invite = document.getElementById('newsletter-invite');
 const showInvite = () => { if (invite) invite.style.display = input.checked ? 'none' : 'block'; };
-const placeBox = (optIn) => {
-const anchor = document.getElementById(optIn ? 'premium-gatekeeper' : 'auth-box');
+const placeBox = (isOn) => {
+const anchor = document.getElementById(isOn ? 'premium-gatekeeper' : 'auth-box');
 if (!anchor) return;
 anchor.insertAdjacentElement('afterend', box);
-box.style.marginTop = optIn ? '22px' : '';
-box.style.marginBottom = optIn ? '0' : '';
+box.style.marginTop = isOn ? '22px' : '';
+box.style.marginBottom = isOn ? '0' : '';
 };
-const call = (extra) => fetch(JYOTISH_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ action: 'newsletter', email, session, ...extra }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
-try {
-const data = await call({});
-input.checked = Boolean(data.opt_in);
+input.checked = Boolean(optIn);
 showInvite();
 placeBox(input.checked);
 box.style.display = 'block';
-} catch (e) { return; }
 if (input.dataset.bound) return;
 input.dataset.bound = '1';
 input.addEventListener('change', async () => {
@@ -1111,7 +1152,12 @@ const value = input.checked;
 input.disabled = true;
 msg.textContent = '';
 try {
-await call({ value });
+const res = await fetch(JYOTISH_API_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ action: 'newsletter', email, session: localStorage.getItem('lj_session'), value })
+});
+if (!res.ok) throw new Error(res.status);
 msg.textContent = 'Tersimpan.';
 } catch (e) {
 input.checked = !value;
@@ -1153,25 +1199,6 @@ if (email && sendBtn && !sendBtn.disabled) {
 sendBtn.click();
 } else {
 alert('Demi keamanan, konfirmasikan identitas Anda dengan kode yang kami kirim lewat email. Tekan Kirim kode pada formulir di bawah.');
-}
-}
-
-// 購入状態はサーバー（会員シート）だけを正とする
-async function showPdfReportLinkIfPurchased(email) {
-try {
-const res = await fetch(JYOTISH_API_URL, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ action: 'purchase_status', email: email })
-});
-const data = await res.json().catch(() => null);
-if (res.ok && data && data.pdf_purchased) {
-const link = document.getElementById('btn-open-pdf-report');
-if (link) link.style.display = 'inline';
-}
-if (res.ok && data) ljBilling = data;
-} catch (e) {
-console.error('purchase status check failed', e);
 }
 }
 
@@ -1316,8 +1343,9 @@ const progressSteps = [
 ];
 let progressIndex = 0;
 const initialTextElem = document.getElementById('today-transit-text');
-if (initialTextElem) initialTextElem.textContent = progressSteps[0];
-const progressTimer = setInterval(() => {
+const keepVisibleReading = Boolean(!isRetry && initialTextElem && initialTextElem.dataset.hasTodaysReading === '1');
+if (initialTextElem && !keepVisibleReading) initialTextElem.textContent = progressSteps[0];
+const progressTimer = keepVisibleReading ? null : setInterval(() => {
   progressIndex = Math.min(progressIndex + 1, progressSteps.length - 1);
   const textElem = document.getElementById('today-transit-text');
   if (textElem && textElem.textContent.includes('...')) {
@@ -1540,9 +1568,11 @@ const skyItems = skyGuideItems(data.guide_links);
 if (skyItems) html += `<div style="margin-top:14px; padding-top:10px; border-top:1px dashed rgba(139,107,27,0.25); font-size:0.88rem; line-height:1.8;"><div style="font-weight:600; color:var(--color-gold-dark); margin-bottom:4px;">Selengkapnya tentang langit hari ini</div><ul style="margin:0; padding-inline-start:1.2em;">${skyItems}</ul></div>`;
 if (data.geo_notice) html += `<p style="margin-top:12px; font-size:0.78rem; color:#6b5b4a; line-height:1.6;">${data.geo_notice}</p>`;
 document.getElementById('today-transit-text').innerHTML = html;
+document.getElementById('today-transit-text').dataset.hasTodaysReading = isTodaysReading(data) ? '1' : '';
 } else {
 if (fortuneContent && typeof fortuneContent === 'string' && fortuneContent.trim() !== '') {
 document.getElementById('today-transit-text').innerHTML = fortuneContent.replace(/\\n/g, '<br>');
+document.getElementById('today-transit-text').dataset.hasTodaysReading = isTodaysReading(data) ? '1' : '';
 } else if (data.moonSign) {
 document.getElementById('today-transit-text').textContent = `Zodiak bulan hari ini: ${data.moonSign}`;
 }

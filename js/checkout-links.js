@@ -16,7 +16,9 @@
     approx: null
   };
   var CACHE_KEY = 'lj_checkout_links';
+  var CACHE_TTL_MS = 60 * 60 * 1000;
   var resolved = FALLBACK;
+  var cacheFresh = false;
 
   function apply(data) {
     if (data && data.links && data.links.premium) resolved = data;
@@ -24,20 +26,26 @@
   }
 
   try {
-    apply(JSON.parse(sessionStorage.getItem(CACHE_KEY)));
+    var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+    if (cached && cached.links && cached.links.premium) {
+      apply(cached);
+      if (cached._savedAt && Date.now() - cached._savedAt < CACHE_TTL_MS) cacheFresh = true;
+    }
   } catch (e) { /* キャッシュ不正時は既定のまま */ }
 
-  var ready = fetch('/api/checkout-links')
-    .then(function (res) { return res.ok ? res.json() : null; })
-    .then(function (data) {
-      if (data && data.links && data.links.premium) {
-        try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
-        } catch (e) { /* プライベートモード等では保存しない */ }
-      }
-      return apply(data);
-    })
-    .catch(function () { return resolved; });
+  var ready = cacheFresh
+    ? Promise.resolve(resolved)
+    : fetch('/api/checkout-links')
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (data && data.links && data.links.premium) {
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify(Object.assign({ _savedAt: Date.now() }, data)));
+          } catch (e) { /* プライベートモード等では保存しない */ }
+        }
+        return apply(data);
+      })
+      .catch(function () { return resolved; });
 
   window.LJCheckout = {
     ready: ready,
