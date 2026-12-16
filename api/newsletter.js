@@ -2,7 +2,8 @@
 //   GET  /api/newsletter?e=&t=&l=   … 配信停止の確認画面（リンク先読みで解除されないよう、解除はボタンの POST で行う）
 //   POST /api/newsletter?e=&t=&l=   … 配信停止（メールソフトのワンクリック解除 List-Unsubscribe-Post もここに来る）
 //   GET  /api/newsletter?run=1      … 期日の来たキャンペーンを送る（Vercel Cron。各言語の地域の金曜20時に合わせて金曜・土曜に数回動く。どの言語を送るかは langs.<lang>.sendAfter で決まる。CRON_SECRET 必須）
-const { verifyUnsubToken, setOptIn, runCampaigns } = require('./_newsletter');
+//   GET  /api/newsletter?feed=1     … Threads 自動投稿用の公開JSONフィード（現在配信窓内の火曜・金曜号、8言語・PII無し）
+const { verifyUnsubToken, setOptIn, runCampaigns, buildSocialFeed } = require('./_newsletter');
 const { sendInternal } = require('./_owner-mail');
 const { normalizeLang } = require('./_terms');
 
@@ -62,6 +63,13 @@ async function handleRun(req, res) {
 module.exports = async function handler(req, res) {
   const q = req.query || {};
   if (q.run) return handleRun(req, res);
+  if (q.feed) {
+    if (req.method !== 'GET') return res.status(405).json({ error: 'method_not_allowed' });
+    const parsedAt = q.at ? Date.parse(String(q.at)) : NaN;
+    const now = Number.isFinite(parsedAt) ? parsedAt : Date.now();
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    return res.status(200).json(buildSocialFeed(now));
+  }
 
   const lang = normalizeLang(q.l);
   const p = PAGE[lang] || PAGE.en;

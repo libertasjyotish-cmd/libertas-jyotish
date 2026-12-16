@@ -265,6 +265,30 @@ async function runCampaigns({ now = Date.now(), campaigns, mailer = send, gap = 
   return summary;
 }
 
+function buildSocialFeed(now = Date.now()) {
+  const due = dueCampaigns(currentCampaigns(now), now).filter((c) => c.weekly || c.tuesday);
+  return {
+    generatedAt: new Date(now).toISOString(),
+    issues: due.map((c) => ({
+      id: c.id,
+      kind: c.tuesday ? 'tuesday' : 'weekly',
+      themeId: c.themeId || null,
+      themeKind: c.themeKind || null,
+      langs: Object.fromEntries(
+        Object.entries(c.langs || {})
+          .filter(([, v]) => v && v.social)
+          .map(([lang, v]) => [lang, {
+            sendAfter: v.sendAfter || c.sendAfter,
+            due: langDue(c, lang, now),
+            imageUrl: v.social.imageUrl,
+            postText: v.social.postText,
+            replyText: v.social.replyText
+          }])
+      )
+    }))
+  };
+}
+
 module.exports = {
   optInFromPreview,
   isSendable,
@@ -278,6 +302,7 @@ module.exports = {
   dueCampaigns,
   runCampaigns,
   currentCampaigns,
+  buildSocialFeed,
   MAX_PER_RUN,
   MAX_ATTEMPTS
 };
