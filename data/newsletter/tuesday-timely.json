@@ -1,0 +1,905 @@
+{
+  "seasonal": [
+    {
+      "id": "next-year-calendar",
+      "window": { "start": "12-15", "end": "12-24" },
+      "reportIndex": 1,
+      "fallbackReportIndex": 0,
+      "image": "/img/celestial-planets.png",
+      "imageStyle": "emblem",
+      "includeNextYearEvents": true,
+      "langs": {
+        "ja": {
+          "subject": "{nextYear}年の星回りカレンダー｜押さえておきたい大きな節目",
+          "title": "{nextYear}年の星回りカレンダー",
+          "hook": "年末のいま、{nextYear}年に巡る大きな星の節目を先取りして確認しておきませんか。",
+          "paragraphs": [
+            "インド占星術では、日食・月食や土星・木星・ラーフの星座移動といった大きな天体の動きが、その年の空気と転機を形づくります。{nextYear}年の注目イベントは次のとおりです。\n{eventBullets}",
+            "これらの節目は全員に同じように働くわけではなく、あなたの月星座から数えた「どのハウス」に当たるかで、仕事・お金・人間関係・生活基盤のどこが動くかが変わります。"
+          ],
+          "takeaway": "年が明ける前に{nextYear}年の節目をカレンダーに記しておくと、追い風の時期に動き、慎重期は無理をせず備えることができます。"
+        },
+        "en": {
+          "subject": "{nextYear} Vedic Sky Calendar: The Turning Points Ahead",
+          "title": "{nextYear} Vedic Sky Calendar",
+          "hook": "Before the year closes, take a look at the major planetary turning points shaping {nextYear}.",
+          "paragraphs": [
+            "In Vedic astrology, eclipses and major shifts of Saturn, Jupiter, and Rahu set the tone of the year ahead. Key highlights in {nextYear} include:\n{eventBullets}",
+            "Each milestone lands in a different house counted from your sidereal Moon sign—shaping whether career, finances, relationships, or home life take center stage."
+          ],
+          "takeaway": "Marking {nextYear}'s major transits on your calendar now helps you lean into tailwinds and plan calmly around quieter phases."
+        },
+        "es": {
+          "subject": "Calendario astral védico {nextYear}: los grandes puntos de inflexión",
+          "title": "Calendario astral védico {nextYear}",
+          "hook": "Antes de cerrar el año, conoce los grandes movimientos planetarios que marcarán {nextYear}.",
+          "paragraphs": [
+            "En la astrología védica, los eclipses y los cambios de signo de Saturno, Júpiter y Rahu marcan el ritmo del año. Los hitos destacados de {nextYear} son:\n{eventBullets}",
+            "Cada evento cae en una casa distinta según tu signo lunar sideral, activando áreas concretas como el trabajo, las finanzas o los vínculos."
+          ],
+          "takeaway": "Anotar hoy las fechas clave de {nextYear} te permite aprovechar los meses favorables y prepararte con calma para los cambios."
+        },
+        "pt": {
+          "subject": "Calendário astral védico {nextYear}: os grandes pontos de virada",
+          "title": "Calendário astral védico {nextYear}",
+          "hook": "Antes de encerrar o ano, veja os principais movimentos planetários que vão moldar {nextYear}.",
+          "paragraphs": [
+            "Na astrologia védica, eclipses e mudanças de Saturno, Júpiter e Rahu definem o clima do ano. Os destaques de {nextYear} são:\n{eventBullets}",
+            "Cada marco cai em uma casa diferente a partir do seu signo lunar sideral, mostrando se o foco estará no trabalho, nas finanças ou nas relações."
+          ],
+          "takeaway": "Marcar no calendário as datas-chave de {nextYear} ajuda você a agir nas fases favoráveis e se preparar com serenidade."
+        },
+        "fr": {
+          "subject": "Calendrier céleste védique {nextYear} : les grands tournants",
+          "title": "Calendrier céleste védique {nextYear}",
+          "hook": "Avant la fin de l'année, découvrez les grands rendez-vous planétaires qui rythmeront {nextYear}.",
+          "paragraphs": [
+            "En astrologie védique, les éclipses et les mouvements de Saturne, Jupiter et Rahu donnent le ton de l'année. Les temps forts de {nextYear} :\n{eventBullets}",
+            "Chaque passage touche une maison précise depuis votre signe lunaire sidéral, éclairant tour à tour carrière, finances ou vie personnelle."
+          ],
+          "takeaway": "Repérer dès maintenant les jalons de {nextYear} permet de saisir les élans porteurs et d'aborder les transitions avec recul."
+        },
+        "de": {
+          "subject": "Vedischer Sternenkalender {nextYear}: Die wichtigsten Wendepunkte",
+          "title": "Vedischer Sternenkalender {nextYear}",
+          "hook": "Werfen Sie vor Jahresende einen Blick auf die großen Planetenwechsel, die {nextYear} prägen.",
+          "paragraphs": [
+            "In der vedischen Astrologie bestimmen Finsternisse sowie Wechsel von Saturn, Jupiter und Rahu die Grundstimmung des Jahres. Wichtige Termine {nextYear}:\n{eventBullets}",
+            "Je nach Ihrem siderischen Mondzeichen berührt jedes Ereignis ein anderes Haus—von Beruf und Finanzen bis hin zu Beziehungen."
+          ],
+          "takeaway": "Wer die Wendepunkte von {nextYear} früh im Kalender festhält, kann günstige Phasen gezielt nutzen und ruhig planen."
+        },
+        "id": {
+          "subject": "Kalender Langit Veda {nextYear}: Titik Balik Besar yang Menanti",
+          "title": "Kalender Langit Veda {nextYear}",
+          "hook": "Sebelum tahun berganti, lihat lebih awal pergerakan besar planet yang membentuk {nextYear}.",
+          "paragraphs": [
+            "Dalam astrologi Veda, gerhana serta perpindahan Saturnus, Jupiter, dan Rahu menentukan irama sepanjang tahun. Sorotan penting {nextYear}:\n{eventBullets}",
+            "Setiap peristiwa jatuh di rumah yang berbeda dari zodiak bulan sidereal Anda, menentukan apakah karier, keuangan, atau hubungan yang paling bergerak."
+          ],
+          "takeaway": "Mencatat tanggal penting {nextYear} sejak sekarang membantu Anda melangkah di masa dukungan kuat dan lebih siap menghadapi perubahan."
+        },
+        "ar": {
+          "subject": "تقويم السماء الفيدي لعام {nextYear}: أبرز المحطات الفلكية",
+          "title": "تقويم السماء الفيدي لعام {nextYear}",
+          "hook": "قبل نهاية العام، تعرّف على أبرز التحولات الكوكبية التي ستشكّل ملامح {nextYear}.",
+          "paragraphs": [
+            "في التنجيم الفيدي، تحدد الخسوفات والكسوفات وانتقالات زحل والمشتري وراهو إيقاع العام المقبل. ومن أبرز محطات {nextYear}:\n{eventBullets}",
+            "تقع كل محطة في بيت مختلف انطلاقًا من برجك القمري الفلكي، فتؤثر في العمل أو المال أو العلاقات وفق خريطتك الخاصة."
+          ],
+          "takeaway": "تدوين محطات {nextYear} في تقويمك منذ الآن يساعدك على اغتنام الفترات الداعمة والاستعداد بهدوء للمنعطفات."
+        }
+      }
+    },
+    {
+      "id": "year-end-reset",
+      "window": { "start": "12-25", "end": "12-31" },
+      "reportIndex": 5,
+      "fallbackReportIndex": 1,
+      "image": "/img/mandala-wheel.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "年の瀬の星読み｜今年を手放し、{nextYear}年の流れを整える",
+          "title": "年の瀬の星読みと、{nextYear}年への整え方",
+          "hook": "今年一年を振り返るとき、「やり残したこと」より先に「手放してよい重荷」を見つけてみませんか。",
+          "paragraphs": [
+            "インド占星術では、時間の流れを単なる積み上げではなく、巡り（ダシャーとトランジット）として捉えます。今年うまく進まなかった出来事の多くは、能力不足ではなく「準備や見直しの季節」に当たっていたサインでもあります。",
+            "{nextYear}年を迎える前に、今年繰り返したテーマを1つだけ書き出してみてください。それが今世で向き合うカルマ（課題）とダルマ（役割）の輪郭を浮かび上がらせます。"
+          ],
+          "takeaway": "年の区切りは、増やすことより「何を残し、何を手放すか」を決めると{nextYear}年の流れが軽くなります。"
+        },
+        "en": {
+          "subject": "Year-End Reflection: Clearing Space for {nextYear}",
+          "title": "Year-End Reflection & Reset for {nextYear}",
+          "hook": "As the year closes, what if you looked first at what you are ready to release rather than what stayed unfinished?",
+          "paragraphs": [
+            "Vedic astrology views time as living cycles (Dashas and transits) rather than a straight line. Delays over the past year often signal a season of consolidation rather than failure.",
+            "Before {nextYear} begins, note one recurring theme from this year—it quietly points toward your ongoing Karma (lessons) and Dharma (calling)."
+          ],
+          "takeaway": "Deciding what to let go of at year-end clears room for {nextYear}'s momentum to land smoothly."
+        },
+        "es": {
+          "subject": "Cierre de año astral: qué soltar antes de entrar en {nextYear}",
+          "title": "Cierre de año y preparación para {nextYear}",
+          "hook": "Al cerrar el año, ¿qué pasaría si primero eligieras qué carga soltar en lugar de contar pendientes?",
+          "paragraphs": [
+            "La astrología védica entiende el tiempo en ciclos (Dashas y tránsitos). Lo que avanzó despacio este año suele responder a una etapa de maduración, no a un error.",
+            "Antes de iniciar {nextYear}, anota un tema que se repitió este año: revela con claridad tu Karma (aprendizajes) y tu Dharma (propósito)."
+          ],
+          "takeaway": "Elegir con conciencia qué dejas atrás hoy aligera el camino con el que entras en {nextYear}."
+        },
+        "pt": {
+          "subject": "Virada do ano astral: o que soltar para abrir espaço a {nextYear}",
+          "title": "Encerramento do ano e foco para {nextYear}",
+          "hook": "Na reta final do ano, que tal escolher primeiro o que deixar ir em vez de olhar só para o que faltou?",
+          "paragraphs": [
+            "A astrologia védica enxerga o tempo em ciclos (Dashas e trânsitos). O que caminhou devagar neste ano muitas vezes indica uma estação de amadurecimento.",
+            "Antes de começar {nextYear}, anote um tema que se repetiu neste ano: ele ilumina seu Karma (desafios) e seu Dharma (propósito)."
+          ],
+          "takeaway": "Definir o que fica neste ano abre espaço para que as novidades de {nextYear} cheguem com leveza."
+        },
+        "fr": {
+          "subject": "Bilan de fin d'année : préparer votre élan pour {nextYear}",
+          "title": "Clore l'année et préparer {nextYear}",
+          "hook": "En cette fin d'année, et si vous choisissiez d'abord ce que vous laissez derrière vous ?",
+          "paragraphs": [
+            "L'astrologie védique lit le temps en cycles (Dashas et transits). Ce qui a ralenti cette année correspond souvent à une saison de maturation plutôt qu'à un échec.",
+            "Avant d'entrer en {nextYear}, notez un thème revenu plusieurs fois cette année : il éclaire votre Karma (leçons) et votre Dharma (vocation)."
+          ],
+          "takeaway": "Alléger ce qui n'a plus lieu d'être aujourd'hui prépare un départ plus fluide dès le début de {nextYear}."
+        },
+        "de": {
+          "subject": "Jahresausklang im Jyotish: Raum schaffen für {nextYear}",
+          "title": "Jahresrückblick und Neuausrichtung für {nextYear}",
+          "hook": "Was wäre, wenn Sie zum Jahresende zuerst entscheiden, was Sie loslassen dürfen?",
+          "paragraphs": [
+            "Die vedische Astrologie betrachtet Zeit als Zyklen (Dashas und Transite). Was dieses Jahr stockte, markiert oft eine Reifephase statt eines Scheiterns.",
+            "Notieren Sie vor Beginn von {nextYear} ein wiederkehrendes Thema dieses Jahres—es zeigt Ihr Karma (Lernaufgaben) und Dharma (Bestimmung)."
+          ],
+          "takeaway": "Wer zum Jahreswechsel bewusst Ballast ablegt, startet klarer und leichter in das neue Jahr {nextYear}."
+        },
+        "id": {
+          "subject": "Refleksi Akhir Tahun: Menata Alur Menuju {nextYear}",
+          "title": "Refleksi Akhir Tahun untuk {nextYear}",
+          "hook": "Di penghujung tahun ini, bagaimana jika Anda memilih dulu beban apa yang siap dilepaskan?",
+          "paragraphs": [
+            "Astrologi Veda memandang waktu sebagai siklus (Dasha dan transit). Hal yang berjalan lambat tahun ini sering kali menandakan fase pematangan, bukan kegagalan.",
+            "Sebelum {nextYear} dimulai, catat satu tema yang berulang sepanjang tahun ini—di sanalah petunjuk Karma (pelajaran) dan Dharma (tujuan hidup) Anda."
+          ],
+          "takeaway": "Memutuskan apa yang dilepas di akhir tahun membuka ruang bagi langkah yang lebih ringan di {nextYear}."
+        },
+        "ar": {
+          "subject": "تأملات نهاية العام: تهيئة المسار لبداية {nextYear}",
+          "title": "وقفة نهاية العام واستقبال {nextYear}",
+          "hook": "مع ختام العام، ماذا لو بدأت بتحديد ما آن أوان التخلي عنه قبل وضع خطط جديدة؟",
+          "paragraphs": [
+            "يرى التنجيم الفيدي الزمن دورات متجددة (الداشا والعبورات). ما تباطأ هذا العام يشير غالبًا إلى مرحلة نضج ومراجعة لا إلى إخفاق.",
+            "قبل دخول {nextYear}، دوّن موضوعًا واحدًا تكرر معك هذا العام؛ فهو يكشف ملامح الكارما (الدروس) والدارما (الرسالة)."
+          ],
+          "takeaway": "التخفف مما لم يعد يخدمك عند نهاية العام يفتح الطريق لبداية أكثر صفاءً في {nextYear}."
+        }
+      }
+    },
+    {
+      "id": "new-year-start",
+      "window": { "start": "01-01", "end": "01-10" },
+      "reportIndex": 1,
+      "fallbackReportIndex": 2,
+      "image": "/img/mandala-zodiac.png",
+      "imageStyle": "emblem",
+      "includeCurrentYearEvents": true,
+      "langs": {
+        "ja": {
+          "subject": "{year}年のはじまりに｜今年前半の星回りと過ごし方",
+          "title": "{year}年のはじまりと、前半の星回り",
+          "hook": "新しい一年が始まりました。{year}年を味方につける最初の鍵は、「いつ動くか」を先に知ることです。",
+          "paragraphs": [
+            "{year}年の前半に控える主な星の節目は次のとおりです。\n{eventBullets}",
+            "年のはじめに自分の月星座と今のダシャー（支配星の周期）を確認しておくと、攻める月と整える月のメリハリがつき、一年の手応えが大きく変わります。"
+          ],
+          "takeaway": "{year}年は気合いで走り続けるより、星の節目に合わせたペース配分が実りを大きくします。"
+        },
+        "en": {
+          "subject": "Welcome {year}: Key Vedic Sky Milestones for the Months Ahead",
+          "title": "Starting {year} with the Vedic Sky",
+          "hook": "A new year has begun. The clearest advantage in {year} is knowing when to push forward and when to consolidate.",
+          "paragraphs": [
+            "Major Vedic sky turning points early in {year} include:\n{eventBullets}",
+            "Checking your sidereal Moon sign and active Dasha period at the start of the year turns vague resolutions into well-timed steps."
+          ],
+          "takeaway": "Aligning your pace with {year}'s planetary milestones brings steadier results than pushing at full speed all year."
+        },
+        "es": {
+          "subject": "Inicio de {year}: los primeros hitos astrales del año",
+          "title": "Cómo arrancar {year} según el cielo védico",
+          "hook": "Comienza un nuevo año y la mayor ventaja en {year} es saber en qué meses avanzar y en cuáles consolidar.",
+          "paragraphs": [
+            "Estos son los primeros eventos destacados del cielo en {year}:\n{eventBullets}",
+            "Revisar hoy tu signo lunar sideral y tu periodo Dasha convierte tus propósitos en pasos bien sincronizados."
+          ],
+          "takeaway": "Acompañar tu ritmo con las fechas clave de {year} da frutos más sólidos que esforzarse sin pausa."
+        },
+        "pt": {
+          "subject": "Início de {year}: os principais marcos astrais dos próximos meses",
+          "title": "Começando {year} em sintonia com o céu védico",
+          "hook": "Um novo ano começou, e o maior diferencial em {year} é saber quando acelerar e quando estruturar.",
+          "paragraphs": [
+            "Veja os primeiros movimentos marcantes do céu em {year}:\n{eventBullets}",
+            "Conferir seu signo lunar sideral e seu período Dasha logo no início transforma metas em escolhas bem cronometradas."
+          ],
+          "takeaway": "Respeitar o ritmo dos trânsitos de {year} traz resultados mais consistentes ao longo do ano."
+        },
+        "fr": {
+          "subject": "Début {year} : les premiers repères du ciel védique",
+          "title": "Bien entamer {year} avec l'astrologie védique",
+          "hook": "Une nouvelle année s'ouvre : votre meilleur atout en {year} est de savoir quand agir et quand consolider.",
+          "paragraphs": [
+            "Voici les premiers grands rendez-vous planétaires de {year} :\n{eventBullets}",
+            "Vérifier votre signe lunaire sidéral et votre cycle Dasha dès janvier donne une direction concrète à vos projets."
+          ],
+          "takeaway": "Adapter votre cadence aux temps forts de {year} porte plus loin qu'un effort constant sans repères."
+        },
+        "de": {
+          "subject": "Start ins Jahr {year}: Die ersten vedischen Sternen-Termine",
+          "title": "Klar ins Jahr {year} starten",
+          "hook": "Ein neues Jahr beginnt—Ihr größter Vorteil {year} ist zu wissen, wann Rückenwind herrscht und wann Ruhe klug ist.",
+          "paragraphs": [
+            "Wichtige himmlische Wegmarken zu Beginn von {year}:\n{eventBullets}",
+            "Ein Blick auf Ihr siderisches Mondzeichen und Ihre aktuelle Dasha-Phase macht aus Vorsätzen stimmige Schritte."
+          ],
+          "takeaway": "Wer sein Tempo an den Meilensteinen von {year} ausrichtet, kommt gelassener und sicherer ans Ziel."
+        },
+        "id": {
+          "subject": "Awal {year}: Momen Penting Langit Veda di Paruh Pertama",
+          "title": "Memulai {year} Bersama Irama Langit Veda",
+          "hook": "Tahun baru telah dimulai—keunggulan terbesar di {year} adalah tahu kapan waktu terbaik melaju dan kapan menata ulang.",
+          "paragraphs": [
+            "Beberapa tonggak langit utama di awal {year}:\n{eventBullets}",
+            "Mengecek zodiak bulan sidereal dan periode Dasha Anda di awal tahun mengubah rencana umum menjadi langkah yang tepat waktu."
+          ],
+          "takeaway": "Menyelaraskan ritme dengan momen penting {year} membawa hasil yang lebih mantap sepanjang tahun."
+        },
+        "ar": {
+          "subject": "بداية {year}: أبرز المحطات الفلكية في الأشهر المقبلة",
+          "title": "استقبال {year} وفق تقويم السماء الفيدي",
+          "hook": "بدأ عام جديد، وأهم ما يمنحك وضوحًا في {year} هو معرفة متى تتقدم ومتى تراجع خطواتك.",
+          "paragraphs": [
+            "من أبرز المحطات الفلكية في النصف الأول من {year}:\n{eventBullets}",
+            "مراجعة برجك القمري الفلكي ودورة الداشا الحالية في مطلع العام تحوّل النوايا إلى خطوات متناغمة مع التوقيت."
+          ],
+          "takeaway": "تنظيم إيقاعك مع محطات {year} الفلكية يمنحك ثمارًا أعمق من الاندفاع المستمر."
+        }
+      }
+    },
+    {
+      "id": "makar-sankranti",
+      "window": { "start": "01-11", "end": "01-17" },
+      "reportIndex": 2,
+      "fallbackReportIndex": 0,
+      "image": "/img/mandala-moon-sun.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "太陽が山羊座へ入る節目「マカラ・サンクラーンティ」の意味",
+          "title": "マカラ・サンクラーンティ｜太陽が山羊座へ入る転機",
+          "hook": "インド占星術で1月半ばは、太陽が実際に山羊座へ入り、光が北へ向かい始める大切な節目です。",
+          "paragraphs": [
+            "毎年1月14日前後に訪れる「マカラ・サンクラーンティ」は、インド各地で祝われる太陽の転換点（ウッタラーヤナ）です。冬の停滞から抜け、現実的な計画を形にしていくエネルギーが動き始めます。",
+            "山羊座は土星が支配する「継続・仕事・社会的な土台」の星座。この時期に立てた地に足のついた目標は、春以降にしっかり根を張りやすくなります。"
+          ],
+          "takeaway": "今週は壮大な夢を語るより、毎日続けられる1つの習慣や仕事の段取りを決めると運気が整います。"
+        },
+        "en": {
+          "subject": "Makar Sankranti: The Sun Enters Sidereal Capricorn",
+          "title": "Makar Sankranti & the Shift into Sidereal Capricorn",
+          "hook": "In Vedic astrology, mid-January marks Makar Sankranti—when the Sun truly enters sidereal Capricorn and turns northward.",
+          "paragraphs": [
+            "Celebrated across India as the start of Uttarayana, this solar shift symbolizes moving from stillness into steady, practical momentum.",
+            "Ruled by Saturn, Capricorn rewards structure, discipline, and tangible work—making this week ideal for committing to concrete goals."
+          ],
+          "takeaway": "Choose one steady habit or career step you can sustain daily; Capricorn energy rewards consistency over haste."
+        },
+        "es": {
+          "subject": "Makar Sankranti: el Sol entra en Capricornio sideral",
+          "title": "Makar Sankranti y el giro hacia la constancia",
+          "hook": "A mediados de enero, la astrología védica celebra Makar Sankranti, cuando el Sol entra en Capricornio sideral.",
+          "paragraphs": [
+            "Este paso marca el inicio de Uttarayana, un momento de renovación y avance práctico después de la pausa invernal.",
+            "Capricornio, regido por Saturno, favorece la disciplina, el trabajo constante y las metas concretas."
+          ],
+          "takeaway": "Elige hoy un hábito o proyecto concreto que puedas sostener cada día: la constancia abre el camino."
+        },
+        "pt": {
+          "subject": "Makar Sankranti: o Sol entra em Capricórnio sideral",
+          "title": "Makar Sankranti e a virada para a consistência",
+          "hook": "Em meados de janeiro, a astrologia védica marca Makar Sankranti, a entrada real do Sol em Capricórnio sideral.",
+          "paragraphs": [
+            "Esse marco abre Uttarayana, simbolizando a passagem da pausa para um ritmo prático e construtivo.",
+            "Regido por Saturno, Capricórnio valoriza disciplina, trabalho estruturado e compromissos de longo prazo."
+          ],
+          "takeaway": "Defina uma ação concreta para manter na rotina diária: a constância constrói resultados duradouros."
+        },
+        "fr": {
+          "subject": "Makar Sankranti : le Soleil entre en Capricorne sidéral",
+          "title": "Makar Sankranti et l'élan du Capricorne sidéral",
+          "hook": "À la mi-janvier, l'astrologie védique célèbre Makar Sankranti, l'entrée réelle du Soleil en Capricorne sidéral.",
+          "paragraphs": [
+            "Ce tournant ouvre Uttarayana, symbole d'un mouvement ascendant propice aux projets concrets.",
+            "Gouverné par Saturne, le Capricorne récompense la méthode, la persévérance et les bases solides."
+          ],
+          "takeaway": "Choisissez cette semaine une habitude simple et durable : la régularité fera toute la différence."
+        },
+        "de": {
+          "subject": "Makar Sankranti: Die Sonne tritt in den siderischen Steinbock ein",
+          "title": "Makar Sankranti – Neubeginn mit Struktur",
+          "hook": "Mitte Januar feiert die vedische Astrologie Makar Sankranti: den Eintritt der Sonne in den siderischen Steinbock.",
+          "paragraphs": [
+            "Dieser Wendepunkt eröffnet Uttarayana und bringt nach ruhigeren Tagen wieder praktischen, zielgerichteten Schwung.",
+            "Der von Saturn regierte Steinbock stärkt Ausdauer, berufliche Klarheit und verlässliche Pläne."
+          ],
+          "takeaway": "Legen Sie diese Woche eine konkrete Routine fest, die Sie täglich durchhalten können."
+        },
+        "id": {
+          "subject": "Makar Sankranti: Matahari Memasuki Capricorn Sidereal",
+          "title": "Makar Sankranti dan Energi Langkah Nyata",
+          "hook": "Pertengahan Januari menandai Makar Sankranti, saat Matahari memasuki Capricorn sidereal dalam astrologi Veda.",
+          "paragraphs": [
+            "Momen ini membuka Uttarayana—simbol peralihan menuju ritme kerja yang lebih jelas dan terarah.",
+            "Capricorn yang dinaungi Saturnus mendukung kedisiplinan, perencanaan karier, dan langkah konsisten."
+          ],
+          "takeaway": "Pilih satu kebiasaan atau target kerja yang bisa dijalankan setiap hari secara konsisten."
+        },
+        "ar": {
+          "subject": "ماكار سانكرانتي: دخول الشمس برج الجدي الفلكي",
+          "title": "ماكار سانكرانتي وبداية الزخم العملي",
+          "hook": "في منتصف يناير يحتفي التنجيم الفيدي بـ«ماكار سانكرانتي» عند دخول الشمس الفعلي برج الجدي الفلكي.",
+          "paragraphs": [
+            "يمثل هذا التحول بداية مرحلة أوتارايانا، رمز الانتقال نحو خطوات عملية أكثر ثباتًا ووضوحًا.",
+            "يرتبط الجدي الذي يحكمه زحل بالانضباط والعمل المتدرج وبناء الأساس المهني المتين."
+          ],
+          "takeaway": "اختر هذا الأسبوع خطوة عملية واحدة تلتزم بها يوميًا، فالثبات يصنع الفارق."
+        }
+      }
+    },
+    {
+      "id": "spring-equinox",
+      "window": { "start": "03-17", "end": "03-23" },
+      "reportIndex": 2,
+      "fallbackReportIndex": 1,
+      "image": "/img/elephant-lotus.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "春分の節目｜昼と夜が釣り合う時期に整えたい仕事と暮らし",
+          "title": "春分の節目と、新しい流れの迎え方",
+          "hook": "昼と夜の長さがほぼ等しくなる春分は、偏っていた生活や仕事のバランスを整え直す好機です。",
+          "paragraphs": [
+            "春分前後は季節の切り替わりとともに、仕事・学び・人間関係の役割が新しく動きやすいタイミングです。これまで惰性で続けていたことを見直し、エネルギーを注ぐ先を絞り込むのに向いています。",
+            "インド占星術では、行動の成果は「どのハウスに今の追い風が吹いているか」で大きく変わります。春のスタート前に自分の強みが生きる分野を確認しておきましょう。"
+          ],
+          "takeaway": "今週は予定を詰め込むより、「この春いちばん力を注ぐ1本」を決めておくと流れが澄みます。"
+        },
+        "en": {
+          "subject": "Equinox Reset: Rebalancing Work, Energy, and Direction",
+          "title": "Equinox Balance & Fresh Direction",
+          "hook": "As day and night meet in equal measure at the equinox, it is a natural pause to rebalance where your energy goes.",
+          "paragraphs": [
+            "Around the March equinox, routines and work priorities often shift. Clearing out habits carried on autopilot creates space for purposeful growth.",
+            "In Vedic astrology, knowing which life house receives current support helps you focus your effort where it compounds best."
+          ],
+          "takeaway": "Instead of adding more to your plate this week, pick one priority to champion for the season ahead."
+        },
+        "es": {
+          "subject": "Equinoccio de marzo: reequilibra tu energía y tus metas",
+          "title": "Equilibrio del equinoccio y nuevo impulso",
+          "hook": "Cuando el día y la noche se igualan en el equinoccio, llega el momento ideal para revisar hacia dónde va tu energía.",
+          "paragraphs": [
+            "Alrededor del equinoccio de marzo suelen renovarse rutinas y prioridades laborales. Soltar inercias abre paso a metas más claras.",
+            "En la astrología védica, saber qué casa de tu carta recibe impulso hoy te ayuda a enfocar tus esfuerzos."
+          ],
+          "takeaway": "En lugar de sumar tareas esta semana, elige una prioridad principal para la nueva estación."
+        },
+        "pt": {
+          "subject": "Equinócio de março: reequilibre energia, rotina e foco",
+          "title": "Equilíbrio do equinócio e nova direção",
+          "hook": "Quando dia e noite se equilibram no equinócio, surge uma pausa natural para rever onde você investe sua energia.",
+          "paragraphs": [
+            "Perto do equinócio de março, projetos e rotinas ganham um novo ritmo. Deixar o piloto automático libera clareza.",
+            "Na astrologia védica, identificar qual casa do mapa recebe apoio atual ajuda a direcionar melhor seus passos."
+          ],
+          "takeaway": "Em vez de acumular tarefas, escolha um foco principal para conduzir esta nova estação."
+        },
+        "fr": {
+          "subject": "Équinoxe de mars : rééquilibrer vos priorités et votre énergie",
+          "title": "Équinoxe et nouvel élan",
+          "hook": "Lorsque le jour et la nuit s'équilibrent à l'équinoxe, c'est le moment idéal pour ajuster vos priorités.",
+          "paragraphs": [
+            "Autour de l'équinoxe de mars, les habitudes et projets professionnels se redessinent. Alléger ce qui tourne par automatisme redonne du souffle.",
+            "En astrologie védique, repérer la maison soutenue par les transits permet de concentrer votre énergie au bon endroit."
+          ],
+          "takeaway": "Choisissez cette semaine une priorité phare pour la saison qui commence."
+        },
+        "de": {
+          "subject": "Tagundnachtgleiche im März: Balance für Arbeit und Richtung",
+          "title": "Balance zur Tagundnachtgleiche",
+          "hook": "Wenn Tag und Nacht im Gleichgewicht stehen, lohnt ein ruhiger Blick darauf, wohin Ihre Kraft fließt.",
+          "paragraphs": [
+            "Rund um die März-Tagundnachtgleiche sortieren sich Pläne und berufliche Schwerpunkte neu. Routinen zu prüfen schafft Klarheit.",
+            "Die vedische Astrologie zeigt, welches Lebenshaus aktuell Rückenwind erhält—dort wirkt Ihr Einsatz am stärksten."
+          ],
+          "takeaway": "Wählen Sie für die kommende Jahreszeit bewusst einen klaren Schwerpunkt statt zu vieler Baustellen."
+        },
+        "id": {
+          "subject": "Ekuinoks Maret: Menyeimbangkan Energi dan Arah Langkah",
+          "title": "Keseimbangan Ekuinoks dan Arah Baru",
+          "hook": "Saat siang dan malam seimbang di momen ekuinoks, inilah jeda alami untuk menata ulang arah energi Anda.",
+          "paragraphs": [
+            "Di sekitar ekuinoks Maret, rutinitas dan prioritas kerja kerap memasuki babak baru. Menyaring kebiasaan lama memberi ruang bagi fokus yang lebih tajam.",
+            "Dalam astrologi Veda, mengetahui rumah kehidupan mana yang sedang mendapat dukungan membantu upaya Anda lebih tepat sasaran."
+          ],
+          "takeaway": "Pilih satu prioritas utama untuk musim baru ini daripada membagi perhatian ke terlalu banyak hal."
+        },
+        "ar": {
+          "subject": "الاعتدال الربيعي: استعادة التوازن في العمل والطاقة",
+          "title": "توازن الاعتدال وتجديد الاتجاه",
+          "hook": "عندما يتساوى الليل والنهار في الاعتدال، تتاح وقفة طبيعية لإعادة ترتيب أولوياتك وطاقتك.",
+          "paragraphs": [
+            "حول اعتدال مارس تتجدد الإيقاعات اليومية والأولويات المهنية، ويصبح التخلي عن العادات الرتيبة فرصة لوضوح أكبر.",
+            "في التنجيم الفيدي، معرفة البيت الذي يحظى بدعم الكواكب حاليًا تساعدك على توجيه جهدك في موضعه الصحيح."
+          ],
+          "takeaway": "اختر أولوية واحدة رئيسية للمرحلة المقبلة بدل تشتيت طاقتك في مهام كثيرة."
+        }
+      }
+    },
+    {
+      "id": "summer-solstice",
+      "window": { "start": "06-17", "end": "06-23" },
+      "reportIndex": 1,
+      "fallbackReportIndex": 3,
+      "image": "/img/mandala-moon-sun.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "夏至と一年の折り返し｜後半6か月の運気を整える星読み",
+          "title": "一年の折り返し｜後半6か月の星回りチェック",
+          "hook": "夏至を迎え、今年も折り返し地点。前半の手応えを振り返り、後半6か月の舵を切り直す時期です。",
+          "paragraphs": [
+            "太陽が最も高い位置に届く夏至は、ここまで広げてきたことが表に出やすい節目です。うまくいった流れはそのまま伸ばし、空回りしていた計画は無理に続けず形を変えてよいタイミングです。",
+            "後半の6か月は、あなたの月星座に対して土星・木星がどの位置にいるかで、守りを固める時期か挑戦する時期かがはっきり分かれます。"
+          ],
+          "takeaway": "後半戦は「前半で手応えがあった1つ」に絞って育てると、年末の景色が大きく変わります。"
+        },
+        "en": {
+          "subject": "Mid-Year Solstice Check-In: Shaping the Next Six Months",
+          "title": "Mid-Year Check-In for the Second Half",
+          "hook": "At the June solstice, the year reaches its midpoint—an ideal moment to review what worked and refine the next six months.",
+          "paragraphs": [
+            "The solstice brings visibility to what you have been building since January. Double down on what gained traction and gently reshape what stalled.",
+            "How Saturn and Jupiter sit relative to your sidereal Moon sign shows whether the second half favors steady consolidation or bold expansion."
+          ],
+          "takeaway": "Pick the single effort that showed the clearest spark in the first half and give it your focus through year-end."
+        },
+        "es": {
+          "subject": "Solsticio de mitad de año: ajusta el rumbo para los próximos 6 meses",
+          "title": "Revisión de mitad de año",
+          "hook": "Con el solsticio de junio llegamos a la mitad del año: buen momento para revisar logros y afinar el segundo semestre.",
+          "paragraphs": [
+            "Este punto ilumina lo construido desde enero. Impulsa lo que dio frutos y simplifica lo que consumió energía sin avanzar.",
+            "La posición de Saturno y Júpiter respecto a tu signo lunar sideral indica si conviene consolidar o expandir."
+          ],
+          "takeaway": "Concéntrate en el proyecto que mejor respondió en el primer semestre para cerrar el año con fuerza."
+        },
+        "pt": {
+          "subject": "Solstício de meio do ano: ajuste o rumo para o segundo semestre",
+          "title": "Revisão de meio do ano",
+          "hook": "No solstício de junho chegamos à metade do ano—hora de olhar o que funcionou e calibrar os próximos seis meses.",
+          "paragraphs": [
+            "Esse marco deixa claro o que ganhou consistência desde janeiro. Fortaleça o que fluiu e ajuste o que travou.",
+            "Saturno e Júpiter em relação ao seu signo lunar sideral mostram se o segundo semestre pede consolidação ou expansão."
+          ],
+          "takeaway": "Dedique atenção especial à frente que trouxe mais retorno no primeiro semestre."
+        },
+        "fr": {
+          "subject": "Solstice de mi-année : ajuster votre cap pour les 6 prochains mois",
+          "title": "Point d'étape de mi-année",
+          "hook": "Au solstice de juin, l'année atteint son tournant : le moment parfait pour ajuster la seconde moitié.",
+          "paragraphs": [
+            "Ce cap met en lumière ce qui a pris racine depuis janvier. Poursuivez ce qui porte et allégez ce qui piétine.",
+            "Selon la place de Saturne et Jupiter face à votre signe lunaire sidéral, les mois à venir invitent à consolider ou élargir."
+          ],
+          "takeaway": "Mise sur l'axe le plus prometteur du premier semestre pour transformer la fin d'année."
+        },
+        "de": {
+          "subject": "Sonnenwende zur Jahresmitte: Kurs für die nächsten 6 Monate",
+          "title": "Halbzeit-Check für das zweite Halbjahr",
+          "hook": "Zur Juni-Sonnenwende liegt die Hälfte des Jahres hinter uns—ein guter Moment, den Kurs nachzujustieren.",
+          "paragraphs": [
+            "Jetzt zeigt sich deutlich, was seit Januar gewachsen ist. Stärken Sie, was trägt, und entlasten Sie, was zäh blieb.",
+            "Die Stellung von Saturn und Jupiter zu Ihrem siderischen Mondzeichen verrät, ob nun Ausbau oder Festigung gefragt ist."
+          ],
+          "takeaway": "Konzentrieren Sie sich im zweiten Halbjahr auf das Vorhaben mit dem klarsten Aufwind."
+        },
+        "id": {
+          "subject": "Titik Tengah Tahun: Menata Arah 6 Bulan Berikutnya",
+          "title": "Evaluasi Tengah Tahun Bersama Langit Veda",
+          "hook": "Di momen solstis Juni, tahun ini mencapai titik tengah—waktu tepat meninjau hasil dan menata paruh kedua.",
+          "paragraphs": [
+            "Pertengahan tahun memperlihatkan mana usaha yang bertumbuh sejak Januari dan mana yang perlu disederhanakan.",
+            "Posisi Saturnus dan Jupiter terhadap zodiak bulan sidereal Anda menunjukkan apakah enam bulan ke depan lebih cocok untuk konsolidasi atau ekspansi."
+          ],
+          "takeaway": "Fokuskan tenaga pada satu langkah yang paling menunjukkan hasil di paruh pertama tahun ini."
+        },
+        "ar": {
+          "subject": "منتصف العام: مراجعة المسار للأشهر الستة المقبلة",
+          "title": "وقفة منتصف العام وتوجيه النصف الثاني",
+          "hook": "عند انقلاب يونيو نصل إلى منتصف العام، وهي فرصة مثالية لمراجعة ما أثمر وضبط إيقاع الأشهر المقبلة.",
+          "paragraphs": [
+            "تتضح في هذه المرحلة المشاريع التي نضجت منذ يناير وتلك التي تحتاج إلى تبسيط أو إعادة توجيه.",
+            "موضع زحل والمشتري بالنسبة لبرجك القمري الفلكي يوضح إن كان النصف الثاني يدعو للتثبيت أم للتوسع."
+          ],
+          "takeaway": "ركّز طاقتك في النصف الثاني على المسار الأكثر إثمارًا منذ بداية العام."
+        }
+      }
+    },
+    {
+      "id": "autumn-equinox",
+      "window": { "start": "09-18", "end": "09-24" },
+      "reportIndex": 4,
+      "fallbackReportIndex": 5,
+      "image": "/img/mandala-wheel.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "秋分の節目｜実りを受け取り、ご縁と心のバランスを整える",
+          "title": "秋分の節目と、ご縁の見直し方",
+          "hook": "秋分は「収穫と調和」の節目。今年ここまで築いてきたご縁や信頼を、静かに見直す時期です。",
+          "paragraphs": [
+            "昼と夜が再び釣り合う秋分前後は、人間関係やパートナーシップの距離感が自然と浮かび上がりやすくなります。無理をして合わせていた関係と、心地よく支え合える関係の違いが見えてきます。",
+            "インド占星術の相性読みでは、性格の近さだけでなく「月星座同士の安心感」を何より大切にします。年末に向けた大事な人との向き合い方を整えてみませんか。"
+          ],
+          "takeaway": "今週は新しい出会いを急ぐより、すでにそばにいる大切な人へ一言感謝を伝えると運が巡ります。"
+        },
+        "en": {
+          "subject": "September Equinox: Harvest, Balance, and Meaningful Ties",
+          "title": "Equinox Harvest & Relationship Balance",
+          "hook": "The September equinox marks harvest and harmony—a natural time to notice which relationships truly nourish you.",
+          "paragraphs": [
+            "As day and night balance again, it becomes clearer which ties feel mutual and which ones drain your energy.",
+            "In Vedic compatibility, emotional ease between two Moon signs matters far more than surface similarity."
+          ],
+          "takeaway": "Before chasing new connections this week, send a simple note of appreciation to someone who has stood by you."
+        },
+        "es": {
+          "subject": "Equinoccio de septiembre: cosecha, equilibrio y vínculos",
+          "title": "Cosecha del equinoccio y armonía en tus vínculos",
+          "hook": "El equinoccio de septiembre invita a reconocer lo cosechado y observar qué relaciones te dan verdadera calma.",
+          "paragraphs": [
+            "Cuando el día y la noche vuelven a equilibrarse, se nota con claridad qué lazos son recíprocos y cuáles desgastan.",
+            "En la compatibilidad védica, la sintonía emocional entre dos signos lunares pesa más que cualquier parecido superficial."
+          ],
+          "takeaway": "Esta semana, agradece con un gesto sencillo a alguien que te acompañó en lo que va del año."
+        },
+        "pt": {
+          "subject": "Equinócio de setembro: colheita, equilíbrio e relações",
+          "title": "Colheita do equinócio e harmonia nos vínculos",
+          "hook": "O equinócio de setembro simboliza colheita e equilíbrio—bom momento para perceber quais relações realmente nutrem você.",
+          "paragraphs": [
+            "Quando dia e noite se igualam novamente, fica mais fácil distinguir vínculos leves daqueles que exigem esforço excessivo.",
+            "Na compatibilidade védica, o conforto emocional entre os signos lunares vale mais do que afinidades superficiais."
+          ],
+          "takeaway": "Envie uma mensagem simples de gratidão a alguém que caminhou ao seu lado este ano."
+        },
+        "fr": {
+          "subject": "Équinoxe de septembre : récolte, équilibre et liens sincères",
+          "title": "Équinoxe d'automne et qualité de vos liens",
+          "hook": "L'équinoxe de septembre marque la récolte et l'harmonie : un bon moment pour observer les liens qui vous apaisent.",
+          "paragraphs": [
+            "À l'équilibre du jour et de la nuit, la différence apparaît clairement entre les relations fluides et celles qui fatiguent.",
+            "En astrologie védique, la résonance entre deux signes lunaires compte bien plus que les ressemblances extérieures."
+          ],
+          "takeaway": "Prenez un instant cette semaine pour remercier une personne précieuse qui vous soutient."
+        },
+        "de": {
+          "subject": "Tagundnachtgleiche im September: Ernte, Balance und Beziehungen",
+          "title": "Herbst-Balance und echte Verbundenheit",
+          "hook": "Die September-Tagundnachtgleiche steht für Ernte und Harmonie—ein guter Moment, Beziehungen bewusst wahrzunehmen.",
+          "paragraphs": [
+            "Wenn Tag und Nacht wieder im Gleichgewicht sind, zeigt sich klar, welche Verbindungen stärken und welche Kraft kosten.",
+            "In der vedischen Partnerschaftsdeutung zählt die emotionale Ruhe zwischen zwei Mondzeichen mehr als äußere Ähnlichkeit."
+          ],
+          "takeaway": "Danken Sie diese Woche einem Menschen, der Sie durch das bisherige Jahr begleitet hat."
+        },
+        "id": {
+          "subject": "Ekuinoks September: Panen, Keseimbangan, dan Hubungan Bermakna",
+          "title": "Keseimbangan Ekuinoks dan Kualitas Relasi",
+          "hook": "Ekuinoks September menandai panen dan harmoni—saat yang tenang untuk melihat hubungan mana yang benar-benar menguatkan Anda.",
+          "paragraphs": [
+            "Ketika siang dan malam kembali seimbang, makin jelas mana relasi yang saling mendukung dan mana yang menguras tenaga.",
+            "Dalam kecocokan Veda, rasa nyaman antar zodiak bulan jauh lebih menentukan daripada kesamaan di permukaan."
+          ],
+          "takeaway": "Luangkan waktu minggu ini untuk menyampaikan terima kasih sederhana kepada orang yang setia mendukung Anda."
+        },
+        "ar": {
+          "subject": "اعتدال سبتمبر: الحصاد والتوازن وجودة العلاقات",
+          "title": "توازن الاعتدال وتأمل العلاقات",
+          "hook": "يرمز اعتدال سبتمبر إلى الحصاد والتوازن، وهو وقت هادئ لملاحظة العلاقات التي تمنحك الطمأنينة حقًا.",
+          "paragraphs": [
+            "عند تساوي الليل والنهار تتضح الفروق بين الروابط المتبادلة وتلك التي تستنزف طاقتك دون انسجام.",
+            "في التوافق الفيدي، يشكّل انسجام البرجين القمريين أساس الراحة العاطفية أكثر من أي تشابه ظاهري."
+          ],
+          "takeaway": "قدّم هذا الأسبوع كلمة شكر بسيطة لشخص وقف إلى جانبك خلال هذا العام."
+        }
+      }
+    }
+  ],
+  "skyEvents": {
+    "eclipse": {
+      "id": "upcoming-eclipse",
+      "reportIndex": 5,
+      "fallbackReportIndex": 1,
+      "image": "/img/mandala-moon-sun.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "{date}に{eventTitle}｜食の前後を穏やかに過ごすコツ",
+          "title": "{date}の{eventTitle}に向けて",
+          "hook": "もうすぐ{date}に{eventTitle}を迎えます。インド占星術で「食」は、流れが大きく切り替わる特別な節目です。",
+          "paragraphs": [
+            "インド占星術では、日食・月食はラーフとケートゥ（月の交点）の近くで起きるため、感情が揺れやすくなったり、これまで隠れていた本音や課題が表に出やすくなります。",
+            "食の前後は大きな決断や契約を急ぐより、睡眠と休息を厚めに取り、静かに自分の内側を観察するのがおすすめです。手放すべき習慣や思い込みに気づきやすい時期でもあります。"
+          ],
+          "takeaway": "{date}の前後は「決め急がない・休息を増やす」を意識すると、食の切り替わりを味方にできます。"
+        },
+        "en": {
+          "subject": "{eventTitle} on {date}: How to Navigate Eclipse Season",
+          "title": "Preparing for {eventTitle} ({date})",
+          "hook": "On {date}, {eventTitle} arrives. In Vedic astrology, eclipses mark powerful turning points where hidden patterns surface.",
+          "paragraphs": [
+            "Because eclipses occur near Rahu and Ketu (the lunar nodes), emotions can run high and long-brewing questions tend to come into sharp focus.",
+            "Around an eclipse, Vedic tradition favors slowing down, getting extra rest, and observing rather than rushing irreversible decisions."
+          ],
+          "takeaway": "Give yourself extra margin around {date}: pause big commitments and notice what is ready to shift."
+        },
+        "es": {
+          "subject": "{eventTitle} el {date}: cómo transitar la energía del eclipse",
+          "title": "Preparándote para {eventTitle} ({date})",
+          "hook": "El {date} llega {eventTitle}. En la astrología védica, los eclipses marcan giros profundos que sacan a la luz lo oculto.",
+          "paragraphs": [
+            "Al ocurrir cerca de Rahu y Ketu, las emociones se intensifican y temas pendientes cobran claridad de golpe.",
+            "Cerca de un eclipse conviene descansar más, observar con calma y evitar decisiones apresuradas."
+          ],
+          "takeaway": "Alrededor del {date}, date margen y evita apresurar acuerdos importantes."
+        },
+        "pt": {
+          "subject": "{eventTitle} em {date}: como atravessar o eclipse com serenidade",
+          "title": "Preparando-se para {eventTitle} ({date})",
+          "hook": "Em {date} acontece {eventTitle}. Na astrologia védica, eclipses são pontos de virada que revelam padrões profundos.",
+          "paragraphs": [
+            "Por ocorrerem perto de Rahu e Ketu, as emoções ficam mais sensíveis e questões antigas pedem atenção.",
+            "Perto do eclipse, prefira descansar, observar e adiar decisões definitivas por alguns dias."
+          ],
+          "takeaway": "Em torno de {date}, desacelere e observe o que pede mudança antes de agir."
+        },
+        "fr": {
+          "subject": "{eventTitle} le {date} : traverser l'éclipse avec calme",
+          "title": "Se préparer à {eventTitle} ({date})",
+          "hook": "Le {date} aura lieu {eventTitle}. En astrologie védique, une éclipse marque un tournant qui met en lumière l'essentiel.",
+          "paragraphs": [
+            "Liées à Rahu et Ketu, les éclipses amplifient la sensibilité et font remonter les sujets restés en suspens.",
+            "Autour de cette date, privilégiez le repos, le recul et évitez les décisions précipitées."
+          ],
+          "takeaway": "Autour du {date}, prenez du recul avant tout engagement majeur."
+        },
+        "de": {
+          "subject": "{eventTitle} am {date}: Ruhig durch die Finsternis-Zeit",
+          "title": "Vorbereitung auf {eventTitle} ({date})",
+          "hook": "Am {date} steht {eventTitle} bevor. In der vedischen Astrologie markieren Finsternisse spürbare Wendepunkte.",
+          "paragraphs": [
+            "Da sie nahe Rahu und Ketu stattfinden, können Gefühle intensiver sein und verborgene Themen sichtbar werden.",
+            "Gönnen Sie sich rund um die Finsternis mehr Ruhe und vertagen Sie übereilte Entscheidungen."
+          ],
+          "takeaway": "Halten Sie sich rund um den {date} etwas Spielraum frei und beobachten Sie in Ruhe."
+        },
+        "id": {
+          "subject": "{eventTitle} pada {date}: Cara Tenang Menyambut Gerhana",
+          "title": "Menyambut {eventTitle} ({date})",
+          "hook": "Pada {date} akan terjadi {eventTitle}. Dalam astrologi Veda, gerhana adalah titik balik yang menyingkap hal tersembunyi.",
+          "paragraphs": [
+            "Karena terjadi dekat Rahu dan Ketu, emosi lebih mudah bergerak dan persoalan lama kerap muncul ke permukaan.",
+            "Di sekitar gerhana, perbanyak istirahat dan tunda keputusan besar yang terburu-buru."
+          ],
+          "takeaway": "Beri ruang tenang di sekitar {date} dan amati apa yang mulai berubah."
+        },
+        "ar": {
+          "subject": "{eventTitle} في {date}: كيف تمر بفترة الكسوف أو الخسوف بهدوء",
+          "title": "الاستعداد لـ {eventTitle} ({date})",
+          "hook": "في {date} يقع {eventTitle}. في التنجيم الفيدي تمثل هذه اللحظات منعطفات تكشف ما كان خفيًا.",
+          "paragraphs": [
+            "لارتباطها براهو وكيتو، قد تزداد الحساسية العاطفية وتظهر ملفات مؤجلة تحتاج إلى تأمل.",
+            "يُستحسن حول هذا الموعد زيادة الراحة والتريث قبل اتخاذ قرارات مصيرية متسرعة."
+          ],
+          "takeaway": "امنح نفسك مساحة هدوء حول {date} وراقب التحولات قبل الإقدام على خطوات كبرى."
+        }
+      }
+    },
+    "major_shift": {
+      "id": "upcoming-major-shift",
+      "reportIndex": 0,
+      "fallbackReportIndex": 1,
+      "image": "/img/mandala-zodiac.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "{date}、{eventTitle}｜長く効く星の転換期への備え",
+          "title": "{date}の転機：{eventTitle}",
+          "hook": "{date}に{eventTitle}を迎えます。ゆっくり動く天体の節目は、数か月〜数年単位の空気を変えます。",
+          "paragraphs": [
+            "土星・木星・ラーフといった大きな天体の移動や重なりは、一時的な出来事ではなく「これから力を注ぐテーマ」そのものを塗り替えます。",
+            "自分の月星座から見てどのハウスにこの動きが入るかを知っておくと、変化に振り回されず、先回りして環境や計画を整えられます。"
+          ],
+          "takeaway": "{date}の前後を境にテーマが移り変わります。まずは自分の月星座で影響分野を確かめておきましょう。"
+        },
+        "en": {
+          "subject": "{date}: {eventTitle} — Preparing for a Longer-Term Shift",
+          "title": "Major Turning Point ({date}): {eventTitle}",
+          "hook": "On {date}, {eventTitle} arrives. Slow-moving planetary shifts reshape the background climate for months or years.",
+          "paragraphs": [
+            "Major movements of Saturn, Jupiter, or Rahu do not just spark a single day's mood—they redefine which area of life calls for your focus next.",
+            "Knowing which house this lands in from your sidereal Moon sign lets you prepare proactively instead of reacting late."
+          ],
+          "takeaway": "Mark {date} as a shift in theme and check which house it activates from your Moon sign."
+        },
+        "es": {
+          "subject": "{date}: {eventTitle} — prepárate para un cambio de etapa",
+          "title": "Gran giro ({date}): {eventTitle}",
+          "hook": "El {date} ocurre {eventTitle}. Los movimientos de planetas lentos transforman el clima durante meses o años.",
+          "paragraphs": [
+            "Los cambios de Saturno, Júpiter o Rahu redefinen qué área de tu vida pide atención en la siguiente etapa.",
+            "Conocer en qué casa cae desde tu signo lunar sideral te permite anticiparte con claridad."
+          ],
+          "takeaway": "Toma el {date} como referencia de cambio de ciclo y revisa qué área activa en tu carta."
+        },
+        "pt": {
+          "subject": "{date}: {eventTitle} — preparando-se para uma nova fase",
+          "title": "Virada importante ({date}): {eventTitle}",
+          "hook": "Em {date} acontece {eventTitle}. Movimentos de planetas lentos redefinem o cenário por meses ou anos.",
+          "paragraphs": [
+            "Mudanças de Saturno, Júpiter ou Rahu mostram qual área da vida passará a pedir mais dedicação.",
+            "Saber em qual casa isso acontece a partir do seu signo lunar sideral ajuda a se planejar com antecedência."
+          ],
+          "takeaway": "Anote {date} como marco de transição e veja qual área da sua vida entra em foco."
+        },
+        "fr": {
+          "subject": "{date} : {eventTitle} — anticiper un changement durable",
+          "title": "Tournant majeur ({date}) : {eventTitle}",
+          "hook": "Le {date}, {eventTitle} marque un mouvement de fond qui colore les mois à venir.",
+          "paragraphs": [
+            "Les grands passages de Saturne, Jupiter ou Rahu redéfinissent le domaine de vie où votre énergie sera la plus utile.",
+            "Repérer la maison concernée depuis votre signe lunaire sidéral permet d'aborder la transition sereinement."
+          ],
+          "takeaway": "Retenez le {date} comme repère de transition et vérifiez le secteur activé dans votre thème."
+        },
+        "de": {
+          "subject": "{date}: {eventTitle} — Ein längerer Richtungswechsel naht",
+          "title": "Wichtiger Wendepunkt ({date}): {eventTitle}",
+          "hook": "Am {date} tritt {eventTitle} ein. Langsame Planeten prägen das Klima oft über Monate oder Jahre hinweg.",
+          "paragraphs": [
+            "Bewegungen von Saturn, Jupiter oder Rahu verschieben den Schwerpunkt dessen, worauf es in der kommenden Phase ankommt.",
+            "Wer das betroffene Haus ab dem siderischen Mondzeichen kennt, kann sich frühzeitig darauf einstellen."
+          ],
+          "takeaway": "Merken Sie sich den {date} als Phasenwechsel und prüfen Sie das aktivierte Lebenshaus."
+        },
+        "id": {
+          "subject": "{date}: {eventTitle} — Bersiap untuk Perubahan Jangka Panjang",
+          "title": "Titik Balik Besar ({date}): {eventTitle}",
+          "hook": "Pada {date} terjadi {eventTitle}. Pergerakan planet lambat membentuk arah suasana hingga berbulan-bulan ke depan.",
+          "paragraphs": [
+            "Perpindahan Saturnus, Jupiter, atau Rahu mengubah bidang kehidupan mana yang paling menuntut perhatian Anda berikutnya.",
+            "Mengetahui rumah mana yang aktif dari zodiak bulan sidereal membantu Anda bersiap lebih awal."
+          ],
+          "takeaway": "Tandai {date} sebagai pergantian fase dan cek bidang hidup yang disentuh di peta lahir Anda."
+        },
+        "ar": {
+          "subject": "{date}: {eventTitle} — الاستعداد لتحوّل ممتد المفعول",
+          "title": "محطة كبرى ({date}): {eventTitle}",
+          "hook": "في {date} يحدث {eventTitle}، وهو تحوّل كوكبي يمتد أثره لأشهر طويلة.",
+          "paragraphs": [
+            "انتقالات زحل أو المشتري أو راهو تعيد رسم المجال الذي تتجه إليه طاقتك في المرحلة المقبلة.",
+            "معرفة البيت الذي يقع فيه هذا الحدث انطلاقًا من برجك القمري تساعدك على الاستعداد المسبق."
+          ],
+          "takeaway": "دوّن تاريخ {date} كعلامة انتقال وتعرّف على المجال المتأثر في خريطتك."
+        }
+      }
+    },
+    "retrograde": {
+      "id": "upcoming-retrograde",
+      "reportIndex": 1,
+      "fallbackReportIndex": 2,
+      "image": "/img/celestial-planets.png",
+      "imageStyle": "emblem",
+      "langs": {
+        "ja": {
+          "subject": "{date}、{eventTitle}｜逆行期を味方につける過ごし方",
+          "title": "{date}から始まる逆行期：{eventTitle}",
+          "hook": "もうすぐ{date}に{eventTitle}が始まります。逆行は「悪い時期」ではなく、見直しと再調整のボーナス期間です。",
+          "paragraphs": [
+            "インド占星術で逆行（ヴァクラ）は、惑星の力が内側へ向かい、普段より強く働く状態と捉えます。新しいことを勢いで進めるより、過去のやり残し・連絡の行き違い・条件の再確認に絶好のタイミングです。",
+            "逆行に入る前に大事な約束やデータの控えを整えておくと、期間中の小さなズレを落ち着いて活かせるようになります。"
+          ],
+          "takeaway": "{date}からの逆行期は「新設」より「見直し・やり直し・再会」にツキがあります。"
+        },
+        "en": {
+          "subject": "{date}: {eventTitle} — Making Retrograde Work for You",
+          "title": "Navigating {eventTitle} ({date})",
+          "hook": "On {date}, {eventTitle} begins. In Vedic astrology, retrograde is not bad luck—it is a built-in window to review and refine.",
+          "paragraphs": [
+            "Called Vakra in Jyotish, retrograde turns a planet's energy inward and intensifies focus. It favors revisiting unfinished work, double-checking details, and reconnecting rather than rushing brand-new launches.",
+            "Tidying key agreements and backups ahead of {date} lets you move through the period calmly."
+          ],
+          "takeaway": "Starting {date}, lean into reviewing, refining, and reconnecting—where retrograde energy shines brightest."
+        },
+        "es": {
+          "subject": "{date}: {eventTitle} — cómo aprovechar el periodo retrógrado",
+          "title": "Cómo vivir {eventTitle} ({date})",
+          "hook": "El {date} comienza {eventTitle}. En la astrología védica, un retrógrado no es mala suerte, sino tiempo de revisión.",
+          "paragraphs": [
+            "Llamado Vakra en Jyotish, orienta la energía hacia dentro: favorece revisar pendientes, confirmar detalles y retomar conversaciones.",
+            "Ordenar acuerdos y respaldos antes del {date} te permitirá aprovechar la etapa con calma."
+          ],
+          "takeaway": "Desde el {date}, prioriza revisar, pulir y retomar lo importante."
+        },
+        "pt": {
+          "subject": "{date}: {eventTitle} — como usar a retrogradação a seu favor",
+          "title": "Aproveitando {eventTitle} ({date})",
+          "hook": "Em {date} começa {eventTitle}. Na astrologia védica, retrogradação não é azar, mas um tempo precioso de revisão.",
+          "paragraphs": [
+            "Chamada de Vakra no Jyotish, volta a energia para dentro: ideal para revisar detalhes, retomar pendências e reavaliar planos.",
+            "Organizar compromissos importantes antes de {date} garante tranquilidade durante o período."
+          ],
+          "takeaway": "A partir de {date}, dê preferência a revisar, ajustar e retomar projetos."
+        },
+        "fr": {
+          "subject": "{date} : {eventTitle} — tirer parti de la rétrogradation",
+          "title": "Tirer parti de {eventTitle} ({date})",
+          "hook": "Le {date} débute {eventTitle}. En astrologie védique, une rétrogradation est surtout un temps précieux de réajustement.",
+          "paragraphs": [
+            "Appelée Vakra en Jyotish, elle oriente l'énergie vers l'intérieur : idéale pour relire, peaufiner et reprendre ce qui était en attente.",
+            "Vérifier vos engagements clés avant le {date} rendra la période fluide."
+          ],
+          "takeaway": "À partir du {date}, privilégiez la révision, l'affinage et les retrouvailles."
+        },
+        "de": {
+          "subject": "{date}: {eventTitle} — Die Rückläufigkeit klug nutzen",
+          "title": "Gut durch {eventTitle} ({date})",
+          "hook": "Am {date} beginnt {eventTitle}. Im Jyotish ist Rückläufigkeit kein Pech, sondern eine Zeit für Feinschliff.",
+          "paragraphs": [
+            "Vakra lenkt die Planetenkraft nach innen: ideal, um Offenes abzuschließen, Details zu prüfen und Pläne zu verfeinern.",
+            "Wenn Sie wichtige Absprachen vor dem {date} ordnen, nutzen Sie diese Phase entspannt."
+          ],
+          "takeaway": "Setzen Sie ab dem {date} eher auf Prüfen, Nachbessern und Wiederaufgreifen."
+        },
+        "id": {
+          "subject": "{date}: {eventTitle} — Memanfaatkan Masa Retrograde",
+          "title": "Menghadapi {eventTitle} ({date})",
+          "hook": "Pada {date} dimulai {eventTitle}. Dalam astrologi Veda, retrograde bukan kesialan melainkan waktu emas untuk meninjau ulang.",
+          "paragraphs": [
+            "Disebut Vakra dalam Jyotish, fase ini cocok untuk memeriksa detail, merapikan pekerjaan tertunda, dan menyelaraskan kembali rencana.",
+            "Merapikan janji dan catatan penting sebelum {date} membantu Anda melewati masa ini dengan tenang."
+          ],
+          "takeaway": "Mulai {date}, fokuslah pada peninjauan, perbaikan, dan penyempurnaan."
+        },
+        "ar": {
+          "subject": "{date}: {eventTitle} — كيف تستفيد من فترة التراجع",
+          "title": "التعامل الواعي مع {eventTitle} ({date})",
+          "hook": "في {date} يبدأ {eventTitle}. في التنجيم الفيدي لا يعني التراجع نحسًا، بل فرصة ثمينة للمراجعة وإعادة الضبط.",
+          "paragraphs": [
+            "توجّه هذه الفترة الطاقة نحو الداخل: مثالية لمراجعة التفاصيل، وإنهاء الأعمال المؤجلة، وتصحيح المسار بدل التسرع في بدايات جديدة.",
+            "ترتيب التزاماتك المهمة قبل {date} يجعلك تستثمر هذه المرحلة بهدوء."
+          ],
+          "takeaway": "ابتداءً من {date}، اجعل الأولوية للمراجعة والتنقيح وإعادة الترتيب."
+        }
+      }
+    }
+  }
+}

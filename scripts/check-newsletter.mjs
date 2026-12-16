@@ -218,9 +218,23 @@ assert.deepEqual(nl.dueCampaigns([camp('future', '2026-11-02T00:00:00Z'), camp('
   assert.equal(at('2026-12-15T10:59:00Z').id, 'tuesday-2026-12-08');
   assert.equal(at('2026-12-15T11:00:00Z').id, 'tuesday-2026-12-15');
   assert.equal(at('2026-12-18T11:00:00Z').id, 'tuesday-2026-12-15');
-  // 画像ファイルがすべて実在すること
-  for (const theme of tuesday.THEMES) {
+  // 画像ファイルがすべて実在すること（通常12テーマ＋季節・星回り特集）
+  for (const theme of [...tuesday.THEMES, ...tuesday.TIMELY_THEMES]) {
     assert.ok(existsSync(new URL(`..${theme.image}`, import.meta.url)), `画像がありません: ${theme.image}`);
+  }
+  // 季節・星回り特集の優先差し込み
+  {
+    const cal = at('2026-12-22T11:00:00Z');
+    assert.equal(cal.themeId, 'next-year-calendar');
+    assert.equal(cal.themeKind, 'seasonal');
+    assert.ok(cal.langs.ja.subject.includes('2027年') && cal.langs.ja.text.includes('金環日食'));
+    assert.ok(cal.langs.en.subject.includes('2027'));
+    assert.equal(at('2026-12-29T11:00:00Z').themeId, 'year-end-reset');
+    assert.equal(at('2027-01-05T11:00:00Z').themeId, 'new-year-start');
+    assert.equal(at('2027-01-12T11:00:00Z').themeId, 'makar-sankranti');
+    const ecl = at('2027-01-26T11:00:00Z');
+    assert.equal(ecl.themeKind, 'sky_event');
+    assert.equal(ecl.themeId, 'upcoming-eclipse-2027-02-06');
   }
   // 送信時刻のすべてに Vercel Cron が動くこと（夏時間前後を含む）
   {
@@ -230,14 +244,14 @@ assert.deepEqual(nl.dueCampaigns([camp('future', '2026-11-02T00:00:00Z'), camp('
       for (const [l, v] of Object.entries(at(iso).langs)) assert.ok(fires(new Date(v.sendAfter)), `火曜 ${iso} ${l} の送信時刻 ${v.sendAfter} に cron がありません`);
     }
   }
-  // 12週で12テーマすべてが1回ずつ回り、2年分のどの週も同週の金曜おすすめ鑑定書と被らないこと
-  const seenThemes = new Set();
+  // 2年分のどの週も同週の金曜おすすめ鑑定書と被らず、季節・星回り・通常テーマすべてが機能すること
+  const seenKinds = new Set();
   for (let i = 0; i < 104; i += 1) {
     const tueMs = Date.parse('2026-12-15T11:00:00Z') + i * 7 * 86400000;
     const friMs = tueMs + 3 * 86400000;
     const tc = tuesday.tuesdayCampaign(tueMs);
     const wc = weekly.weeklyCampaign(friMs);
-    if (i < 12) seenThemes.add(tc.themeId);
+    seenKinds.add(tc.themeKind);
     const friReportPath = weekly.REPORT_PATHS.find((p) => wc.langs.ja.html.includes(`/ja${p}"`));
     const tueReportPath = weekly.REPORT_PATHS[tc.reportIndex];
     assert.notEqual(tueReportPath, friReportPath, `${tc.id} のおすすめ鑑定書が同週金曜と重複しています`);
@@ -245,12 +259,28 @@ assert.deepEqual(nl.dueCampaigns([camp('future', '2026-11-02T00:00:00Z'), camp('
       const v = tc.langs[l];
       assert.ok(v.subject.startsWith(prefix) && v.html && v.text, `${tc.id}/${l} が組み立てられません`);
       assert.ok(v.html.includes('<img '), `${tc.id}/${l} に画像がありません`);
-      assert.ok(!/undefined|NaN|null/.test(v.subject + v.html + v.text), `${tc.id}/${l} に未定義の値があります`);
+      assert.ok(!/undefined|NaN|null|\{\w+\}/.test(v.subject + v.html + v.text), `${tc.id}/${l} に未定義の値か未置換プレースホルダがあります`);
       if (l !== 'ja') assert.ok(!/[$¥€]|\bUSD\b|円/.test(v.subject + v.html + v.text), `${tc.id}/${l} に価格があります`);
       if (l === 'ja') assert.ok(!/言い切る|名指し|根拠つき|一手|局面/.test(v.subject + v.html + v.text), `${tc.id}/ja に禁止語があります`);
+      assert.ok(v.social && v.social.postText.length <= 500 && v.social.replyText.length <= 500, `${tc.id}/${l} のThreads文が500字を超えています`);
     }
   }
-  assert.equal(seenThemes.size, 12);
+  assert.deepEqual([...seenKinds].sort(), ['evergreen', 'seasonal', 'sky_event']);
+  // Threads フィード（火曜・金曜の8言語、500字以内・画像URL・UTMリンク）
+  for (const [iso, expectedKind] of [['2026-12-22T11:00:00Z', 'tuesday'], ['2026-12-18T11:00:00Z', 'weekly']]) {
+    const feed = nl.buildSocialFeed(Date.parse(iso));
+    const issue = feed.issues.find((x) => x.kind === expectedKind);
+    assert.ok(issue, `${iso} のフィードに ${expectedKind} がありません`);
+    assert.equal(Object.keys(issue.langs).length, 8);
+    assert.equal(issue.langs.ja.due, true);
+    assert.equal(issue.langs.en.due, false);
+    for (const [l, item] of Object.entries(issue.langs)) {
+      assert.match(item.imageUrl, /^https:\/\/www\.libertas-jyotish\.com\/img\//, `${iso}/${l} の画像URLが不正`);
+      assert.ok(item.postText.length > 0 && item.postText.length <= 500, `${iso}/${l} postText 長さ不正`);
+      assert.ok(item.replyText.length > 0 && item.replyText.length <= 500, `${iso}/${l} replyText 長さ不正`);
+      assert.ok(item.replyText.includes('utm_source=threads'), `${iso}/${l} にUTMリンクがありません`);
+    }
+  }
   // 火曜実行時に先週金曜の号が混ざらず、火曜コラムだけが送られること
   {
     const { memberSheet } = fakeSheets(members);

@@ -453,6 +453,46 @@ function localFridayAt(friday, { tz, hour }) {
   return t;
 }
 
+function trimForThreads(text, max = 500) {
+  const s = String(text || '').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const lastBreak = Math.max(cut.lastIndexOf('\n'), cut.lastIndexOf('。'), cut.lastIndexOf('. '));
+  return `${(lastBreak > max * 0.55 ? cut.slice(0, lastBreak + 1) : cut).trimEnd()}…`;
+}
+
+function weeklyHeroImage(events, nextEvent) {
+  const first = (events && events[0]) || nextEvent;
+  if (!first) return '/img/og-image.jpg';
+  if (/eclipse/.test(first.type)) return '/img/mandala-moon-sun.png';
+  if (first.type === 'retrograde' || first.type === 'direct' || first.type === 'conjunction') return '/img/celestial-planets.png';
+  return '/img/mandala-zodiac.png';
+}
+
+function buildWeeklySocial(lang, { cards, range, why, reportName, reportUrl, previewUrl, previewLimit, T, image }) {
+  const utm = (u) => `${u}${u.includes('?') ? '&' : '?'}utm_source=threads&utm_medium=social&utm_campaign=newsletter_weekly`;
+  const targetUrl = previewLimit ? `${reportUrl}?utm_source=threads&utm_medium=social&utm_campaign=newsletter_weekly#preview-cta` : utm(reportUrl);
+  const chartUrl = utm(`${BASE_URL}/${lang}/`);
+  const lead = cards[0]
+    ? [`✦ ${T.banner(range)}`, `${cards[0].full}｜${cards[0].title}`, '', cards[0].question, cards[0].body].join('\n')
+    : [`✦ ${T.banner(range)}`, '', why].join('\n');
+  const postText = trimForThreads(lead, 500);
+  const replyParts = [
+    why,
+    '',
+    `▸ ${reportName}`,
+    targetUrl,
+    '',
+    chartUrl
+  ];
+  const replyText = trimForThreads(replyParts.join('\n'), 500);
+  return {
+    imageUrl: `${BASE_URL}${image}`,
+    postText,
+    replyText
+  };
+}
+
 function buildIssue(lang, { events, nextEvent, first, last, reportIndex }) {
   const T = TEXT[lang];
   const card = (e) => {
@@ -470,6 +510,8 @@ function buildIssue(lang, { events, nextEvent, first, last, reportIndex }) {
   const premiumUrl = `${BASE_URL}/${lang}/mypage#premium`;
   const previewLimit = T.preview ? PREVIEW_LIMITS[REPORT_PATHS[reportIndex]] : null;
   const previewUrl = `${reportUrl}#preview-cta`;
+  const image = weeklyHeroImage(events, nextEvent);
+  const social = buildWeeklySocial(lang, { cards, range, why, reportName, reportUrl, previewUrl, previewLimit, T, image });
 
   const cardHtml = (c, i) => `<div style="border:1px solid rgba(139,107,27,0.35); border-radius:8px; padding:14px 16px; background:#fbf6ea;${i ? ' margin-top:12px;' : ''}">
       <div style="color:#8B6B1B; font-size:13px;">${esc(c.full)}</div>
@@ -513,7 +555,7 @@ function buildIssue(lang, { events, nextEvent, first, last, reportIndex }) {
     `\n■ ${T.reportTitle}\n${reportName}\n${reportDesc}${previewLimit ? `\n${T.preview(previewLimit)}\n${T.previewButton.replace(/ [→←]$/, '')}${T.colon}${previewUrl}` : ''}\n${reportUrl}`
   ].join('\n');
 
-  return { subject, html, text, banner: T.banner(range) };
+  return { subject, html, text, banner: T.banner(range), social };
 }
 
 function weeklyCampaign(now = Date.now()) {
@@ -539,4 +581,4 @@ function weeklyCampaign(now = Date.now()) {
   };
 }
 
-module.exports = { weeklyCampaign, sendTimeFor, localFridayAt, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT };
+module.exports = { weeklyCampaign, sendTimeFor, localFridayAt, trimForThreads, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT };

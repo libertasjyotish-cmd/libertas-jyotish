@@ -83,12 +83,12 @@ function sameEventNeighbours(event, pool) {
   };
 }
 
-// 前回・次回を探せるよう前後60年を1度だけ計算して持っておく
-let cache;
+// 前回・次回を探せるよう前後60年を1度だけ計算して持っておく（年をまたぐ週で再計算が起きないよう年別Mapで保持）
+const poolCache = new Map();
 function poolFor(date) {
   const y = date.getUTCFullYear();
-  if (!cache || cache.year !== y) cache = { year: y, pool: scanSkyEvents(new Date(Date.UTC(y - 60, 0, 1)), new Date(Date.UTC(y + 60, 0, 1))) };
-  return cache.pool;
+  if (!poolCache.has(y)) poolCache.set(y, scanSkyEvents(new Date(Date.UTC(y - 60, 0, 1)), new Date(Date.UTC(y + 60, 0, 1))));
+  return poolCache.get(y);
 }
 
 const PLANET = { Mercury: '水星', Venus: '金星', Mars: '火星', Jupiter: '木星', Saturn: '土星', Rahu: 'ラーフ', Ketu: 'ケートゥ' };
