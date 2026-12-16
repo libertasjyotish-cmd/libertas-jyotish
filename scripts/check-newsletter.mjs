@@ -279,6 +279,11 @@ assert.deepEqual(nl.dueCampaigns([camp('future', '2026-11-02T00:00:00Z'), camp('
       assert.ok(item.postText.length > 0 && item.postText.length <= 500, `${iso}/${l} postText 長さ不正`);
       assert.ok(item.replyText.length > 0 && item.replyText.length <= 500, `${iso}/${l} replyText 長さ不正`);
       assert.ok(item.replyText.includes('utm_source=threads'), `${iso}/${l} にUTMリンクがありません`);
+      assert.ok(item.x && Array.isArray(item.x.posts) && item.x.posts.length === 3, `${iso}/${l} のX 3連スレッドが不足`);
+      for (const p of item.x.posts) {
+        assert.ok(p.length > 0 && weekly.xWeightedLength(p) <= 280, `${iso}/${l} X投稿が280重みを超過: ${weekly.xWeightedLength(p)}`);
+      }
+      assert.ok(item.x.posts[2].includes('utm_source=x'), `${iso}/${l} XスレッドにUTMリンクがありません`);
     }
   }
   // 火曜実行時に先週金曜の号が混ざらず、火曜コラムだけが送られること

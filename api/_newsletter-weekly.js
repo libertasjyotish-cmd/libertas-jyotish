@@ -461,6 +461,51 @@ function trimForThreads(text, max = 500) {
   return `${(lastBreak > max * 0.55 ? cut.slice(0, lastBreak + 1) : cut).trimEnd()}…`;
 }
 
+// X の公式文字数カウント（URLは t.co で一律23、ASCII/欧州文字は1、日本語・全角・絵文字は2、上限280）
+function xCharWeight(cp) {
+  if (cp <= 0x10ff || (cp >= 0x2000 && cp <= 0x200d) || (cp >= 0x2010 && cp <= 0x201f) || (cp >= 0x2032 && cp <= 0x2037)) return 1;
+  return 2;
+}
+
+function xWeightedLength(text) {
+  const s = String(text || '');
+  const urlRe = /https?:\/\/\S+/g;
+  let total = 0;
+  let last = 0;
+  for (const m of s.matchAll(urlRe)) {
+    for (const ch of s.slice(last, m.index)) total += xCharWeight(ch.codePointAt(0));
+    total += 23;
+    last = m.index + m[0].length;
+  }
+  for (const ch of s.slice(last)) total += xCharWeight(ch.codePointAt(0));
+  return total;
+}
+
+function trimProseForX(prose, maxWeight) {
+  const s = String(prose || '').trim();
+  if (xWeightedLength(s) <= maxWeight) return s;
+  let out = '';
+  let w = 0;
+  const budget = Math.max(0, maxWeight - 2);
+  for (const ch of s) {
+    const cw = xCharWeight(ch.codePointAt(0));
+    if (w + cw > budget) break;
+    out += ch;
+    w += cw;
+  }
+  const lastBreak = Math.max(out.lastIndexOf('\n'), out.lastIndexOf('。'), out.lastIndexOf('. '));
+  const clipped = lastBreak > out.length * 0.55 ? out.slice(0, lastBreak + 1) : out;
+  return `${clipped.trimEnd()}…`;
+}
+
+function trimForXWithUrl(prose, url, maxWeight = 280) {
+  if (!url) return trimProseForX(prose, maxWeight);
+  const urlSuffix = `\n${url}`;
+  const suffixWeight = 1 + 23;
+  const trimmedProse = trimProseForX(prose, maxWeight - suffixWeight);
+  return `${trimmedProse}${urlSuffix}`;
+}
+
 function weeklyHeroImage(events, nextEvent) {
   const first = (events && events[0]) || nextEvent;
   if (!first) return '/img/og-image.jpg';
@@ -486,10 +531,29 @@ function buildWeeklySocial(lang, { cards, range, why, reportName, reportUrl, pre
     chartUrl
   ];
   const replyText = trimForThreads(replyParts.join('\n'), 500);
+  const xTargetUrl = previewLimit
+    ? `${reportUrl}?utm_source=x&utm_medium=social&utm_campaign=newsletter_weekly#preview-cta`
+    : `${reportUrl}?utm_source=x&utm_medium=social&utm_campaign=newsletter_weekly`;
+  const xChartUrl = `${BASE_URL}/${lang}/?utm_source=x&utm_medium=social&utm_campaign=newsletter_weekly`;
+  const xPosts = [
+    trimProseForX(
+      cards[0] ? [`✦ ${cards[0].full}｜${cards[0].title}`, '', cards[0].question].join('\n') : `✦ ${T.banner(range)}\n\n${why}`,
+      280
+    ),
+    trimProseForX(
+      cards[0] ? [cards[0].body, '', why].join('\n') : why,
+      280
+    ),
+    trimForXWithUrl(`▸ ${reportName}\n${xTargetUrl}`, xChartUrl, 280)
+  ].filter(Boolean);
   return {
     imageUrl: `${BASE_URL}${image}`,
     postText,
-    replyText
+    replyText,
+    x: {
+      imageUrl: `${BASE_URL}${image}`,
+      posts: xPosts
+    }
   };
 }
 
@@ -581,4 +645,4 @@ function weeklyCampaign(now = Date.now()) {
   };
 }
 
-module.exports = { weeklyCampaign, sendTimeFor, localFridayAt, trimForThreads, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT };
+module.exports = { weeklyCampaign, sendTimeFor, localFridayAt, trimForThreads, xWeightedLength, trimProseForX, trimForXWithUrl, REPORT_PATHS, PREVIEW_LIMITS, SEND_LOCAL, TEXT };
