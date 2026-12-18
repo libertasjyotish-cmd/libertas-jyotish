@@ -101,35 +101,107 @@
     }
     .card-container > * { position: relative; z-index: 1; }
 
-    .data-confirm-box {
-      background: rgba(255, 252, 245, 0.85);
-      border: 1px solid rgba(139, 107, 27, 0.35); border-radius: 10px;
-      padding: 22px; margin-bottom: 25px; text-align: left;
-      box-shadow: inset 0 2px 4px rgba(112, 76, 32, 0.12);
+    .pdf-kicker {
+      font-family: var(--font-en); letter-spacing: 0.14em; font-size: 0.8rem; font-weight: 700;
+      color: #735310; text-transform: uppercase; margin: 0 0 8px;
     }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--color-text-dark); margin-bottom: 6px; }
-    .label-note { font-size: 0.72rem; font-weight: normal; color: #7a6a58; margin-left: 4px; }
+    .pdf-menu-title {
+      margin: 0 0 14px; font-size: 1.72rem; font-weight: 700; line-height: 1.35;
+      color: #5a3806; letter-spacing: 0.04em;
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+    }
+    .pdf-menu-title::after {
+      content: ''; display: block; width: 68px; height: 2px; margin: 10px auto 0;
+      background: linear-gradient(90deg, transparent, #c4962c 30%, #8b6512 50%, #c4962c 70%, transparent);
+    }
+    .pdf-hero-emblem {
+      width: 108px; height: 108px; margin: 0 auto 16px; padding: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, #fffef8 0%, #f5e5be 70%, #e5c98b 100%);
+      border: 2px solid #c4962c;
+      outline: 1px solid rgba(184, 137, 32, 0.45); outline-offset: -5px;
+      box-shadow: 0 8px 18px -6px rgba(92, 61, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pdf-hero-emblem img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: contrast(1.8) brightness(0.62) sepia(0.35) saturate(1.7);
+    }
+    .pdf-lead-copy {
+      font-size: 1.04rem; color: #1f1814; margin: 0 0 24px; line-height: 1.9;
+      text-align: start; line-break: strict;
+    }
+
+    #order-form { scroll-margin-top: 76px; }
+    .data-confirm-box {
+      background: rgba(255, 253, 248, 0.96);
+      border: 1px solid rgba(139, 107, 27, 0.4); border-radius: 12px;
+      padding: 22px; margin-bottom: 22px; text-align: start;
+      box-shadow: inset 0 2px 4px rgba(112, 76, 32, 0.1);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.96rem; font-weight: 700; color: #5c400a; margin-bottom: 6px; }
+    .label-note { font-size: 0.84rem; font-weight: normal; color: #4a3a2a; margin-inline-start: 4px; }
     
     input[type="email"], input[type="text"], input[type="datetime-local"] {
       width: 100%; padding: 11px 14px;
-      background-color: rgba(255, 252, 245, 0.85);
-      border: 1px solid rgba(139, 107, 27, 0.4); border-radius: 8px;
-      font-family: inherit; font-size: 0.9rem; color: var(--color-text-dark); outline: none; transition: all 0.3s ease;
-      box-shadow: inset 0 2px 4px rgba(112, 76, 32, 0.12);
+      background-color: #fff;
+      border: 1px solid rgba(139, 107, 27, 0.5); border-radius: 8px;
+      font-family: inherit; font-size: 1.04rem; color: #1a120d; outline: none; transition: all 0.3s ease;
     }
     input:focus {
       border-color: var(--color-gold-dark);
-      box-shadow: inset 0 2px 4px rgba(112, 76, 32, 0.15), 0 0 8px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
       background-color: #FFFDF9;
     }
 
-    .btn-purchase {
-      width: 100%; padding: 15px 28px; font-size: 1.05rem; font-weight: 600; font-family: var(--font-ja); color: #FFFDF9;
-      background: linear-gradient(135deg, #C59B27 0%, var(--color-gold-dark) 100%); border: none; border-radius: 8px; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4); transition: transform 0.2s;
+    .pc-cta-premium {
+      position: relative; overflow: hidden;
+      max-width: 580px; margin: 22px auto 6px; padding: 24px 20px 22px; text-align: center;
+      background: radial-gradient(circle at 50% 18%, #fffef9 0%, #f9ecd2 56%, #edd5a0 100%);
+      border: 2px solid #b88920;
+      outline: 1px solid rgba(184, 137, 32, 0.55); outline-offset: -7px;
+      border-radius: 14px;
+      box-shadow: 0 14px 28px -12px rgba(92, 61, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 0 28px rgba(198, 152, 48, 0.16);
     }
-    .btn-purchase:hover { transform: translateY(-1px); }
+    .pc-cta-premium::before {
+      content: ''; position: absolute; top: 50%; left: 50%; width: 320px; height: 320px;
+      transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+      background: url('/img/mandala-zodiac.png') no-repeat center / contain; opacity: 0.12;
+    }
+    .pc-cta-premium > * { position: relative; z-index: 1; }
+    .pc-premium-price {
+      display: inline-flex; align-items: baseline; justify-content: center; gap: 8px;
+      margin: 0 0 14px; padding: 6px 18px;
+      background: rgba(255, 253, 246, 0.9);
+      border: 1px solid rgba(184, 137, 32, 0.55); border-radius: 999px;
+      font-size: 1.24rem; font-weight: 700; color: #7a1c1c;
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+    }
+    .btn-purchase {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; max-width: 480px; min-height: 58px; padding: 15px 24px;
+      font-size: 1.06rem; font-weight: 700; font-family: inherit; line-height: 1.4;
+      color: #fffdf6; text-decoration: none;
+      background: linear-gradient(180deg, #9f2d2d 0%, #821e1e 55%, #661414 100%);
+      border: 2px solid #e6be5a; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 4px 0 #4a0d0d, 0 12px 24px rgba(102, 20, 20, 0.34), inset 0 1px 1px rgba(255, 240, 196, 0.55);
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-purchase::after {
+      content: '▶'; display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(180deg, #fbe59b 0%, #d4a634 100%);
+      color: #4a0d0d; font-size: 0.68rem; padding-left: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    [dir="rtl"] .btn-purchase::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+    .btn-purchase:hover { filter: brightness(1.07); transform: translateY(-1px); color: #fffdf6; }
+    .btn-purchase:active { transform: translateY(2px); box-shadow: 0 2px 0 #4a0d0d, 0 4px 10px rgba(102, 20, 20, 0.25); }
+    .btn-purchase:disabled { opacity: 0.55; cursor: default; transform: none; }
+    #checkout-email-notice { font-size: 0.9rem; color: #362518; margin: 0 0 14px; line-height: 1.7; }
+    #checkout-note { font-size: 0.88rem; color: #3d3228; margin-top: 12px; line-height: 1.7; }
 
     .report-card {
       background: rgba(255, 252, 245, 0.85);
@@ -151,24 +223,96 @@
     .footer-links a { color: var(--color-gold-main); text-decoration: none; font-size: 0.82rem; }
     .copyright { font-size: 0.75rem; color: #8A9A9E; font-family: var(--font-en); margin-top: 8px; }
 
-    .preview-cta { margin: 18px 0 18px; padding: 20px 16px 16px; text-align: center; background: linear-gradient(160deg, #123528 0%, #0d2a20 100%); border: 2px solid #D4AF37; border-radius: 12px; box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55); }
-    .preview-cta .pv-limit { display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; color: #F3D77A; border-top: 1px solid rgba(243, 215, 122, 0.6); border-bottom: 1px solid rgba(243, 215, 122, 0.6); padding: 3px 10px; margin-bottom: 10px; }
-    .preview-cta .pv-free { display: block; font-size: 1.15rem; font-weight: 700; color: #fff6dc; margin-bottom: 12px; line-height: 1.6; }
-    .btn-preview { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; padding: 16px 22px; font-size: 1.1rem; font-weight: 800; font-family: inherit; line-height: 1.45; color: #2C221E; background: linear-gradient(180deg, #FBE7A1 0%, #E9C653 55%, #D4AF37 100%); border: 2px solid #FFF3C4; border-radius: 999px; cursor: pointer; box-shadow: 0 5px 0 #8B6B1B, 0 10px 22px rgba(0, 0, 0, 0.45); transition: transform 0.08s, box-shadow 0.08s; animation: pv-pulse 2.4s ease-in-out infinite; }
-    .btn-preview::after { content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 0.75rem; color: #F3D77A; background: #123528; }
+    .preview-cta {
+      position: relative; overflow: hidden;
+      max-width: 580px; margin: 18px auto 22px; padding: 24px 20px 22px; text-align: center;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(28, 92, 68, 0.96) 0%, rgba(16, 56, 42, 0.98) 58%, rgba(9, 34, 25, 1) 100%);
+      border: 2px solid #D4AF37;
+      outline: 1px solid rgba(243, 215, 122, 0.55); outline-offset: -8px;
+      border-radius: 14px;
+      box-shadow: 0 16px 32px -12px rgba(10, 32, 24, 0.52), inset 0 1px 0 rgba(255, 243, 196, 0.35), inset 0 0 36px rgba(0, 0, 0, 0.32);
+    }
+    .preview-cta::before {
+      content: ''; position: absolute; top: 50%; left: 50%; width: 320px; height: 320px;
+      transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+      background: url('/img/mandala-wheel.png') no-repeat center / contain; opacity: 0.14;
+    }
+    .preview-cta > * { position: relative; z-index: 1; }
+    .preview-cta .pv-limit {
+      display: inline-block; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+      color: #FFF3C4;
+      background: linear-gradient(90deg, rgba(212,175,55,0.06), rgba(212,175,55,0.24), rgba(212,175,55,0.06));
+      border-top: 1px solid rgba(243, 215, 122, 0.78); border-bottom: 1px solid rgba(243, 215, 122, 0.78);
+      padding: 4px 16px; margin-bottom: 12px;
+    }
+    .preview-cta .pv-limit::before, .preview-cta .pv-limit::after { content: '✦'; margin: 0 7px; color: #F3D77A; font-size: 0.78em; }
+    .preview-cta .pv-free {
+      display: block; font-size: 1.14rem; font-weight: 700; color: #ffffff;
+      margin-bottom: 15px; line-height: 1.55; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+    }
+    .btn-preview {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; min-height: 60px; padding: 16px 20px;
+      font-size: 1.06rem; font-weight: 800; font-family: inherit; line-height: 1.45;
+      color: #1a120d; text-decoration: none;
+      background: linear-gradient(180deg, #FFF1B8 0%, #F2CF5E 48%, #D4A429 100%);
+      border: 2px solid #FFF7D6; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 5px 0 #7B5B10, 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 2px 1px rgba(255, 255, 255, 0.65);
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+      transition: transform 0.08s, box-shadow 0.08s; animation: pv-pulse 2.4s ease-in-out infinite;
+    }
+    .btn-preview::after {
+      content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 0.75rem;
+      color: #F3D77A; background: #123528;
+      border: 1.5px solid rgba(243, 215, 122, 0.75); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
     [dir="rtl"] .btn-preview::after { content: '◀'; }
-    .btn-preview:hover { filter: brightness(1.05); }
-    .btn-preview:active { transform: translateY(4px); box-shadow: 0 1px 0 #8B6B1B, 0 4px 10px rgba(0, 0, 0, 0.4); }
-    @keyframes pv-pulse { 0%, 100% { box-shadow: 0 5px 0 #8B6B1B, 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(243, 215, 122, 0.55); } 50% { box-shadow: 0 5px 0 #8B6B1B, 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 9px rgba(243, 215, 122, 0); } }
+    .btn-preview:hover { filter: brightness(1.05); color: #1a120d; }
+    .btn-preview:active { transform: translateY(4px); box-shadow: 0 1px 0 #7B5B10, 0 4px 10px rgba(0, 0, 0, 0.4); }
+    @keyframes pv-pulse { 0%, 100% { box-shadow: 0 5px 0 #7B5B10, 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(243, 215, 122, 0.55); } 50% { box-shadow: 0 5px 0 #7B5B10, 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 0 9px rgba(243, 215, 122, 0); } }
     @media (prefers-reduced-motion: reduce) { .btn-preview { animation: none; } }
     .btn-preview:disabled { opacity: 0.6; cursor: default; animation: none; transform: none; }
-    .preview-cta .pv-news { display: block; margin: 12px 0 0; font-size: 0.8rem; line-height: 1.7; color: #e6dcc6; text-align: start; }
+    .preview-cta .pv-news { display: block; margin: 12px 0 0; font-size: 0.88rem; line-height: 1.7; color: #f0e8d6; text-align: start; }
     .preview-cta .pv-news label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
     .preview-cta .pv-news input { margin-top: 5px; flex: none; }
-    .preview-note { font-size: 0.78rem; color: #d8cdb4; margin-top: 10px; text-align: start; }
-    .pv-banner { display: block; margin: 16px auto 0; max-width: 560px; padding: 12px 16px; text-align: center; text-decoration: none; color: #2C221E; background: linear-gradient(135deg, #F3D77A 0%, #D4AF37 100%); border-radius: 10px; font-weight: 700; line-height: 1.6; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
-    .pv-banner small { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; }
-    .pv-banner strong { font-size: 1.02rem; }
+    .preview-note { font-size: 0.86rem; color: #f0e8d6; margin-top: 10px; text-align: start; }
+
+    /* Unified high-contrast readability overrides for pdf-intro partial */
+    .card-container .pi { text-align: start; color: #1f1814; }
+    .card-container .pi .pi-kicker { display: none; }
+    .card-container .pi .pi-h { font-size: 1.32rem; line-height: 1.52; color: #1a120d; text-wrap: balance; word-break: auto-phrase; line-break: strict; }
+    .card-container .pi .pi-lead { font-size: 1.02rem; color: #1f1814; line-height: 1.9; }
+    .card-container .pi .pi-sub { font-size: 1.18rem; color: #5c400a; border-left: 4px solid #d4af37; padding-left: 12px; }
+    .card-container .pi .pi-grid div { font-size: 0.96rem; color: #1f1814; background: rgba(255, 253, 248, 0.95); border-color: rgba(139, 107, 27, 0.4); }
+    .card-container .pi .pi-grid b { color: #5c400a; font-size: 1.02rem; }
+    .card-container .pi .pi-chapters { font-size: 0.98rem; color: #1f1814; }
+    .card-container .pi .pi-table { font-size: 0.96rem; color: #1f1814; }
+    .card-container .pi .pi-table th { color: #5c400a; }
+    .card-container .pi .pi-safe { font-size: 0.98rem; color: #1f1814; }
+    [dir="rtl"] .card-container .pi .pi-sub { border-left: 0; border-right: 4px solid #d4af37; padding-left: 0; padding-right: 12px; }
+    [dir="rtl"] .card-container .pi .pi-chapters li { padding: 5px 34px 5px 0; }
+    [dir="rtl"] .card-container .pi .pi-chapters li::before { left: auto; right: 0; }
+    [dir="rtl"] .card-container .pi .pi-safe li { padding: 4px 1.3em 4px 0; }
+    [dir="rtl"] .card-container .pi .pi-safe li::before { left: auto; right: 0; }
+    [dir="rtl"] .card-container .pi .pi-table th,
+    [dir="rtl"] .card-container .pi .pi-table td { text-align: right; }
+
+    @media (max-width: 640px) {
+      .main-section { padding: 78px 10px 44px; }
+      .card-container { padding: 26px 16px 28px; }
+      .pdf-menu-title { font-size: 1.44rem; }
+      .pdf-hero-emblem { width: 88px; height: 88px; padding: 8px; margin-bottom: 14px; }
+      .preview-cta { padding: 18px 14px 20px; outline-offset: -6px; }
+      .preview-cta .pv-limit { font-size: 0.84rem; padding: 3px 10px; }
+      .preview-cta .pv-free { font-size: 1rem; margin-bottom: 12px; }
+      .btn-preview { font-size: 0.98rem; padding: 14px 14px; min-height: 56px; }
+      .pc-cta-premium { padding: 18px 14px 18px; outline-offset: -6px; }
+      .pc-premium-price { font-size: 1.06rem; padding: 6px 14px; }
+      .btn-purchase { padding: 14px 16px; font-size: 0.98rem; min-height: 54px; }
+    }
     #preview-box .pv-mask { position: relative; }
     #preview-box .pv-mask::before { content: ''; position: absolute; left: 0; right: 0; top: -60px; height: 60px; pointer-events: none; background: linear-gradient(rgba(255, 253, 247, 0), #FFFDF7); }
     #preview-box .pv-ghost { filter: blur(4px); opacity: 0.55; user-select: none; text-align: justify; margin-bottom: 4px; }
@@ -245,12 +389,18 @@
       </div>
 
       <div id="purchase-form-view" style="display:none;">
-        <h1 style="font-size:1.5rem; color:var(--color-text-dark); margin-bottom:12px;">{{t.pdf-purchase.text05}}</h1>
-        <p style="font-size:0.88rem; color:#5A4E48; margin-bottom:25px; line-height:1.9; text-align:left;">{{t.pdf-purchase.text06}}</p>
-        <a id="preview-banner" class="pv-banner" href="#preview-cta" style="display:none; margin-bottom:18px;"><small>{{t.pdf-purchase.previewLimit}}</small><strong>{{t.pdf-purchase.previewBanner}}</strong></a>
+        <p class="pdf-kicker">JANMA KUNDALI · LIFETIME REPORT</p>
+        <h1 class="pdf-menu-title">{{t.pdf-purchase.text05}}</h1>
+        <div class="pdf-hero-emblem"><img src="/img/mandala-wheel.png" alt="" width="88" height="88"></div>
+        <div id="preview-banner" class="preview-cta" style="display:none; margin-top:4px; margin-bottom:22px;">
+          <span class="pv-limit">{{t.pdf-purchase.previewLimit}}</span>
+          <span class="pv-free">{{t.pdf-purchase.previewFree}}</span>
+          <a class="btn-preview" href="#order-form"><span>{{t.pdf-purchase.previewBtn}}</span></a>
+        </div>
+        <p class="pdf-lead-copy">{{t.pdf-purchase.text06}}</p>
         {{pdfIntroJa}}
 
-        <div class="data-confirm-box">
+        <div id="order-form" class="data-confirm-box">
           <div class="form-group"><label for="user-email">{{t.pdf-purchase.text07}}</label><input type="email" id="user-email" required></div>
           <div class="form-group"><label for="user-birthdate">{{t.pdf-purchase.text08}} <span class="label-note">{{t.pdf-purchase.text13}}</span></label><input type="datetime-local" id="user-birthdate" required></div>
           <div class="form-group"><label for="user-birthplace">{{t.pdf-purchase.text09}}</label><input type="text" id="user-birthplace" placeholder="{{t.pdf-purchase.placeholder01|attr}}" required></div>
@@ -265,10 +415,12 @@
         </div>
         <div id="preview-box" aria-live="polite"></div>
 
-        <div id="price-label" style="font-size:1.3rem; font-weight:700; color:var(--color-gold-dark); margin-bottom:15px;"></div>
-        <p id="checkout-email-notice" style="font-size:0.78rem; color:#5A4E48; margin-bottom:12px;">{{t.checkout.emailNotice}}</p>
-        <button id="btn-proceed-checkout" class="btn-purchase">{{t.pdf-purchase.text10}}</button>
-        <p id="checkout-note" style="font-size:0.8rem; color:#6A5E58; margin-top:12px;">{{t.pdf-purchase.text11}}</p>
+        <div class="pc-cta-premium">
+          <div id="price-label" class="pc-premium-price"></div>
+          <p id="checkout-email-notice">{{t.checkout.emailNotice}}</p>
+          <button id="btn-proceed-checkout" class="btn-purchase">{{t.pdf-purchase.text10}}</button>
+          <p id="checkout-note">{{t.pdf-purchase.text11}}</p>
+        </div>
       </div>
 
     </div>
