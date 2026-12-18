@@ -143,38 +143,84 @@ background-color: #FFFDF9;
 }
 
 .submit-btn {
-width: 100%; padding: 15px 28px; font-size: 1.05rem; font-weight: 600; font-family: var(--font-ja); color: #FFFDF9;
-background: linear-gradient(135deg, #C59B27 0%, var(--color-gold-dark) 100%); border: none; border-radius: 8px; cursor: pointer;
-box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;
+position: relative; overflow: hidden;
+width: 100%; min-height: 58px; padding: 15px 22px;
+font-size: 1.06rem; font-weight: 800; font-family: var(--font-ja); line-height: 1.4;
+color: #241707; text-shadow: 0 1px 0 rgba(255, 250, 224, 0.78);
+background: linear-gradient(180deg, #FBF0C4 0%, #ECC960 42%, #CE9B28 82%, #AD7B14 100%);
+border: 2px solid #FFF7D6; border-radius: 999px; cursor: pointer;
+box-shadow: 0 5px 0 #704D0B, 0 12px 24px rgba(84, 56, 8, 0.38), inset 0 2px 1px rgba(255, 255, 255, 0.78);
+display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
+transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease;
 }
-.submit-btn:hover { transform: translateY(-1px); }
-.hero-cta { display: block; box-sizing: border-box; text-decoration: none; text-align: center; margin: -12px 0 28px; }
+.submit-btn:hover { filter: brightness(1.05); transform: translateY(-1px); color: #241707; }
+.submit-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #704D0B, 0 5px 12px rgba(84, 56, 8, 0.3); }
+.submit-btn svg {
+flex: none; width: 28px; height: 28px; padding: 5px; border-radius: 50%;
+background: linear-gradient(180deg, #5A3C08 0%, #382404 100%);
+color: #FCE6A0; border: 1.5px solid rgba(255, 243, 196, 0.75);
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+[dir="rtl"] .submit-btn svg { transform: scaleX(-1); }
+.hero-cta { display: inline-flex; box-sizing: border-box; text-decoration: none; text-align: center; margin: -10px 0 28px; }
+.hero-cta::after {
+content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+width: 28px; height: 28px; border-radius: 50%; font-size: 0.72rem; padding-left: 2px;
+color: #FCE6A0; background: linear-gradient(180deg, #5A3C08 0%, #382404 100%);
+border: 1.5px solid rgba(255, 243, 196, 0.75); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+[dir="rtl"] .hero-cta::after { content: '◀'; padding-left: 0; padding-right: 2px; }
 #jyotish-form { scroll-margin-top: 80px; }
 
 /* 有料会員登録枠（Gumroad導線） */
 .paid-member-box {
-margin-top: 30px; padding: 22px 18px;
-background: linear-gradient(135deg, rgba(253, 246, 226, 0.55) 0%, rgba(243, 230, 196, 0.45) 100%);
-border: 1px solid rgba(139, 107, 27, 0.4);
-border-radius: 10px; text-align: center;
+position: relative; overflow: hidden;
+margin-top: 30px; padding: 24px 20px 22px;
+background: radial-gradient(circle at 50% 18%, #FFFEF9 0%, #F9ECD2 58%, #EDD5A0 100%);
+border: 2px solid #B88920;
+outline: 1px solid rgba(184, 137, 32, 0.5); outline-offset: -7px;
+border-radius: 14px; text-align: center;
+box-shadow: 0 12px 24px -10px rgba(92, 61, 6, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 0 24px rgba(198, 152, 48, 0.14);
 }
+.paid-member-box::before {
+content: ''; position: absolute; top: 50%; left: 50%; width: 280px; height: 280px;
+transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+background: url('/img/mandala-zodiac.png') no-repeat center / contain; opacity: 0.1;
+}
+.paid-member-box > * { position: relative; z-index: 1; }
 .paid-member-box.bottom-box {
 margin-top: 35px;
-background: linear-gradient(135deg, rgba(253, 247, 229, 0.6) 0%, rgba(242, 228, 192, 0.5) 100%);
-border: 1px solid rgba(139, 107, 27, 0.5);
 }
-.paid-member-title { font-size: 1rem; font-weight: 700; color: var(--color-gold-dark); margin-bottom: 6px; }
-.paid-member-desc { font-size: 0.82rem; color: #5A4E48; margin-bottom: 14px; line-height: 1.6; }
-.paid-member-price { font-size: 0.95rem; font-weight: 700; color: var(--color-gold-dark); margin-bottom: 12px; line-height: 1.5; }
+.paid-member-title { font-size: 1.08rem; font-weight: 700; color: #5A3806; margin-bottom: 8px; text-wrap: balance; word-break: auto-phrase; }
+.paid-member-desc { font-size: 0.9rem; color: #362518; margin-bottom: 14px; line-height: 1.7; }
+.paid-member-price {
+display: inline-block; padding: 5px 14px; margin-bottom: 14px;
+background: rgba(255, 253, 246, 0.88); border: 1px solid rgba(184, 137, 32, 0.55); border-radius: 999px;
+font-size: 0.94rem; font-weight: 700; color: #6B4708; line-height: 1.5;
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
+}
 .paid-member-price:empty { display: none; }
 .paid-member-btn {
-display: inline-block; width: 100%; max-width: 380px; padding: 13px 20px;
-background: linear-gradient(135deg, #8B6B1B 0%, #5C450E 100%);
-color: #FFFDF9; text-decoration: none; font-weight: 600; font-size: 0.92rem;
-border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: all 0.2s; cursor: pointer; border: none;
+display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+width: 100%; max-width: 420px; min-height: 56px; padding: 14px 16px;
+background: linear-gradient(180deg, #DCAC3A 0%, #B4831A 50%, #865C0C 100%);
+color: #FFFDF6; text-shadow: 0 1px 2px rgba(48, 28, 4, 0.55);
+text-decoration: none; font-family: inherit; font-weight: 700; font-size: 0.96rem; line-height: 1.4;
+border: 2px solid #FBE6A2; border-radius: 999px;
+box-shadow: 0 5px 0 #523706, 0 12px 22px rgba(72, 48, 6, 0.36), inset 0 1px 1px rgba(255, 245, 204, 0.65);
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
+transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease; cursor: pointer;
 }
-.paid-member-btn:hover { background: linear-gradient(135deg, #A37E20 0%, #6E5311 100%); transform: translateY(-1px); }
+.paid-member-btn::after {
+content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+width: 26px; height: 26px; border-radius: 50%; font-size: 0.7rem; padding-left: 2px;
+color: #523706; background: linear-gradient(180deg, #FFF3C4 0%, #E7BE4E 100%);
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+[dir="rtl"] .paid-member-btn::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+.paid-member-btn:hover { filter: brightness(1.07); transform: translateY(-1px); color: #FFFDF6; }
+.paid-member-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #523706, 0 5px 12px rgba(72, 48, 6, 0.28); }
 
 .member-portal-box {
 margin-top: 20px; padding-top: 18px;
