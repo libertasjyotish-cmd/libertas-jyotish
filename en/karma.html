@@ -25,82 +25,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site-menu.css">
 <link rel="stylesheet" href="/css/guide.css">
-<style>
-body { font-family: 'Noto Serif', serif; }
-.guide { max-width: 860px; }
-.guide article { padding: 0; overflow: hidden; }
-.pc-hero {
-  position: relative; color: #f3ead6; text-align: center;
-  padding: 40px 24px 36px;
-  background: linear-gradient(rgba(12,26,31,0.6), rgba(12,26,31,0.94)), url('/img/mandala-zodiac.png') center / cover no-repeat;
-  border-bottom: 1px solid rgba(212,175,55,0.5);
-}
-.pc-hero .kicker { font-family: 'Cinzel', serif; letter-spacing: 0.18em; font-size: 0.78rem; color: #d4af37; margin-bottom: 10px; }
-.pc-hero h1 { border: 0; margin: 0 0 14px; padding: 0; font-size: 1.55rem; line-height: 1.6; color: #fff6dc; }
-.pc-hero .sub { font-size: 0.95rem; line-height: 1.9; max-width: 640px; margin: 0 auto 18px; color: #e6dcc6; }
-.pc-hero ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; font-size: 0.82rem; margin-bottom: 20px; color: #d8cdb4; }
-.pc-hero ul li::before { content: '✦ '; color: #d4af37; }
-.pc-body { padding: 28px 24px 36px; }
-.pc-body h2 { font-size: 1.25rem; color: #6b4f10; margin: 34px 0 12px; padding-left: 12px; border-left: 4px solid #d4af37; }
-.pc-body h2:first-child { margin-top: 0; }
-.pc-body h3 { font-size: 1.02rem; color: #8b5a1b; margin: 22px 0 8px; }
-.pc-body p { margin-bottom: 12px; }
-.pc-body table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 12px 0 18px; }
-.pc-body th, .pc-body td { padding: 8px 10px; border: 1px solid rgba(139,107,27,0.3); text-align: left; vertical-align: top; }
-.pc-body th { background: rgba(212,175,55,0.15); color: #6b4f10; font-weight: 600; white-space: nowrap; }
-.pc-table-wrap { overflow-x: auto; }
-.pc-quote { margin: 14px 0 18px; padding: 14px 18px; border-left: 3px solid #d4af37; background: rgba(212,175,55,0.08); font-size: 0.95rem; color: #4a3a2a; }
-.pc-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 18px; }
-.pc-actions div { background: rgba(255,252,245,0.85); border: 1px solid rgba(139,107,27,0.35); border-radius: 10px; padding: 14px; font-size: 0.9rem; }
-.pc-actions b { display: block; color: #6b4f10; margin-bottom: 4px; }
-.pc-chapters { counter-reset: ch; list-style: none; }
-.pc-chapters li { position: relative; padding: 12px 0 12px 52px; border-bottom: 1px solid rgba(139,107,27,0.2); font-size: 0.92rem; }
-.pc-chapters li::before { counter-increment: ch; content: counter(ch); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: #8b6b1b; color: #fff6dc; font-family: 'Cinzel', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.pc-chapters li.intro::before { content: '序'; font-family: 'Noto Serif JP', serif; font-size: 0.9rem; }
-.pc-chapters b { display: block; color: #4a3a2a; margin-bottom: 2px; }
-.pc-sample { margin: 18px 0 26px; padding: 18px; background: rgba(255,252,245,0.85); border: 1px solid rgba(139,107,27,0.35); border-radius: 12px; }
-.pc-sample .tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.1em; color: #fff6dc; background: #8b6b1b; border-radius: 4px; padding: 2px 8px; margin-bottom: 8px; font-family: 'Cinzel', serif; }
-.pc-sample h3 { margin-top: 4px; }
-.pc-sample dl dt { font-weight: 700; color: #6b4f10; margin-top: 10px; font-size: 0.88rem; }
-.pc-sample dl dd { margin: 2px 0 0; font-size: 0.92rem; }
-.pc-months li { margin: 0 0 10px 1.2em; font-size: 0.92rem; }
-.pc-months b { color: #6b4f10; }
-.pc-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0 18px; counter-reset: st; }
-.pc-steps li { background: rgba(255,252,245,0.85); border: 1px solid rgba(139,107,27,0.35); border-radius: 10px; padding: 14px 14px 14px 52px; position: relative; font-size: 0.9rem; }
-.pc-steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #8b6b1b; color: #8b6b1b; font-family: 'Cinzel', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.pc-safe { list-style: none; }
-.pc-safe li { padding: 6px 0 6px 1.4em; position: relative; font-size: 0.9rem; }
-.pc-safe li::before { content: '✦'; position: absolute; left: 0; color: #d4af37; }
-.pc-price td:last-child { white-space: nowrap; font-weight: 700; color: #6b4f10; }
-.pc-faq dt { font-weight: 700; color: #4a3a2a; margin-top: 14px; }
-.pc-faq dd { margin: 4px 0 0 0; font-size: 0.92rem; }
-.pc-cta { text-align: center; margin: 26px 0 8px; }
-.pc-btn { display: inline-block; padding: 15px 34px; border-radius: 8px; font-weight: 600; font-size: 1.02rem; color: #fffdf9; text-decoration: none; background: linear-gradient(135deg, #C59B27 0%, #8B6B1B 100%); box-shadow: 0 8px 20px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.4); border: 0; cursor: pointer; font-family: inherit; }
-.pc-btn[disabled] { opacity: 0.55; cursor: default; }
-.pc-btn-sub { display: block; margin-top: 8px; font-size: 0.8rem; color: #7a6a58; }
-.pc-hero .pc-btn-sub { color: #cfc3a8; }
-.pc-hero a.pc-link { color: #ffe08a; font-size: 0.85rem; text-decoration: underline; }
-.pc-note { font-size: 0.8rem; color: #7a6a58; margin-top: 10px; }
-.pc-order { margin: 18px 0 8px; padding: 20px; background: rgba(255,252,245,0.9); border: 1px solid rgba(139,107,27,0.35); border-radius: 12px; }
-.pc-order label { display: block; font-size: 0.85rem; color: #6b4f10; font-weight: 700; margin: 12px 0 4px; }
-.pc-order input[type=text], .pc-order input[type=email], .pc-order input[type=date], .pc-order input[type=time] { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid rgba(139,107,27,0.45); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; }
-.pc-order .pc-inline { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; font-weight: 400; color: #4a3a2a; margin-top: 8px; }
-.pc-order .pc-inline label { display: inline; font-weight: 400; margin: 0; color: #4a3a2a; }
-.pc-order .pc-err { color: #a33; font-size: 0.88rem; min-height: 1.2em; margin-top: 10px; }
-.pc-ordered { display: none; }
-@media (max-width: 640px) {
-  .pc-stack, .pc-stack tbody, .pc-stack tr, .pc-stack td { display: block; width: 100%; }
-  .pc-stack thead { display: none; }
-  .pc-stack tr { margin-bottom: 12px; border: 1px solid rgba(139,107,27,0.35); border-radius: 8px; overflow: hidden; background: rgba(255,252,245,0.7); }
-  .pc-stack td { border: 0; border-top: 1px solid rgba(139,107,27,0.2); padding: 8px 12px; white-space: normal; }
-  .pc-stack td:first-child { border-top: 0; background: rgba(212,175,55,0.15); font-weight: 700; color: #6b4f10; }
-  .pc-stack td::before { content: attr(data-label); display: block; font-size: 0.72rem; color: #8b6b1b; margin-bottom: 2px; }
-  .pc-stack td:first-child::before { display: none; }
-  .pc-body td, .pc-body th { font-size: 0.85rem; }
-  .pc-hero h1 { font-size: 1.25rem; }
-  .pc-body { padding: 22px 16px 30px; }
-}
-</style>
+<link rel="stylesheet" href="/css/report-lp.css">
+<style>body { font-family: 'Noto Serif', serif; }</style>
 <script>
 // 共通スクリプト（site-menu.js / checkout-links.js）へページ言語と文言を渡す。
 window.LJ_I18N = {
@@ -162,9 +88,16 @@ window.LJ_I18N = {
 <main class="guide">
 <article>
 
-<section class="pc-hero">
-  <p class="kicker">Karma &amp; Dharma — Your Life Purpose</p>
-  <h1>Why were you born?<br>The answer is written in your birth chart (Janma Kundali).</h1>
+<section class="pc-hero pc-theme-karma">
+  <p class="kicker">Libertas Jyotish</p>
+  <h1 class="pc-menu-title">Karma &amp; Dharma — Your Life Purpose</h1>
+  <div class="pc-hero-emblem"><img src="/img/mandala-zodiac.png" alt="" width="88" height="88"></div>
+  <p class="pc-catch">Why were you born?<br>The answer is written in your birth chart (Janma Kundali).</p>
+  <div class="preview-cta preview-cta-hero">
+    <span class="pv-limit">Free · limited to the first 10 people each day</span>
+    <span class="pv-free">Read the first page of your own report before you buy</span>
+    <a class="btn-preview" href="#order"><span>Read “Your soul's blueprint at a glance” free first</span></a>
+  </div>
   <p class="sub">Your innate challenges (Karma) and the direction where your power is most naturally expressed (Dharma). This report reads your <strong>Atmakaraka (the planet representing your soul), the Rahu / Ketu axis, your Navamsha (D9), and the houses of Dharma (1st, 5th, and 9th houses)</strong> from your Vedic astrology birth chart (Janma Kundali) to tell you who you were born to be, what challenges you repeat, what roles give you strength, and in what moments you feel truly alive. There are no definitive statements about past lives or fear-mongering expressions, and we will not write anything that is not in your birth chart (Janma Kundali).</p>
   <ul>
     <li>Birth data for one person → A personalized PDF of approx. 55 pages (overview + 8 chapters + data tables)</li>
@@ -173,12 +106,15 @@ window.LJ_I18N = {
     <li>An enjoyable report to read, using myths and the deities of your Nakshatra as metaphors.</li>
     <li>Delivered within 24 hours.</li>
   </ul>
-  <div class="pc-cta">
-    <a class="pc-btn" href="#order">Receive Your Life Purpose Report (USD 59)</a>
+  <div class="pc-cta pc-cta-premium">
+    <span class="pc-premium-badge">Full Edition PDF · Personalized</span>
+    <p class="pc-premium-title">Complete Report Written From Your Birth Chart</p>
+    <p class="pc-premium-desc">Birth data for one person → A personalized PDF of approx. 55 pages (overview + 8 chapters + data tables)</p>
+    <div class="pc-premium-price"><strong>USD 59</strong><span>One-time purchase · No subscription</span></div>
+    <a class="pc-btn" href="#order"><span>Receive Your Life Purpose Report</span></a>
     <span class="pc-btn-sub">Apply → Payment → PDF within 24 hours</span>
     <a class="pc-link" href="#chapters">View chapter structure ↓</a>
   </div>
-  <a class="pv-banner" href="#preview-cta"><small>Free · limited to the first 10 people each day</small><strong>Try your own report free first →</strong></a>
 </section>
 
 <div class="pc-body">

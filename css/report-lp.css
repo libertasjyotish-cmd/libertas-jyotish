@@ -147,10 +147,13 @@ a.btn-preview { text-decoration: none; color: #1a120d; }
 .pc-chapters li { position: relative; padding: 12px 0 12px 52px; border-bottom: 1px solid rgba(139,107,27,0.22); font-size: 1rem; color: #1f1814; }
 .pc-chapters li::before { counter-increment: ch; content: counter(ch); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: #8b6b1b; color: #fff6dc; font-family: 'Cinzel', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .pc-chapters li.intro::before { content: '序'; font-family: 'Noto Serif JP', serif; font-size: 0.95rem; }
+.pc-chapters li.appendix::before { content: '+'; font-size: 1.1rem; }
 .pc-chapters b { display: block; color: #1a120d; margin-bottom: 2px; }
 .pc-sample { margin: 18px 0 26px; padding: 18px; background: rgba(255,253,248,0.95); border: 1px solid rgba(139,107,27,0.4); border-radius: 12px; }
 .pc-sample .tag { display: inline-block; font-size: 0.82rem; letter-spacing: 0.08em; color: #fff6dc; background: #735310; border-radius: 4px; padding: 3px 10px; margin-bottom: 8px; font-family: 'Cinzel', 'Noto Serif JP', serif; }
 .pc-sample h3 { margin-top: 4px; }
+.pc-sample img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(139,107,27,0.4); display: block; margin: 10px 0; }
+.pc-sample .cap { font-size: 0.86rem; color: #5a4a3a; }
 .pc-sample dl dt { font-weight: 700; color: #5c400a; margin-top: 12px; font-size: 0.98rem; }
 .pc-sample dl dd { margin: 3px 0 0; font-size: 1rem; color: #1f1814; }
 .pc-months li { margin: 0 0 12px 1.2em; font-size: 1rem; color: #1f1814; }
@@ -342,3 +345,22 @@ a.btn-preview { text-decoration: none; color: #1a120d; }
   .pc-hero ul { font-size: 0.98rem; padding: 14px 14px; }
   .pc-body { padding: 22px 16px 30px; font-size: 1.02rem; }
 }
+
+/* Arabic RTL layout support */
+[dir="rtl"] .pc-hero .sub,
+[dir="rtl"] .pc-hero ul,
+[dir="rtl"] .pc-body th,
+[dir="rtl"] .pc-body td { text-align: right; }
+[dir="rtl"] .pc-hero ul li,
+[dir="rtl"] .pc-safe li { padding-left: 0; padding-right: 1.35em; }
+[dir="rtl"] .pc-hero ul li::before,
+[dir="rtl"] .pc-safe li::before { left: auto; right: 0; }
+[dir="rtl"] .pc-body h2 { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 4px solid #d4af37; }
+[dir="rtl"] .pc-quote { border-left: 0; border-right: 3px solid #d4af37; }
+[dir="rtl"] .pc-chapters li { padding: 12px 52px 12px 0; }
+[dir="rtl"] .pc-chapters li::before { left: auto; right: 0; }
+[dir="rtl"] .pc-steps li { padding: 14px 52px 14px 14px; }
+[dir="rtl"] .pc-steps li::before { left: auto; right: 12px; }
+[dir="rtl"] .pc-months li { margin: 0 1.2em 12px 0; }
+[dir="rtl"] .pc-btn::after,
+[dir="rtl"] .btn-preview::after { content: '◀'; padding-left: 0; padding-right: 2px; }
