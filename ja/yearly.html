@@ -38,62 +38,126 @@ body { font-family: 'Noto Serif JP', serif; }
 .guide { max-width: 860px; }
 .guide article { padding: 0; overflow: hidden; }
 .pc-hero {
-  position: relative; color: #f3ead6; text-align: center;
-  padding: 40px 24px 36px;
-  background: linear-gradient(rgba(12,26,31,0.6), rgba(12,26,31,0.94)), url('/img/mandala-zodiac.png') center / cover no-repeat;
-  border-bottom: 1px solid rgba(212,175,55,0.5);
+  position: relative; color: #1f1814; text-align: center;
+  padding: 36px 24px 34px;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 50% 22%, rgba(255, 252, 242, 0.98) 0%, rgba(246, 234, 210, 0.96) 56%, rgba(226, 206, 168, 0.97) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(139, 107, 27, 0.08) 100%);
+  border-bottom: 2px solid rgba(184, 142, 60, 0.5);
 }
-.pc-hero .kicker { font-family: 'Cinzel', serif; letter-spacing: 0.18em; font-size: 0.78rem; color: #d4af37; margin-bottom: 10px; }
-.pc-hero h1 { border: 0; margin: 0 0 14px; padding: 0; font-size: 1.55rem; line-height: 1.6; color: #fff6dc; }
-.pc-hero .sub { font-size: 0.95rem; line-height: 1.9; max-width: 640px; margin: 0 auto 18px; color: #e6dcc6; }
-.pc-hero ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; font-size: 0.82rem; margin-bottom: 20px; color: #d8cdb4; }
-.pc-hero ul li::before { content: '✦ '; color: #d4af37; }
-.pc-body { padding: 28px 24px 36px; }
-.pc-body h2 { font-size: 1.25rem; color: #6b4f10; margin: 34px 0 12px; padding-left: 12px; border-left: 4px solid #d4af37; }
+.pc-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(125% 105% at 50% 45%, rgba(168,128,68,0) 0%, rgba(168,128,68,0) 74%, rgba(158,118,60,0.14) 92%, rgba(130,92,42,0.34) 100%),
+    linear-gradient(to right, rgba(140,100,46,0.32) 0, rgba(146,106,50,0.08) 28px, rgba(146,106,50,0) 72px, rgba(146,106,50,0) calc(100% - 72px), rgba(146,106,50,0.08) calc(100% - 28px), rgba(140,100,46,0.32) 100%),
+    linear-gradient(to bottom, rgba(140,100,46,0.28) 0, rgba(146,106,50,0.07) 28px, rgba(146,106,50,0) 76px);
+}
+.pc-hero::after {
+  content: ''; position: absolute; top: 10px; left: 50%;
+  width: min(500px, 92%); aspect-ratio: 1 / 1; transform: translateX(-50%);
+  z-index: 0; pointer-events: none;
+  background: url('/img/mandala-zodiac.png') no-repeat center / contain;
+  opacity: 0.17;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 82%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 82%);
+}
+.pc-hero > * { position: relative; z-index: 1; }
+.pc-hero .kicker { font-family: 'Cinzel', 'Noto Serif JP', serif; letter-spacing: 0.1em; font-size: 0.92rem; font-weight: 700; color: #735310; margin-bottom: 10px; }
+.pc-hero h1 { border: 0; margin: 0 0 20px; padding: 0; font-size: 1.7rem; font-weight: 700; line-height: 1.55; color: #1a120d; }
+.preview-cta-hero {
+  position: relative; overflow: hidden;
+  max-width: 580px; margin: 0 auto 24px; padding: 22px 22px 22px;
+  background: radial-gradient(circle at 50% 18%, #1e5942 0%, #123829 54%, #0a2219 100%);
+  border: 2px solid #D4AF37;
+  outline: 1px solid rgba(243, 215, 122, 0.45); outline-offset: -7px;
+  border-radius: 14px;
+  box-shadow: 0 16px 32px -12px rgba(15, 36, 26, 0.65), inset 0 1px 0 rgba(255, 243, 196, 0.4), inset 0 0 32px rgba(212, 175, 55, 0.16);
+}
+.preview-cta-hero::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 340px; height: 340px; transform: translate(-50%, -50%);
+  z-index: 0; pointer-events: none;
+  background: url('/img/mandala-wheel.png') no-repeat center / contain;
+  opacity: 0.14; filter: sepia(1) saturate(2.2) brightness(1.4);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 38%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 38%, transparent 74%);
+}
+.preview-cta-hero::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 243, 196, 0.12) 0%, transparent 42%, transparent 65%, rgba(212, 175, 55, 0.1) 100%);
+}
+.preview-cta-hero > * { position: relative; z-index: 1; }
+.preview-cta-hero .pv-limit {
+  display: inline-block; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+  color: #FFF3C4;
+  background: linear-gradient(90deg, rgba(212,175,55,0.06), rgba(212,175,55,0.24), rgba(212,175,55,0.06));
+  border-top: 1px solid rgba(243, 215, 122, 0.78); border-bottom: 1px solid rgba(243, 215, 122, 0.78);
+  padding: 4px 16px; margin-bottom: 12px;
+}
+.preview-cta-hero .pv-limit::before, .preview-cta-hero .pv-limit::after { content: '✦'; margin: 0 7px; color: #F3D77A; font-size: 0.78em; }
+.preview-cta-hero .pv-free { font-size: 1.15rem; color: #ffffff; margin-bottom: 15px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
+a.btn-preview { text-decoration: none; color: #1a120d; }
+.preview-cta-hero .btn-preview {
+  background: linear-gradient(180deg, #FFF1B8 0%, #F2CF5E 48%, #D4A429 100%);
+  border: 2px solid #FFF7D6;
+  box-shadow: 0 5px 0 #7B5B10, 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 2px 1px rgba(255, 255, 255, 0.65);
+}
+.preview-cta-hero .btn-preview::after { width: 32px; height: 32px; border: 1.5px solid rgba(243, 215, 122, 0.75); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.pc-hero .sub { font-size: 1.06rem; line-height: 1.92; max-width: 660px; margin: 0 auto 20px; color: #1f1814; text-align: left; }
+.pc-hero .sub strong { color: #5c3d06; font-weight: 700; background: linear-gradient(transparent 68%, rgba(212,175,55,0.34) 68%); }
+.pc-hero ul { list-style: none; max-width: 660px; margin: 0 auto 22px; padding: 16px 18px; background: rgba(255,253,246,0.82); border: 1px solid rgba(184,142,60,0.45); border-radius: 10px; box-shadow: inset 0 1px 4px rgba(139,107,27,0.12); display: flex; flex-direction: column; gap: 10px; text-align: left; font-size: 1.02rem; line-height: 1.78; color: #1f1814; }
+.pc-hero ul li { padding-left: 1.35em; position: relative; }
+.pc-hero ul li::before { content: '✦'; position: absolute; left: 0; color: #8b6512; }
+.pc-body { padding: 28px 24px 36px; font-size: 1.04rem; line-height: 1.9; color: #1f1814; }
+.pc-body h2 { font-size: 1.32rem; color: #5c400a; margin: 34px 0 12px; padding-left: 12px; border-left: 4px solid #d4af37; }
 .pc-body h2:first-child { margin-top: 0; }
-.pc-body h3 { font-size: 1.02rem; color: #8b5a1b; margin: 22px 0 8px; }
-.pc-body p { margin-bottom: 12px; }
-.pc-body table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 12px 0 18px; }
-.pc-body th, .pc-body td { padding: 8px 10px; border: 1px solid rgba(139,107,27,0.3); text-align: left; vertical-align: top; }
-.pc-body th { background: rgba(212,175,55,0.15); color: #6b4f10; font-weight: 600; white-space: nowrap; }
+.pc-body h3 { font-size: 1.1rem; color: #6b4708; margin: 22px 0 8px; }
+.pc-body p { margin-bottom: 14px; }
+.pc-body .preview-cta .pv-news, .pc-body .preview-cta .preview-note { color: #f0e8d6; font-size: 0.88rem; }
+.pc-body table { width: 100%; border-collapse: collapse; font-size: 0.98rem; margin: 12px 0 18px; color: #1f1814; }
+.pc-body th, .pc-body td { padding: 10px 12px; border: 1px solid rgba(139,107,27,0.35); text-align: left; vertical-align: top; }
+.pc-body th { background: rgba(212,175,55,0.18); color: #5c400a; font-weight: 700; white-space: nowrap; }
 .pc-table-wrap { overflow-x: auto; }
-.pc-quote { margin: 14px 0 18px; padding: 14px 18px; border-left: 3px solid #d4af37; background: rgba(212,175,55,0.08); font-size: 0.95rem; color: #4a3a2a; }
+.pc-quote { margin: 14px 0 18px; padding: 14px 18px; border-left: 3px solid #d4af37; background: rgba(212,175,55,0.1); font-size: 1.02rem; color: #1f1814; }
 .pc-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 18px; }
-.pc-actions div { background: rgba(255,252,245,0.85); border: 1px solid rgba(139,107,27,0.35); border-radius: 10px; padding: 14px; font-size: 0.9rem; }
-.pc-actions b { display: block; color: #6b4f10; margin-bottom: 4px; }
+.pc-actions div { background: rgba(255,253,248,0.95); border: 1px solid rgba(139,107,27,0.4); border-radius: 10px; padding: 14px; font-size: 0.98rem; color: #1f1814; }
+.pc-actions b { display: block; color: #5c400a; margin-bottom: 4px; font-size: 1.02rem; }
 .pc-chapters { counter-reset: ch; list-style: none; }
-.pc-chapters li { position: relative; padding: 12px 0 12px 52px; border-bottom: 1px solid rgba(139,107,27,0.2); font-size: 0.92rem; }
+.pc-chapters li { position: relative; padding: 12px 0 12px 52px; border-bottom: 1px solid rgba(139,107,27,0.22); font-size: 1rem; color: #1f1814; }
 .pc-chapters li::before { counter-increment: ch; content: counter(ch); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: #8b6b1b; color: #fff6dc; font-family: 'Cinzel', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.pc-chapters li.intro::before { content: '序'; font-family: 'Noto Serif JP', serif; font-size: 0.9rem; }
-.pc-chapters b { display: block; color: #4a3a2a; margin-bottom: 2px; }
-.pc-sample { margin: 18px 0 26px; padding: 18px; background: rgba(255,252,245,0.85); border: 1px solid rgba(139,107,27,0.35); border-radius: 12px; }
-.pc-sample .tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.1em; color: #fff6dc; background: #8b6b1b; border-radius: 4px; padding: 2px 8px; margin-bottom: 8px; font-family: 'Cinzel', serif; }
+.pc-chapters li.intro::before { content: '序'; font-family: 'Noto Serif JP', serif; font-size: 0.95rem; }
+.pc-chapters b { display: block; color: #1a120d; margin-bottom: 2px; }
+.pc-sample { margin: 18px 0 26px; padding: 18px; background: rgba(255,253,248,0.95); border: 1px solid rgba(139,107,27,0.4); border-radius: 12px; }
+.pc-sample .tag { display: inline-block; font-size: 0.82rem; letter-spacing: 0.08em; color: #fff6dc; background: #735310; border-radius: 4px; padding: 3px 10px; margin-bottom: 8px; font-family: 'Cinzel', 'Noto Serif JP', serif; }
 .pc-sample h3 { margin-top: 4px; }
-.pc-sample dl dt { font-weight: 700; color: #6b4f10; margin-top: 10px; font-size: 0.88rem; }
-.pc-sample dl dd { margin: 2px 0 0; font-size: 0.92rem; }
-.pc-months li { margin: 0 0 10px 1.2em; font-size: 0.92rem; }
-.pc-months b { color: #6b4f10; }
+.pc-sample dl dt { font-weight: 700; color: #5c400a; margin-top: 12px; font-size: 0.98rem; }
+.pc-sample dl dd { margin: 3px 0 0; font-size: 1rem; color: #1f1814; }
+.pc-months li { margin: 0 0 12px 1.2em; font-size: 1rem; color: #1f1814; }
+.pc-months b { color: #5c400a; }
 .pc-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0 18px; counter-reset: st; }
-.pc-steps li { background: rgba(255,252,245,0.85); border: 1px solid rgba(139,107,27,0.35); border-radius: 10px; padding: 14px 14px 14px 52px; position: relative; font-size: 0.9rem; }
-.pc-steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #8b6b1b; color: #8b6b1b; font-family: 'Cinzel', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.pc-steps li { background: rgba(255,253,248,0.95); border: 1px solid rgba(139,107,27,0.4); border-radius: 10px; padding: 14px 14px 14px 52px; position: relative; font-size: 0.98rem; color: #1f1814; }
+.pc-steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #735310; color: #735310; font-family: 'Cinzel', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .pc-safe { list-style: none; }
-.pc-safe li { padding: 6px 0 6px 1.4em; position: relative; font-size: 0.9rem; }
-.pc-safe li::before { content: '✦'; position: absolute; left: 0; color: #d4af37; }
-.pc-price td:last-child { white-space: nowrap; font-weight: 700; color: #6b4f10; }
-.pc-faq dt { font-weight: 700; color: #4a3a2a; margin-top: 14px; }
-.pc-faq dd { margin: 4px 0 0 0; font-size: 0.92rem; }
+.pc-safe li { padding: 6px 0 6px 1.4em; position: relative; font-size: 1rem; color: #1f1814; }
+.pc-safe li::before { content: '✦'; position: absolute; left: 0; color: #8b6512; }
+.pc-price td:last-child { white-space: nowrap; font-weight: 700; color: #5c400a; }
+.pc-faq dt { font-weight: 700; color: #1a120d; margin-top: 16px; font-size: 1.04rem; }
+.pc-faq dd { margin: 4px 0 0 0; font-size: 1rem; color: #1f1814; }
 .pc-cta { text-align: center; margin: 26px 0 8px; }
-.pc-btn { display: inline-block; padding: 15px 34px; border-radius: 8px; font-weight: 600; font-size: 1.02rem; color: #fffdf9; text-decoration: none; background: linear-gradient(135deg, #C59B27 0%, #8B6B1B 100%); box-shadow: 0 8px 20px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.4); border: 0; cursor: pointer; font-family: inherit; }
+.pc-btn { display: inline-block; padding: 16px 34px; border-radius: 8px; font-weight: 700; font-size: 1.08rem; color: #fffdf9; text-decoration: none; background: linear-gradient(135deg, #B5891E 0%, #7A5A12 100%); box-shadow: 0 8px 20px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.4); border: 0; cursor: pointer; font-family: inherit; }
 .pc-btn[disabled] { opacity: 0.55; cursor: default; }
-.pc-btn-sub { display: block; margin-top: 8px; font-size: 0.8rem; color: #7a6a58; }
-.pc-hero .pc-btn-sub { color: #cfc3a8; }
-.pc-hero a.pc-link { color: #ffe08a; font-size: 0.85rem; text-decoration: underline; }
-.pc-note { font-size: 0.8rem; color: #7a6a58; margin-top: 10px; }
-.pc-order { margin: 18px 0 8px; padding: 20px; background: rgba(255,252,245,0.9); border: 1px solid rgba(139,107,27,0.35); border-radius: 12px; }
-.pc-order label { display: block; font-size: 0.85rem; color: #6b4f10; font-weight: 700; margin: 12px 0 4px; }
-.pc-order input[type=text], .pc-order input[type=email], .pc-order input[type=date], .pc-order input[type=time] { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid rgba(139,107,27,0.45); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; }
-.pc-order .pc-inline { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; font-weight: 400; color: #4a3a2a; margin-top: 8px; }
-.pc-order .pc-inline label { display: inline; font-weight: 400; margin: 0; color: #4a3a2a; }
+.pc-btn-sub { display: block; margin-top: 8px; font-size: 0.9rem; color: #3d3228; }
+.pc-hero .pc-btn-sub { color: #3d3228; }
+.pc-hero a.pc-link { display: inline-block; margin-top: 6px; color: #5c3d06; font-size: 0.98rem; font-weight: 700; text-decoration: underline; }
+.pc-note { font-size: 0.9rem; color: #3d3228; margin-top: 10px; }
+#order { scroll-margin-top: 76px; }
+.pc-order { margin: 18px 0 8px; padding: 20px; background: rgba(255,253,248,0.96); border: 1px solid rgba(139,107,27,0.4); border-radius: 12px; }
+.pc-order label { display: block; font-size: 0.96rem; color: #5c400a; font-weight: 700; margin: 14px 0 5px; }
+.pc-order input[type=text], .pc-order input[type=email], .pc-order input[type=date], .pc-order input[type=time] { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid rgba(139,107,27,0.5); border-radius: 8px; font-size: 1.05rem; font-family: inherit; color: #1a120d; background: #fff; }
+.pc-order .pc-inline { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.98rem; font-weight: 400; color: #1f1814; margin-top: 8px; }
+.pc-order .pc-inline label { display: inline; font-weight: 400; margin: 0; color: #1f1814; }
 .pc-order .pc-err { color: #a33; font-size: 0.88rem; min-height: 1.2em; margin-top: 10px; }
 .pc-ordered { display: none; }
 @media (max-width: 640px) {
@@ -104,9 +168,19 @@ body { font-family: 'Noto Serif JP', serif; }
   .pc-stack td:first-child { border-top: 0; background: rgba(212,175,55,0.15); font-weight: 700; color: #6b4f10; }
   .pc-stack td::before { content: attr(data-label); display: block; font-size: 0.72rem; color: #8b6b1b; margin-bottom: 2px; }
   .pc-stack td:first-child::before { display: none; }
-  .pc-body td, .pc-body th { font-size: 0.85rem; }
-  .pc-hero h1 { font-size: 1.25rem; }
-  .pc-body { padding: 22px 16px 30px; }
+  .pc-body td, .pc-body th { font-size: 0.96rem; }
+  .guide { padding-top: 74px; }
+  .pc-hero { padding: 24px 16px 28px; }
+  .pc-hero .kicker { font-size: 0.76rem; letter-spacing: 0.03em; }
+  .pc-hero h1 { font-size: 1.38rem; line-height: 1.5; margin-bottom: 16px; }
+  .preview-cta-hero { padding: 18px 14px 20px; margin-bottom: 20px; outline-offset: -6px; }
+  .preview-cta-hero .pv-limit { font-size: 0.84rem; padding: 3px 10px; }
+  .preview-cta-hero .pv-free { font-size: 1.04rem; margin-bottom: 12px; }
+  .btn-preview { font-size: 1rem; padding: 14px 14px; min-height: 56px; }
+  .pv-nowrap { display: inline-block; }
+  .pc-hero .sub { font-size: 1.02rem; line-height: 1.88; }
+  .pc-hero ul { font-size: 0.98rem; padding: 14px 14px; }
+  .pc-body { padding: 22px 16px 30px; font-size: 1.02rem; }
 }
 </style>
 <script>window.LJ_I18N = {"lang":"ja","menu":{"top":"トップ","free":"無料診断","about":"Libertas Jyotishとは","report":"生涯完全鑑定書（買い切り）","calendar":"年間運勢カレンダー","calendarNote":"準備中","mypage":"会員マイページ","legal":"特定商取引法・利用規約","toggleLabel":"メニュー","navLabel":"サイトメニュー"},"guide":{"hub":"/ja/guide","hubLabel":"解説記事一覧","intro":"/ja/guide/indian-astrology","introLabel":"インド占星術とは","groupLabel":""}};</script>
@@ -122,6 +196,11 @@ body { font-family: 'Noto Serif JP', serif; }
 <section class="pc-hero">
   <p class="kicker">Annual Fortune Calendar — 年間運勢カレンダー</p>
   <h1>今年、それを実行していい月はいつか。<br>「動く月」と「動かない月」を名指しする12か月鑑定書。</h1>
+  <div class="preview-cta preview-cta-hero">
+    <span class="pv-limit">毎日先着10名様限定・無料</span>
+    <span class="pv-free">購入前に、あなたの鑑定書の<span class="pv-nowrap">最初のページを読めます</span></span>
+    <a class="btn-preview" href="#order"><span>まずは無料で、あなたの<span class="pv-nowrap">「見取り図」を読む</span></span></a>
+  </div>
   <p class="sub">転職や独立、引っ越し、結婚や同居、別れ、学び直し、大きな買い物——人生の決断を「今年やっていいのか、やるなら何月か」を知りたい方のための鑑定書です。一般的な年運のように「運気が上がる・下がる」を並べるのではなく、あなたの出生図に今年の惑星がどう触れるかを月ごとに読み、行動ごとに<strong>実行する月</strong>と<strong>実行しない月</strong>を一つずつ言い切ります。</p>
   <ul>
     <li>出生データ → 約 45 ページの個別 PDF（12か月＋決断カレンダー）</li>
@@ -134,7 +213,6 @@ body { font-family: 'Noto Serif JP', serif; }
     <span class="pc-btn-sub">お申し込み → 決済 → 24 時間以内に PDF</span>
     <a class="pc-link" href="#samples">サンプルを見る ↓</a>
   </div>
-  <a class="pv-banner" href="#preview-cta"><small>毎日先着10名様限定・無料</small><strong>まずは無料で、あなたの鑑定書を試し読み →</strong></a>
 </section>
 
 <div class="pc-body">
@@ -266,8 +344,8 @@ body { font-family: 'Noto Serif JP', serif; }
   <div class="pc-err" id="form-error"></div>
   <div id="preview-cta" class="preview-cta" data-product="yearly" data-lang="ja" style="display:none;">
     <span class="pv-limit">毎日先着10名様限定・無料</span>
-    <span class="pv-free">購入前に、あなたの鑑定書の最初のページを読めます</span>
-    <button type="button" id="btn-preview" class="btn-preview">まずは無料で、あなたの「見取り図」を読む</button>
+    <span class="pv-free">購入前に、あなたの鑑定書の<span class="pv-nowrap">最初のページを読めます</span></span>
+    <button type="button" id="btn-preview" class="btn-preview"><span>まずは無料で、あなたの<span class="pv-nowrap">「見取り図」を読む</span></span></button>
     <p class="pv-news">無料お試しには、週1回の星の便り『今週の空』（金曜20時・メール）がついてきます。不要になったら、メール下のリンクからワンクリックで止められます。</p>
     <p class="preview-note">ご入力の出生データから、鑑定書の最初のページ（この 1 年の見取り図）を無料でお作りします（メールアドレスの確認が必要です）。</p>
   </div>
