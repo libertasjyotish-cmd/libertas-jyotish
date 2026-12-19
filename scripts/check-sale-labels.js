@@ -65,7 +65,8 @@ assert.strictEqual(reportLabel({ email: 'libertasjyotish@gmail.com', hasChapters
   const summaryRows = buildSummaryRows({
     members: [
       { email: 'free@gmail.com', status: 'free', dob: '1992-03-21', city: '宮城県仙台市若林区', language: 'ja', created_at: '2026-12-08T11:02:02.484Z' },
-      { email: 'paid@gmail.com', status: 'paid', billing: 'komoju', dob: '1980-05-01', city: '東京都', language: 'ja', created_at: '2026-12-01T00:00:00Z', updated_at: '2026-12-02T01:00:00Z', pdf_purchased: 'TRUE', pdf_purchased_at: '2026-12-03T02:00:00Z' },
+      { email: 'paid@gmail.com', status: 'paid', billing: 'komoju', dob: '1980-05-01', city: '東京都', language: 'ja', created_at: '2026-12-01T00:00:00Z', updated_at: '2026-12-10T01:00:00Z', paid_at: '2026-12-02T01:00:00Z', pdf_purchased: 'TRUE', pdf_purchased_at: '2026-12-03T02:00:00Z' },
+      { email: 'play-legacy@gmail.com', status: 'paid', billing: 'play', dob: '1985-04-01', city: '大阪市', language: 'ja', created_at: '2026-12-04T00:00:00Z', updated_at: '2026-12-11T00:00:00Z' },
       { email: 'sanokoichi@gmail.com', status: 'paid', created_at: '2026-12-08T00:00:00Z' },
       { email: 'dummy@example.com', status: 'free', created_at: '2026-12-08T00:00:00Z' }
     ],
@@ -84,11 +85,22 @@ assert.strictEqual(reportLabel({ email: 'libertasjyotish@gmail.com', hasChapters
       { date_jst: '2026-12-06', email: 'free@gmail.com', created_at: '2026-12-06T03:00:00Z' }
     ]
   });
-  assert.strictEqual(summaryRows.length, 8, 'excludes owner and example.com test rows');
+  assert.strictEqual(summaryRows.length, 9, 'excludes owner and example.com test rows');
   assert.deepStrictEqual(summaryRows[0].slice(0, 5), ['2026-12-09 09:00', '有料購入', 'Google Play', '年間運勢', 'p@gmail.com']);
   assert.deepStrictEqual(summaryRows[1].slice(0, 8), ['2026-12-08 20:02', '無料診断', '公式', '無料鑑定（今日の運勢・月星座）', 'free@gmail.com', '', '1992-03-21', '宮城県仙台市若林区']);
   assert.deepStrictEqual(summaryRows[2].slice(0, 5), ['2026-12-08 20:00', '未払い', '公式', 'カルマとダルマ', 'free@gmail.com']);
-  assert.deepStrictEqual(summaryRows[7].slice(0, 6), ['2026-09-19 14:00', '有料購入', 'Etsy', '生涯総合鑑定書', '', '山口哲央']);
+  const paidSubRow = summaryRows.find((r) => r[4] === 'paid@gmail.com' && r[3] === 'プレミアム会員（月額）');
+  assert.strictEqual(paidSubRow[0], '2026-12-02 10:00', 'paid_at is used instead of newer updated_at');
+  const legacyPlayRow = summaryRows.find((r) => r[4] === 'play-legacy@gmail.com' && r[3] === 'プレミアム会員（月額）');
+  assert.strictEqual(legacyPlayRow[0], '2026-12-04 09:00', 'without paid_at, created_at is used instead of newer updated_at');
+  assert.deepStrictEqual(summaryRows[8].slice(0, 6), ['2026-09-19 14:00', '有料購入', 'Etsy', '生涯総合鑑定書', '', '山口哲央']);
+
+  const { isLaterTimestamp } = require('../api/_sheets');
+  assert.strictEqual(isLaterTimestamp('2027-01-19T00:00:00Z', '2026-12-19T00:00:00Z'), true);
+  assert.strictEqual(isLaterTimestamp('2026-12-19T00:00:00Z', '2026-12-19T00:00:00Z'), false);
+  assert.strictEqual(isLaterTimestamp('2026-11-19T00:00:00Z', '2026-12-19T00:00:00Z'), false);
+  assert.strictEqual(isLaterTimestamp('2027-01-19T00:00:00Z', ''), false);
+  assert.strictEqual(isLaterTimestamp('', '2026-12-19T00:00:00Z'), false);
 
   const gridCells = new Map();
   let gridSaves = 0;

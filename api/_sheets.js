@@ -153,6 +153,7 @@ async function setMemberStatus(email, status) {
   if (!email) return false;
   const sheet = await getMemberSheet();
   if (!sheet) return false;
+  if (status === 'paid') await ensureColumns(sheet, ['paid_at']);
 
   const normalized = String(email).trim().toLowerCase();
   const rows = await sheet.getRows();
@@ -162,6 +163,7 @@ async function setMemberStatus(email, status) {
 
   if (row) {
     row.set('status', status);
+    if (status === 'paid') row.set('paid_at', nowStr);
     row.set('updated_at', nowStr);
     await row.save();
   } else {
@@ -169,6 +171,7 @@ async function setMemberStatus(email, status) {
       email: email,
       status: status,
       auth_provider: 'gumroad',
+      ...(status === 'paid' ? { paid_at: nowStr } : {}),
       created_at: nowStr,
       updated_at: nowStr,
       language: 'ja'
@@ -341,10 +344,19 @@ async function getMemberRecord(email) {
   };
 }
 
-const PLAY_COLUMNS = ['billing', 'play_purchase_token', 'play_renewing', 'paid_until', 'play_test'];
+const PLAY_COLUMNS = ['billing', 'play_purchase_token', 'play_renewing', 'paid_until', 'paid_at', 'play_test'];
 const PLAY_PENDING_COLUMNS = ['play_pending_token', 'play_pending_since', 'play_pending_attempts', 'play_pending_lang', 'play_pending_product'];
 
+function isLaterTimestamp(next, prev) {
+  const nextMs = Date.parse(next || '');
+  if (!Number.isFinite(nextMs)) return false;
+  const prevMs = Date.parse(prev || '');
+  if (!Number.isFinite(prevMs)) return false;
+  return nextMs > prevMs;
+}
+
 // Google Play の定期購入を会員行に紐づけ、有料化する。purchaseToken は RTDN（状態通知）から会員を逆引きする鍵。
+// 既に同じ有効購入で変更が無い場合（マイページ閲覧時の再照会など）はシートを上書きしない。
 async function setPlaySubscription(email, { purchaseToken, paidUntil, renewing, test, language }) {
   if (!email) return false;
   const sheet = await getMemberSheet();
@@ -362,19 +374,28 @@ async function setPlaySubscription(email, { purchaseToken, paidUntil, renewing, 
     play_pending_token: '',
     play_pending_since: '',
     play_pending_attempts: '',
-    play_pending_lang: '',
-    updated_at: nowStr
+    play_pending_lang: ''
   };
   await ensureColumns(sheet, PLAY_PENDING_COLUMNS);
   const row = await findMemberRow(email);
   if (row) {
+    const wasPaid = String(row.get('status') || '').trim().toLowerCase() === 'paid';
+    const prevToken = String(row.get('play_purchase_token') || '').trim();
+    const prevPaidUntil = String(row.get('paid_until') || '').trim();
+    const isPayment = !wasPaid || (Boolean(purchaseToken) && prevToken !== purchaseToken) || isLaterTimestamp(paidUntil, prevPaidUntil);
+    const hasDiff = Object.entries(fields).some(([k, v]) => String(row.get(k) || '') !== String(v));
+    if (!isPayment && !hasDiff) return true;
     Object.entries(fields).forEach(([k, v]) => row.set(k, v));
+    if (isPayment) row.set('paid_at', nowStr);
+    row.set('updated_at', nowStr);
     await row.save();
   } else {
     await sheet.addRow({
       email: normalizeEmail(email),
       auth_provider: 'play',
       created_at: nowStr,
+      paid_at: nowStr,
+      updated_at: nowStr,
       language: language || 'ja',
       ...fields
     });
@@ -508,26 +529,33 @@ async function findMemberByPlayToken(purchaseToken) {
 }
 
 // Play 定期購入の状態変化（更新・解約予約・失効）を反映する。entitled=false なら無料へ戻す。
+// paid_at は新規有料化・月次更新（paid_until の延長）時のみ更新し、解約予約等では動かさない。
 async function updatePlaySubscription(email, { entitled, renewing, paidUntil, purchaseToken, test }) {
   const row = await findMemberRow(email);
   if (!row) return false;
   const sheet = await getMemberSheet();
   await ensureColumns(sheet, PLAY_COLUMNS);
+  const wasPaid = String(row.get('status') || '').trim().toLowerCase() === 'paid';
+  const prevToken = String(row.get('play_purchase_token') || '').trim();
+  const prevPaidUntil = String(row.get('paid_until') || '').trim();
+  const isPayment = entitled === true && (!wasPaid || (Boolean(purchaseToken) && prevToken !== purchaseToken) || isLaterTimestamp(paidUntil, prevPaidUntil));
+  const nowStr = new Date().toISOString();
   row.set('billing', 'play');
   if (purchaseToken !== undefined) row.set('play_purchase_token', purchaseToken || '');
   if (renewing !== undefined) row.set('play_renewing', renewing ? 'true' : 'false');
   if (paidUntil !== undefined) row.set('paid_until', paidUntil || '');
   if (entitled !== undefined) row.set('status', entitled ? 'paid' : 'free');
   if (test !== undefined) row.set('play_test', test ? 'true' : 'false');
-  row.set('updated_at', new Date().toISOString());
+  if (isPayment) row.set('paid_at', nowStr);
+  row.set('updated_at', nowStr);
   await row.save();
   return true;
 }
 
-const KOMOJU_COLUMNS = ['billing', 'komoju_customer_id', 'komoju_subscription_id', 'paid_until'];
+const KOMOJU_COLUMNS = ['billing', 'komoju_customer_id', 'komoju_subscription_id', 'paid_until', 'paid_at'];
 
 // KOMOJU の定期課金を会員行に紐づけ、有料化する。paid_until は次回請求日（解約後の利用期限）。
-async function setKomojuSubscription(email, { customerId, subscriptionId, paidUntil, language }) {
+async function setKomojuSubscription(email, { customerId, subscriptionId, paidUntil, language, renewed } = {}) {
   if (!email) return false;
   const sheet = await getMemberSheet();
   if (!sheet) return false;
@@ -546,13 +574,18 @@ async function setKomojuSubscription(email, { customerId, subscriptionId, paidUn
   // 新しい定期課金（サブスク ID が変わった時）だけ通知する。毎月の更新（同じ ID）は通知しない
   const isNew = Boolean(subscriptionId) && !(row && String(row.get('komoju_subscription_id') || '') === String(subscriptionId));
   if (row) {
+    const wasPaid = String(row.get('status') || '').trim().toLowerCase() === 'paid';
+    const prevPaidUntil = String(row.get('paid_until') || '').trim();
+    const isPayment = Boolean(renewed) || !wasPaid || isNew || isLaterTimestamp(paidUntil, prevPaidUntil);
     Object.entries(fields).forEach(([k, v]) => row.set(k, v));
+    if (isPayment) row.set('paid_at', nowStr);
     await row.save();
   } else {
     await sheet.addRow({
       email: normalizeEmail(email),
       auth_provider: 'komoju',
       created_at: nowStr,
+      paid_at: nowStr,
       language: language || 'ja',
       ...fields
     });
@@ -636,13 +669,20 @@ async function setPdfPurchased(email, { playToken, playTest, provider } = {}) {
   const nowStr = new Date().toISOString();
   const row = await findMemberRow(email);
   // 初めて購入済みになった時だけ通知する（return と Webhook の二重呼び出し、Play は _play-link が通知済み）
-  const isNew = !(row && String(row.get('pdf_purchased') || '') === 'true');
+  const isNew = !(row && String(row.get('pdf_purchased') || '').trim().toLowerCase() === 'true');
   if (row) {
+    const hasPurchasedAt = Boolean(String(row.get('pdf_purchased_at') || '').trim());
+    const nextPlayTest = playTest ? 'true' : 'false';
+    const tokenChanged = Boolean(playToken) && (
+      String(row.get('pdf_play_token') || '') !== String(playToken) ||
+      String(row.get('pdf_play_test') || '') !== nextPlayTest
+    );
+    if (!isNew && hasPurchasedAt && !tokenChanged) return true;
     row.set('pdf_purchased', 'true');
-    row.set('pdf_purchased_at', nowStr);
+    if (isNew || !hasPurchasedAt) row.set('pdf_purchased_at', nowStr);
     if (playToken) {
       row.set('pdf_play_token', playToken);
-      row.set('pdf_play_test', playTest ? 'true' : 'false');
+      row.set('pdf_play_test', nextPlayTest);
     }
     row.set('updated_at', nowStr);
     await row.save();
@@ -944,6 +984,7 @@ module.exports = {
   clearPlayPending,
   updatePlaySubscription,
   findMemberByPlayToken,
+  isLaterTimestamp,
   setPdfPurchased,
   getPdfReport,
   savePdfReport,

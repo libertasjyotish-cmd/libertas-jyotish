@@ -92,7 +92,8 @@ async function handleSubscription(type, sub) {
       assertWritten(await setKomojuSubscription(email, {
         customerId: customerIdOf(sub),
         subscriptionId: sub.id,
-        paidUntil: sub.next_capture_at || ''
+        paidUntil: sub.next_capture_at || '',
+        renewed: type === 'subscription.captured'
       }));
       return 'member_paid';
     case 'subscription.failed':
