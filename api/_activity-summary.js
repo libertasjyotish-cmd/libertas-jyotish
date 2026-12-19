@@ -96,7 +96,7 @@ function buildSummaryRows({ members = [], orders = [], reportPreviews = [], pdfP
       if (!playTest) {
         hasPaid = true;
         out.push([
-          formatJst(m.updated_at || m.created_at), '有料購入', channel, 'プレミアム会員（月額）',
+          formatJst(m.paid_at || m.created_at || m.updated_at), '有料購入', channel, 'プレミアム会員（月額）',
           email, '', dob, place, lang, billing || 'paid'
         ]);
       }
@@ -206,7 +206,7 @@ async function writeSummaryGrid(sheet, grid) {
 
 async function syncActivitySummary(doc) {
   const [members, orders, reportPreviews, pdfPreviews] = await Promise.all([
-    readTabObjects(doc, MEMBER_TAB, ['email', 'status', 'dob', 'city', 'language', 'billing', 'created_at', 'updated_at', 'pdf_purchased', 'pdf_purchased_at', 'play_test', 'pdf_play_test']),
+    readTabObjects(doc, MEMBER_TAB, ['email', 'status', 'dob', 'city', 'language', 'billing', 'created_at', 'updated_at', 'paid_at', 'pdf_purchased', 'pdf_purchased_at', 'play_test', 'pdf_play_test']),
     readTabObjects(doc, ORDER_TAB, ['receipt_id', 'transaction_id', 'buyer_email', 'buyer_name', 'personalization', 'product', 'dob', 'place', 'language', 'status', 'created_at', 'updated_at']),
     readTabObjects(doc, REPORT_PREVIEW_TAB, ['date_jst', 'email', 'created_at', 'product']),
     readTabObjects(doc, PDF_PREVIEW_TAB, ['date_jst', 'email', 'created_at'])
