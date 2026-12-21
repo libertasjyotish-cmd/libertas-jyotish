@@ -169,16 +169,34 @@ const SITEMAP_LANG_PAGES = { compat: ['ja', 'en', 'es', 'pt', 'ar', 'id', 'fr', 
 const COMPAT_LANGS = new Set(SITEMAP_LANG_PAGES.compat);
 const KARMA_LANGS = new Set(SITEMAP_LANG_PAGES.karma);
 
+function buildProductItemHtml({ href, img, imgClass = '', badge, badgeClass = 'is-free', label, sub, soonTag }) {
+  const emblem = `<span class="product-emblem${imgClass ? ` ${imgClass}` : ''}" aria-hidden="true"><img src="${img}" alt="" width="56" height="56"></span>`;
+  const badgeHtml = badge ? `<span class="product-meta"><span class="product-badge ${badgeClass}">✦ ${escapeAttr(badge)}</span></span>` : '';
+  const subHtml = sub ? `<span class="product-sub">${escapeAttr(sub)}</span>` : '';
+  if (!href) {
+    return `<li><span class="product-card is-soon">${emblem}<span class="product-info"><span class="product-title">${escapeAttr(label)}</span>${subHtml}</span><span class="soon-tag">${escapeAttr(soonTag)}</span></span></li>`;
+  }
+  return `<li><a class="product-card" href="${href}">${emblem}<span class="product-info">${badgeHtml}<span class="product-title">${escapeAttr(label)}</span>${subHtml}</span><span class="product-arrow" aria-hidden="true">›</span></a></li>`;
+}
+
 function buildCompatProductItem(lang, strings) {
-  const label = escapeAttr(lookup(strings, 'menu.compat'));
-  if (COMPAT_LANGS.has(lang)) return `<li><a href="/${lang}/compat">${label}</a></li>`;
-  return `<li><span class="soon">${label}<span class="tag">${escapeAttr(lookup(strings, 'menu.calendarNote'))}</span></span></li>`;
+  const label = lookup(strings, 'menu.compat');
+  const sub = lookup(strings, 'products.subCompat') || '';
+  const badge = lookup(strings, 'products.badgeFree') || '';
+  if (COMPAT_LANGS.has(lang)) {
+    return buildProductItemHtml({ href: `/${lang}/compat`, img: '/img/celestial-planets.png', badge, label, sub });
+  }
+  return buildProductItemHtml({ img: '/img/celestial-planets.png', label, sub, soonTag: lookup(strings, 'menu.calendarNote') });
 }
 
 function buildKarmaProductItem(lang, strings) {
-  const label = escapeAttr(lookup(strings, 'menu.karma'));
-  if (KARMA_LANGS.has(lang)) return `<li><a href="/${lang}/karma">${label}</a></li>`;
-  return `<li><span class="soon">${label}<span class="tag">${escapeAttr(lookup(strings, 'menu.calendarNote'))}</span></span></li>`;
+  const label = lookup(strings, 'menu.karma');
+  const sub = lookup(strings, 'products.subKarma') || '';
+  const badge = lookup(strings, 'products.badgeFree') || '';
+  if (KARMA_LANGS.has(lang)) {
+    return buildProductItemHtml({ href: `/${lang}/karma`, img: '/img/mandala-zodiac.png', badge, label, sub });
+  }
+  return buildProductItemHtml({ img: '/img/mandala-zodiac.png', label, sub, soonTag: lookup(strings, 'menu.calendarNote') });
 }
 
 function buildSitemap() {
