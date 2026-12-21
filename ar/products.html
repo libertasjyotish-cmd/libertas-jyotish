@@ -29,7 +29,7 @@
       --color-gold-light: #FDE047;
       --color-gold-main: #D4AF37;
       --color-gold-dark: #8B6B1B;
-      --color-text-dark: #2C221E;
+      --color-text-dark: #26190D;
       --font-en: 'Cinzel', serif;
       --font-ja: 'Noto Naskh Arabic', serif;
     }
@@ -37,7 +37,7 @@
     body {
       font-family: var(--font-ja);
       color: var(--color-text-dark);
-      line-height: 1.8;
+      line-height: 1.75;
       min-height: 100vh;
       overflow-x: hidden;
       background-color: #0c1a1f;
@@ -54,53 +54,276 @@
     .main-section {
       position: relative; flex: 1;
       display: flex; align-items: center; justify-content: center;
-      padding: 100px 20px 60px;
+      padding: 92px 16px 56px;
       background-image: linear-gradient(rgba(12, 26, 31, 0.45), rgba(12, 26, 31, 0.45)), url("/img/bg-jyotish.jpg");
       background-size: cover; background-position: center; background-attachment: fixed;
     }
     .card {
-      position: relative; z-index: 2; width: 100%; max-width: 620px;
+      position: relative; z-index: 2; width: 100%; max-width: 680px;
+      overflow: hidden;
       background-image:
-        radial-gradient(circle at 50% 25%, rgba(255, 253, 245, 0.98) 0%, rgba(245, 233, 208, 0.95) 55%, rgba(220, 200, 162, 0.96) 100%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(0, 0, 0, 0.05) 100%);
+        radial-gradient(circle at 50% 18%, rgba(255, 253, 246, 0.99) 0%, rgba(246, 234, 209, 0.96) 55%, rgba(224, 202, 162, 0.97) 100%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(139, 107, 27, 0.06) 100%);
       background-blend-mode: overlay, normal;
-      border-radius: 14px;
-      border: 1px solid rgba(184, 142, 60, 0.65);
-      outline: 1px solid rgba(212, 175, 55, 0.35); outline-offset: -7px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 20px rgba(212, 175, 55, 0.18), inset 0 0 35px rgba(139, 90, 43, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.8);
-      padding: 36px 35px 40px; margin-bottom: 30px;
+      border-radius: 16px;
+      border: 2px solid rgba(184, 142, 60, 0.78);
+      outline: 1px solid rgba(212, 175, 55, 0.42); outline-offset: -7px;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(212, 175, 55, 0.22),
+        inset 0 0 38px rgba(139, 90, 43, 0.26),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85);
+      padding: 34px 28px 36px; margin-bottom: 24px;
     }
-    h1 { font-size: 1.5rem; margin-bottom: 10px; text-align: center; }
-    .lead { font-size: 0.9rem; color: #5A4E48; margin-bottom: 22px; text-align: center; }
-.card { position: relative; overflow: hidden; }
-    .card > * { position: relative; z-index: 1; }
-    .hero { display: block; width: 128px; height: auto; max-width: 42%; margin: -50px auto 6px; filter: drop-shadow(0 6px 14px rgba(139, 107, 27, 0.25)); }
     .card::before {
-      content: ''; position: absolute; z-index: 0; right: -120px; bottom: -110px; width: 420px; height: 420px;
-      background: url('/img/mandala-zodiac.png') no-repeat center / contain; opacity: 0.11; pointer-events: none;
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      border-radius: inherit; mix-blend-mode: multiply;
+      background-image:
+        radial-gradient(125% 105% at 50% 45%, rgba(168, 128, 68, 0) 0%, rgba(168, 128, 68, 0) 76%, rgba(158, 118, 60, 0.14) 93%, rgba(130, 92, 42, 0.32) 100%),
+        linear-gradient(to right, rgba(140, 100, 46, 0.3) 0, rgba(146, 106, 50, 0.08) 24px, rgba(146, 106, 50, 0) 64px, rgba(146, 106, 50, 0) calc(100% - 64px), rgba(146, 106, 50, 0.08) calc(100% - 24px), rgba(140, 100, 46, 0.3) 100%);
     }
     .card::after {
-      content: ''; position: absolute; z-index: 0; left: -140px; top: 60px; width: 360px; height: 360px;
-      background: url('/img/celestial-planets.png') no-repeat center / contain; opacity: 0.09; pointer-events: none;
+      content: ''; position: absolute; top: 8px; left: 50%;
+      width: min(460px, 90%); aspect-ratio: 1 / 1; transform: translateX(-50%);
+      z-index: 0; pointer-events: none;
+      background: url('/img/mandala-zodiac.png') no-repeat center / contain;
+      opacity: 0.15;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 80%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 80%);
     }
-    .list { list-style: none; margin-top: 10px; }
-    .list li { border-bottom: 1px solid rgba(139, 107, 27, 0.25); }
-    .list li:last-child { border-bottom: none; }
-    .list a, .list .soon {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 16px 6px; font-size: 1.02rem; font-weight: 600; text-decoration: none; color: var(--color-text-dark);
+    .card > * { position: relative; z-index: 1; }
+
+    .hero-wrap {
+      text-align: center;
+      margin-bottom: 24px;
     }
-    .list a:hover { color: var(--color-gold-dark); }
-    .list a::after { content: '\203A'; font-size: 1.4rem; color: var(--color-gold-main); }
-    .list .soon { color: #8a7d70; font-weight: 500; }
-    .list .soon .tag { font-size: 0.72rem; border: 1px solid rgba(139, 107, 27, 0.4); border-radius: 999px; padding: 2px 10px; color: var(--color-gold-dark); white-space: nowrap; }
-    .daily { margin-top: 26px; padding-top: 18px; border-top: 1px dashed rgba(139, 107, 27, 0.4); text-align: center; font-size: 0.9rem; }
-    .daily a { color: var(--color-gold-dark); font-weight: 600; }
+    .hero {
+      display: block; width: 112px; height: auto; margin: 0 auto 8px;
+      filter: drop-shadow(0 6px 14px rgba(139, 107, 27, 0.28));
+    }
+    h1 {
+      font-size: 1.72rem; font-weight: 700; line-height: 1.3;
+      color: #5A3806; letter-spacing: 0.06em; text-align: center;
+      margin: 0 0 12px;
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+    }
+    h1::after {
+      content: ''; display: block; width: 76px; height: 2px; margin: 10px auto 0;
+      background: linear-gradient(90deg, transparent, #C4962C 30%, #8B6512 50%, #C4962C 70%, transparent);
+    }
+    .lead {
+      font-size: 0.96rem; color: #3D2C1E; line-height: 1.75;
+      text-align: center; max-width: 480px; margin: 0 auto;
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+    }
+
+    .list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    [dir="rtl"] .list { padding-right: 0; }
+
+    .product-card {
+      position: relative;
+      display: flex; align-items: center; gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--color-text-dark);
+      background: radial-gradient(circle at 14% 50%, #FFFEF9 0%, #FAF0D8 65%, #EEDBA9 100%);
+      border: 1.5px solid rgba(184, 137, 32, 0.72);
+      outline: 1px solid rgba(212, 175, 55, 0.25); outline-offset: -4px;
+      box-shadow:
+        0 6px 16px -6px rgba(84, 52, 6, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 0 18px rgba(198, 152, 48, 0.12);
+      transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    a.product-card:hover {
+      transform: translateY(-2px);
+      border-color: #B88618;
+      box-shadow:
+        0 12px 24px -8px rgba(84, 52, 6, 0.36),
+        0 0 14px rgba(212, 175, 55, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+    a.product-card:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 10px -4px rgba(84, 52, 6, 0.26);
+    }
+    .product-card.is-soon {
+      opacity: 0.72; cursor: default;
+    }
+
+    .product-emblem {
+      flex: none;
+      width: 62px; height: 62px; padding: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 45% 35%, #FFFEF8 0%, #F5E5BE 68%, #E2C37F 100%);
+      border: 2px solid #C4962C;
+      outline: 1px solid rgba(184, 137, 32, 0.42); outline-offset: -4px;
+      box-shadow: 0 5px 12px -4px rgba(92, 61, 6, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-emblem img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: contrast(1.45) brightness(0.74) sepia(0.28) saturate(1.55);
+    }
+    .product-emblem.is-wheel img {
+      filter: contrast(1.85) brightness(0.6) sepia(0.38) saturate(1.75);
+    }
+    .product-emblem.is-photo {
+      padding: 0; overflow: hidden;
+    }
+    .product-emblem.is-photo img {
+      object-fit: cover; filter: none; transform: scale(1.1);
+    }
+
+    .product-info {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .product-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1px;
+    }
+    .product-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.73rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 2px 10px; border-radius: 999px; line-height: 1.45;
+    }
+    .product-badge.is-free {
+      background: linear-gradient(180deg, #FFF7D6 0%, #F1CF6C 100%);
+      color: #4A2E04;
+      border: 1px solid #B88618;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .product-badge.is-special {
+      background: linear-gradient(180deg, #FFF7F2 0%, #F9E2D4 100%);
+      color: #7A1C1C;
+      border: 1px solid rgba(159, 45, 45, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .product-title {
+      display: block;
+      font-size: 1.08rem; font-weight: 700; color: #26190D;
+      line-height: 1.38; letter-spacing: 0.01em;
+      text-wrap: balance; word-break: auto-phrase; line-break: strict;
+    }
+    .product-sub {
+      display: block;
+      font-size: 0.86rem; font-weight: 400; color: #4E3C2B;
+      line-height: 1.55;
+      line-break: strict;
+    }
+
+    .product-arrow {
+      flex: none;
+      width: 34px; height: 34px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; font-weight: 700; line-height: 1; padding-bottom: 2px;
+      color: #3A2204;
+      background: linear-gradient(180deg, #FFF6D0 0%, #F1CE66 48%, #CD9620 100%);
+      border: 1.5px solid #FFF8DC;
+      box-shadow: 0 3px 0 #7B560B, 0 6px 12px rgba(84, 56, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .soon-tag {
+      flex: none; font-size: 0.75rem; font-weight: 700;
+      border: 1px solid rgba(139, 107, 27, 0.45); border-radius: 999px;
+      padding: 3px 10px; color: var(--color-gold-dark); white-space: nowrap;
+      background: rgba(255, 253, 245, 0.8);
+    }
+
+    .daily-box {
+      position: relative; overflow: hidden;
+      margin-top: 28px; padding: 24px 20px 22px;
+      border-radius: 14px; text-align: center;
+      background: radial-gradient(circle at 50% 16%, #FFFEF9 0%, #FAF0D6 52%, #EAD096 100%);
+      border: 2px solid #B88618;
+      outline: 1px solid rgba(184, 134, 24, 0.55); outline-offset: -6px;
+      box-shadow:
+        0 14px 28px -10px rgba(84, 52, 6, 0.34),
+        0 0 16px rgba(212, 175, 55, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 0 26px rgba(198, 152, 48, 0.2);
+    }
+    .daily-box::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      width: 260px; height: 260px; transform: translate(-50%, -50%);
+      z-index: 0; pointer-events: none;
+      background: url('/img/mandala-zodiac.png') no-repeat center / contain;
+      opacity: 0.12;
+    }
+    .daily-box > * { position: relative; z-index: 1; }
+    .daily-kicker {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.08em; color: #7A5914;
+      border-top: 1px solid rgba(184, 134, 24, 0.45);
+      border-bottom: 1px solid rgba(184, 134, 24, 0.45);
+      padding: 2px 14px; margin-bottom: 10px;
+    }
+    .daily-kicker::before, .daily-kicker::after {
+      content: '✦'; margin: 0 6px; color: #B88618; font-size: 0.85em;
+    }
+    .daily-title {
+      font-size: 1.15rem; font-weight: 700; color: #543305;
+      margin-bottom: 6px;
+      text-wrap: balance; word-break: auto-phrase;
+    }
+    .daily-sub {
+      font-size: 0.9rem; color: #3D2C1E; line-height: 1.65;
+      margin: 0 auto 16px; max-width: 440px;
+      text-wrap: balance; word-break: auto-phrase;
+    }
+    .daily-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; max-width: 340px; min-height: 52px; padding: 12px 20px;
+      background: linear-gradient(180deg, #F3D170 0%, #CF9924 28%, #A37110 68%, #7C5208 100%);
+      color: #FFFDF6; text-shadow: 0 1px 3px rgba(46, 26, 3, 0.65);
+      text-decoration: none; font-family: inherit; font-weight: 700; font-size: 0.98rem;
+      letter-spacing: 0.03em;
+      border: 2px solid #FCE8A6;
+      outline: 1px solid rgba(255, 242, 194, 0.55); outline-offset: -5px;
+      border-radius: 999px;
+      box-shadow:
+        0 4px 0 #4A3004,
+        0 12px 22px rgba(72, 48, 6, 0.36),
+        inset 0 2px 1px rgba(255, 248, 214, 0.72);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .daily-btn::after {
+      content: '▶'; flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      font-size: 0.68rem; padding-left: 2px;
+      color: #4A3004;
+      background: linear-gradient(180deg, #FFF7D6 0%, #E7BE4E 100%);
+      border: 1px solid #FFFBE8;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+    [dir="rtl"] .daily-btn::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+    .daily-btn:hover { filter: brightness(1.07); transform: translateY(-1px); color: #FFFDF6; }
+    .daily-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #4A3004; }
 
     .site-footer { width: 100%; background: rgba(8, 18, 22, 0.95); border-top: 1px solid rgba(139, 107, 27, 0.3); padding: 24px 20px; text-align: center; position: relative; z-index: 10; }
     .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
     .footer-links a { color: var(--color-gold-main); text-decoration: none; font-size: 0.82rem; }
     .copyright { font-size: 0.75rem; color: #8A9A9E; font-family: var(--font-en); margin-top: 8px; }
+
+    @media (max-width: 480px) {
+      .main-section { padding: 84px 12px 44px; }
+      .card { padding: 26px 16px 28px; }
+      .hero { width: 96px; }
+      h1 { font-size: 1.54rem; }
+      .lead { font-size: 0.92rem; }
+      .product-card { gap: 10px; padding: 13px 11px; }
+      .product-emblem { width: 52px; height: 52px; padding: 5px; }
+      .product-title { font-size: 0.99rem; }
+      .product-sub { font-size: 0.82rem; }
+      .product-arrow { width: 28px; height: 28px; font-size: 1.15rem; }
+      .daily-box { padding: 20px 16px 20px; }
+    }
   </style>
 <link rel="stylesheet" href="/css/site-menu.css">
 <link rel="stylesheet" href="/css/rtl.css">
@@ -164,18 +387,65 @@ window.LJ_I18N = {
 
   <section class="main-section">
     <div class="card">
-      <img class="hero" src="/img/elephant-lotus.png" alt="" width="651" height="900">
-      <h1>قائمة التقارير</h1>
-      <p class="lead">تُسلَّم جميع التقارير بصيغة PDF. راجع كل صفحة للتفاصيل والأسعار والطلب.</p>
+      <div class="hero-wrap">
+        <img class="hero" src="/img/elephant-lotus.png" alt="" width="651" height="900">
+        <h1>قائمة التقارير</h1>
+        <p class="lead">تُسلَّم جميع التقارير بصيغة PDF. راجع كل صفحة للتفاصيل والأسعار والطلب.</p>
+      </div>
       <ul class="list">
-        <li><a href="/ar/pdf-purchase">تقرير العمر</a></li>
-        <li><a href="/ar/yearly">تقرير العام القادم</a></li>
-        <li><a href="/ar/career">تقرير العمل والمال والرسالة</a></li>
-        <li><a href="/ar/palm-chart">كار-كوندالي (الكف × خريطة الميلاد)</a></li>
-        <li><a href="/ar/compat">تقرير التوافق</a></li>
-        <li><a href="/ar/karma">كارما ودارما — رسالة حياتك</a></li>
+        <li>
+          <a class="product-card" href="/ar/pdf-purchase">
+            <span class="product-emblem is-wheel" aria-hidden="true"><img src="/img/mandala-wheel.png" alt="" width="56" height="56"></span>
+            <span class="product-info">
+              <span class="product-meta"><span class="product-badge is-free">✦ معاينة مجانية متاحة</span></span>
+              <span class="product-title">تقرير العمر</span>
+              <span class="product-sub">دليل شامل مدى الحياة يكشف طباعك ومواهبك ونصائحك والخط الزمني لحياتك</span>
+            </span>
+            <span class="product-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="/ar/yearly">
+            <span class="product-emblem" aria-hidden="true"><img src="/img/mandala-moon-sun.png" alt="" width="56" height="56"></span>
+            <span class="product-info">
+              <span class="product-meta"><span class="product-badge is-free">✦ معاينة مجانية متاحة</span></span>
+              <span class="product-title">تقرير العام القادم</span>
+              <span class="product-sub">توقعات 12 شهرًا القادمة مع تقويم أوقات الإقدام وفترات الاستعداد</span>
+            </span>
+            <span class="product-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="/ar/career">
+            <span class="product-emblem" aria-hidden="true"><img src="/img/elephant-lotus.png" alt="" width="56" height="56"></span>
+            <span class="product-info">
+              <span class="product-meta"><span class="product-badge is-free">✦ معاينة مجانية متاحة</span></span>
+              <span class="product-title">تقرير العمل والمال والرسالة</span>
+              <span class="product-sub">المجالات الأنسب لك وأسلوب الوفرة ومنعطفات التحول من خريطة ميلادك</span>
+            </span>
+            <span class="product-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="/ar/palm-chart">
+            <span class="product-emblem is-photo" aria-hidden="true"><img src="/img/palm/hero-palm-illustration.jpg" alt="" width="56" height="56"></span>
+            <span class="product-info">
+              <span class="product-meta"><span class="product-badge is-special">✦ صور الكفَّين × خريطة الميلاد</span></span>
+              <span class="product-title">كار-كوندالي (الكف × خريطة الميلاد)</span>
+              <span class="product-sub">تقرير خاص يجمع بين صورتي كفَّيك وخريطة ميلادك الفيدية في كتاب واحد</span>
+            </span>
+            <span class="product-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li><a class="product-card" href="/ar/compat"><span class="product-emblem" aria-hidden="true"><img src="/img/celestial-planets.png" alt="" width="56" height="56"></span><span class="product-info"><span class="product-meta"><span class="product-badge is-free">✦ معاينة مجانية متاحة</span></span><span class="product-title">تقرير التوافق</span><span class="product-sub">معنى لقائكما ونوع الرابطة بينكما ومسار السنوات العشر القادمة</span></span><span class="product-arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="product-card" href="/ar/karma"><span class="product-emblem" aria-hidden="true"><img src="/img/mandala-zodiac.png" alt="" width="56" height="56"></span><span class="product-info"><span class="product-meta"><span class="product-badge is-free">✦ معاينة مجانية متاحة</span></span><span class="product-title">كارما ودارما — رسالة حياتك</span><span class="product-sub">اكتشف دروسك الفطرية ورسالة حياتك التي تتجلى في هذه المرحلة</span></span><span class="product-arrow" aria-hidden="true">›</span></a></li>
       </ul>
-      <p class="daily"><a href="/ar/mypage#premium">القراءة اليومية (بريميوم)</a></p>
+      <div class="daily-box">
+        <span class="daily-kicker">رسائل يومية من النجوم</span>
+        <p class="daily-title">القراءة اليومية (بريميوم)</p>
+        <p class="daily-sub">القراءة اليومية وسماء هذا الأسبوع ونصائح التوازن في صفحة العضوية</p>
+        <a class="daily-btn" href="/ar/mypage#premium">عرض القراءة اليومية</a>
+      </div>
     </div>
   </section>
 
