@@ -434,7 +434,7 @@ async function advanceOrder(rawOrder, ctx) {
       if (result.failed.length) ctx.log(`  ${receiptId}: failed ${result.failed.map((f) => `${f.id}(${f.reason})`).join(', ')}`);
       const before = missing.length;
       missing = chapterIds.filter((id) => !chapters[id]);
-      if (missing.length === before) throw new Error(`chapters_failed: ${result.failed.map((f) => f.id).join(',') || batch.join(',')}`);
+      if (missing.length === before) throw new Error(`chapters_failed: ${result.failed.map((f) => `${f.id}(${f.reason || 'unknown'})`).join(',') || batch.join(',')}`);
     }
     // 時間内に終わらない分は new に戻して次回に続きを行う（generating は実行中ロックの意味）
     if (missing.length) {

@@ -218,8 +218,11 @@ function findViolations(text, lang, { allowDates = false } = {}) {
   return patterns.filter((re) => re.test(text)).map((re) => re.source);
 }
 
-// signKey / nakshatraKey は計算用の内部キー（常に日本語表記）なので、AI には見せない
+// signKey / nakshatraKey は計算用の内部キー（常に日本語表記）なので、AI には見せない。
+// YYYY-MM-DD 形式の日付も日（-DD）を見せると AI が「◯月◯日」と書いて禁止表現チェックに弾かれるため、
+// プロンプトへ渡す時点で YYYY-MM に丸める（astro 本体や PDF 側の数値は変えない）。
 function stripInternalKeys(value) {
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value.slice(0, 7);
   if (Array.isArray(value)) return value.map(stripInternalKeys);
   if (value && typeof value === 'object') {
     return Object.fromEntries(
@@ -265,7 +268,7 @@ async function generateChapters(astro, ids, apiKey, models, { lang, timeoutMs = 
     const violations = [...findViolations(text, terms.lang), ...(extraViolations ? extraViolations(text, terms.lang) : [])];
     if (violations.length) {
       console.warn(`Chapter ${chapter.id} contains banned expressions: ${violations.join(', ')}`);
-      return { id: chapter.id, ok: false, reason: 'banned_expression' };
+      return { id: chapter.id, ok: false, reason: `banned_expression:${violations[0]}` };
     }
     const title = terms.chapterTitle(titleKey(chapter, product), chapter.title);
     return { id: chapter.id, ok: true, value: { title, ...result.json } };
