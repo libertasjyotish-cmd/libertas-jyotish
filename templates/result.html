@@ -283,7 +283,8 @@ sessionStorage.setItem('lj_user_input', JSON.stringify(payload));
 if (localStorage.getItem('lj_user_input_backup')) localStorage.setItem('lj_user_input_backup', JSON.stringify(payload));
 }
 
-// ★マイページでの即時表示・データ引継ぎのために jyotish_user キャッシュを保存
+// ★マイページでの即時表示・データ引継ぎのために jyotish_user キャッシュを保存（メール入力時のみ）
+if (payload.email) {
 try {
 const userData = {
 email: payload.email,
@@ -295,9 +296,10 @@ status: data.status || 'free',
 lastResult: data
 };
 localStorage.setItem('jyotish_user', JSON.stringify(userData));
-if (payload.email) localStorage.setItem('lj_user_email', payload.email);
+localStorage.setItem('lj_user_email', payload.email);
 } catch (e) {
 console.error("Failed to save jyotish_user:", e);
+}
 }
 
 renderDiagnosis(data, payload);
