@@ -19,7 +19,8 @@ const COUNTRY_LANG = {
 export const config = {
   matcher: [
     '/',
-    '/(calendar|career|compat|contact|karma|legal|mypage|palm-chart|palm-upload|pdf-purchase|pdf-report|pdf-success|products|reissue|reports|result|success|yearly)',
+    '/(calendar|career|compat|contact|guide|karma|legal|mypage|palm-chart|palm-upload|pdf-purchase|pdf-report|pdf-success|products|reissue|reports|result|success|yearly)',
+    '/guide/:path*',
     '/tools/(moon-sign|nakshatra|dasha)'
   ]
 };
