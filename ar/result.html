@@ -506,7 +506,6 @@ return `
 <p class="survey-title">سؤال بسيط من فضلك</p>
 <p class="survey-lead">ما هي المواضيع التي تشغل بالك حالياً؟ (اختياري، تحديد متعدد)</p>
 ${opts}
-<label class="survey-opt survey-news"><input type="checkbox" id="lj-newsletter" checked><span>استلام قراءات جديدة وعروض مميزة عبر البريد (يمكنك الإلغاء في أي وقت)</span></label>
 <button type="button" id="lj-survey-send" class="btn-secondary" style="width:auto; padding:9px 22px; margin-top:10px;">إرسال</button>
 <p class="survey-note" id="lj-survey-msg"></p>
 </div>`;
@@ -517,13 +516,12 @@ const btn = document.getElementById('lj-survey-send');
 if (!btn) return;
 btn.addEventListener('click', async () => {
 const picked = Array.from(document.querySelectorAll('input[name="lj-interest"]:checked')).map(i => i.value);
-const newsletter = document.getElementById('lj-newsletter').checked;
 const msg = document.getElementById('lj-survey-msg');
-if (!picked.length && !newsletter) { msg.textContent = 'يُرجى اختيار موضوع.'; return; }
+if (!picked.length) { msg.textContent = 'يُرجى اختيار موضوع.'; return; }
 btn.disabled = true;
 try {
 const r = await fetch(JYOTISH_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ action: 'survey', email, interest: picked.join(','), newsletter }) });
+body: JSON.stringify({ action: 'survey', email, interest: picked.join(',') }) });
 if (!r.ok) throw new Error('survey_failed');
 localStorage.setItem('lj_survey_done', '1');
 if (window.LJTrack) window.LJTrack('survey_submit', { interest: picked.join(','), content_language: 'ar' });
