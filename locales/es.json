@@ -31,7 +31,7 @@
     "index.leadItem3": "Tu horóscopo de hoy (vista previa inicial)",
     "index.leadItem4": "Guía de tu gran ciclo actual (Mahadasha)",
     "index.text04": "El signo que conoces podría no ser tu signo lunar védico.",
-    "index.text05": "Las posiciones planetarias se calculan en tiempo real a partir de tu fecha, hora y lugar de nacimiento con datos astronómicos precisos, y la lectura se redacta a partir de esa carta real — a diferencia de las lecturas genéricas de IA basadas solo en la fecha de nacimiento.",
+    "index.text05": "Las posiciones planetarias se calculan en tiempo real a partir de tu fecha, hora y lugar de nacimiento, incluyendo corrección de latitud y longitud, con datos astronómicos precisos, y la lectura se redacta a partir de esa carta real — a diferencia de las lecturas genéricas de IA basadas solo en la fecha de nacimiento.",
     "index.text06": "Introduce tus datos de nacimiento y calcularemos tu signo verdadero con precisión astronómica.",
     "index.text07": "Correo electrónico (opcional)",
     "index.text08": "Si lo introduces, recibirás gratis avisos de eventos astronómicos, columnas de astrología védica y novedades de informes (puedes darte de baja en cualquier momento).",

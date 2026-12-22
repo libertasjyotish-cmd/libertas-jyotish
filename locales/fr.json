@@ -31,7 +31,7 @@
     "index.leadItem3": "Votre tendance du jour (aperçu d'ouverture)",
     "index.leadItem4": "Un guide de votre grand cycle actuel (Mahadasha)",
     "index.text04": "Le signe que vous connaissez n'est peut-être pas votre signe lunaire védique.",
-    "index.text05": "Les positions planétaires sont calculées en temps réel à partir de vos date, heure et lieu de naissance grâce à des données astronomiques précises, puis votre lecture est rédigée à partir de cette carte réelle — contrairement aux horoscopes génériques d'IA basés uniquement sur une date de naissance.",
+    "index.text05": "Les positions planétaires sont calculées en temps réel à partir de vos date, heure et lieu de naissance, avec correction de latitude et de longitude, grâce à des données astronomiques précises, puis votre lecture est rédigée à partir de cette carte réelle — contrairement aux horoscopes génériques d'IA basés uniquement sur une date de naissance.",
     "index.text06": "Saisissez vos informations de naissance et laissez-nous calculer votre véritable signe avec une précision astronomique.",
     "index.text07": "Adresse e-mail (facultatif)",
     "index.text08": "Indiquez votre adresse pour recevoir gratuitement nos alertes d'événements célestes, nos chroniques d'astrologie védique et les nouveautés de nos rapports (désinscription à tout moment).",
