@@ -319,15 +319,18 @@ background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(139, 107, 27, 0.28);
 border-radius: 10px;
 }
 .lead-catch {
-font-size: 1.02rem; font-weight: 700; color: var(--color-gold-dark);
+font-size: clamp(0.9rem, 3.8vw, 1.02rem); font-weight: 700; color: var(--color-gold-dark);
 line-height: 1.6; margin-bottom: 10px; text-align: center;
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
 }
+.lead-catch strong { font-weight: 800; color: #543305; }
+.lead-catch .nowrap { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 .lead-hook { font-size: 0.87rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-bottom: 12px; }
 .lead-body { font-size: 0.85rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-top: 12px; }
-.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.7; color: #3D322C; margin-bottom: 8px; text-align: start; }
+.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.7; color: #3D322C; margin-bottom: 8px; text-align: start; word-break: auto-phrase; line-break: strict; }
 .lead-bridge:empty { display: none; }
 .lead-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 1.75; color: #3D322C; }
-.lead-list li { position: relative; padding-inline-start: 1.1em; margin-bottom: 4px; }
+.lead-list li { position: relative; padding-inline-start: 1.1em; margin-bottom: 4px; word-break: auto-phrase; line-break: strict; }
 .lead-list li::before { content: "•"; position: absolute; inset-inline-start: 0; color: var(--color-gold-dark); font-weight: 700; }
 :lang(ja) .lead-list li::before { content: "・"; }
 
@@ -433,7 +436,7 @@ window.LJ_I18N = {
 <a href="#jyotish-form" class="submit-btn hero-cta">無料で月星座を調べる</a>
 
 <div class="lead-block">
-<p class="lead-catch">あなたが知っている星座と、インド占星術の「月星座」は違うかもしれません。</p>
+<p class="lead-catch"><span class="nowrap">あなたが知っている星座と、</span><span class="nowrap">インド占星術の<strong>月星座</strong>は</span><span class="nowrap">違うかもしれません。</span></p>
 <p class="lead-hook">西洋占星術は2000年前の星の位置のまま約24度ズレています。実際の夜空の星の位置（サイデリアル方式）で計算するからこそ、隠された「本当の星座」が分かります。</p>
 <p class="lead-bridge">生年月日を入れるだけで、無料でここまで分かります。</p>
 <ul class="lead-list">
