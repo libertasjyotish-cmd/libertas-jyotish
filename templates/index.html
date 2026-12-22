@@ -311,15 +311,18 @@ background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(139, 107, 27, 0.28);
 border-radius: 10px;
 }
 .lead-catch {
-font-size: 1.02rem; font-weight: 700; color: var(--color-gold-dark);
+font-size: clamp(0.9rem, 3.8vw, 1.02rem); font-weight: 700; color: var(--color-gold-dark);
 line-height: 1.6; margin-bottom: 10px; text-align: center;
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
 }
+.lead-catch strong { font-weight: 800; color: #543305; }
+.lead-catch .nowrap { display: inline-block; }
 .lead-hook { font-size: 0.87rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-bottom: 12px; }
 .lead-body { font-size: 0.85rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-top: 12px; }
-.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.7; color: #3D322C; margin-bottom: 8px; text-align: start; }
+.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.7; color: #3D322C; margin-bottom: 8px; text-align: start; word-break: auto-phrase; line-break: strict; }
 .lead-bridge:empty { display: none; }
 .lead-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 1.75; color: #3D322C; }
-.lead-list li { position: relative; padding-inline-start: 1.1em; margin-bottom: 4px; }
+.lead-list li { position: relative; padding-inline-start: 1.1em; margin-bottom: 4px; word-break: auto-phrase; line-break: strict; }
 .lead-list li::before { content: "•"; position: absolute; inset-inline-start: 0; color: var(--color-gold-dark); font-weight: 700; }
 :lang(ja) .lead-list li::before { content: "・"; }
 
