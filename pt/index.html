@@ -131,8 +131,7 @@ box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 25px; text-align: left; }
 .form-group { display: flex; flex-direction: column; }
 .form-group.full-width { grid-column: span 2; }
-.news-opt-in { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: #4a3e36; line-height: 1.5; cursor: pointer; }
-.news-opt-in input { margin-top: 4px; flex: none; width: auto; }
+.field-hint { font-size: 0.78rem; color: #6b5b4a; line-height: 1.55; margin-top: 6px; }
 
 label { font-size: 0.82rem; font-weight: 600; color: var(--color-text-dark); margin-bottom: 6px; }
 .label-note { font-size: 0.72rem; font-weight: normal; color: #7a6a58; margin-left: 4px; }
@@ -323,10 +322,14 @@ border-radius: 10px;
 font-size: 1.02rem; font-weight: 700; color: var(--color-gold-dark);
 line-height: 1.6; margin-bottom: 10px; text-align: center;
 }
-.lead-body { font-size: 0.87rem; line-height: 1.9; color: #4a3e36; text-align: justify; }
-.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.8; color: #3D322C; margin-bottom: 12px; text-align: start; }
+.lead-hook { font-size: 0.87rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-bottom: 12px; }
+.lead-body { font-size: 0.85rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-top: 12px; }
+.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.7; color: #3D322C; margin-bottom: 8px; text-align: start; }
 .lead-bridge:empty { display: none; }
-.lead-cta { font-weight: 600; color: #3D322C; }
+.lead-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 1.75; color: #3D322C; }
+.lead-list li { position: relative; padding-inline-start: 1.1em; margin-bottom: 4px; }
+.lead-list li::before { content: "•"; position: absolute; inset-inline-start: 0; color: var(--color-gold-dark); font-weight: 700; }
+:lang(ja) .lead-list li::before { content: "・"; }
 
 .site-footer {
 width: 100%; background: rgba(8, 18, 22, 0.95); border-top: 1px solid rgba(139, 107, 27, 0.3);
@@ -430,12 +433,17 @@ window.LJ_I18N = {
 <a href="#jyotish-form" class="submit-btn hero-cta">Descubra seu signo lunar grátis</a>
 
 <div class="lead-block">
-<p class="lead-bridge">As tendências de personalidade, amor, trabalho e família que mostramos nos vídeos são lidas a partir do signo lunar. Informe sua data de nascimento e descubra grátis o seu signo lunar.</p>
-<p class="lead-catch">Os seus instintos ocultos podem pertencer a outro signo.</p>
-<p class="lead-body">Você sabia que a astrologia ocidental continua fixada na posição em que as estrelas estavam há 2.000 anos? Por causa da inclinação do eixo da Terra (a precessão), os signos do calendário se afastaram cerca de 24 graus do céu real. A astrologia védica lê a posição verdadeira das estrelas que você veria hoje à noite por um telescópio; por isso, descobrir o seu signo real traz à luz o seu inconsciente, os seus instintos, os seus talentos e o seu destino — e também aquela sensação de que algo nunca encaixou bem.</p>
+<p class="lead-catch">O signo que você conhece pode não ser o seu signo lunar védico.</p>
+<p class="lead-hook">A astrologia ocidental continua fixada na posição das estrelas de 2.000 anos atrás, com cerca de 24 graus de desvio em relação ao céu real. Calcular pela posição real das estrelas (método sideral) revela o seu verdadeiro signo.</p>
+<p class="lead-bridge">Basta informar sua data de nascimento para descobrir tudo isso gratuitamente:</p>
+<ul class="lead-list">
+<li>Seu signo lunar (a base da sua mente e emoções) e seu signo solar</li>
+<li>Seu Nakshatra (uma das 27 mansões lunares e sua natureza inata)</li>
+<li>Sua previsão de hoje (prévia inicial)</li>
+<li>Guia do seu grande ciclo atual (Mahadasha)</li>
+</ul>
+<p class="lead-body">As posições planetárias são calculadas em tempo real a partir da sua data, hora e local de nascimento com dados astronômicos precisos, e a leitura é criada com base nesse mapa real — diferente de previsões genéricas de IA feitas apenas com a data de nascimento.</p>
 </div>
-
-<p class="main-description lead-cta">Informe os seus dados de nascimento e calcularemos o seu signo verdadeiro com precisão astronômica.</p>
 
 <form id="jyotish-form"><div class="form-grid">
 <div class="form-group">
@@ -443,24 +451,24 @@ window.LJ_I18N = {
 <input type="date" id="birth-date" required>
 </div>
 <div class="form-group">
-<label for="birth-time">Hora de nascimento <span class="label-note">(se não souber, informe 12:00)</span></label>
+<label for="birth-time">Hora de nascimento</label>
 <input type="time" id="birth-time">
+<p class="field-hint">Não tem problema se não souber: deixe em branco e calcularemos automaticamente com meio-dia (12:00).</p>
 </div>
 <div class="form-group full-width">
-<label for="birth-place">Local de nascimento (cidade, região)</label>
+<label for="birth-place">Local de nascimento</label>
 <input type="text" id="birth-place" placeholder="ex.: São Paulo, Brasil" required>
+<p class="field-hint">Cidade e país já bastam (ex.: São Paulo, Brasil).</p>
 </div>
 <div class="form-group full-width">
-<label for="user-email">Endereço de e-mail <span class="label-note">(usado para guardar a sua leitura e vinculá-la à sua página de membro)</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Receber novos mapas e novidades por e-mail (cancele quando quiser)</span></label>
+<label for="user-email">Endereço de e-mail (opcional)</label>
+<input type="email" id="user-email" placeholder="example@gmail.com">
+<p class="field-hint">Ao informar seu e-mail, você recebe gratuitamente avisos de eventos astrológicos, colunas de astrologia védica e novidades sobre relatórios (cancele quando quiser).</p>
 </div>
 </div>
 
 <button type="submit" class="submit-btn" id="btn-submit">
-<span>Revelar o mapa do meu destino</span>
+<span>Descubra seu signo lunar grátis</span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
 </button></form>
 
@@ -640,6 +648,7 @@ const birthPlace = document.getElementById('birth-place').value;
 
 const isoDatetime = `${birthDate}T${timeVal.length === 5 ? timeVal + ':00' : timeVal}+09:00`;
 
+if (email) {
 localStorage.setItem('lj_user_email', email);
 localStorage.setItem('city', birthPlace);
 localStorage.setItem('dob', birthDate);
@@ -656,6 +665,7 @@ const userData = {
   lastResult: null
 };
 localStorage.setItem('jyotish_user', JSON.stringify(userData));
+}
 
 const payload = {
 action: 'diagnosis',
@@ -666,7 +676,7 @@ city: birthPlace,
 dob: birthDate,
 tob: timeVal,
 status: 'free',
-newsletter: document.getElementById('user-newsletter').checked,
+newsletter: Boolean(email),
 language: 'pt',
 tz: Intl.DateTimeFormat().resolvedOptions().timeZone
 };

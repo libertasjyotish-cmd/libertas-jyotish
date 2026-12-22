@@ -346,7 +346,8 @@ sessionStorage.setItem('lj_user_input', JSON.stringify(payload));
 if (localStorage.getItem('lj_user_input_backup')) localStorage.setItem('lj_user_input_backup', JSON.stringify(payload));
 }
 
-// ★マイページでの即時表示・データ引継ぎのために jyotish_user キャッシュを保存
+// ★マイページでの即時表示・データ引継ぎのために jyotish_user キャッシュを保存（メール入力時のみ）
+if (payload.email) {
 try {
 const userData = {
 email: payload.email,
@@ -361,6 +362,7 @@ localStorage.setItem('jyotish_user', JSON.stringify(userData));
 localStorage.setItem('lj_user_email', payload.email);
 } catch (e) {
 console.error("Failed to save jyotish_user:", e);
+}
 }
 
 renderDiagnosis(data, payload);
@@ -449,12 +451,13 @@ ${buildMoonGuide(result)}
 `;
 }
 
+const surveyEmail = input ? (input.email || '') : (localStorage.getItem('lj_user_email') || '');
 document.getElementById('content-area').innerHTML = `
-${input ? `<div class="meta-card">✉️ Email: ${input.email || 'Tidak diisi'}<br>📅 Tanggal lahir: ${input.dob} ${input.tob || ''} | 📍 Tempat lahir: ${input.address || input.city}</div>` : ''}
+${input ? `<div class="meta-card">${input.email ? `✉️ Email: ${input.email}<br>` : ''}📅 Tanggal lahir: ${input.dob} ${input.tob || ''} | 📍 Tempat lahir: ${input.address || input.city}</div>` : ''}
 <div class="result-body">${readingContent}</div>
 ${result.geo_notice ? `<p style="margin:12px 4px 0; font-size:0.78rem; color:#6b5b4a; line-height:1.6;">${result.geo_notice}</p>` : ''}
 ${result.status === 'paid' ? '' : buildLockedPreview()}
-${buildSurvey()}
+${surveyEmail ? buildSurvey() : ''}
 <div class="cta-card">
 <h3 style="color:var(--color-gold-dark); margin-bottom:8px;">✨ Lihat posisi seluruh planet di halaman anggota Anda</h3>
 <p style="font-size:0.85rem; color:#5A4E48; margin-bottom:15px;">Di halaman anggota, Anda dapat melihat peta Anda dan gambaran hari ini kapan saja.</p>
@@ -464,7 +467,7 @@ ${buildSurvey()}
 
 window.LJCheckout.paint();
 
-bindSurvey((input && input.email) || localStorage.getItem('lj_user_email') || '');
+if (surveyEmail) bindSurvey(surveyEmail);
 
 const upgradeBtn = document.getElementById('btn-upgrade-preview');
 if (upgradeBtn) {
@@ -503,7 +506,6 @@ return `
 <p class="survey-title">Boleh tahu satu hal?</p>
 <p class="survey-lead">Topik apa yang sedang ingin kamu tahu? (Bisa pilih beberapa・opsional)</p>
 ${opts}
-<label class="survey-opt survey-news"><input type="checkbox" id="lj-newsletter" checked><span>Dapatkan bacaan baru & info menarik via email (bisa berhenti kapan saja)</span></label>
 <button type="button" id="lj-survey-send" class="btn-secondary" style="width:auto; padding:9px 22px; margin-top:10px;">Kirim</button>
 <p class="survey-note" id="lj-survey-msg"></p>
 </div>`;
@@ -514,13 +516,12 @@ const btn = document.getElementById('lj-survey-send');
 if (!btn) return;
 btn.addEventListener('click', async () => {
 const picked = Array.from(document.querySelectorAll('input[name="lj-interest"]:checked')).map(i => i.value);
-const newsletter = document.getElementById('lj-newsletter').checked;
 const msg = document.getElementById('lj-survey-msg');
-if (!picked.length && !newsletter) { msg.textContent = 'Pilih topiknya dulu ya.'; return; }
+if (!picked.length) { msg.textContent = 'Pilih topiknya dulu ya.'; return; }
 btn.disabled = true;
 try {
 const r = await fetch(JYOTISH_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ action: 'survey', email, interest: picked.join(','), newsletter }) });
+body: JSON.stringify({ action: 'survey', email, interest: picked.join(',') }) });
 if (!r.ok) throw new Error('survey_failed');
 localStorage.setItem('lj_survey_done', '1');
 if (window.LJTrack) window.LJTrack('survey_submit', { interest: picked.join(','), content_language: 'id' });

@@ -284,7 +284,7 @@ module.exports = async function handler(req, res) {
     // 無料診断の結果画面に置いた任意アンケート（関心テーマ・お知らせ受信可否）を会員行に保存する
     if (action === 'survey') {
       const picks = String(req.body.interest || '').toUpperCase().split(',').map(v => v.trim()).filter(Boolean);
-      const optIn = req.body.newsletter ? 'yes' : 'no';
+      const optIn = typeof req.body.newsletter === 'boolean' ? (req.body.newsletter ? 'yes' : 'no') : null;
       if (!email || !email.includes('@')) return res.status(400).json({ error: 'Invalid email address' });
       if (picks.some(v => !['A', 'B', 'C', 'D'].includes(v))) return res.status(400).json({ error: 'Invalid interest' });
       const ok = await saveSurveyToSheets(email, picks, optIn);
@@ -1444,7 +1444,8 @@ async function saveSurveyToSheets(email, picks, optIn) {
     const rows = await sheet.getRows();
     const matched = findMemberRows(rows, email);
     const nowStr = new Date().toISOString();
-    const values = { newsletter_opt_in: optIn, survey_at: nowStr };
+    const values = { survey_at: nowStr };
+    if (optIn !== null) values.newsletter_opt_in = optIn;
     // テーマ未選択（お知らせの可否だけ）の送信では、以前の関心テーマを消さない。
     if (picks.length) for (const k of INTEREST_KEYS) values[`interest_${k}`] = picks.includes(k) ? 'yes' : '';
     if (!matched.length) {
