@@ -21,9 +21,21 @@ export const config = {
     '/',
     '/(calendar|career|compat|contact|guide|karma|legal|mypage|palm-chart|palm-upload|pdf-purchase|pdf-report|pdf-success|products|reissue|reports|result|success|yearly)',
     '/guide/:path*',
-    '/tools/(moon-sign|nakshatra|dasha)'
+    '/tools/(moon-sign|nakshatra|dasha)',
+    '/ja',
+    '/ja/:path*'
   ]
 };
+
+function isNoteReferer(header) {
+  if (!header) return false;
+  try {
+    const host = new URL(header).hostname.toLowerCase();
+    return host === 'note.com' || host.endsWith('.note.com');
+  } catch {
+    return false;
+  }
+}
 
 function cookieLang(header) {
   const m = /(?:^|;\s*)lj_lang=([a-z]{2})/.exec(header || '');
@@ -50,11 +62,22 @@ function acceptLang(header) {
 export default function middleware(request) {
   const url = new URL(request.url);
   const country = (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
-  const lang =
-    cookieLang(request.headers.get('cookie')) ||
+  const explicitLang = cookieLang(request.headers.get('cookie'));
+  const detectedLang =
     COUNTRY_LANG[country] ||
     acceptLang(request.headers.get('accept-language')) ||
     OTHER_LANG;
+
+  if (url.pathname === '/ja' || url.pathname.startsWith('/ja/')) {
+    if (!explicitLang && isNoteReferer(request.headers.get('referer')) && detectedLang !== 'ja') {
+      const rest = url.pathname.replace(/\/+$/, '').slice(3);
+      url.pathname = '/' + detectedLang + rest;
+      return Response.redirect(url.toString(), 307);
+    }
+    return new Response(null, { headers: { 'x-middleware-next': '1' } });
+  }
+
+  const lang = explicitLang || detectedLang;
   const page = url.pathname.replace(/\/+$/, '');
   url.pathname = '/' + lang + page;
   return Response.redirect(url.toString(), 307);
