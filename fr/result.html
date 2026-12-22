@@ -451,7 +451,7 @@ ${buildMoonGuide(result)}
 `;
 }
 
-const surveyEmail = (input && input.email) || localStorage.getItem('lj_user_email') || '';
+const surveyEmail = input ? (input.email || '') : (localStorage.getItem('lj_user_email') || '');
 document.getElementById('content-area').innerHTML = `
 ${input ? `<div class="meta-card">${input.email ? `✉️ E-mail : ${input.email}<br>` : ''}📅 Date de naissance : ${input.dob} ${input.tob || ''} | 📍 Lieu de naissance : ${input.address || input.city}</div>` : ''}
 <div class="result-body">${readingContent}</div>
