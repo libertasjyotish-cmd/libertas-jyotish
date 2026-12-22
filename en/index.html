@@ -131,8 +131,7 @@ box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 25px; text-align: left; }
 .form-group { display: flex; flex-direction: column; }
 .form-group.full-width { grid-column: span 2; }
-.news-opt-in { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: #4a3e36; line-height: 1.5; cursor: pointer; }
-.news-opt-in input { margin-top: 4px; flex: none; width: auto; }
+.field-hint { font-size: 0.78rem; color: #6b5b4a; line-height: 1.55; margin-top: 6px; }
 
 label { font-size: 0.82rem; font-weight: 600; color: var(--color-text-dark); margin-bottom: 6px; }
 .label-note { font-size: 0.72rem; font-weight: normal; color: #7a6a58; margin-left: 4px; }
@@ -323,10 +322,14 @@ border-radius: 10px;
 font-size: 1.02rem; font-weight: 700; color: var(--color-gold-dark);
 line-height: 1.6; margin-bottom: 10px; text-align: center;
 }
-.lead-body { font-size: 0.87rem; line-height: 1.9; color: #4a3e36; text-align: justify; }
-.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.8; color: #3D322C; margin-bottom: 12px; text-align: start; }
+.lead-hook { font-size: 0.87rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-bottom: 12px; }
+.lead-body { font-size: 0.85rem; line-height: 1.85; color: #4a3e36; text-align: justify; margin-top: 12px; }
+.lead-bridge { font-size: 0.9rem; font-weight: 600; line-height: 1.7; color: #3D322C; margin-bottom: 8px; text-align: start; }
 .lead-bridge:empty { display: none; }
-.lead-cta { font-weight: 600; color: #3D322C; }
+.lead-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 1.75; color: #3D322C; }
+.lead-list li { position: relative; padding-inline-start: 1.1em; margin-bottom: 4px; }
+.lead-list li::before { content: "•"; position: absolute; inset-inline-start: 0; color: var(--color-gold-dark); font-weight: 700; }
+:lang(ja) .lead-list li::before { content: "・"; }
 
 .site-footer {
 width: 100%; background: rgba(8, 18, 22, 0.95); border-top: 1px solid rgba(139, 107, 27, 0.3);
@@ -430,12 +433,17 @@ window.LJ_I18N = {
 <a href="#jyotish-form" class="submit-btn hero-cta">Find my Moon sign for free</a>
 
 <div class="lead-block">
-<p class="lead-bridge">The personality, love, work and family patterns in our videos are read from your Moon sign. Enter your date of birth to find your Moon sign for free.</p>
-<p class="lead-catch">Your hidden instincts may belong to a different sign.</p>
-<p class="lead-body">Did you know that Western astrology is still fixed to where the stars stood 2,000 years ago? Because of the tilt of the Earth's axis (precession), the calendar signs have drifted about 24 degrees from the sky itself. Vedic astrology reads the actual positions of the stars you would see through a telescope tonight, so discovering your true sign brings your unconscious mind, instincts, talents and destiny — and any sense that something never quite fit — into focus.</p>
+<p class="lead-catch">The sign you know may not be your Vedic Moon sign.</p>
+<p class="lead-hook">Western astrology remains fixed to where the stars stood 2,000 years ago — about 24 degrees off from the real sky. Calculating from the actual positions of the stars (the sidereal method) reveals your true sign.</p>
+<p class="lead-bridge">Just enter your date of birth to see all of this for free:</p>
+<ul class="lead-list">
+<li>Your Moon sign (the foundation of your mind and emotions) and Sun sign</li>
+<li>Your Nakshatra (one of 27 lunar mansions along the Moon's path and your innate nature)</li>
+<li>Today's reading (opening preview)</li>
+<li>A guide to your current major cycle (Mahadasha)</li>
+</ul>
+<p class="lead-body">Planetary positions are calculated in real time from your birth date, time and place using precise astronomical data, and your reading is written from that exact chart — unlike generic AI horoscopes based only on a birth date.</p>
 </div>
-
-<p class="main-description lead-cta">Enter your birth details and let us calculate your astronomically accurate true sign.</p>
 
 <form id="jyotish-form"><div class="form-grid">
 <div class="form-group">
@@ -443,24 +451,24 @@ window.LJ_I18N = {
 <input type="date" id="birth-date" required>
 </div>
 <div class="form-group">
-<label for="birth-time">Time of birth <span class="label-note">(if unknown, enter 12:00)</span></label>
+<label for="birth-time">Time of birth</label>
 <input type="time" id="birth-time">
+<p class="field-hint">Don't worry if you don't know it — leave it blank and we will calculate using noon (12:00).</p>
 </div>
 <div class="form-group full-width">
-<label for="birth-place">Place of birth (city, region)</label>
+<label for="birth-place">Place of birth</label>
 <input type="text" id="birth-place" placeholder="e.g. London, United Kingdom" required>
+<p class="field-hint">City and region are enough (e.g. London, United Kingdom).</p>
 </div>
 <div class="form-group full-width">
-<label for="user-email">Email address <span class="label-note">(used to save your reading and link it to your member page)</span></label>
-<input type="email" id="user-email" placeholder="example@gmail.com" required>
-</div>
-<div class="form-group full-width">
-<label class="news-opt-in" for="user-newsletter"><input type="checkbox" id="user-newsletter" checked><span>Receive new readings and special offers by email (Unsubscribe anytime)</span></label>
+<label for="user-email">Email address (optional)</label>
+<input type="email" id="user-email" placeholder="example@gmail.com">
+<p class="field-hint">Enter your email to receive free sky-event updates, Vedic astrology columns and new report announcements (unsubscribe anytime).</p>
 </div>
 </div>
 
 <button type="submit" class="submit-btn" id="btn-submit">
-<span>Reveal the blueprint of my destiny</span>
+<span>Find my Moon sign for free</span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
 </button></form>
 
@@ -640,7 +648,7 @@ const birthPlace = document.getElementById('birth-place').value;
 
 const isoDatetime = `${birthDate}T${timeVal.length === 5 ? timeVal + ':00' : timeVal}+09:00`;
 
-localStorage.setItem('lj_user_email', email);
+if (email) localStorage.setItem('lj_user_email', email);
 localStorage.setItem('city', birthPlace);
 localStorage.setItem('dob', birthDate);
 localStorage.setItem('tob', timeVal);
@@ -666,7 +674,7 @@ city: birthPlace,
 dob: birthDate,
 tob: timeVal,
 status: 'free',
-newsletter: document.getElementById('user-newsletter').checked,
+newsletter: Boolean(email),
 language: 'en',
 tz: Intl.DateTimeFormat().resolvedOptions().timeZone
 };

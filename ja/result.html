@@ -358,7 +358,7 @@ status: data.status || 'free',
 lastResult: data
 };
 localStorage.setItem('jyotish_user', JSON.stringify(userData));
-localStorage.setItem('lj_user_email', payload.email);
+if (payload.email) localStorage.setItem('lj_user_email', payload.email);
 } catch (e) {
 console.error("Failed to save jyotish_user:", e);
 }
@@ -449,12 +449,13 @@ ${buildMoonGuide(result)}
 `;
 }
 
+const surveyEmail = (input && input.email) || localStorage.getItem('lj_user_email') || '';
 document.getElementById('content-area').innerHTML = `
-${input ? `<div class="meta-card">✉️ メール: ${input.email || '未設定'}<br>📅 生年月日: ${input.dob} ${input.tob || ''} | 📍 出生地: ${input.address || input.city}</div>` : ''}
+${input ? `<div class="meta-card">${input.email ? `✉️ メール: ${input.email}<br>` : ''}📅 生年月日: ${input.dob} ${input.tob || ''} | 📍 出生地: ${input.address || input.city}</div>` : ''}
 <div class="result-body">${readingContent}</div>
 ${result.geo_notice ? `<p style="margin:12px 4px 0; font-size:0.78rem; color:#6b5b4a; line-height:1.6;">${result.geo_notice}</p>` : ''}
 ${result.status === 'paid' ? '' : buildLockedPreview()}
-${buildSurvey()}
+${surveyEmail ? buildSurvey() : ''}
 <div class="cta-card">
 <h3 style="color:var(--color-gold-dark); margin-bottom:8px;">✨ マイページで全ての星の配置を確認</h3>
 <p style="font-size:0.85rem; color:#5A4E48; margin-bottom:15px;">会員マイページにて、いつでもカルテや本日の運勢を確認できます。</p>
@@ -464,7 +465,7 @@ ${buildSurvey()}
 
 window.LJCheckout.paint();
 
-bindSurvey((input && input.email) || localStorage.getItem('lj_user_email') || '');
+if (surveyEmail) bindSurvey(surveyEmail);
 
 const upgradeBtn = document.getElementById('btn-upgrade-preview');
 if (upgradeBtn) {
