@@ -298,11 +298,116 @@ border-radius: 10px; padding: 6px 18px 2px; margin-bottom: 20px;
 .guide-links a:hover { text-decoration: underline; }
 .guide-links-more { text-align: right; font-size: 0.85rem; }
 .about-block .about-h3 { margin-top: 18px; }
-.about-cta {
-text-align: center; margin-top: 30px; padding: 18px 16px;
-font-weight: 700; color: var(--color-gold-dark); font-size: 1.02rem; line-height: 1.8;
-background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(139, 107, 27, 0.3); border-radius: 10px;
+
+/* 鑑定書への案内バナー */
+.report-banner {
+position: relative; overflow: hidden;
+padding: 28px 22px 26px; margin-bottom: 24px;
+background: radial-gradient(circle at 50% 18%, #FFFEF9 0%, #FAF0D6 54%, #E9CE91 100%);
+border: 2.5px solid #B88618;
+outline: 1.5px solid rgba(184, 134, 24, 0.56); outline-offset: -7px;
+border-radius: 14px; text-align: center;
+box-shadow: 0 16px 32px -10px rgba(84, 52, 6, 0.36), 0 0 18px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 28px rgba(198, 152, 48, 0.2);
 }
+.report-banner::before {
+content: ''; position: absolute; top: 50%; left: 50%; width: 300px; height: 300px;
+transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+background: url('/img/mandala-wheel.png') no-repeat center / contain; opacity: 0.13;
+}
+.report-banner > * { position: relative; z-index: 1; }
+.report-kicker {
+display: inline-block; font-size: 0.8rem; font-weight: 700;
+letter-spacing: 0.1em; color: #6B4708;
+border-top: 1px solid rgba(184, 134, 24, 0.5);
+border-bottom: 1px solid rgba(184, 134, 24, 0.5);
+padding: 2px 14px; margin-bottom: 10px;
+}
+.report-kicker::before, .report-kicker::after { content: '✦'; margin: 0 6px; color: #B88618; }
+.report-title {
+font-size: 1.24rem; font-weight: 700; color: #4A2D05;
+line-height: 1.45; margin-bottom: 10px;
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
+}
+.report-desc {
+font-size: 0.92rem; color: #362518; line-height: 1.75;
+margin: 0 auto 14px; max-width: 540px;
+}
+.report-tags {
+display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+margin-bottom: 18px;
+}
+.report-tag {
+display: inline-block; padding: 3px 11px; border-radius: 999px;
+font-size: 0.78rem; font-weight: 700; color: #543305;
+background: rgba(255, 253, 245, 0.88);
+border: 1px solid rgba(184, 134, 24, 0.5);
+}
+.report-cta-btn {
+position: relative; overflow: hidden;
+display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+width: 100%; max-width: 380px; min-height: 56px; padding: 14px 20px;
+background: linear-gradient(180deg, #FFF7D4 0%, #F4D77B 26%, #DCA832 62%, #B58116 90%, #9E6E0E 100%);
+color: #241707; text-shadow: 0 1px 0 rgba(255, 252, 232, 0.85);
+text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1.02rem;
+letter-spacing: 0.04em;
+border: 2px solid #FFF8DC;
+outline: 1.5px solid rgba(112, 74, 8, 0.4); outline-offset: -5px;
+border-radius: 999px;
+box-shadow: 0 5px 0 #684407, 0 12px 24px rgba(84, 56, 8, 0.36), inset 0 2px 1px rgba(255, 255, 255, 0.9);
+transition: transform 0.12s ease, filter 0.15s ease;
+}
+.report-cta-btn::after {
+content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+width: 28px; height: 28px; border-radius: 50%; font-size: 0.7rem; padding-left: 2px;
+color: #FCE8A6; background: linear-gradient(180deg, #634209 0%, #362204 100%);
+border: 1.5px solid #FFF1BA; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+[dir="rtl"] .report-cta-btn::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+.report-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); color: #241707; }
+.report-cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #684407; }
+
+/* 「Libertas Jyotish とは」要約カード */
+.about-teaser {
+background: rgba(255, 253, 247, 0.78);
+border: 1.5px solid rgba(184, 134, 24, 0.42);
+border-radius: 14px; padding: 24px 20px 22px; margin-bottom: 22px;
+text-align: center;
+}
+.about-teaser-kicker {
+font-family: var(--font-en); font-size: 0.76rem; font-weight: 700;
+letter-spacing: 0.2em; color: #7A5914; text-transform: uppercase; margin-bottom: 6px;
+}
+.about-teaser-title {
+font-size: 1.24rem; font-weight: 700; color: #4A2D05;
+line-height: 1.4; margin-bottom: 10px;
+}
+.about-teaser-desc {
+font-size: 0.9rem; color: #3D2C1E; line-height: 1.8;
+text-align: justify; margin-bottom: 16px;
+}
+.about-pillars {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+margin-bottom: 18px; text-align: center;
+}
+.about-pillar {
+background: rgba(255, 252, 242, 0.9);
+border: 1px solid rgba(184, 134, 24, 0.34);
+border-radius: 10px; padding: 12px 10px;
+}
+.about-pillar-title { font-size: 0.86rem; font-weight: 700; color: #4A2D05; line-height: 1.4; margin-bottom: 4px; }
+.about-pillar-sub { font-size: 0.76rem; color: #5A4838; line-height: 1.45; }
+.about-teaser-btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+padding: 12px 24px; border-radius: 999px;
+font-size: 0.94rem; font-weight: 700; text-decoration: none;
+color: #4A2D05;
+background: linear-gradient(180deg, #FFFDF5 0%, #F5E2AE 100%);
+border: 1.5px solid #B88618;
+box-shadow: 0 3px 0 #8B6512, 0 6px 14px rgba(84, 52, 6, 0.2);
+transition: transform 0.12s ease, filter 0.15s ease;
+}
+.about-teaser-btn:hover { filter: brightness(1.04); transform: translateY(-1px); color: #4A2D05; }
+.about-teaser-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8B6512; }
 
 /* トップのリード文（キャッチ＋解説）を囲って視線を止める */
 .lead-block {
@@ -347,7 +452,8 @@ transition: color 0.3s, border-color 0.3s;
 @media (max-width: 640px) {
 .form-grid { grid-template-columns: 1fr; }
 .form-group.full-width { grid-column: span 1; }
-.about-section { padding: 28px 20px; }
+.about-section { padding: 28px 18px; }
+.about-pillars { grid-template-columns: 1fr; }
 }
 </style>
 <link rel="stylesheet" href="/css/site-menu.css">
@@ -435,82 +541,45 @@ transition: color 0.3s, border-color 0.3s;
 </div>
 </div>
 
-<!-- 中部：サイト詳細・説明セクション -->
+<!-- 下部：鑑定書バナー・Libertas Jyotish とは案内・解説記事 -->
 <div class="about-section" id="about">
-<div class="about-header">
-<div class="about-header-sub">LIBERTAS JYOTISH</div>
-<h2 class="about-title">{{t.index.text19}}</h2>
+<div class="report-banner">
+<span class="report-kicker">{{t.index.reportKicker}}</span>
+<h2 class="report-title">{{t.index.reportTitle}}</h2>
+<p class="report-desc">{{t.index.reportDesc}}</p>
+<div class="report-tags">
+<span class="report-tag">{{t.menu.report}}</span>
+<span class="report-tag">{{t.menu.yearly}}</span>
+<span class="report-tag">{{t.menu.career}}</span>
+<span class="report-tag">{{t.menu.palm}}</span>
+<span class="report-tag">{{t.menu.compat}}</span>
+<span class="report-tag">{{t.menu.karma}}</span>
+</div>
+<a href="/{{lang}}/products" class="report-cta-btn">{{t.index.reportCta}}</a>
 </div>
 
-<div class="about-content">
-<div class="about-lead">
-{{t.index.text20}}
+<div class="about-teaser">
+<div class="about-teaser-kicker">{{t.index.aboutTeaserKicker}}</div>
+<h2 class="about-teaser-title">{{t.index.aboutTeaserTitle}}</h2>
+<p class="about-teaser-desc">{{t.index.aboutTeaserDesc}}</p>
+<div class="about-pillars">
+<div class="about-pillar">
+<div class="about-pillar-title">{{t.index.aboutPill1Title}}</div>
+<div class="about-pillar-sub">{{t.index.aboutPill1Sub}}</div>
 </div>
-
-<p>{{t.index.text21}}<br>
-{{t.index.text22}}</p>
-
-<p><strong>{{t.index.text23}}</strong>{{t.index.text24}}</p>
-
-<div class="about-block">
-<h3 class="about-h3">{{t.index.text25}}</h3>
-<p>{{t.index.text26}}</p>
-
-<div class="about-card">
-<div class="about-card-title">{{t.index.text27}}</div>
-<p style="margin-bottom:0;">{{t.index.text28}}</p>
+<div class="about-pillar">
+<div class="about-pillar-title">{{t.index.aboutPill2Title}}</div>
+<div class="about-pillar-sub">{{t.index.aboutPill2Sub}}</div>
 </div>
-
-<div class="about-card">
-<div class="about-card-title">{{t.index.text29}}</div>
-<p style="margin-bottom:0;">{{t.index.text30}}</p>
+<div class="about-pillar">
+<div class="about-pillar-title">{{t.index.aboutPill3Title}}</div>
+<div class="about-pillar-sub">{{t.index.aboutPill3Sub}}</div>
 </div>
-
 </div>
-
-<div class="about-block alt">
-<h3 class="about-h3">{{t.index.text33}}</h3>
-
-<div class="about-card">
-<div class="about-card-title">{{t.index.text35}}</div>
-<p style="margin-bottom:0;">{{t.index.text36}}</p>
-</div>
-
-<div class="about-card">
-<div class="about-card-title">{{t.index.text37}}</div>
-<p style="margin-bottom:0;">{{t.index.text38}}</p>
-</div>
-
-<div class="about-card">
-<div class="about-card-title">{{t.index.text39}}</div>
-<p style="margin-bottom:0;">{{t.index.text40}}</p>
-</div>
-
-</div>
-
-<div class="about-block">
-<h3 class="about-h3">{{t.index.text41}}</h3>
-<p>{{t.index.text43}}</p>
-<p>{{t.index.text45}}</p>
-
+<a href="/{{lang}}/about" class="about-teaser-btn">{{t.index.aboutTeaserCta}} ›</a>
 </div>
 
 {{guideLinks}}
-
-<div class="about-cta">
-{{t.index.text47}}<br>
-{{t.index.text48}}
-</div>
-
-<!-- 有料プレミアム会員登録枠（下部・2箇所目） -->
-<div class="paid-member-box bottom-box">
-<div class="paid-member-title">{{t.index.text49}}</div>
-<p class="paid-member-desc">{{t.index.text50}}</p>
-<p class="paid-member-price" data-price-label="premium"></p>
-<p class="paid-member-desc" style="font-size:0.78rem;">{{t.checkout.emailNotice}}</p>
-<button type="button" class="paid-member-btn btn-upgrade-premium">{{t.index.text51}}</button>
-</div>
-</div>
 </div>
 </section>
 
