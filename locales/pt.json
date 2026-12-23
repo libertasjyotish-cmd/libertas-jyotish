@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "Cálculo astronômico individual",
     "index.aboutPill2Title": "App oficial Google Play",
     "index.aboutPill2Sub": "Serviço global em 8 idiomas",
-    "index.aboutPill3Title": "Conteúdo diário",
-    "index.aboutPill3Sub": "Instagram, X, Pinterest e mais",
+    "index.aboutPill3Title": "Redes e newsletter diárias",
+    "index.aboutPill3Sub": "Instagram, X, newsletter e mais",
     "index.aboutTeaserCta": "Saiba mais",
     "about.title": "Sobre a Libertas Jyotish | Astrologia Védica de Precisão Astronômica",
     "about.description": "Conheça os diferenciais da Libertas Jyotish: cálculo sideral em tempo real com coordenadas de nascimento, app oficial no Google Play, loja na Etsy, 8 idiomas e presença diária nas redes.",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "Ver aviso legal e termos",
     "about.trustContactLink": "Fale conosco",
     "about.snsKicker": "REDES E MÍDIA",
-    "about.snsTitle": "Presença diária nas redes sociais",
-    "about.snsLead": "Compartilhamos diariamente os movimentos do céu, mensagens por signo e sabedoria védica em 8 idiomas.",
+    "about.snsTitle": "Publicações contínuas em redes e newsletter",
+    "about.snsLead": "Compartilhamos diariamente trânsitos planetários, mensagens por signo e ensinamentos de astrologia védica nas redes sociais e em nossa newsletter por e-mail em 8 idiomas.",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "Cartões visuais multilíngues sobre trânsitos e Nakshatras",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "Informe sua data e local de nascimento para ver grátis seu signo lunar sideral, Nakshatra e guia do Dasha atual.",
     "about.ctaFree": "Descobrir meu signo lunar grátis",
     "about.ctaProducts": "Ver relatórios personalizados",
-    "about.ctaPremium": "Sobre a leitura diária (Premium)"
+    "about.ctaPremium": "Sobre a leitura diária (Premium)",
+    "about.snsMailTitle": "Newsletter por e-mail",
+    "about.snsMailDesc": "Edições periódicas sobre Luas Novas e Cheias, grandes trânsitos planetários, ensinamentos védicos e novidades exclusivas"
   }
 }

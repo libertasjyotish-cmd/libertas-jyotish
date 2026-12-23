@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "Dihitung astronomis per orang",
     "index.aboutPill2Title": "Aplikasi Resmi Google Play",
     "index.aboutPill2Sub": "Layanan global dalam 8 bahasa",
-    "index.aboutPill3Title": "Konten Harian",
-    "index.aboutPill3Sub": "Instagram, X, Pinterest & lainnya",
+    "index.aboutPill3Title": "Media sosial & newsletter harian",
+    "index.aboutPill3Sub": "Instagram, X, newsletter, dll.",
     "index.aboutTeaserCta": "Pelajari Selengkapnya",
     "about.title": "Tentang Libertas Jyotish | Astrologi Veda Presisi Astronomi",
     "about.description": "Kenali keunggulan Libertas Jyotish: perhitungan sidereal real time dengan koordinat tempat lahir, aplikasi resmi Google Play, toko Etsy, layanan 8 bahasa, dan aktivitas media sosial harian.",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "Lihat Pemberitahuan Hukum & Ketentuan",
     "about.trustContactLink": "Hubungi Kami",
     "about.snsKicker": "MEDIA SOSIAL",
-    "about.snsTitle": "Aktivitas Harian Berkelanjutan di Media Sosial",
-    "about.snsLead": "Kami membagikan pergerakan langit harian, pesan per zodiak, dan wawasan astrologi Veda dalam 8 bahasa setiap hari.",
+    "about.snsTitle": "Publikasi rutin di media sosial & newsletter",
+    "about.snsLead": "Kami membagikan transit planet harian, pesan per zodiak, dan wawasan astrologi Weda di media sosial serta newsletter email dalam 8 bahasa.",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "Kartu visual multibahasa seputar transit planet dan Nakshatra",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "Masukkan tanggal dan tempat lahir Anda untuk melihat zodiak Bulan sidereal, Nakshatra, dan panduan Dasha saat ini secara gratis.",
     "about.ctaFree": "Cek Zodiak Bulan Gratis",
     "about.ctaProducts": "Lihat Laporan Pribadi",
-    "about.ctaPremium": "Tentang Pembacaan Harian (Premium)"
+    "about.ctaPremium": "Tentang Pembacaan Harian (Premium)",
+    "about.snsMailTitle": "Newsletter Email",
+    "about.snsMailDesc": "Edisi email berkala tentang Bulan Baru & Purnama, transit planet utama, wawasan Weda, dan info khusus pelanggan"
   }
 }

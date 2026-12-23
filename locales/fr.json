@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "Calcul astronomique individuel",
     "index.aboutPill2Title": "App officielle Google Play",
     "index.aboutPill2Sub": "Service mondial en 8 langues",
-    "index.aboutPill3Title": "Publications quotidiennes",
-    "index.aboutPill3Sub": "Instagram, X, Pinterest et plus",
+    "index.aboutPill3Title": "Réseaux et newsletter quotidiens",
+    "index.aboutPill3Sub": "Instagram, X, newsletter, etc.",
     "index.aboutTeaserCta": "En savoir plus",
     "about.title": "À propos de Libertas Jyotish | Astrologie védique de précision astronomique",
     "about.description": "Découvrez ce qui distingue Libertas Jyotish : calcul sidéral en temps réel avec coordonnées de naissance, application officielle Google Play, boutique Etsy, 8 langues et présence sociale quotidienne.",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "Mentions légales et conditions",
     "about.trustContactLink": "Nous contacter",
     "about.snsKicker": "RÉSEAUX & MÉDIAS",
-    "about.snsTitle": "Une présence quotidienne sur les réseaux sociaux",
-    "about.snsLead": "Nous partageons chaque jour les mouvements du ciel, des messages par signe et la sagesse védique en 8 langues.",
+    "about.snsTitle": "Publications régulières sur les réseaux et par newsletter",
+    "about.snsLead": "Nous partageons chaque jour les transits planétaires, messages par signe et repères d’astrologie védique sur les réseaux sociaux et via notre newsletter en 8 langues.",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "Cartes visuelles multilingues sur les transits et les Nakshatras",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "Indiquez votre date et lieu de naissance pour obtenir gratuitement votre signe lunaire sidéral, votre Nakshatra et votre guide Dasha actuel.",
     "about.ctaFree": "Découvrir mon signe lunaire gratuitement",
     "about.ctaProducts": "Voir les rapports personnalisés",
-    "about.ctaPremium": "À propos de la lecture quotidienne (Premium)"
+    "about.ctaPremium": "À propos de la lecture quotidienne (Premium)",
+    "about.snsMailTitle": "Newsletter par e-mail",
+    "about.snsMailDesc": "Envois réguliers sur les Nouvelles et Pleines Lunes, les grands transits planétaires, l’astrologie védique et nos offres réservées aux abonnés"
   }
 }

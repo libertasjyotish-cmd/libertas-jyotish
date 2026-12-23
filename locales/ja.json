@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "天文学エンジンで1人ずつ算出",
     "index.aboutPill2Title": "Google Play 公式アプリ",
     "index.aboutPill2Sub": "世界8言語でサービス提供",
-    "index.aboutPill3Title": "SNSで毎日発信",
-    "index.aboutPill3Sub": "Instagram・X・Pinterest 等",
+    "index.aboutPill3Title": "SNS・メルマガで毎日発信",
+    "index.aboutPill3Sub": "Instagram・X・メルマガ等",
     "index.aboutTeaserCta": "特徴・信頼性を詳しく見る",
     "about.title": "Libertas Jyotish とは｜精密な天文学計算のインド占星術サービス",
     "about.description": "Libertas Jyotish（リベルタス・ジョーティッシュ）の特徴と信頼性。星回りと出生地の緯度経度までリアルタイム計算するサイデリアル方式、Google Play公式アプリ、世界8言語・SNSでの活動をご紹介します。",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "特定商取引法・利用規約を見る",
     "about.trustContactLink": "お問い合わせはこちら",
     "about.snsKicker": "SNS & MEDIA",
-    "about.snsTitle": "SNSでの継続的な発信活動",
-    "about.snsLead": "毎日の星回りや星座別のメッセージ、インド占星術の知恵を複数のSNS・メディアで世界8言語に向けて毎日お届けしています。",
+    "about.snsTitle": "SNS・メルマガでの継続的な発信活動",
+    "about.snsLead": "毎日の星回りや星座別のメッセージ、インド占星術の知恵を複数のSNSとメールマガジンで世界8言語に向けて毎日お届けしています。",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "星回りやナクシャトラのビジュアルカードを各言語で継続発信",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "生年月日と出生地を入れるだけで、サイデリアル方式による月星座・ナクシャトラ・ダシャーのガイドをすぐにご確認いただけます。",
     "about.ctaFree": "無料で月星座を調べる",
     "about.ctaProducts": "本格鑑定書の一覧を見る",
-    "about.ctaPremium": "毎日の鑑定（プレミアム会員）について"
+    "about.ctaPremium": "毎日の鑑定（プレミアム会員）について",
+    "about.snsMailTitle": "無料メールマガジン配信",
+    "about.snsMailDesc": "新月・満月や惑星の移動、インド占星術の読み解き、読者さま限定の鑑定案内をメールで定期配信"
   }
 }
