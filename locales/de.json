@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "Astronomisch pro Person berechnet",
     "index.aboutPill2Title": "Offizielle Google-Play-App",
     "index.aboutPill2Sub": "Weltweiter Service in 8 Sprachen",
-    "index.aboutPill3Title": "Tägliche Beiträge",
-    "index.aboutPill3Sub": "Instagram, X, Pinterest u. a.",
+    "index.aboutPill3Title": "Tägliche Kanäle & Newsletter",
+    "index.aboutPill3Sub": "Instagram, X, Newsletter u. a.",
     "index.aboutTeaserCta": "Mehr erfahren",
     "about.title": "Über Libertas Jyotish | Vedische Astrologie mit astronomischer Präzision",
     "about.description": "Erfahren Sie, was Libertas Jyotish auszeichnet: siderische Echtzeit-Berechnung mit Geburtskoordinaten, offizielle Google-Play-App, Etsy-Shop, 8 Sprachen und tägliche Social-Media-Präsenz.",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "Impressum & AGB ansehen",
     "about.trustContactLink": "Kontakt",
     "about.snsKicker": "SOCIAL MEDIA",
-    "about.snsTitle": "Kontinuierliche tägliche Präsenz in sozialen Netzwerken",
-    "about.snsLead": "Wir teilen täglich Himmelsbewegungen, Zeichen-Impulse und Wissen zur vedischen Astrologie in 8 Sprachen.",
+    "about.snsTitle": "Laufende Beiträge in sozialen Medien & Newsletter",
+    "about.snsLead": "Wir veröffentlichen täglich Planetentransite, Zeichen-Impulse und Wissen zur vedischen Astrologie in sozialen Medien und über unseren E-Mail-Newsletter in 8 Sprachen.",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "Mehrsprachige visuelle Karten zu Planetentransiten und Nakshatras",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "Geben Sie Geburtsdatum und Geburtsort ein, um kostenlos Ihr siderisches Mondzeichen, Ihr Nakshatra und Ihren aktuellen Dasha-Leitfaden zu sehen.",
     "about.ctaFree": "Mondzeichen kostenlos berechnen",
     "about.ctaProducts": "Persönliche Berichte ansehen",
-    "about.ctaPremium": "Über die tägliche Analyse (Premium)"
+    "about.ctaPremium": "Über die tägliche Analyse (Premium)",
+    "about.snsMailTitle": "E-Mail-Newsletter",
+    "about.snsMailDesc": "Regelmäßige Ausgaben zu Neumond, Vollmond, wichtigen Planetentransiten, vedischem Wissen und exklusiven Hinweisen"
   }
 }

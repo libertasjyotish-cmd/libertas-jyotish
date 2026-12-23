@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "Cálculo astronómico individual",
     "index.aboutPill2Title": "App oficial en Google Play",
     "index.aboutPill2Sub": "Servicio global en 8 idiomas",
-    "index.aboutPill3Title": "Publicaciones diarias",
-    "index.aboutPill3Sub": "Instagram, X, Pinterest y más",
+    "index.aboutPill3Title": "Redes y boletín diarios",
+    "index.aboutPill3Sub": "Instagram, X, boletín y más",
     "index.aboutTeaserCta": "Ver más detalles",
     "about.title": "Acerca de Libertas Jyotish | Astrología védica de precisión astronómica",
     "about.description": "Descubre qué distingue a Libertas Jyotish: cálculo sideral en tiempo real con coordenadas de nacimiento, app oficial en Google Play, tienda en Etsy, 8 idiomas y actividad diaria en redes.",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "Ver aviso legal y términos",
     "about.trustContactLink": "Contacto",
     "about.snsKicker": "REDES Y MEDIOS",
-    "about.snsTitle": "Actividad continua en redes sociales",
-    "about.snsLead": "Compartimos a diario el movimiento del cielo, mensajes por signo y conocimiento de astrología védica en 8 idiomas.",
+    "about.snsTitle": "Publicaciones continuas en redes y boletín",
+    "about.snsLead": "Compartimos a diario los tránsitos planetarios, mensajes por signo y enseñanzas de astrología védica en redes sociales y nuestro boletín por correo en 8 idiomas.",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "Tarjetas visuales en varios idiomas sobre tránsitos y Nakshatras",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "Ingresa tu fecha y lugar de nacimiento para conocer gratis tu signo lunar sideral, Nakshatra y guía de Dasha actual.",
     "about.ctaFree": "Descubrir mi signo lunar gratis",
     "about.ctaProducts": "Ver informes personalizados",
-    "about.ctaPremium": "Sobre la lectura diaria (Premium)"
+    "about.ctaPremium": "Sobre la lectura diaria (Premium)",
+    "about.snsMailTitle": "Boletín por correo electrónico",
+    "about.snsMailDesc": "Envíos periódicos sobre lunas nuevas y llenas, tránsitos planetarios, lecturas védicas y avisos exclusivos"
   }
 }

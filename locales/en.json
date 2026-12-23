@@ -888,8 +888,8 @@
     "index.aboutPill1Sub": "Calculated per person in real time",
     "index.aboutPill2Title": "Official Google Play App",
     "index.aboutPill2Sub": "Available in 8 languages worldwide",
-    "index.aboutPill3Title": "Daily Social Updates",
-    "index.aboutPill3Sub": "Instagram, X, Pinterest & more",
+    "index.aboutPill3Title": "Daily SNS & Newsletter",
+    "index.aboutPill3Sub": "Instagram, X, Newsletter & more",
     "index.aboutTeaserCta": "Learn More",
     "about.title": "About Libertas Jyotish | Astronomical-Precision Vedic Astrology",
     "about.description": "Discover what sets Libertas Jyotish apart: real-time sidereal calculations with birthplace coordinates, our official Google Play app, Etsy shop, 8-language global service, and daily social channels.",
@@ -931,8 +931,8 @@
     "about.trustLegalLink": "View Legal Notice & Terms",
     "about.trustContactLink": "Contact Us",
     "about.snsKicker": "SNS & MEDIA",
-    "about.snsTitle": "Ongoing Daily Presence Across Social Platforms",
-    "about.snsLead": "We share daily sky movements, sign messages, and Vedic astrology insights across major social channels in 8 languages.",
+    "about.snsTitle": "Ongoing Social Media & Newsletter",
+    "about.snsLead": "We publish daily planetary transits, sign-by-sign messages, and Vedic astrology insights across social platforms and our email newsletter in 8 languages.",
     "about.snsPinTitle": "Pinterest",
     "about.snsPinDesc": "Multilingual visual cards on planetary transits and Nakshatras",
     "about.snsIgTitle": "Instagram",
@@ -949,6 +949,8 @@
     "about.ctaDesc": "Enter your birth date and birthplace to see your sidereal Moon sign, Nakshatra, and current Dasha guide for free.",
     "about.ctaFree": "Find Your Moon Sign for Free",
     "about.ctaProducts": "Explore Personalized Reports",
-    "about.ctaPremium": "About Daily Readings (Premium)"
+    "about.ctaPremium": "About Daily Readings (Premium)",
+    "about.snsMailTitle": "Email Newsletter",
+    "about.snsMailDesc": "Regular email editions covering New/Full Moons, major planetary transits, Vedic insights, and subscriber-only updates"
   }
 }

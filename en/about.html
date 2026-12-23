@@ -266,6 +266,11 @@
       border: 1px solid rgba(184, 134, 24, 0.38);
       border-radius: 12px; padding: 15px 16px;
     }
+    .sns-card--wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(255, 252, 240, 0.96), rgba(248, 237, 206, 0.85));
+      border-color: rgba(184, 134, 24, 0.65);
+    }
     .sns-name {
       font-size: 0.98rem; font-weight: 700; color: #4A2D05;
       margin-bottom: 4px;
@@ -565,8 +570,8 @@ window.LJ_I18N = {
     <div class="about-panel">
       <div class="sec-head">
         <span class="kicker">SNS & MEDIA</span>
-        <h2 class="sec-title">Ongoing Daily Presence Across Social Platforms</h2>
-        <p class="sec-lead">We share daily sky movements, sign messages, and Vedic astrology insights across major social channels in 8 languages.</p>
+        <h2 class="sec-title">Ongoing Social Media & Newsletter</h2>
+        <p class="sec-lead">We publish daily planetary transits, sign-by-sign messages, and Vedic astrology insights across social platforms and our email newsletter in 8 languages.</p>
       </div>
 
       <div class="sns-grid">
@@ -593,6 +598,10 @@ window.LJ_I18N = {
         <div class="sns-card">
           <div class="sns-name">note</div>
           <p class="sns-desc">In-depth essays and columns exploring Vedic astrology</p>
+        </div>
+        <div class="sns-card sns-card--wide">
+          <div class="sns-name">Email Newsletter</div>
+          <p class="sns-desc">Regular email editions covering New/Full Moons, major planetary transits, Vedic insights, and subscriber-only updates</p>
         </div>
       </div>
     </div>

@@ -258,6 +258,11 @@
       border: 1px solid rgba(184, 134, 24, 0.38);
       border-radius: 12px; padding: 15px 16px;
     }
+    .sns-card--wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(255, 252, 240, 0.96), rgba(248, 237, 206, 0.85));
+      border-color: rgba(184, 134, 24, 0.65);
+    }
     .sns-name {
       font-size: 0.98rem; font-weight: 700; color: #4A2D05;
       margin-bottom: 4px;
@@ -534,6 +539,10 @@
         <div class="sns-card">
           <div class="sns-name">{{t.about.snsNoteTitle}}</div>
           <p class="sns-desc">{{t.about.snsNoteDesc}}</p>
+        </div>
+        <div class="sns-card sns-card--wide">
+          <div class="sns-name">{{t.about.snsMailTitle}}</div>
+          <p class="sns-desc">{{t.about.snsMailDesc}}</p>
         </div>
       </div>
     </div>

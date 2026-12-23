@@ -266,6 +266,11 @@
       border: 1px solid rgba(184, 134, 24, 0.38);
       border-radius: 12px; padding: 15px 16px;
     }
+    .sns-card--wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(255, 252, 240, 0.96), rgba(248, 237, 206, 0.85));
+      border-color: rgba(184, 134, 24, 0.65);
+    }
     .sns-name {
       font-size: 0.98rem; font-weight: 700; color: #4A2D05;
       margin-bottom: 4px;
@@ -565,8 +570,8 @@ window.LJ_I18N = {
     <div class="about-panel">
       <div class="sec-head">
         <span class="kicker">SNS & MEDIA</span>
-        <h2 class="sec-title">نشاط يومي مستمر على منصات التواصل</h2>
-        <p class="sec-lead">نشارك يوميًا حركات السماء ورسائل الأبراج ومعارف علم التنجيم الفيدي بـ 8 لغات عبر منصات متعددة.</p>
+        <h2 class="sec-title">نشر مستمر عبر الشبكات الاجتماعية والنشرة البريدية</h2>
+        <p class="sec-lead">نقدّم يوميًا حركة الكواكب ورسائل الأبراج وحكمة علم التنجيم الفيدي عبر الشبكات الاجتماعية ونشرتنا البريدية بـ 8 لغات.</p>
       </div>
 
       <div class="sns-grid">
@@ -593,6 +598,10 @@ window.LJ_I18N = {
         <div class="sns-card">
           <div class="sns-name">note</div>
           <p class="sns-desc">مقالات متعمقة للتعرّف على علم التنجيم الفيدي</p>
+        </div>
+        <div class="sns-card sns-card--wide">
+          <div class="sns-name">النشرة البريدية المجانية</div>
+          <p class="sns-desc">رسائل بريدية دورية حول القمر الجديد والمكتمل وانتقالات الكواكب وقراءات فيدية وتنبيهات حصرية للمشتركين</p>
         </div>
       </div>
     </div>
