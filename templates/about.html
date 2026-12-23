@@ -547,7 +547,7 @@
         <div class="trust-card">
           <div class="trust-card-title">{{t.about.trustEtsyTitle}}</div>
           <p>{{t.about.trustEtsyBody}}</p>
-          <div class="trust-link-row">
+          <div class="trust-actions">
             <a class="trust-link-btn" href="https://www.etsy.com/shop/LibertasJyotish" target="_blank" rel="noopener noreferrer">{{t.about.trustEtsyBtn}} ↗</a>
           </div>
         </div>
@@ -706,5 +706,23 @@
     {{langSwitcher}}
     <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
   </footer>
+  <script>
+    (function () {
+      var isAndroid = /Android/i.test(navigator.userAgent || '');
+      var isAppMode = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || (document.referrer && document.referrer.indexOf('android-app://') === 0);
+      if (!isAndroid || !isAppMode) return;
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[target="_blank"][href^="https://"]') : null;
+        if (!a) return;
+        var href = a.href;
+        var stripped = href.replace(/^https:\/\//, '');
+        e.preventDefault();
+        window.location.href = 'intent://' + stripped
+          + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='
+          + encodeURIComponent(href) + ';end';
+      });
+    })();
+  </script>
 </body>
 </html>
