@@ -951,6 +951,18 @@
     "about.ctaProducts": "Voir les rapports personnalisés",
     "about.ctaPremium": "À propos de la lecture quotidienne (Premium)",
     "about.snsMailTitle": "Newsletter par e-mail",
-    "about.snsMailDesc": "Envois réguliers sur les Nouvelles et Pleines Lunes, les grands transits planétaires, l’astrologie védique et nos offres réservées aux abonnés"
+    "about.snsMailDesc": "Envois réguliers sur les Nouvelles et Pleines Lunes, les grands transits planétaires, l’astrologie védique et nos offres réservées aux abonnés",
+    "about.trustEtsyBtn": "Voir la boutique officielle Etsy",
+    "about.snsIgUrl": "https://www.instagram.com/libertas.jyotish.fr/",
+    "about.snsIgHandle": "@libertas.jyotish.fr",
+    "about.snsFbUrl": "https://www.facebook.com/1365454429978224",
+    "about.snsFbHandle": "Libertas Jyotish Français",
+    "about.snsThUrl": "https://www.threads.com/@libertas.jyotish.fr",
+    "about.snsThHandle": "@libertas.jyotish.fr",
+    "about.snsXUrl": "https://x.com/LibertasJ_EN",
+    "about.snsXHandle": "@LibertasJ_EN",
+    "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishfr/",
+    "about.snsPinHandle": "@libertasjyotishfr",
+    "about.snsMailHandle": "Inscription via le bilan gratuit"
   }
 }

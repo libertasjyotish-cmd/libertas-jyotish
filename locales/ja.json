@@ -951,6 +951,18 @@
     "about.ctaProducts": "本格鑑定書の一覧を見る",
     "about.ctaPremium": "毎日の鑑定（プレミアム会員）について",
     "about.snsMailTitle": "無料メールマガジン配信",
-    "about.snsMailDesc": "新月・満月や惑星の移動、インド占星術の読み解き、読者さま限定の鑑定案内をメールで定期配信"
+    "about.snsMailDesc": "新月・満月や惑星の移動、インド占星術の読み解き、読者さま限定の鑑定案内をメールで定期配信",
+    "about.trustEtsyBtn": "Etsy 公式ショップを見る",
+    "about.snsIgUrl": "https://www.instagram.com/libertas.jyotish/",
+    "about.snsIgHandle": "@libertas.jyotish",
+    "about.snsFbUrl": "https://www.facebook.com/1269676946236094",
+    "about.snsFbHandle": "Libertas Jyotish",
+    "about.snsThUrl": "https://www.threads.com/@libertas.jyotish",
+    "about.snsThHandle": "@libertas.jyotish",
+    "about.snsXUrl": "https://x.com/LibertasJyotish",
+    "about.snsXHandle": "@LibertasJyotish",
+    "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishja/",
+    "about.snsPinHandle": "@libertasjyotishja",
+    "about.snsMailHandle": "無料診断のメール登録で受け取れます"
   }
 }
