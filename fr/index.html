@@ -168,13 +168,13 @@ display: inline-flex; align-items: center; justify-content: center; gap: 10px;
 text-wrap: balance; word-break: auto-phrase; line-break: strict;
 transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease;
 }
-.submit-btn::before, .paid-member-btn::before {
+.submit-btn::before, .paid-member-btn::before, .report-cta-btn::before, .about-teaser-btn::before {
 content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 100%; pointer-events: none;
-background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.65), transparent);
+background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.72), transparent);
 animation: gold-sheen 4.4s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-.submit-btn::before, .paid-member-btn::before { animation: none; display: none; }
+.submit-btn::before, .paid-member-btn::before, .report-cta-btn::before, .about-teaser-btn::before { animation: none; display: none; }
 }
 .submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); color: #241707; }
 .submit-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #684407, 0 5px 12px rgba(84, 56, 8, 0.32); }
@@ -353,16 +353,16 @@ border: 1px solid rgba(184, 134, 24, 0.5);
 .report-cta-btn {
 position: relative; overflow: hidden;
 display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-width: 100%; max-width: 380px; min-height: 56px; padding: 14px 20px;
+width: 100%; max-width: 420px; min-height: 58px; padding: 15px 20px;
 background: linear-gradient(180deg, #FFF7D4 0%, #F4D77B 26%, #DCA832 62%, #B58116 90%, #9E6E0E 100%);
 color: #241707; text-shadow: 0 1px 0 rgba(255, 252, 232, 0.85);
-text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1.02rem;
-letter-spacing: 0.04em;
+text-decoration: none; font-family: inherit; font-weight: 800; font-size: clamp(0.9rem, 3.6vw, 1.04rem);
+line-height: 1.3; letter-spacing: 0.04em; white-space: nowrap;
 border: 2px solid #FFF8DC;
 outline: 1.5px solid rgba(112, 74, 8, 0.4); outline-offset: -5px;
 border-radius: 999px;
-box-shadow: 0 5px 0 #684407, 0 12px 24px rgba(84, 56, 8, 0.36), inset 0 2px 1px rgba(255, 255, 255, 0.9);
-transition: transform 0.12s ease, filter 0.15s ease;
+box-shadow: 0 5px 0 #684407, 0 14px 28px rgba(84, 56, 8, 0.44), 0 0 18px rgba(212, 175, 55, 0.38), inset 0 2px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(138, 92, 12, 0.42);
+transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .report-cta-btn::after {
 content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -371,26 +371,49 @@ color: #FCE8A6; background: linear-gradient(180deg, #634209 0%, #362204 100%);
 border: 1.5px solid #FFF1BA; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
 }
 [dir="rtl"] .report-cta-btn::after { content: '◀'; padding-left: 0; padding-right: 2px; }
-.report-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); color: #241707; }
-.report-cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #684407; }
+.report-cta-btn:hover, .report-cta-btn:focus-visible {
+filter: brightness(1.1); transform: translateY(-1px); color: #241707;
+box-shadow: 0 6px 0 #684407, 0 16px 30px rgba(84, 56, 8, 0.48), 0 0 26px rgba(253, 224, 71, 0.65), inset 0 2px 2px rgba(255, 255, 255, 0.95);
+}
+.report-cta-btn:active {
+filter: brightness(1.14); transform: translateY(3px);
+box-shadow: 0 2px 0 #684407, 0 6px 16px rgba(84, 56, 8, 0.36), 0 0 22px rgba(253, 224, 71, 0.7);
+}
 
-/* 「Libertas Jyotish とは」要約カード */
+/* 「Libertas Jyotish とは」要約バナー */
 .about-teaser {
-background: rgba(255, 253, 247, 0.78);
-border: 1.5px solid rgba(184, 134, 24, 0.42);
-border-radius: 14px; padding: 24px 20px 22px; margin-bottom: 22px;
-text-align: center;
+position: relative; overflow: hidden;
+padding: 28px 22px 26px; margin-bottom: 24px;
+background: radial-gradient(circle at 50% 18%, #FFFEF9 0%, #FAF0D6 54%, #E9CE91 100%);
+border: 2.5px solid #B88618;
+outline: 1.5px solid rgba(184, 134, 24, 0.56); outline-offset: -7px;
+border-radius: 14px; text-align: center;
+box-shadow: 0 16px 32px -10px rgba(84, 52, 6, 0.36), 0 0 18px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 28px rgba(198, 152, 48, 0.2);
 }
+.about-teaser::before {
+content: ''; position: absolute; top: 50%; left: 50%; width: 300px; height: 300px;
+transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+background: url('/img/mandala-zodiac.png') no-repeat center / contain; opacity: 0.13;
+}
+.about-teaser > * { position: relative; z-index: 1; }
 .about-teaser-kicker {
-font-family: var(--font-en); font-size: 0.76rem; font-weight: 700;
-letter-spacing: 0.2em; color: #7A5914; text-transform: uppercase; margin-bottom: 6px;
+display: inline-block; font-family: var(--font-en); font-size: 0.78rem; font-weight: 700;
+letter-spacing: 0.16em; color: #6B4708; text-transform: uppercase;
+border-top: 1px solid rgba(184, 134, 24, 0.5);
+border-bottom: 1px solid rgba(184, 134, 24, 0.5);
+padding: 2px 14px; margin-bottom: 10px;
 }
+.about-teaser-kicker::before, .about-teaser-kicker::after { content: '✦'; margin: 0 6px; color: #B88618; }
 .about-teaser-title {
 font-size: 1.24rem; font-weight: 700; color: #4A2D05;
-line-height: 1.4; margin-bottom: 10px;
+line-height: 1.4; margin-bottom: 12px;
+}
+.about-teaser-title::after {
+content: ''; display: block; width: 64px; height: 2px; margin: 8px auto 0;
+background: linear-gradient(90deg, transparent, #C4962C 30%, #8B6512 50%, #C4962C 70%, transparent);
 }
 .about-teaser-desc {
-font-size: 0.9rem; color: #3D2C1E; line-height: 1.8;
+font-size: 0.91rem; color: #362518; line-height: 1.8;
 text-align: justify; margin-bottom: 16px;
 }
 .about-pillars {
@@ -398,24 +421,42 @@ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
 margin-bottom: 18px; text-align: center;
 }
 .about-pillar {
-background: rgba(255, 252, 242, 0.9);
-border: 1px solid rgba(184, 134, 24, 0.34);
+background: linear-gradient(180deg, rgba(255, 254, 249, 0.95) 0%, rgba(251, 240, 210, 0.9) 100%);
+border: 1.5px solid rgba(184, 134, 24, 0.55);
 border-radius: 10px; padding: 12px 10px;
+box-shadow: 0 3px 8px rgba(84, 52, 6, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
-.about-pillar-title { font-size: 0.86rem; font-weight: 700; color: #4A2D05; line-height: 1.4; margin-bottom: 4px; }
-.about-pillar-sub { font-size: 0.76rem; color: #5A4838; line-height: 1.45; }
+.about-pillar-title { font-size: 0.88rem; font-weight: 700; color: #4A2D05; line-height: 1.4; margin-bottom: 4px; }
+.about-pillar-sub { font-size: 0.78rem; color: #543D28; line-height: 1.45; }
 .about-teaser-btn {
-display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-padding: 12px 24px; border-radius: 999px;
-font-size: 0.94rem; font-weight: 700; text-decoration: none;
-color: #4A2D05;
-background: linear-gradient(180deg, #FFFDF5 0%, #F5E2AE 100%);
-border: 1.5px solid #B88618;
-box-shadow: 0 3px 0 #8B6512, 0 6px 14px rgba(84, 52, 6, 0.2);
-transition: transform 0.12s ease, filter 0.15s ease;
+position: relative; overflow: hidden;
+display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+width: 100%; max-width: 420px; min-height: 58px; padding: 15px 20px;
+background: linear-gradient(180deg, #F3D170 0%, #CF9924 28%, #A37110 68%, #7C5208 100%);
+color: #FFFDF6; text-shadow: 0 1px 3px rgba(46, 26, 3, 0.65);
+text-decoration: none; font-family: inherit; font-weight: 700; font-size: clamp(0.88rem, 3.5vw, 1rem);
+line-height: 1.3; letter-spacing: 0.03em; white-space: nowrap;
+border: 2px solid #FCE8A6;
+outline: 1px solid rgba(255, 242, 194, 0.55); outline-offset: -5px;
+border-radius: 999px;
+box-shadow: 0 5px 0 #4A3004, 0 14px 26px rgba(72, 48, 6, 0.42), 0 0 16px rgba(212, 175, 55, 0.32), inset 0 2px 1px rgba(255, 248, 214, 0.72), inset 0 -2px 4px rgba(74, 48, 4, 0.45);
+transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
-.about-teaser-btn:hover { filter: brightness(1.04); transform: translateY(-1px); color: #4A2D05; }
-.about-teaser-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8B6512; }
+.about-teaser-btn::after {
+content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+width: 28px; height: 28px; border-radius: 50%; font-size: 0.7rem; padding-left: 2px;
+color: #4A3004; background: linear-gradient(180deg, #FFF7D6 0%, #E7BE4E 100%);
+border: 1px solid #FFFBE8; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+[dir="rtl"] .about-teaser-btn::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+.about-teaser-btn:hover, .about-teaser-btn:focus-visible {
+filter: brightness(1.1); transform: translateY(-1px); color: #FFFDF6;
+box-shadow: 0 6px 0 #4A3004, 0 16px 30px rgba(72, 48, 6, 0.48), 0 0 26px rgba(253, 224, 71, 0.65), inset 0 2px 2px rgba(255, 248, 214, 0.85);
+}
+.about-teaser-btn:active {
+filter: brightness(1.14); transform: translateY(3px);
+box-shadow: 0 2px 0 #4A3004, 0 6px 16px rgba(72, 48, 6, 0.36), 0 0 22px rgba(253, 224, 71, 0.7);
+}
 
 /* トップのリード文（キャッチ＋解説）を囲って視線を止める */
 .lead-block {
@@ -635,7 +676,7 @@ window.LJ_I18N = {
 <div class="about-pillar-sub">Instagram, X, Pinterest et plus</div>
 </div>
 </div>
-<a href="/fr/about" class="about-teaser-btn">En savoir plus sur Libertas Jyotish ›</a>
+<a href="/fr/about" class="about-teaser-btn">En savoir plus</a>
 </div>
 
 <div class="about-block guide-links">
