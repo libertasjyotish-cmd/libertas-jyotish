@@ -33,7 +33,7 @@ const BASE_LANG = 'ja';
 const SITE = 'https://www.libertas-jyotish.com';
 // sitemap.xml に載せる（＝検索結果に出したい）ページ。全言語に存在し index 可のもの。
 const SITEMAP_PAGES = [
-  'index', 'products', 'pdf-purchase', 'yearly', 'career', 'palm-chart',
+  'index', 'about', 'products', 'pdf-purchase', 'yearly', 'career', 'palm-chart',
   'tools/moon-sign', 'tools/nakshatra', 'tools/dasha'
 ];
 // {{pdfIntroJa}}: 生涯完全鑑定書（pdf-purchase）の商品説明ブロック。日本語のみ展開、他言語は空。

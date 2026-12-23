@@ -306,11 +306,116 @@ border-radius: 10px; padding: 6px 18px 2px; margin-bottom: 20px;
 .guide-links a:hover { text-decoration: underline; }
 .guide-links-more { text-align: right; font-size: 0.85rem; }
 .about-block .about-h3 { margin-top: 18px; }
-.about-cta {
-text-align: center; margin-top: 30px; padding: 18px 16px;
-font-weight: 700; color: var(--color-gold-dark); font-size: 1.02rem; line-height: 1.8;
-background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(139, 107, 27, 0.3); border-radius: 10px;
+
+/* 鑑定書への案内バナー */
+.report-banner {
+position: relative; overflow: hidden;
+padding: 28px 22px 26px; margin-bottom: 24px;
+background: radial-gradient(circle at 50% 18%, #FFFEF9 0%, #FAF0D6 54%, #E9CE91 100%);
+border: 2.5px solid #B88618;
+outline: 1.5px solid rgba(184, 134, 24, 0.56); outline-offset: -7px;
+border-radius: 14px; text-align: center;
+box-shadow: 0 16px 32px -10px rgba(84, 52, 6, 0.36), 0 0 18px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 28px rgba(198, 152, 48, 0.2);
 }
+.report-banner::before {
+content: ''; position: absolute; top: 50%; left: 50%; width: 300px; height: 300px;
+transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+background: url('/img/mandala-wheel.png') no-repeat center / contain; opacity: 0.13;
+}
+.report-banner > * { position: relative; z-index: 1; }
+.report-kicker {
+display: inline-block; font-size: 0.8rem; font-weight: 700;
+letter-spacing: 0.1em; color: #6B4708;
+border-top: 1px solid rgba(184, 134, 24, 0.5);
+border-bottom: 1px solid rgba(184, 134, 24, 0.5);
+padding: 2px 14px; margin-bottom: 10px;
+}
+.report-kicker::before, .report-kicker::after { content: '✦'; margin: 0 6px; color: #B88618; }
+.report-title {
+font-size: 1.24rem; font-weight: 700; color: #4A2D05;
+line-height: 1.45; margin-bottom: 10px;
+text-wrap: balance; word-break: auto-phrase; line-break: strict;
+}
+.report-desc {
+font-size: 0.92rem; color: #362518; line-height: 1.75;
+margin: 0 auto 14px; max-width: 540px;
+}
+.report-tags {
+display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+margin-bottom: 18px;
+}
+.report-tag {
+display: inline-block; padding: 3px 11px; border-radius: 999px;
+font-size: 0.78rem; font-weight: 700; color: #543305;
+background: rgba(255, 253, 245, 0.88);
+border: 1px solid rgba(184, 134, 24, 0.5);
+}
+.report-cta-btn {
+position: relative; overflow: hidden;
+display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+width: 100%; max-width: 380px; min-height: 56px; padding: 14px 20px;
+background: linear-gradient(180deg, #FFF7D4 0%, #F4D77B 26%, #DCA832 62%, #B58116 90%, #9E6E0E 100%);
+color: #241707; text-shadow: 0 1px 0 rgba(255, 252, 232, 0.85);
+text-decoration: none; font-family: inherit; font-weight: 800; font-size: 1.02rem;
+letter-spacing: 0.04em;
+border: 2px solid #FFF8DC;
+outline: 1.5px solid rgba(112, 74, 8, 0.4); outline-offset: -5px;
+border-radius: 999px;
+box-shadow: 0 5px 0 #684407, 0 12px 24px rgba(84, 56, 8, 0.36), inset 0 2px 1px rgba(255, 255, 255, 0.9);
+transition: transform 0.12s ease, filter 0.15s ease;
+}
+.report-cta-btn::after {
+content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+width: 28px; height: 28px; border-radius: 50%; font-size: 0.7rem; padding-left: 2px;
+color: #FCE8A6; background: linear-gradient(180deg, #634209 0%, #362204 100%);
+border: 1.5px solid #FFF1BA; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+[dir="rtl"] .report-cta-btn::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+.report-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); color: #241707; }
+.report-cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #684407; }
+
+/* 「Libertas Jyotish とは」要約カード */
+.about-teaser {
+background: rgba(255, 253, 247, 0.78);
+border: 1.5px solid rgba(184, 134, 24, 0.42);
+border-radius: 14px; padding: 24px 20px 22px; margin-bottom: 22px;
+text-align: center;
+}
+.about-teaser-kicker {
+font-family: var(--font-en); font-size: 0.76rem; font-weight: 700;
+letter-spacing: 0.2em; color: #7A5914; text-transform: uppercase; margin-bottom: 6px;
+}
+.about-teaser-title {
+font-size: 1.24rem; font-weight: 700; color: #4A2D05;
+line-height: 1.4; margin-bottom: 10px;
+}
+.about-teaser-desc {
+font-size: 0.9rem; color: #3D2C1E; line-height: 1.8;
+text-align: justify; margin-bottom: 16px;
+}
+.about-pillars {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+margin-bottom: 18px; text-align: center;
+}
+.about-pillar {
+background: rgba(255, 252, 242, 0.9);
+border: 1px solid rgba(184, 134, 24, 0.34);
+border-radius: 10px; padding: 12px 10px;
+}
+.about-pillar-title { font-size: 0.86rem; font-weight: 700; color: #4A2D05; line-height: 1.4; margin-bottom: 4px; }
+.about-pillar-sub { font-size: 0.76rem; color: #5A4838; line-height: 1.45; }
+.about-teaser-btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+padding: 12px 24px; border-radius: 999px;
+font-size: 0.94rem; font-weight: 700; text-decoration: none;
+color: #4A2D05;
+background: linear-gradient(180deg, #FFFDF5 0%, #F5E2AE 100%);
+border: 1.5px solid #B88618;
+box-shadow: 0 3px 0 #8B6512, 0 6px 14px rgba(84, 52, 6, 0.2);
+transition: transform 0.12s ease, filter 0.15s ease;
+}
+.about-teaser-btn:hover { filter: brightness(1.04); transform: translateY(-1px); color: #4A2D05; }
+.about-teaser-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8B6512; }
 
 /* トップのリード文（キャッチ＋解説）を囲って視線を止める */
 .lead-block {
@@ -355,7 +460,8 @@ transition: color 0.3s, border-color 0.3s;
 @media (max-width: 640px) {
 .form-grid { grid-template-columns: 1fr; }
 .form-group.full-width { grid-column: span 1; }
-.about-section { padding: 28px 20px; }
+.about-section { padding: 28px 18px; }
+.about-pillars { grid-template-columns: 1fr; }
 }
 </style>
 <link rel="stylesheet" href="/css/site-menu.css">
@@ -494,64 +600,42 @@ window.LJ_I18N = {
 </div>
 </div>
 
-<!-- 中部：サイト詳細・説明セクション -->
+<!-- 下部：鑑定書バナー・Libertas Jyotish とは案内・解説記事 -->
 <div class="about-section" id="about">
-<div class="about-header">
-<div class="about-header-sub">LIBERTAS JYOTISH</div>
-<h2 class="about-title">運命に縛られるのではなく、自らの人生を自由にデザインするために。</h2>
+<div class="report-banner">
+<span class="report-kicker">本格個人鑑定書のご案内</span>
+<h2 class="report-title">あなたの出生図から綴る、世界に一冊だけの鑑定書</h2>
+<p class="report-desc">生涯の運勢・年間運勢・仕事運と天職・手相×出生図・相性・今世の天命まで。生年月日と出生地の緯度経度をもとに1冊ずつ作成します。まずは無料プレビューで中身をお試しいただけます。</p>
+<div class="report-tags">
+<span class="report-tag">生涯完全鑑定書</span>
+<span class="report-tag">年間運勢 鑑定書</span>
+<span class="report-tag">仕事運・金運・天職 鑑定書</span>
+<span class="report-tag">カル・クンダリ（手相×出生図）</span>
+<span class="report-tag">相性 鑑定書</span>
+<span class="report-tag">Karma & Dharma ― 今世の天命</span>
+</div>
+<a href="/ja/products" class="report-cta-btn">鑑定書一覧を見る</a>
 </div>
 
-<div class="about-content">
-<div class="about-lead">
-最高峰の天文学的精度が明かす、あなただけの宇宙的設計図
+<div class="about-teaser">
+<div class="about-teaser-kicker">ABOUT LIBERTAS JYOTISH</div>
+<h2 class="about-teaser-title">Libertas Jyotish とは</h2>
+<p class="about-teaser-desc">生年月日だけでAIに任せる一般的な占いとは異なり、実際の夜空の星位置（サイデリアル方式）と出生地の緯度経度までリアルタイム計算。Google Play 公式アプリや世界8言語・各種SNSでの継続発信とともに、本格的なインド占星術をお届けしています。</p>
+<div class="about-pillars">
+<div class="about-pillar">
+<div class="about-pillar-title">星回り＋緯度経度計算</div>
+<div class="about-pillar-sub">天文学エンジンで1人ずつ算出</div>
 </div>
-
-<p>西洋占星術で語られる「太陽星座」だけで、あなたの複雑な人生のすべてを解き明かすことはできたでしょうか？<br>
-もしあなたが従来の星占いにどこか漠然とした物足りなさを感じていたなら、その理由は明確です。一般的な星占いは、いま実際の夜空に存在する本物の天体配置を反映していないからです。</p>
-
-<p><strong>LIBERTAS JYOTISH（リベルタス・ジョーティシュ）</strong>は、古代インドの聖典『ヴェーダ』に連なる占星術の知恵と、現代天文学の精密な計算を組み合わせた鑑定サービスです。「Libertas（自由）」の名の通り、運命論で縛るためではなく、本物の星の知恵で自分の人生の主権を取り戻すために作られました。</p>
-
-<div class="about-block">
-<h3 class="about-h3">1. 西洋占星術との決定的な違い：実際の宇宙空間と同調する「サイデリアル方式」</h3>
-<p>西洋占星術とインド占星術（Jyotish）の最大の相違点は、黄道（星の通り道）の計算方法にあります。</p>
-
-<div class="about-card">
-<div class="about-card-title">■ 西洋占星術（トロピカル方式）</div>
-<p style="margin-bottom:0;">約2,000年前の春分点（季節のサイクル）に固定された計算。</p>
+<div class="about-pillar">
+<div class="about-pillar-title">Google Play 公式アプリ</div>
+<div class="about-pillar-sub">世界8言語でサービス提供</div>
 </div>
-
-<div class="about-card">
-<div class="about-card-title">■ インド占星術（サイデリアル方式）</div>
-<p style="margin-bottom:0;">地球の軸の傾き（歳差運動）によるズレをミリ単位で補正し、「いま実際の夜空に存在する本物の天体位置」に基づく計算。</p>
+<div class="about-pillar">
+<div class="about-pillar-title">SNSで毎日発信</div>
+<div class="about-pillar-sub">Instagram・X・Pinterest 等</div>
 </div>
-
 </div>
-
-<div class="about-block alt">
-<h3 class="about-h3">2. 緻密さを生み出す3つの専門的解釈体系</h3>
-
-<div class="about-card">
-<div class="about-card-title">① 27の星宿「ナクシャトラ（Nakshatra）」</div>
-<p style="margin-bottom:0;">月の通り道を27に分けた「月宿」。12星座より細かく、同じ星座生まれでも異なる内面の傾向と、ダシャーの起点を示します。</p>
-</div>
-
-<div class="about-card">
-<div class="about-card-title">② 精密な人生のタイムライン「ヴィムショッタリ・ダシャー（Vimshottari Dasha）」</div>
-<p style="margin-bottom:0;">生まれた瞬間の月宿から人生を惑星ごとの期間に分ける、インド占星術独自の時期予測。「いつ動くか」を読む軸になります。</p>
-</div>
-
-<div class="about-card">
-<div class="about-card-title">③ 魂の器を定義する「ラグナ（Lagna）」</div>
-<p style="margin-bottom:0;">出生時刻と出生地の緯度経度から、生まれた瞬間に東の地平線にあった星座を算出。ここを1室として12のハウスと9惑星を読みます。</p>
-</div>
-
-</div>
-
-<div class="about-block">
-<h3 class="about-h3">3. 計算精度とレメディ</h3>
-<p>計算エンジンは世界標準の天文学ライブラリ（Swiss Ephemeris準拠）を搭載し、歴史上のタイムゾーン変更やサマータイム、出生地の緯度経度を補正します。使い回しの文章ではなく、あなたの出生図の配置から読んだ内容だけをお届けします。</p>
-<p>また、星の負荷を和らげる「ヴェーダのレメディ（Upaya）」——マントラ、色、アーユルヴェーダ的な体質調整——を鑑定に組み込み、読むだけで終わらない具体的な手がかりを提示します。</p>
-
+<a href="/ja/about" class="about-teaser-btn">Libertas Jyotish について詳しく見る ›</a>
 </div>
 
 <div class="about-block guide-links">
@@ -568,26 +652,12 @@ window.LJ_I18N = {
 </ul>
 <p class="guide-links-more"><a href="/ja/guide">解説記事の一覧へ</a></p>
 </div>
-
-<div class="about-cta">
-あなたの「真の星回り」を解読する準備はできましたか？<br>
-出生データを入力し、LIBERTAS JYOTISHが明かす、あなただけの本物のロードマップをお受け取りください。
-</div>
-
-<!-- 有料プレミアム会員登録枠（下部・2箇所目） -->
-<div class="paid-member-box bottom-box">
-<div class="paid-member-title">🌟 本格鑑定を開放するプレミアム会員登録</div>
-<p class="paid-member-desc">説明をお読みいただきありがとうございます。あなただけの精密なホロスコープ・ダシャー時期予測・各種レメディを今すぐ手に入れましょう。</p>
-<p class="paid-member-price" data-price-label="premium"></p>
-<p class="paid-member-desc" style="font-size:0.78rem;">決済画面のメールアドレスは、ログイン中のアドレスから変更しないでください。会員の紐づけに使用します。</p>
-<button type="button" class="paid-member-btn btn-upgrade-premium">有料プレミアム会員に登録する（お申し込み・決済）</button>
-</div>
-</div>
 </div>
 </section>
 
 <footer class="site-footer">
-<div class="footer-links"><a href="/ja/legal">特定商取引法に基づく表記</a>
+<div class="footer-links"><a href="/ja/about">Libertas Jyotishとは</a>
+<a href="/ja/legal">特定商取引法に基づく表記</a>
 <a href="/ja/legal#terms">利用規約</a>
 <a href="/ja/legal#privacy">プライバシーポリシー</a>
 <a href="/ja/legal#refund">返金ポリシー</a>
