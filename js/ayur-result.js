@@ -210,8 +210,6 @@
     ]));
 
     // 第4章（あなたの取扱説明書）
-    var ngUl = el('ul', { class: 'ayur-ng-list' });
-    (ch4.no_need_cares || []).forEach(function (c) { ngUl.appendChild(el('li', { text: c })); });
     var hb = ch4.handbook || ch4.tool_catalog || {};
     var hbDefs = [
       { key: 'constitution', num: '指針 01', label: '体質と古典性質（グナ）の相性' },
@@ -277,8 +275,6 @@
 
     var sec4Nodes = [
       el('h2', { text: ch4.title || '第4章｜あなたの取扱説明書' }),
-      el('h3', { text: 'やらなくていい定番ケア（免罪符）' }),
-      ngUl,
       el('h3', { text: '5領域の取扱説明書（地雷・性質相性・判断基準）' }),
       hbList,
       el('h3', { text: '自己解釈の転換（これまでの誤解 → 構造から見た本来の解釈）' }),
