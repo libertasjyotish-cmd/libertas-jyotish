@@ -158,4 +158,57 @@ const CASE_A_ASTRO = {
   console.log('PASS Public questions privacy check:', pub.blocks.reduce((n, b) => n + b.chips.length, 0), 'chips');
 }
 
+// Case E: ゼロ選択ガード・recent_spikes 先天除外・ヴィムショッタリーダシャー算出
+{
+  const { computeVimshottariDasha, computeLocalAstro } = require('../api/ayur-preview');
+  const emptyRes = analyzeAyur({
+    astro: CASE_A_ASTRO,
+    tobUnknown: false,
+    selectedChips: [],
+    timeAxis: 'T1'
+  });
+  assert.equal(emptyRes.has_trigger_data, false, 'Empty selection must have has_trigger_data=false');
+  assert.equal(emptyRes.vikriti_trigger_primary, null, 'Empty selection must not assert primary dosha');
+  assert.equal(emptyRes.state_mode, 'ALIGN', 'Empty selection must stay ALIGN');
+
+  // recent_spikes は先天自己申告から除外されること
+  const baseRes = analyzeAyur({
+    astro: CASE_A_ASTRO,
+    tobUnknown: false,
+    selectedChips: ['1-2', '3-2'],
+    recentSpikes: [],
+    timeAxis: 'T1'
+  });
+  const spikeRes = analyzeAyur({
+    astro: CASE_A_ASTRO,
+    tobUnknown: false,
+    selectedChips: ['1-2', '3-2'],
+    recentSpikes: ['1-2'],
+    timeAxis: 'T1'
+  });
+  assert.ok(
+    spikeRes.prakriti_self_scores.k > baseRes.prakriti_self_scores.k,
+    'recent_spikes must exclude spiked chip from prakriti_self'
+  );
+
+  // ヴィムショッタリーダシャー算出（ローカルフォールバック用）
+  const localAstro = computeLocalAstro({
+    dob: '1970-01-09',
+    tob: '13:31',
+    tobUnknown: false,
+    lat: 35.694,
+    lon: 139.754,
+    isoDatetime: '1970-01-09T13:31:00+09:00'
+  });
+  assert.ok(localAstro.dasha.current.maha && localAstro.dasha.current.maha.planetKey, 'Local dasha must compute maha planetKey');
+  assert.ok(localAstro.dasha.current.antar && localAstro.dasha.current.antar.planetKey, 'Local dasha must compute antar planetKey');
+  const dCheck = computeVimshottariDasha(290, new Date('1970-01-09T04:31:00Z'), new Date('2026-12-24T00:00:00Z'));
+  assert.ok(dCheck.current.maha && dCheck.nextMaha, 'Vimshottari dasha must return current and next maha');
+  console.log('PASS Case E:', {
+    emptyPrimary: emptyRes.vikriti_trigger_primary,
+    maha: localAstro.dasha.current.maha.planetKey,
+    antar: localAstro.dasha.current.antar.planetKey
+  });
+}
+
 console.log('ALL AYUR CHECKS PASSED');
