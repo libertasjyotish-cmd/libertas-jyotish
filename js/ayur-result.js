@@ -65,6 +65,20 @@
       });
   }
 
+  function appendRichParagraphs(parent, text) {
+    if (!text) return;
+    String(text).split(/\n+/).forEach(function (chunk) {
+      var t = chunk.trim();
+      if (t) parent.appendChild(el('p', { text: t }));
+    });
+  }
+
+  function appendSubSection(parent, heading, text) {
+    if (!text) return;
+    parent.appendChild(el('h3', { text: heading }));
+    appendRichParagraphs(parent, text);
+  }
+
   function renderReport(root, payload) {
     var r = payload.report;
     var meta = payload.meta || {};
@@ -73,6 +87,7 @@
     var ch2 = r.chapter2_current || {};
     var ch3 = r.chapter3_gap || {};
     var ch4 = r.chapter4_next || {};
+    var ch5 = r.chapter5_life || {};
 
     root.innerHTML = '';
 
@@ -92,16 +107,22 @@
     (cc.flags || []).forEach(function (f) { flagUl.appendChild(el('li', { text: f })); });
 
     var sourceLabel = meta.report_source === 'gemini'
-      ? '個別AI鑑定生成'
+      ? '個別AI鑑定生成' + (meta.ai_parts_ok ? '（' + meta.ai_parts_ok + '/' + (meta.ai_parts_total || 5) + '章）' : '')
       : (meta.report_source === 'sample' ? 'サンプル表示' : '構造化フォールバック');
+    var charBadge = meta.char_count ? '｜約' + meta.char_count.toLocaleString() + '文字' : '';
     var cardNodes = [
-      el('p', { class: 'ayur-conclusion-kicker', text: '結論カード（' + sourceLabel + '）｜' + (meta.dob || '') + ' ' + (meta.tob || '') + ' ' + (meta.city || '') }),
-      el('h2', { class: 'ayur-conclusion-title', text: cc.vessel_title || '' }),
+      el('p', { class: 'ayur-conclusion-kicker', text: '結論カード（' + sourceLabel + charBadge + '）｜' + (meta.dob || '') + ' ' + (meta.tob || '') + ' ' + (meta.city || '') }),
+      el('h2', { class: 'ayur-conclusion-title', text: cc.vessel_title || '' })
+    ];
+    if (cc.core_insight) {
+      cardNodes.push(el('div', { class: 'ayur-callout', text: cc.core_insight }));
+    }
+    cardNodes.push(
       el('p', {}, [el('strong', { text: 'いまの動き：' }), cc.current_motion || '']),
       el('p', { text: cc.state_summary || '' }),
       flagUl,
       el('p', {}, [el('strong', { text: '時期の風：' }), cc.season_wind || ''])
-    ];
+    );
     if (cc.tob_unknown_note) {
       cardNodes.push(el('p', { class: 'pc-note', text: cc.tob_unknown_note }));
     }
@@ -109,20 +130,25 @@
 
     // 第1章
     var sec1 = el('section', { class: 'ayur-chapter' }, [
-      el('h2', { text: ch1.title || '第1章｜宿命' }),
+      el('h2', { text: ch1.title || '第1章｜宿命と設計図' }),
       el('div', { class: 'ayur-callout', text: ch1.lead || '' })
     ]);
-    (ch1.paragraphs || []).forEach(function (p) { sec1.appendChild(el('p', { text: p })); });
+    appendSubSection(sec1, '出生図が示す生まれつきの器と神経設計', ch1.astro_roots);
+    appendSubSection(sec1, '本人が気づきにくい「根っこの構造」', ch1.hidden_architecture);
+    appendSubSection(sec1, 'この器の武器と、エネルギーが漏れやすい落とし穴', ch1.strengths_and_traps);
+    (ch1.paragraphs || []).forEach(function (p) { appendRichParagraphs(sec1, p); });
     root.appendChild(sec1);
 
     // 第2章
     var sec2 = el('section', { class: 'ayur-chapter' }, [
-      el('h2', { text: ch2.title || '第2章｜現在地' }),
-      el('div', { class: 'ayur-callout', text: ch2.one_rule || '' }),
-      el('p', {}, [el('strong', { text: '日常の1コマ：' }), ch2.scene || '']),
-      el('p', {}, [el('strong', { text: '基準点補正と維持コスト：' }), ch2.baseline_correction || ''])
+      el('h2', { text: ch2.title || '第2章｜現在地と根っこの原因' }),
+      el('div', { class: 'ayur-callout', text: ch2.one_rule || '' })
     ]);
-    (ch2.paragraphs || []).forEach(function (p) { sec2.appendChild(el('p', { text: p })); });
+    appendSubSection(sec2, '日常の現場の裏側で起きている連動', ch2.scene);
+    appendSubSection(sec2, '本人が見落としやすい「根っこの原因」', ch2.root_cause);
+    appendSubSection(sec2, '基準点補正と無意識の維持コスト', ch2.baseline_correction);
+    appendSubSection(sec2, '今の時期の風（ダシャー）と外的要因の重なり', ch2.dasha_and_external);
+    (ch2.paragraphs || []).forEach(function (p) { appendRichParagraphs(sec2, p); });
     root.appendChild(sec2);
 
     // 第3章
@@ -182,12 +208,18 @@
     var ngUl = el('ul');
     (ch4.no_need_cares || []).forEach(function (c) { ngUl.appendChild(el('li', { text: c })); });
     var tc = ch4.tool_catalog || {};
-    var tcGrid = el('div', { class: 'ayur-gap-grid' }, [
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '体質工学の手札' }), tc.constitution || '']),
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '空間五感工学の手札' }), tc.sensory_space || '']),
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '対人境界線工学の手札' }), tc.boundaries || '']),
+    var tcItems = [
+      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '体質・リズムの手札' }), tc.constitution || ''])
+    ];
+    if (tc.food_digestion) {
+      tcItems.push(el('div', { class: 'ayur-gap-item' }, [el('b', { text: '食と消化・体重引力の手札' }), tc.food_digestion]));
+    }
+    tcItems.push(
+      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '空間・五感・環境の手札' }), tc.sensory_space || '']),
+      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '対人境界線・仕事の手札' }), tc.boundaries || '']),
       el('div', { class: 'ayur-gap-item' }, [el('b', { text: '占星術×配置換えの手札' }), tc.astro_reposition || ''])
-    ]);
+    );
+    var tcGrid = el('div', { class: 'ayur-gap-grid' }, tcItems);
 
     var tbody = el('tbody');
     (ch4.before_after || []).forEach(function (row) {
@@ -207,11 +239,10 @@
     ]);
 
     var sec4Nodes = [
-      el('h2', { text: ch4.title || '第4章｜今後' }),
-      el('p', { text: ch4.dasha_forecast || '' }),
+      el('h2', { text: ch4.title || '第4章｜具体的な対策と手札' }),
       el('h3', { text: 'やらなくていい定番ケア（免罪符）' }),
       ngUl,
-      el('h3', { text: '専門4軸の手札カタログ（気が向いた時だけ）' }),
+      el('h3', { text: '5領域の実践手札カタログ（気が向いた時だけ）' }),
       tcGrid,
       el('h3', { text: '現実的な Before → After' }),
       baTable
@@ -220,6 +251,20 @@
       sec4Nodes.push(el('p', { class: 'pc-note', text: r.oil_safety_note }));
     }
     root.appendChild(el('section', { class: 'ayur-chapter' }, sec4Nodes));
+
+    // 第5章（今後の生き方と中長期ロードマップ）
+    if (ch5 && (ch5.dasha_forecast || ch5.life_direction || ch5.energy_allocation || ch5.closing_message)) {
+      var sec5 = el('section', { class: 'ayur-chapter' }, [
+        el('h2', { text: ch5.title || '第5章｜今後の生き方と中長期ロードマップ' })
+      ]);
+      appendSubSection(sec5, 'ダシャー切替予報（これからの中長期の風向き）', ch5.dasha_forecast);
+      appendSubSection(sec5, '今後の生き方の軸（働き方・暮らし方・人間関係の設計）', ch5.life_direction);
+      appendSubSection(sec5, '力を注ぐべき領域と、手放してよい役割', ch5.energy_allocation);
+      if (ch5.closing_message) {
+        sec5.appendChild(el('div', { class: 'ayur-callout', text: ch5.closing_message }));
+      }
+      root.appendChild(sec5);
+    }
 
     // 腹落ち度＋送信
     var scoreRow = el('div', { class: 'ayur-score-row' });

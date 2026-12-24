@@ -3,7 +3,7 @@
 // Gemini API や外部ネットワークを一切呼ばずに純粋関数として検証する。
 const assert = require('node:assert/strict');
 const { analyzeAyur, publicQuestions } = require('../api/_ayur-engine');
-const { buildAyurPrompt, findViolations, sanitizeAyurReport, TOB_UNKNOWN_NOTE } = require('../api/_ayur-prompt');
+const { buildAyurPrompt, buildAyurPartPrompts, findViolations, sanitizeAyurReport, countReportChars, TOB_UNKNOWN_NOTE } = require('../api/_ayur-prompt');
 
 // 1970-01-09 13:31 東京都千代田区（ラヒリ方式サイデリアル基準フィクスチャ）
 const CASE_A_ASTRO = {
@@ -227,6 +227,18 @@ const CASE_A_ASTRO = {
   });
   assert.equal(prokRes.dasha_wind.maha.planetKey, 'Saturn');
   assert.deepEqual(prokRes.external_factors, ['N_MED']);
+
+  // 5章並列生成プロンプトがオウム返し禁止・5パート・第5章（今後の生き方）を含むこと
+  const parts = buildAyurPartPrompts(prokRes, CASE_A_ASTRO, {
+    selectedByBlock: { 'ブロック①｜空調・天気・五感・空間': ['夏でもクーラーの風に直接当たるとすぐ冷える'] },
+    spikeTexts: ['夏でもクーラーの風に直接当たるとすぐ冷える']
+  });
+  assert.deepEqual(Object.keys(parts), ['part1', 'part2', 'part3', 'part4', 'part5']);
+  assert.ok(parts.part1.includes('オウム返し完全禁止'));
+  assert.ok(parts.part2.includes('root_cause'));
+  assert.ok(parts.part4.includes('food_digestion'));
+  assert.ok(parts.part5.includes('chapter5_life') && parts.part5.includes('life_direction'));
+  assert.ok(countReportChars(malformed) > 0);
 
   console.log('PASS Case E:', {
     emptyPrimary: emptyRes.vikriti_trigger_primary,

@@ -59,7 +59,7 @@
     return node;
   }
 
-  function render() {
+  function render(opts) {
     var root = document.getElementById('ayur-step-root');
     var stepLabel = document.getElementById('ayur-step-label');
     var stepPct = document.getElementById('ayur-step-pct');
@@ -92,10 +92,12 @@
       renderBlockStep(root, blk);
     } else {
       stepLabel.textContent = 'Step 3｜時期の感覚・確認';
-      nextBtn.textContent = 'テスト結果（4章プレビュー）を見る';
+      nextBtn.textContent = '鑑定書を生成する（全5章）';
       renderBlock7Step(root);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (opts && opts.scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function renderBirthStep(root) {
@@ -200,8 +202,10 @@
 
     root.appendChild(el('p', { class: 'ayur-section-sub', text: '1. 選んだ反応はいつ頃から？（1つ選択）' }));
     var tGroup = el('div', { class: 'ayur-radio-group' });
+    var tButtons = [];
     b7.time_axis.forEach(function (item) {
       var active = state.time_axis === item.id;
+      var mark = el('span', { class: 'ayur-chip-mark', text: active ? '●' : '' });
       var btn = el('button', {
         type: 'button',
         class: 'ayur-chip-btn',
@@ -209,9 +213,14 @@
         onclick: function () {
           state.time_axis = item.id;
           saveDraft();
-          render();
+          tButtons.forEach(function (entry) {
+            var on = entry.id === state.time_axis;
+            entry.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            entry.mark.textContent = on ? '●' : '';
+          });
         }
-      }, [el('span', { class: 'ayur-chip-mark', text: active ? '●' : '' }), el('span', { text: item.text })]);
+      }, [mark, el('span', { text: item.text })]);
+      tButtons.push({ id: item.id, btn: btn, mark: mark });
       tGroup.appendChild(btn);
     });
     root.appendChild(tGroup);
@@ -231,6 +240,7 @@
       var spikeList = el('div', { class: 'ayur-chip-list' });
       pickedChips.forEach(function (chip) {
         var active = state.recent_spikes.has(chip.id);
+        var mark = el('span', { class: 'ayur-chip-mark', text: active ? '✓' : '' });
         var btn = el('button', {
           type: 'button',
           class: 'ayur-chip-btn',
@@ -242,9 +252,11 @@
               state.recent_spikes.add(chip.id);
             }
             saveDraft();
-            render();
+            var on = state.recent_spikes.has(chip.id);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            mark.textContent = on ? '✓' : '';
           }
-        }, [el('span', { class: 'ayur-chip-mark', text: active ? '✓' : '' }), el('span', { text: chip.text })]);
+        }, [mark, el('span', { text: chip.text })]);
         spikeList.appendChild(btn);
       });
       root.appendChild(spikeList);
@@ -252,18 +264,25 @@
 
     root.appendChild(el('p', { class: 'ayur-section-sub', text: '3. これまでの体質診断や自己診断での感覚（任意・1つ選択）' }));
     var mGroup = el('div', { class: 'ayur-radio-group' });
+    var mButtons = [];
     b7.meta_check.forEach(function (item) {
       var active = state.meta_check === item.id;
+      var mark = el('span', { class: 'ayur-chip-mark', text: active ? '●' : '' });
       var btn = el('button', {
         type: 'button',
         class: 'ayur-chip-btn',
         'aria-pressed': active ? 'true' : 'false',
         onclick: function () {
-          state.meta_check = active ? '' : item.id;
+          state.meta_check = state.meta_check === item.id ? '' : item.id;
           saveDraft();
-          render();
+          mButtons.forEach(function (entry) {
+            var on = entry.id === state.meta_check;
+            entry.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            entry.mark.textContent = on ? '●' : '';
+          });
         }
-      }, [el('span', { class: 'ayur-chip-mark', text: active ? '●' : '' }), el('span', { text: item.text })]);
+      }, [mark, el('span', { text: item.text })]);
+      mButtons.push({ id: item.id, btn: btn, mark: mark });
       mGroup.appendChild(btn);
     });
     root.appendChild(mGroup);
@@ -272,6 +291,7 @@
     var eGroup = el('div', { class: 'ayur-chip-list' });
     b7.external_factors.forEach(function (item) {
       var active = state.external_factors.has(item.id);
+      var mark = el('span', { class: 'ayur-chip-mark', text: active ? '✓' : '' });
       var btn = el('button', {
         type: 'button',
         class: 'ayur-chip-btn',
@@ -280,16 +300,18 @@
           if (state.external_factors.has(item.id)) state.external_factors.delete(item.id);
           else state.external_factors.add(item.id);
           saveDraft();
-          render();
+          var on = state.external_factors.has(item.id);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          mark.textContent = on ? '✓' : '';
         }
-      }, [el('span', { class: 'ayur-chip-mark', text: active ? '✓' : '' }), el('span', { text: item.text })]);
+      }, [mark, el('span', { text: item.text })]);
       eGroup.appendChild(btn);
     });
     root.appendChild(eGroup);
 
     root.appendChild(el('p', {
       class: 'pc-note',
-      text: '現在の選択合計: ' + state.selected.size + '項目（テスト版のため決済は発生せず、そのまま4章レポートのプレビュー画面へ進みます）'
+      text: '現在の選択合計: ' + state.selected.size + '項目（テスト版のため決済は発生せず、そのまま全5章の鑑定書を生成します）'
     }));
   }
 
@@ -325,7 +347,7 @@
         if (!res.ok || !res.j || !res.j.report) {
           errBox.textContent = (res.j && res.j.message) || '入力内容を確認してください（生年月日・出生地は必須です）。';
           nextBtn.disabled = false;
-          nextBtn.textContent = 'テスト結果（4章プレビュー）を見る';
+          nextBtn.textContent = '鑑定書を生成する（全5章）';
           return;
         }
         try {
@@ -336,7 +358,7 @@
       .catch(function () {
         errBox.textContent = '通信エラーが発生しました。時間をおいてお試しください。';
         nextBtn.disabled = false;
-        nextBtn.textContent = 'テスト結果（4章プレビュー）を見る';
+        nextBtn.textContent = '鑑定書を生成する（全5章）';
       });
   }
 
@@ -347,7 +369,7 @@
     var errBox = document.getElementById('ayur-error');
 
     prevBtn.addEventListener('click', function () {
-      if (state.step > 0) { state.step -= 1; render(); }
+      if (state.step > 0) { state.step -= 1; render({ scrollTop: true }); }
     });
 
     nextBtn.addEventListener('click', function () {
@@ -364,7 +386,7 @@
       }
       if (state.step < 7) {
         state.step += 1;
-        render();
+        render({ scrollTop: true });
       } else {
         submitPreview();
       }

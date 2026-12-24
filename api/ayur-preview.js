@@ -8,7 +8,7 @@ const { zoneForCoordinates, localDateTimeToIso } = require('./_tz');
 const { fetchReportData } = require('./_astrology');
 const { PLANET_JA } = require('./_dictionaries');
 const { rules, analyzeAyur } = require('./_ayur-engine');
-const { typeDisplayName, sanitizeAyurReport, generateAyurReport, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
+const { typeDisplayName, sanitizeAyurReport, generateAyurReport, countReportChars, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
 
 const SIGN_ORDER = [
   '牡羊座', '牡牛座', '双子座', '蟹座', '獅子座', '乙女座',
@@ -398,6 +398,9 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
   const rawReport = {
     conclusion_card: {
       vessel_title: vesselTitle,
+      core_insight: hasTrigger
+        ? `生まれ持った「${vesselTitle}」の器と、いま前面に出ている「${trigDesc}」の間に生じたズレこそが、日常の消耗を生む根っこの構造です。`
+        : `あなたの土台には「${vesselTitle}」の固有設計が流れており、星回りの風向きに合わせて力の出し方を整えることで本来の実力が静かに立ち上がります。`,
       current_motion: hasTrigger
         ? (lowLoad ? `${trigDesc}が軽めのサインとして表れています` : `${trigDesc}が前面に出ています`)
         : '日常チェック未選択のため、生まれ持った器を中心に表示しています',
@@ -407,32 +410,33 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
       tob_unknown_note: tobNoteParts
     },
     chapter1_blueprint: {
-      title: '第1章｜宿命（生まれ持った器）',
+      title: '第1章｜宿命と設計図（生まれ持った器と、星の根っこ）',
       lead: `あなたの土台には「${vesselTitle}」という固有の設計が流れています。表面の印象だけで一つの型に押し込めるとズレが出やすい器です。`,
-      paragraphs: [
-        ascSentence,
-        '一般的な体質チェックでは「太っていない＝軽くて乾いた体質」「動けない＝重くてのんびりした体質」と単純に分類されがちですが、星の配置と実生活の引力は別の層で動いています。',
-        `現在の時期は${dashaPeriodText}にあたり、時期の風としては「${dashaWindDesc}」が器に働きかけやすいタイミングです。`
-      ]
+      astro_roots: `${ascSentence} 現在の時期は${dashaPeriodText}にあたり、時期の風としては「${dashaWindDesc}」が器に働きかけやすいタイミングです。`,
+      hidden_architecture: '一般的な体質チェックでは「太っていない＝軽くて乾いた体質」「動けない＝重くてのんびりした体質」と単純に分類されがちですが、星の配置と実生活の引力は別の層で動いています。表面の反応の裏で、無意識の防御や維持コストが静かに働いている構造を見抜くことが出発点になります。',
+      strengths_and_traps: '自分のペースと安心できる空間が確保されている時には、この器ならではの集中力と持続力が自然に発揮されます。一方で、周囲の空気や刺激に合わせ続けると、本人が気づかないうちにエネルギーの土台から漏れやすい点に注意が必要です。',
+      paragraphs: []
     },
     chapter2_current: {
-      title: '第2章｜現在地（いま起きている1本の法則）',
+      title: '第2章｜現在地と根っこの原因（なぜ今それが起きているのか）',
       one_rule: hasTrigger
         ? `いま起きている反応は「${stateDesc.replace(/。$/, '')}」という1本の法則で説明がつきます。`
         : '日常の場面チェックを入力すると、いま起きている反応を「1本の法則」に圧縮して読み解きます。',
       scene: topPairs.length
         ? `たとえば「${topPairs.join('」「')}」といった一見すると矛盾する場面が同時に起きているのは、器とセンサーが別々の速度で働いているためです。`
         : (pickedExamples.length
-          ? `選んでいただいた「${pickedExamples[0]}」などの場面は、今の体の省エネ反応として自然に起きている動きです。`
+          ? `日々のいくつかの場面が重なっているのは、性格の問題ではなく、今の環境負荷に対する体の省エネ反応として自然に起きている連動です。`
           : '日々の小さな反応は、性格の弱さではなく今の環境負荷に対する自然な調整として起きています。'),
+      root_cause: '同じ「動けない」「増えやすい」「眠れない」という結果であっても、背景にある引き金が違えば合う整え方はまったく変わります。表面の現象を力で抑え込むのではなく、神経の張りつめや温度配分のズレといった原因層をほどくことが鍵になります。',
       baseline_correction: baselineCorrection,
-      paragraphs: [
-        '同じ「動けない」「増えやすい」「眠れない」という結果であっても、背景にある引き金が違えば、合う整え方はまったく変わります。',
-        ...(externalNotes.length ? externalNotes : ['あなたが選んだ場面の重なりから、一番エネルギーが漏れている接点を言語化しています。'])
-      ]
+      dasha_and_external: [
+        `${dashaPeriodText}（${dashaRoleJa}）という時期の風が、今の反応の背景に重なっています。`,
+        ...(externalNotes.length ? externalNotes : [])
+      ].join(' '),
+      paragraphs: []
     },
     chapter3_gap: {
-      title: '第3章｜ギャップと星からの先読み仮説',
+      title: '第3章｜ギャップと星からの先読み仮説（まだ言語化されていない盲点）',
       gap_four: gapFourText,
       exhaustion_chain: exhaustionChain,
       hypotheses: [
@@ -459,22 +463,29 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
       ]
     },
     chapter4_next: {
-      title: '第4章｜今後（やらなくていいことと手札）',
-      dasha_forecast: `${dashaPeriodText}。${dashaRoleJa}の中にあります。今の時期は「頑張って整える」よりも、無意識に払い続けている維持コストを一つ減らす方が変化が出やすいタイミングです。`,
+      title: '第4章｜具体的な対策と手札（やるべきこと・やらなくていいこと）',
       no_need_cares: guards,
       tool_catalog: {
         constitution: '気が向いた時だけ、冷えやすい末端だけ局所的に温め、頭や部屋全体は熱をこもらせないという手札もあります。合わなくてもスルーして問題ありません。',
+        food_digestion: '食事量やカロリーをさらに我慢して削るのではなく、緊張がほどけた夜の反動が起きにくい時間帯・温かい汁物や消化の軽い選択肢を先に置いておく手札もあります。',
         sensory_space: '自然光や換気など安心できる条件を先に残し、直接当たる機械風や残る人工の香りだけを物理的に避ける配置換えという手札もあります。',
         boundaries: '人前で合わせたあとに「1人の無音・無予定の緩衝時間」を数分だけ挟むと、内向きの遮断まで進みにくくなる構造になっています。',
         astro_reposition: `月星座（${astro.moon?.sign || ''}）の安心条件に合わせ、生活のすべてを変えるのではなく「一番消耗が大きい1箇所の環境だけ」を先に調整する手札もあります。`
       },
       before_after: [
-        { domain: '朝', before: '動けない自分を気合や刺激で無理に押し出そうとする', after: '警戒が乗っているサインとして扱い、立ち上げの摩擦を減らせる' },
-        { domain: '環境', before: '「気にしすぎ」と我慢して空間の刺激を受け続ける', after: '自分のセンサーが反応する条件だけを静かに外せる' },
-        { domain: '対人', before: '合わせたあとに突然ぐったり・遮断まで振り切る', after: '消耗する前に小さな余白を挟める' },
-        { domain: '体型', before: '見た目と引力のズレにモヤモヤし、過度な制限を足す', after: '維持コストの正体を理解し、無理のない幅で扱える' },
+        { domain: '朝と始動', before: '動けない自分を気合や刺激で無理に押し出そうとする', after: '警戒が乗っているサインとして扱い、立ち上げの摩擦を減らせる' },
+        { domain: '空間と五感', before: '「気にしすぎ」と我慢して空間の刺激を受け続ける', after: '自分のセンサーが反応する条件だけを静かに外せる' },
+        { domain: '対人と仕事', before: '合わせたあとに突然ぐったり・遮断まで振り切る', after: '消耗する前に小さな余白を挟める' },
+        { domain: '食と体型', before: '見た目と引力のズレにモヤモヤし、過度な制限を足す', after: '維持コストの正体を理解し、無理のない幅で扱える' },
         { domain: '自己認識', before: '「矛盾していてよく分からない体質」と感じる', after: '器・センサー・時期の3層でスッキリ説明がつく' }
       ]
+    },
+    chapter5_life: {
+      title: '第5章｜今後の生き方と中長期ロードマップ（ダシャー切替と人生設計）',
+      dasha_forecast: `${dashaPeriodText}。${dashaRoleJa}の中にあります。今の時期は「頑張って自分を作り変える」よりも、無意識に払い続けている維持コストを一つ手放す方が、次の周期へ向けた追い風を受け取りやすくなります。`,
+      life_direction: `「${vesselTitle}」の器を活かす生き方の軸は、誰かの標準ペースに自分を無理やり当てはめることではなく、自分の集中と回復の波を前提に仕事・暮らし・人間関係の配置を設計することにあります。`,
+      energy_allocation: '力を注ぐほど実りやすいのは、自分の納得感と静かな観察眼を活かせる領域です。逆に「空気を読んで先回りし続ける役割」や「合わない定番ケアを我慢して続ける努力」は、少しずつ手放しても人生の土台は揺らぎません。',
+      closing_message: '調子が揺れる日があっても、それはあなたの意志が弱いからではなく、器と環境と星の風向きが教えてくれている合図です。迷った時にこの鑑定書を読み返し、まずは一番負担の大きい1箇所だけ力を抜く目安として手元に置いてみてください。'
     }
   };
 
@@ -654,21 +665,46 @@ module.exports = async (req, res) => {
   const selectedTexts = selectedChips
     .map((id) => CHIP_TEXT_MAP.get(id))
     .filter(Boolean);
+  const selectedSet = new Set(selectedChips);
+  const selectedByBlock = {};
+  for (const blk of (rules.blocks_meta || [])) {
+    const texts = rules.chips
+      .filter((c) => c.block === blk.block && selectedSet.has(c.id))
+      .map((c) => c.text);
+    if (texts.length) selectedByBlock[blk.ja] = texts;
+  }
+  const spikeTexts = recentSpikes
+    .filter((id) => selectedSet.has(id))
+    .map((id) => CHIP_TEXT_MAP.get(id))
+    .filter(Boolean);
+
+  const fallbackReport = buildStructuredPreviewReport(analysis, astro, selectedChips, {
+    approxNotice: geo.notice || null
+  });
 
   // エンドユーザー向け本番生成：サンプル以外で GEMINI_API_KEY があり、残り時間とレート枠に余裕がある場合のみ
-  // 解析エンジン確定値 × 設問回答 × 出生図＆ダシャーから Gemini で4章鑑定書を個別書き下ろし生成する
+  // 解析エンジン確定値 × 設問回答 × 出生図＆ダシャーから Gemini で5章（10,000文字級）鑑定書を並列生成する
   const apiKey = process.env.GEMINI_API_KEY;
   let report = null;
   let reportSource = 'structured_fallback';
+  let aiPartsOk = 0;
+  let aiPartsTotal = 5;
   if (!isSample && !body.skip_ai && apiKey && (hardDeadline - Date.now()) > 8000 && allowGeminiForReq(req)) {
     try {
       const aiReport = await generateAyurReport(analysis, astro, {
         apiKey,
         lang: 'ja',
         selectedTexts,
+        selectedByBlock,
+        spikeTexts,
+        fallbackReport,
         deadline: hardDeadline
       });
       if (aiReport) {
+        aiPartsOk = aiReport._ai_parts_ok || 0;
+        aiPartsTotal = aiReport._ai_parts_total || 5;
+        delete aiReport._ai_parts_ok;
+        delete aiReport._ai_parts_total;
         if (geo.notice) {
           aiReport.conclusion_card = aiReport.conclusion_card || {};
           const prev = aiReport.conclusion_card.tob_unknown_note || '';
@@ -683,9 +719,7 @@ module.exports = async (req, res) => {
   }
 
   if (!report) {
-    report = buildStructuredPreviewReport(analysis, astro, selectedChips, {
-      approxNotice: geo.notice || null
-    });
+    report = fallbackReport;
     reportSource = isSample ? 'sample' : 'structured_fallback';
   }
 
@@ -700,6 +734,9 @@ module.exports = async (req, res) => {
       selected_count: analysis.selected_count,
       astro_source: astroSource,
       report_source: reportSource,
+      ai_parts_ok: aiPartsOk,
+      ai_parts_total: aiPartsTotal,
+      char_count: countReportChars(report),
       approx_notice: geo.notice || null
     },
     report
