@@ -487,6 +487,34 @@ ${items}
     return `<section>\n<h2>${esc(s.heading)}</h2>\n<p>${esc(s.body)}</p>${items}\n</section>`;
   }
 
+  // テーマごとの背景透かしと金線SVGエンブレム（鑑定書LPと統一した意匠）
+  const EMBLEM_SVG = {
+    moon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 12a20 20 0 1 0 12 36A16 16 0 1 1 40 12Z" fill="rgba(212,175,55,0.18)"/><path d="M44 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="26" stroke-dasharray="2 4" opacity="0.55"/></svg>',
+    planets: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="10" fill="rgba(212,175,55,0.22)"/><ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(-24 32 32)"/><circle cx="51" cy="23" r="3" fill="currentColor" stroke="none"/><circle cx="14" cy="40" r="2.5" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="26" stroke-dasharray="2 5" opacity="0.45"/></svg>',
+    nakshatra: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke-dasharray="2 4" opacity="0.6"/><path d="M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5L32 10Z" fill="rgba(212,175,55,0.22)"/><circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/></svg>',
+    palm: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 36V19a2.5 2.5 0 0 1 5 0v13m0-15a2.5 2.5 0 0 1 5 0v15m0-14a2.5 2.5 0 0 1 5 0v14m0-10a2.5 2.5 0 0 1 5 0v17c0 9-6 15-14 15s-14-6-14-14v-7a2.5 2.5 0 0 1 5 0v4" fill="rgba(212,175,55,0.14)"/><path d="M23 41c4-2 9-2 13 0M24 46c4-1 8-1 11 1"/></svg>',
+    lotus: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 14c5 8 7 15 0 26-7-11-5-18 0-26Z" fill="rgba(212,175,55,0.22)"/><path d="M32 40c-9-2-16-8-18-17 8 1 14 6 18 17Zm0 0c9-2 16-8 18-17-8 1-14 6-18 17Z" fill="rgba(212,175,55,0.14)"/><path d="M12 44c6 4 13 6 20 6s14-2 20-6"/><circle cx="32" cy="10" r="2" fill="currentColor" stroke="none"/></svg>'
+  };
+
+  function heroBlock({ theme = 'zodiac', kicker, emblemHtml, isPhoto = false, h1, lead }) {
+    const themeClass = theme === 'zodiac' ? '' : ` is-${theme}`;
+    const photoClass = isPhoto ? ' is-photo' : '';
+    return `<div class="guide-hero${themeClass}">
+<p class="guide-kicker">${esc(kicker)}</p>
+<div class="guide-hero-emblem${photoClass}">${emblemHtml}</div>
+<h1>${esc(h1)}</h1>
+<p class="lead">${esc(lead)}</p>
+</div>`;
+  }
+
+  function articleHeroMeta(slug) {
+    if (slug === 'horoscope') return { theme: 'moon', kicker: 'VEDIC HOROSCOPE & MOON SIGN', emblemHtml: EMBLEM_SVG.moon };
+    if (slug === 'dasha') return { theme: 'planets', kicker: 'VIMSHOTTARI DASHA', emblemHtml: EMBLEM_SVG.planets };
+    if (slug === 'nakshatra') return { theme: 'zodiac', kicker: '27 NAKSHATRAS', emblemHtml: EMBLEM_SVG.nakshatra };
+    if (slug === 'palmistry') return { theme: 'wheel', kicker: 'VEDIC PALMISTRY', emblemHtml: EMBLEM_SVG.palm };
+    return { theme: 'lotus', kicker: 'VEDIC ASTROLOGY GUIDE', emblemHtml: EMBLEM_SVG.lotus };
+  }
+
   function articlePage(article) {
     const canonical = articleUrl(article);
     const crumbs = [
@@ -507,6 +535,7 @@ ${items}
       publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/img/libertas-logo.png` } }
     });
     const collections = COLLECTIONS[LANG].filter((col) => col.parent === article.slug).map((col) => `${collectionList(col)}\n`).join('');
+    const hero = heroBlock({ ...articleHeroMeta(article.slug), h1: article.h1, lead: article.lead });
 
     return `<!DOCTYPE html>
 <html lang="${LANG}" dir="${dir}">
@@ -517,14 +546,15 @@ ${head({ title: article.title, description: article.description, canonical, ogTy
 ${header()}
 <main class="guide">
 ${breadcrumbNav(crumbs)}
-<article>
-<h1>${esc(article.h1)}</h1>
-<p class="lead">${esc(article.lead)}</p>
+<article class="guide-rich">
+${hero}
+<div class="guide-body">
 ${article.spotlight ? `${spotlightHtml(article.spotlight)}\n` : ''}${inlineCta(article.slug)}
 ${sectionsWithMidCta(article.sections, article.slug)}
 ${premiseHtml()}
 ${faqHtml(faqData)}
 <p class="note">${esc(ui.disclaimer)}</p>
+</div>
 </article>
 ${collections}${cta()}
 ${products(article.slug)}
@@ -576,6 +606,20 @@ ${footer()}
       ...neighbours
     ].join('\n')}\n</ul>\n</section>`;
 
+    const nakImgRel = `img/nakshatra/${item.slug}.webp`;
+    const hasNakImg = col.slugPrefix === 'nakshatra' && existsSync(join(ROOT, nakImgRel));
+    const colHero = col.slugPrefix === 'rashi'
+      ? { theme: 'moon', kicker: `12 MOON SIGNS · ${item.latin || item.slug}`, emblemHtml: EMBLEM_SVG.moon, isPhoto: false }
+      : col.slugPrefix === 'dasha'
+        ? { theme: 'planets', kicker: `VIMSHOTTARI DASHA · ${item.latin || item.slug}`, emblemHtml: EMBLEM_SVG.planets, isPhoto: false }
+        : {
+            theme: 'zodiac',
+            kicker: `27 NAKSHATRAS · ${item.latin || item.slug}`,
+            emblemHtml: hasNakImg ? `<img src="/${nakImgRel}" alt="${esc(item.name)}" width="118" height="118" loading="eager">` : EMBLEM_SVG.nakshatra,
+            isPhoto: hasNakImg
+          };
+    const hero = heroBlock({ ...colHero, h1: item.h1, lead: item.lead });
+
     return `<!DOCTYPE html>
 <html lang="${LANG}" dir="${dir}">
 <head>
@@ -585,14 +629,15 @@ ${head({ title: item.title, description: item.description, canonical, ogType: 'a
 ${header()}
 <main class="guide">
 ${breadcrumbNav(crumbs)}
-<article>
-<h1>${esc(item.h1)}</h1>
-<p class="lead">${esc(item.lead)}</p>
+<article class="guide-rich">
+${hero}
+<div class="guide-body">
 ${item.spotlight ? `${spotlightHtml(item.spotlight)}\n` : ''}${inlineCta(col.parent)}
 ${sectionsWithMidCta(item.sections, col.parent)}
 ${premiseHtml()}
 ${faqHtml(faqData)}
 <p class="note">${esc(ui.disclaimer)}</p>
+</div>
 </article>
 ${cta()}
 ${products(col.parent)}
@@ -622,6 +667,7 @@ ${footer()}
     const items = data.articles
       .map((a) => `<li><a href="/${LANG}/${SECTION}/${a.slug}"><span class="guide-index-title">${esc(a.h1)}</span><span class="guide-index-desc">${esc(a.description)}</span></a></li>`)
       .join('\n');
+    const hero = heroBlock({ theme: 'lotus', kicker: 'LIBERTAS JYOTISH · GUIDE', emblemHtml: EMBLEM_SVG.lotus, h1: idx.h1, lead: idx.lead });
 
     return `<!DOCTYPE html>
 <html lang="${LANG}" dir="${dir}">
@@ -632,12 +678,13 @@ ${head({ title: idx.title, description: idx.description, canonical: HUB_URL, ogT
 ${header()}
 <main class="guide">
 ${breadcrumbNav(crumbs)}
-<article>
-<h1>${esc(idx.h1)}</h1>
-<p class="lead">${esc(idx.lead)}</p>
+<article class="guide-rich">
+${hero}
+<div class="guide-body">
 <ul class="guide-index">
 ${items}
 </ul>
+</div>
 </article>
 ${cta()}
 ${products(null)}

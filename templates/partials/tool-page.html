@@ -61,9 +61,14 @@
 <header class="site-header" data-site-header></header>
 <main class="guide tool-page">
 <nav class="breadcrumb" aria-label="{{t.tools.common.breadcrumbLabel|attr}}"><ol><li><a href="/{{lang}}">{{t.menu.top}}</a></li><li aria-current="page">{{tool.h1}}</li></ol></nav>
-<article>
+<article class="guide-rich">
+<div class="guide-hero is-moon">
+<p class="guide-kicker">FREE VEDIC CALCULATOR</p>
+<div class="guide-hero-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke-dasharray="2 4" opacity="0.6"/><path d="M40 14a18 18 0 1 0 10 32A14 14 0 1 1 40 14Z" fill="rgba(212,175,55,0.22)"/><path d="M44 18l1.8 4.2L50 24l-4.2 1.8L44 30l-1.8-4.2L38 24l4.2-1.8L44 18Z" fill="currentColor" stroke="none"/></svg></div>
 <h1>{{tool.h1}}</h1>
 <p class="lead">{{tool.lead}}</p>
+</div>
+<div class="guide-body">
 
 <form class="tool-form" id="tool-form" novalidate>
 <div class="tool-field">
@@ -104,6 +109,7 @@
 </section>
 <p class="guide-premise"><strong>{{t.tools.common.premiseLabel}}:</strong> {{t.tools.common.premiseBody}}</p>
 <p class="note">{{t.tools.common.disclaimer}}</p>
+</div>
 </article>
 <aside class="guide-cta">
 <p class="guide-cta-title">{{t.tools.common.ctaTitle}}</p>

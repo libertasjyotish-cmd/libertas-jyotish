@@ -285,6 +285,71 @@ background-size: cover; background-position: center center; background-repeat: n
 .google-btn-container { max-width: 100%; overflow: hidden; }
 .login-form-group { flex-direction: column; }
 }
+/* 読み込み中の安心感あるスピナー＋進行バー */
+.lj-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 14px;
+  background: radial-gradient(circle at 50% 0%, #fffef9 0%, #faf1dc 100%);
+  border: 1px solid rgba(184, 142, 60, 0.42);
+  border-radius: 10px;
+  text-align: center;
+}
+.lj-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(212, 175, 55, 0.28);
+  border-top-color: #b88920;
+  border-right-color: #d4af37;
+  animation: lj-spin 0.9s linear infinite;
+}
+.lj-loading-msg {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5c400a;
+  line-height: 1.5;
+}
+.lj-loading-bar {
+  width: min(220px, 82%);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(184, 142, 60, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+.lj-loading-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #d4af37, #b88920, transparent);
+  animation: lj-shimmer 1.4s ease-in-out infinite;
+}
+.lj-loading-dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.lj-loading-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(184, 142, 60, 0.28);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.lj-loading-dots span.is-active {
+  background: #b88920;
+  transform: scale(1.25);
+}
+@keyframes lj-spin { to { transform: rotate(360deg); } }
+@keyframes lj-shimmer {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
 </style>
 <link rel="stylesheet" href="/css/site-menu.css">
 <link rel="stylesheet" href="/css/today-sky.css">
@@ -473,9 +538,9 @@ Una vez guardados, iniciarás sesión automáticamente la próxima vez.
 <img id="nakshatra-medallion" alt="" hidden style="display:block; width:min(220px, 64%); height:auto; margin:0 auto 12px;">
 <div id="nakshatra-share" hidden></div>
 <div id="nakshatra-intro" hidden style="margin:0 0 12px; padding-bottom:10px; border-bottom:1px dashed rgba(139,107,27,0.25);"></div>
-<p id="today-transit-text" style="font-size:0.88rem; color:#4a3e36; min-height: 48px;">
-Cargando los datos del mapa de hoy...
-</p>
+<div id="today-transit-text" style="font-size:0.88rem; color:#4a3e36; min-height: 48px;">
+<div class="lj-loading-box" role="status" aria-live="polite"><span class="lj-spinner" aria-hidden="true"></span><span class="lj-loading-msg">Cargando los datos del mapa de hoy...</span><span class="lj-loading-bar" aria-hidden="true"></span><span class="lj-loading-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></span></div>
+</div>
 </div>
 
 <!-- プレミアム鑑定カルテ -->
@@ -1343,14 +1408,21 @@ const progressSteps = [
   'Escribiendo tu lectura personal (hasta unos 60 segundos)...'
 ];
 let progressIndex = 0;
+function renderTransitLoading(el, msg, stepIdx) {
+  if (!el) return;
+  const dots = [0, 1, 2].map((i) => `<span${i <= stepIdx ? ' class="is-active"' : ''}></span>`).join('');
+  el.innerHTML = `<div class="lj-loading-box" role="status" aria-live="polite"><span class="lj-spinner" aria-hidden="true"></span><span class="lj-loading-msg"></span><span class="lj-loading-bar" aria-hidden="true"></span><span class="lj-loading-dots" aria-hidden="true">${dots}</span></div>`;
+  const msgEl = el.querySelector('.lj-loading-msg');
+  if (msgEl) msgEl.textContent = msg;
+}
 const initialTextElem = document.getElementById('today-transit-text');
 const keepVisibleReading = Boolean(!isRetry && initialTextElem && initialTextElem.dataset.hasTodaysReading === '1');
-if (initialTextElem && !keepVisibleReading) initialTextElem.textContent = progressSteps[0];
+if (initialTextElem && !keepVisibleReading) renderTransitLoading(initialTextElem, progressSteps[0], 0);
 const progressTimer = keepVisibleReading ? null : setInterval(() => {
   progressIndex = Math.min(progressIndex + 1, progressSteps.length - 1);
   const textElem = document.getElementById('today-transit-text');
-  if (textElem && textElem.textContent.includes('...')) {
-    textElem.textContent = progressSteps[progressIndex];
+  if (textElem && textElem.querySelector('.lj-loading-box')) {
+    renderTransitLoading(textElem, progressSteps[progressIndex], progressIndex);
   }
 }, 12000);
 const abortController = new AbortController();
