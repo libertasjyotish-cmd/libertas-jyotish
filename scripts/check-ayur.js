@@ -3,7 +3,7 @@
 // Gemini API や外部ネットワークを一切呼ばずに純粋関数として検証する。
 const assert = require('node:assert/strict');
 const { analyzeAyur, publicQuestions } = require('../api/_ayur-engine');
-const { buildAyurPrompt, buildAyurPartPrompts, findViolations, sanitizeAyurReport, countReportChars, TOB_UNKNOWN_NOTE } = require('../api/_ayur-prompt');
+const { buildAyurPrompt, buildAyurPartPrompts, findViolations, sanitizeAyurReport, countReportChars, PART_VALIDATORS, TOB_UNKNOWN_NOTE } = require('../api/_ayur-prompt');
 
 // 1970-01-09 13:31 東京都千代田区（ラヒリ方式サイデリアル基準フィクスチャ）
 const CASE_A_ASTRO = {
@@ -228,16 +228,35 @@ const CASE_A_ASTRO = {
   assert.equal(prokRes.dasha_wind.maha.planetKey, 'Saturn');
   assert.deepEqual(prokRes.external_factors, ['N_MED']);
 
-  // 5章並列生成プロンプトがオウム返し禁止・5パート・第5章（今後の生き方）を含むこと
-  const parts = buildAyurPartPrompts(prokRes, CASE_A_ASTRO, {
+  // 5章並列生成プロンプトがオウム返し禁止・5パート・第5章（今後の生き方）・回帰項目を含むこと
+  const prokTimelineAstro = {
+    ...CASE_A_ASTRO,
+    dasha: {
+      current: { maha: { lord: 'Saturn', lordJa: '土星', start: '2018-01', end: '2037-01' } },
+      timeline: [
+        { lord: 'Saturn', lordJa: '土星', start: '2018-01', end: '2037-01', isCurrent: true },
+        { lord: 'Mercury', lordJa: '水星', start: '2037-01', end: '2054-01', isCurrent: false }
+      ]
+    }
+  };
+  const pairAndWeightRes = analyzeAyur({
+    astro: prokTimelineAstro,
+    selectedChips: ['1-1a', '1-2', '3-2', '3-10']
+  });
+  const parts = buildAyurPartPrompts(pairAndWeightRes, prokTimelineAstro, {
     selectedByBlock: { 'ブロック①｜空調・天気・五感・空間': ['夏でもクーラーの風に直接当たるとすぐ冷える'] },
     spikeTexts: ['夏でもクーラーの風に直接当たるとすぐ冷える']
   });
   assert.deepEqual(Object.keys(parts), ['part1', 'part2', 'part3', 'part4', 'part5']);
   assert.ok(parts.part1.includes('オウム返し完全禁止'));
+  assert.ok(parts.part1.includes('外の自然な暑さは平気なのに、空調の人工風だけはつらい'), 'Pair 1 description must match engine');
+  assert.ok(parts.part1.includes('蓄えて保ちやすい安定した引力'), 'Weight pattern PURE_K must reach prompt');
+  assert.ok(parts.part5.includes('水星（2037-01〜2054-01）'), 'Next maha from Prokerala timeline must reach prompt');
   assert.ok(parts.part2.includes('root_cause'));
   assert.ok(parts.part4.includes('food_digestion'));
   assert.ok(parts.part5.includes('chapter5_life') && parts.part5.includes('life_direction'));
+  assert.equal(PART_VALIDATORS.part2({ chapter2_current: {} }), false, 'Empty chapter2_current must be rejected');
+  assert.equal(PART_VALIDATORS.part1({ conclusion_card: {}, chapter1_blueprint: {} }), false, 'Empty part1 must be rejected');
   assert.ok(countReportChars(malformed) > 0);
 
   console.log('PASS Case E:', {

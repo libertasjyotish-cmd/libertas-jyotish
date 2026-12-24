@@ -507,12 +507,34 @@ function parseJsonResponse(raw) {
   }
 }
 
+function hasText(val) {
+  return typeof val === 'string' && val.trim().length > 0;
+}
+
 const PART_VALIDATORS = {
-  part1: (obj) => Boolean(obj?.conclusion_card && obj?.chapter1_blueprint),
-  part2: (obj) => Boolean(obj?.chapter2_current),
-  part3: (obj) => Boolean(obj?.chapter3_gap && Array.isArray(obj.chapter3_gap.hypotheses) && obj.chapter3_gap.hypotheses.length >= 4),
-  part4: (obj) => Boolean(obj?.chapter4_next && obj.chapter4_next.tool_catalog),
-  part5: (obj) => Boolean(obj?.chapter5_life && (obj.chapter5_life.life_direction || obj.chapter5_life.dasha_forecast))
+  part1: (obj) => Boolean(
+    obj?.conclusion_card && hasText(obj.conclusion_card.vessel_title) && hasText(obj.conclusion_card.state_summary)
+    && obj?.chapter1_blueprint && hasText(obj.chapter1_blueprint.lead) && hasText(obj.chapter1_blueprint.astro_roots)
+  ),
+  part2: (obj) => Boolean(
+    obj?.chapter2_current && hasText(obj.chapter2_current.one_rule) && hasText(obj.chapter2_current.root_cause)
+  ),
+  part3: (obj) => Boolean(
+    obj?.chapter3_gap
+    && obj.chapter3_gap.gap_four && hasText(obj.chapter3_gap.gap_four.suppressed)
+    && Array.isArray(obj.chapter3_gap.hypotheses)
+    && obj.chapter3_gap.hypotheses.length >= 4
+    && obj.chapter3_gap.hypotheses.slice(0, 4).every((h) => h && hasText(h.body))
+  ),
+  part4: (obj) => Boolean(
+    obj?.chapter4_next
+    && obj.chapter4_next.tool_catalog
+    && hasText(obj.chapter4_next.tool_catalog.constitution)
+    && hasText(obj.chapter4_next.tool_catalog.sensory_space)
+  ),
+  part5: (obj) => Boolean(
+    obj?.chapter5_life && hasText(obj.chapter5_life.dasha_forecast) && hasText(obj.chapter5_life.life_direction)
+  )
 };
 
 async function generateOnePart(partKey, prompt, { apiKey, models, birthTimeKnown, deadline }) {
@@ -595,5 +617,6 @@ module.exports = {
   findViolations,
   sanitizeAyurReport,
   generateAyurReport,
-  countReportChars
+  countReportChars,
+  PART_VALIDATORS
 };
