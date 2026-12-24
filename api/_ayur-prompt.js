@@ -117,9 +117,18 @@ function formatPlanetsContext(astro, tobKnown) {
 function formatDashaContext(astro) {
   const maha = astro?.dasha?.current?.maha;
   const antar = astro?.dasha?.current?.antar;
-  const nextMaha = astro?.dasha?.nextMaha || (Array.isArray(astro?.dasha?.mahadashas)
-    ? astro.dasha.mahadashas.find((d) => d && d.start && maha?.end && d.start >= maha.end)
-    : null);
+  const timeline = Array.isArray(astro?.dasha?.timeline)
+    ? astro.dasha.timeline
+    : (Array.isArray(astro?.dasha?.mahadashas) ? astro.dasha.mahadashas : []);
+  let nextMaha = astro?.dasha?.nextMaha || null;
+  if (!nextMaha && timeline.length) {
+    const curIdx = timeline.findIndex((d) => d && d.isCurrent);
+    if (curIdx >= 0 && timeline[curIdx + 1]) {
+      nextMaha = timeline[curIdx + 1];
+    } else if (maha?.end) {
+      nextMaha = timeline.find((d) => d && d.start && d.start >= maha.end) || null;
+    }
+  }
   const label = (obj) => (obj ? (obj.planet || obj.lordJa || obj.name || obj.lord || '') : '');
   const mLabel = label(maha);
   const aLabel = label(antar);
