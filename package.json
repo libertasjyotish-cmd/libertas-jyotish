@@ -25,6 +25,7 @@
     "check:geocode": "node scripts/check-geocode.js",
     "check:needs-info": "node scripts/check-needs-info.js",
     "check:reading-facts": "node scripts/check-reading-facts.js",
+    "check:ayur": "node scripts/check-ayur.js",
     "build:share-cards": "node scripts/build-share-cards.mjs",
     "check:share-cards": "node scripts/build-share-cards.mjs --check"
   },
