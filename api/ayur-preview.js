@@ -562,7 +562,36 @@ async function resolveAstroData({ dob, tob, tobUnknown, city, isSample, forceLoc
   };
 }
 
+// 公開テストAPIからの連打による Gemini 残高消費を抑える軽量IPレート制限（10分間8回まで）
+const AI_RATE_WINDOW_MS = 10 * 60 * 1000;
+const AI_RATE_MAX_PER_IP = 8;
+const aiRateBuckets = new Map();
+
+function allowGeminiForReq(req) {
+  const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown')
+    .split(',')[0]
+    .trim();
+  const now = Date.now();
+  const prev = (aiRateBuckets.get(ip) || []).filter((ts) => now - ts < AI_RATE_WINDOW_MS);
+  if (prev.length >= AI_RATE_MAX_PER_IP) {
+    aiRateBuckets.set(ip, prev);
+    return false;
+  }
+  prev.push(now);
+  aiRateBuckets.set(ip, prev);
+  if (aiRateBuckets.size > 500) {
+    for (const [k, list] of aiRateBuckets.entries()) {
+      if (!list.some((ts) => now - ts < AI_RATE_WINDOW_MS)) aiRateBuckets.delete(k);
+    }
+  }
+  return true;
+}
+
 module.exports = async (req, res) => {
+  const reqStartedAt = Date.now();
+  // Vercel maxDuration=60s の範囲内で必ずフォールバック応答まで返し切る締切
+  const hardDeadline = reqStartedAt + 52000;
+
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
   res.setHeader('Cache-Control', 'no-store');
 
@@ -626,19 +655,18 @@ module.exports = async (req, res) => {
     .map((id) => CHIP_TEXT_MAP.get(id))
     .filter(Boolean);
 
-  // エンドユーザー向け本番生成：サンプル以外で GEMINI_API_KEY が設定されていれば
+  // エンドユーザー向け本番生成：サンプル以外で GEMINI_API_KEY があり、残り時間とレート枠に余裕がある場合のみ
   // 解析エンジン確定値 × 設問回答 × 出生図＆ダシャーから Gemini で4章鑑定書を個別書き下ろし生成する
   const apiKey = process.env.GEMINI_API_KEY;
   let report = null;
   let reportSource = 'structured_fallback';
-  if (!isSample && !body.skip_ai && apiKey) {
+  if (!isSample && !body.skip_ai && apiKey && (hardDeadline - Date.now()) > 8000 && allowGeminiForReq(req)) {
     try {
-      const deadline = Date.now() + 48000;
       const aiReport = await generateAyurReport(analysis, astro, {
         apiKey,
         lang: 'ja',
         selectedTexts,
-        deadline
+        deadline: hardDeadline
       });
       if (aiReport) {
         if (geo.notice) {
