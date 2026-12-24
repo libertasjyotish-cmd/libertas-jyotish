@@ -965,6 +965,12 @@
     "about.snsPinHandle": "@libertasjyotish",
     "about.snsMailHandle": "Join via the free reading form",
     "tools.common.premiseLabel": "Calculation basis",
-    "tools.common.premiseBody": "Libertas Jyotish calculates charts using the traditional Vedic Sidereal zodiac (Lahiri Ayanamsha) from your birth date, time, and birthplace coordinates. If your birth time is unknown, 12:00 noon is used."
+    "tools.common.premiseBody": "Libertas Jyotish calculates charts using the traditional Vedic Sidereal zodiac (Lahiri Ayanamsha) from your birth date, time, and birthplace coordinates. If your birth time is unknown, 12:00 noon is used.",
+    "tools.common.resultCtaTitleMoon": "Your Personalized Report for Moon in {name}",
+    "tools.common.resultCtaTitleNak": "Your Personalized Report for {name} Nakshatra",
+    "tools.common.resultCtaTitleDasha": "Your Personalized Timing Report for {name}",
+    "tools.common.resultCtaBody": "Go beyond {name} alone: combine all 9 planets, your Lagna, and Antardasha sub-periods to uncover your exact turning points and best months ahead.",
+    "tools.common.resultCtaYearly": "View Yearly Fortune Calendar",
+    "tools.common.resultCtaReport": "View Full Lifetime Reading"
   }
 }

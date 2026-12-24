@@ -965,6 +965,12 @@
     "about.snsPinHandle": "@libertasjyotish",
     "about.snsMailHandle": "اشترك عبر نموذج القراءة المجانية",
     "tools.common.premiseLabel": "أساس الحساب",
-    "tools.common.premiseBody": "يحسب Libertas Jyotish الخرائط الفلكية وفق النظام الفيدي الفلكي الثابت (Sidereal / Lahiri Ayanamsha) بالاعتماد على تاريخ ووقت وإحداثيات مكان الميلاد. وإذا كان وقت الميلاد غير معروف يُحسب على الساعة 12:00 ظهراً."
+    "tools.common.premiseBody": "يحسب Libertas Jyotish الخرائط الفلكية وفق النظام الفيدي الفلكي الثابت (Sidereal / Lahiri Ayanamsha) بالاعتماد على تاريخ ووقت وإحداثيات مكان الميلاد. وإذا كان وقت الميلاد غير معروف يُحسب على الساعة 12:00 ظهراً.",
+    "tools.common.resultCtaTitleMoon": "تقريرك الشخصي لبرج القمر {name}",
+    "tools.common.resultCtaTitleNak": "تقريرك الشخصي لمنزلة {name}",
+    "tools.common.resultCtaTitleDasha": "تقريرك الشخصي لتوقيت فترة {name}",
+    "tools.common.resultCtaBody": "اكتشف ما يتجاوز {name} وحدها: بدمج الكواكب التسعة والطالع وفترات الأنتارداشا الفرعية، تعرف على نقاط التحول الدقيقة وأفضل أشهر عامك القادم.",
+    "tools.common.resultCtaYearly": "عرض تقويم الحظ السنوي",
+    "tools.common.resultCtaReport": "عرض قراءة الحياة الكاملة"
   }
 }

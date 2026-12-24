@@ -965,6 +965,12 @@
     "about.snsPinHandle": "@libertasjyotishja",
     "about.snsMailHandle": "無料診断のメール登録で受け取れます",
     "tools.common.premiseLabel": "計算前提",
-    "tools.common.premiseBody": "Libertas Jyotish の計算は、インド占星術の伝統的なサイデリアル方式（ラヒリ・アヤナムシャ）に基づき、生年月日・出生時刻・出生地の緯度経度から算出しています。出生時刻が不明な場合は12:00で計算します。"
+    "tools.common.premiseBody": "Libertas Jyotish の計算は、インド占星術の伝統的なサイデリアル方式（ラヒリ・アヤナムシャ）に基づき、生年月日・出生時刻・出生地の緯度経度から算出しています。出生時刻が不明な場合は12:00で計算します。",
+    "tools.common.resultCtaTitleMoon": "月星座「{name}」のあなた専用の鑑定書",
+    "tools.common.resultCtaTitleNak": "ナクシャトラ「{name}」のあなた専用の鑑定書",
+    "tools.common.resultCtaTitleDasha": "「{name}」の今と転機を読む専用鑑定書",
+    "tools.common.resultCtaBody": "{name}単体では読み切れない他8惑星・ラグナ・アンタルダシャー（小周期）の掛け合わせから、今後1年の具体的な転機と行動指針を詳しくお届けします。",
+    "tools.common.resultCtaYearly": "年間運勢カレンダーを見る",
+    "tools.common.resultCtaReport": "生涯完全鑑定書を見る"
   }
 }

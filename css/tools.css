@@ -128,6 +128,41 @@
 .tool-guide { margin-top: 14px; font-size: 0.95rem; }
 .tool-guide a { color: #8b5a1b; font-weight: 600; }
 
+.tool-result-cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: 18px;
+  padding: 20px 18px;
+  background: radial-gradient(circle at 50% 18%, #1e5942 0%, #123829 58%, #0a2219 100%);
+  border: 1.5px solid #d4af37;
+  outline: 1px solid rgba(243, 215, 122, 0.4);
+  outline-offset: -5px;
+  border-radius: 12px;
+  color: #f6eed8;
+  box-shadow: 0 12px 24px -10px rgba(10, 24, 18, 0.55);
+}
+.tool-result-cta-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #fff3c4;
+  margin: 0 0 8px;
+}
+.tool-result-cta-title::before {
+  content: '✦ ';
+  color: #f3d77a;
+}
+.tool-result-cta-body {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #eee4ca;
+  margin: 0 0 14px;
+}
+.tool-result-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .tool-links { list-style: none; padding: 0; margin: 12px 0 0; }
 
 .tool-links li {
