@@ -601,12 +601,12 @@ ${items}
 </aside>`;
   }
 
-  // 親記事の末尾に置く27宿（連作）への一覧リンク。
+  // 親記事の末尾に置く27宿・9ダシャー・12月星座（連作）への一覧リンク。
   function collectionList(col) {
     const items = col.items
       .map((it) => `<li><a href="/${LANG}/${SECTION}/${pageSlug(col, it)}">${esc(it.name)}</a></li>`)
       .join('\n');
-    return `<section class="guide-collection">\n<h2>${esc(col.ui.listHeading)}</h2>\n<p>${esc(col.ui.listLead)}</p>\n<ul class="guide-collection-list">\n${items}\n</ul>\n</section>`;
+    return `<section class="guide-collection" id="collection-${col.slugPrefix}">\n<h2>${esc(col.ui.listHeading)}</h2>\n<p>${esc(col.ui.listLead)}</p>\n<ul class="guide-collection-list">\n${items}\n</ul>\n</section>`;
   }
 
   function relatedList(current) {
@@ -817,8 +817,23 @@ ${footer()}
       url: HUB_URL,
       hasPart: data.articles.map((a) => ({ '@type': 'Article', headline: a.title, url: articleUrl(a) }))
     });
+    const hubTools = {
+      horoscope: { path: 'tools/moon-sign', key: 'tools.moonSign.h1' },
+      dasha: { path: 'tools/dasha', key: 'tools.dasha.h1' },
+      nakshatra: { path: 'tools/nakshatra', key: 'tools.nakshatra.h1' }
+    };
     const items = data.articles
-      .map((a) => `<li><a href="/${LANG}/${SECTION}/${a.slug}"><span class="guide-index-title">${esc(a.h1)}</span><span class="guide-index-desc">${esc(a.description)}</span></a></li>`)
+      .map((a) => {
+        const subLinks = COLLECTIONS[LANG]
+          .filter((col) => col.parent === a.slug)
+          .map((col) => `<a class="guide-index-sublink" href="/${LANG}/${SECTION}/${a.slug}#collection-${col.slugPrefix}">${esc(col.ui.listHeading)}</a>`);
+        const tool = hubTools[a.slug];
+        if (tool && locale.strings[tool.key]) {
+          subLinks.push(`<a class="guide-index-sublink is-tool" href="/${LANG}/${tool.path}">${esc(locale.strings[tool.key])}</a>`);
+        }
+        const subHtml = subLinks.length ? `\n<div class="guide-index-sub">${subLinks.join('')}</div>` : '';
+        return `<li><a class="guide-index-main" href="/${LANG}/${SECTION}/${a.slug}"><span class="guide-index-title">${esc(a.h1)}</span><span class="guide-index-desc">${esc(a.description)}</span></a>${subHtml}</li>`;
+      })
       .join('\n');
     const hero = heroBlock({ theme: 'lotus', kicker: 'LIBERTAS JYOTISH · GUIDE', emblemHtml: EMBLEM_SVG.lotus, h1: idx.h1, lead: idx.lead });
 
