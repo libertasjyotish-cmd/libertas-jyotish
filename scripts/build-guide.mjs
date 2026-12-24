@@ -37,18 +37,98 @@ const PRODUCTS = [
   { key: 'karma', path: 'karma' }
 ];
 // 記事テーマに最も近い鑑定書（先頭に「この記事に関連」付きで出す）。
-const RECOMMENDED = { career: 'career', marriage: 'calendar', dasha: 'calendar', nakshatra: 'report', horoscope: 'report', 'indian-astrology': 'report', 'free-reading': 'report', palmistry: 'palm' };
-// 記事テーマに最も近い無料計算ツール。
-const TOOL_FOR_SLUG = {
-  dasha: { path: 'tools/dasha', key: 'tools.dasha.h1' },
-  nakshatra: { path: 'tools/nakshatra', key: 'tools.nakshatra.h1' }
+const RECOMMENDED = { career: 'career', marriage: 'compat', dasha: 'calendar', nakshatra: 'report', horoscope: 'report', 'indian-astrology': 'report', 'free-reading': 'report', palmistry: 'palm' };
+// 記事テーマごとのおすすめ関連鑑定書CTA（主ボタン＝最も関連する有料鑑定書、副ボタン＝補助鑑定書／対応無料ツール）。
+const INLINE_CTA_BY_TOPIC = {
+  palmistry: {
+    labelKey: 'palmistry',
+    buttons: [
+      { path: 'palm-chart', key: 'menu.palm' },
+      { path: 'pdf-purchase', key: 'menu.report', secondary: true }
+    ]
+  },
+  career: {
+    labelKey: 'career',
+    buttons: [
+      { path: 'career', key: 'menu.career' },
+      { path: 'yearly', key: 'menu.calendar', secondary: true }
+    ]
+  },
+  marriage: {
+    labelKey: 'marriage',
+    buttons: [
+      { path: 'compat', key: 'menu.compat' },
+      { path: 'yearly', key: 'menu.calendar', secondary: true }
+    ]
+  },
+  dasha: {
+    labelKey: 'dasha',
+    buttons: [
+      { path: 'yearly', key: 'menu.calendar' },
+      { path: 'tools/dasha', key: 'tools.dasha.h1', secondary: true }
+    ]
+  },
+  'dasha-rahu': {
+    labelKey: 'dashaKarma',
+    buttons: [
+      { path: 'yearly', key: 'menu.calendar' },
+      { path: 'karma', key: 'menu.karma', secondary: true },
+      { path: 'tools/dasha', key: 'tools.dasha.h1', secondary: true }
+    ]
+  },
+  'dasha-ketu': {
+    labelKey: 'dashaKarma',
+    buttons: [
+      { path: 'yearly', key: 'menu.calendar' },
+      { path: 'karma', key: 'menu.karma', secondary: true },
+      { path: 'tools/dasha', key: 'tools.dasha.h1', secondary: true }
+    ]
+  },
+  nakshatra: {
+    labelKey: 'nakshatra',
+    buttons: [
+      { path: 'pdf-purchase', key: 'menu.report' },
+      { path: 'karma', key: 'menu.karma', secondary: true },
+      { path: 'tools/nakshatra', key: 'tools.nakshatra.h1', secondary: true }
+    ]
+  },
+  horoscope: {
+    labelKey: 'horoscope',
+    buttons: [
+      { path: 'pdf-purchase', key: 'menu.report' },
+      { path: 'tools/moon-sign', key: 'tools.moonSign.h1', secondary: true }
+    ]
+  },
+  'indian-astrology': {
+    labelKey: 'indianAstrology',
+    buttons: [
+      { path: 'pdf-purchase', key: 'menu.report' },
+      { path: 'tools/moon-sign', key: 'tools.moonSign.h1', secondary: true }
+    ]
+  },
+  'free-reading': {
+    labelKey: 'freeReading',
+    buttons: [
+      { path: 'pdf-purchase', key: 'menu.report' },
+      { path: 'yearly', key: 'menu.calendar', secondary: true }
+    ]
+  }
 };
-const DEFAULT_TOOL = { path: 'tools/moon-sign', key: 'tools.moonSign.h1' };
 
 // 全8言語共通の導線ラベル・計算前提・標準FAQテンプレート（記事に個別 faq がある場合はそちらを優先）。
 const SEO_I18N = {
   ja: {
-    inlineCtaLabel: '自分の月星座・現在のダシャーを無料で確認',
+    inlineCtaLabels: {
+      palmistry: 'この記事のおすすめ鑑定書 — 手相と出生図を重ねて詳しく鑑定',
+      career: 'この記事のおすすめ鑑定書 — あなたの適職・転職時期・金運を鑑定',
+      marriage: 'この記事のおすすめ鑑定書 — ふたりの相性と結婚の好機を鑑定',
+      dasha: 'この記事のおすすめ鑑定書 — あなたのダシャー期と今後1年の転機',
+      dashaKarma: 'この記事のおすすめ鑑定書 — 今世のカルマと今後1年の転機を読む',
+      nakshatra: 'この記事のおすすめ鑑定書 — あなたの宿と今世の資質を詳しく鑑定',
+      horoscope: 'この記事のおすすめ鑑定書 — 出生図全体から人生の設計図を読み解く',
+      indianAstrology: 'この記事のおすすめ鑑定書 — あなたの出生図を本格インド占星術で鑑定',
+      freeReading: '無料鑑定の先へ — 9惑星とダシャーを掛け合わせた本格鑑定書'
+    },
     premiseLabel: '計算前提',
     premiseBody: 'Libertas Jyotish の計算は、インド占星術の伝統的なサイデリアル方式（ラヒリ・アヤナムシャ）に基づき、生年月日・出生時刻・出生地の緯度経度から算出しています。出生時刻が不明な場合は12:00で計算します。',
     faqHeading: 'よくある質問',
@@ -74,7 +154,17 @@ const SEO_I18N = {
     ]
   },
   en: {
-    inlineCtaLabel: 'Check your Moon sign & current Dasha for free',
+    inlineCtaLabels: {
+      palmistry: 'Recommended report — combine your palm lines with your Vedic birth chart',
+      career: 'Recommended report — discover your calling, career timing & wealth potential',
+      marriage: 'Recommended report — read your compatibility and marriage timing in depth',
+      dasha: 'Recommended report — see your active Dasha cycle and year-ahead turning points',
+      dashaKarma: 'Recommended report — uncover your karmic axis and upcoming turning points',
+      nakshatra: 'Recommended report — explore your Nakshatra, birth chart & life purpose',
+      horoscope: 'Recommended report — read your complete Vedic birth chart and Lagna',
+      indianAstrology: 'Recommended report — experience an authentic personalized Vedic reading',
+      freeReading: 'Go beyond free basics — full 9-planet & Dasha personalized report'
+    },
     premiseLabel: 'Calculation basis',
     premiseBody: 'Libertas Jyotish calculates charts using the traditional Vedic Sidereal zodiac (Lahiri Ayanamsha) from your birth date, time, and birthplace coordinates. If your birth time is unknown, 12:00 noon is used.',
     faqHeading: 'Frequently Asked Questions',
@@ -100,7 +190,17 @@ const SEO_I18N = {
     ]
   },
   es: {
-    inlineCtaLabel: 'Consulta gratis tu signo lunar y tu Dasha actual',
+    inlineCtaLabels: {
+      palmistry: 'Informe recomendado — une tu palma y tu carta natal védica',
+      career: 'Informe recomendado — descubre tu vocación, dinero y momento laboral',
+      marriage: 'Informe recomendado — analiza tu compatibilidad y momento de matrimonio',
+      dasha: 'Informe recomendado — conoce tu ciclo Dasha y los giros del próximo año',
+      dashaKarma: 'Informe recomendado — lee tu eje kármico y los cambios de este año',
+      nakshatra: 'Informe recomendado — profundiza en tu Nakshatra y propósito de vida',
+      horoscope: 'Informe recomendado — lectura completa de tu carta natal y Lagna',
+      indianAstrology: 'Informe recomendado — recibe una lectura védica personalizada completa',
+      freeReading: 'Más allá de lo gratuito — informe completo de los 9 planetas y Dasha'
+    },
     premiseLabel: 'Base de cálculo',
     premiseBody: 'Libertas Jyotish calcula las cartas con el zodíaco sideral védico (Ayanamsha Lahiri) a partir de la fecha, hora y coordenadas del lugar de nacimiento. Si no conoces la hora, se calcula con las 12:00.',
     faqHeading: 'Preguntas frecuentes',
@@ -126,7 +226,17 @@ const SEO_I18N = {
     ]
   },
   pt: {
-    inlineCtaLabel: 'Confira grátis seu signo lunar e seu Dasha atual',
+    inlineCtaLabels: {
+      palmistry: 'Relatório recomendado — una sua palma ao seu mapa natal védico',
+      career: 'Relatório recomendado — descubra sua vocação, finanças e timing profissional',
+      marriage: 'Relatório recomendado — veja sua compatibilidade e o momento do casamento',
+      dasha: 'Relatório recomendado — acompanhe seu ciclo Dasha e os marcos do ano',
+      dashaKarma: 'Relatório recomendado — entenda seu eixo kármico e as viradas do ano',
+      nakshatra: 'Relatório recomendado — aprofunde seu Nakshatra e propósito de vida',
+      horoscope: 'Relatório recomendado — leitura completa do seu mapa natal e Lagna',
+      indianAstrology: 'Relatório recomendado — faça sua leitura védica personalizada completa',
+      freeReading: 'Além da leitura gratuita — relatório completo dos 9 planetas e Dasha'
+    },
     premiseLabel: 'Base de cálculo',
     premiseBody: 'O Libertas Jyotish calcula o mapa pelo zodíaco sideral védico (Ayanamsha Lahiri) com base na data, hora e coordenadas do local de nascimento. Se a hora for desconhecida, o cálculo usa 12:00.',
     faqHeading: 'Perguntas frequentes',
@@ -152,7 +262,17 @@ const SEO_I18N = {
     ]
   },
   ar: {
-    inlineCtaLabel: 'تحقق مجاناً من برج القمر وفترة الداشا الحالية',
+    inlineCtaLabels: {
+      palmistry: 'التقرير المقترح — اجمع بين قراءة الكف وخريطة الميلاد الفيدية',
+      career: 'التقرير المقترح — اكتشف مهنتك المناسبة ومالك وتوقيت الانتقال الوظيفي',
+      marriage: 'التقرير المقترح — تعرّف على التوافق وتوقيت الزواج بدقة',
+      dasha: 'التقرير المقترح — تابع فترة الداشا ونقاط التحول خلال العام القادم',
+      dashaKarma: 'التقرير المقترح — اقرأ محور الكارما ونقاط التحول في العام القادم',
+      nakshatra: 'التقرير المقترح — اكتشف ناكشاترا الميلاد ورسالتك في الحياة',
+      horoscope: 'التقرير المقترح — قراءة كاملة لخريطة الميلاد واللاغنا',
+      indianAstrology: 'التقرير المقترح — احصل على قراءة فيدية مخصصة لخريطة ميلادك',
+      freeReading: 'ما بعد القراءة المجانية — تقرير كامل يجمع الكواكب التسعة والداشا'
+    },
     premiseLabel: 'أساس الحساب',
     premiseBody: 'يحسب Libertas Jyotish الخرائط الفلكية وفق النظام الفيدي الفلكي الثابت (Sidereal / Lahiri Ayanamsha) بالاعتماد على تاريخ ووقت وإحداثيات مكان الميلاد. وإذا كان وقت الميلاد غير معروف يُحسب على الساعة 12:00 ظهراً.',
     faqHeading: 'الأسئلة الشائعة',
@@ -178,7 +298,17 @@ const SEO_I18N = {
     ]
   },
   id: {
-    inlineCtaLabel: 'Cek Zodiak Bulan & periode Dasha Anda gratis',
+    inlineCtaLabels: {
+      palmistry: 'Laporan rekomendasi — padukan garis telapak tangan dan peta kelahiran Veda',
+      career: 'Laporan rekomendasi — lihat panggilan karier, keuangan & waktu pindah kerja',
+      marriage: 'Laporan rekomendasi — cek kecocokan pasangan dan waktu terbaik menikah',
+      dasha: 'Laporan rekomendasi — lihat periode Dasha dan titik balik setahun ke depan',
+      dashaKarma: 'Laporan rekomendasi — pahami karma hidup dan titik balik setahun ke depan',
+      nakshatra: 'Laporan rekomendasi — dalami Nakshatra dan tujuan hidup Anda',
+      horoscope: 'Laporan rekomendasi — baca peta kelahiran Veda dan Lagna Anda secara utuh',
+      indianAstrology: 'Laporan rekomendasi — dapatkan pembacaan astrologi Veda lengkap',
+      freeReading: 'Lebih dari cek gratis — laporan lengkap 9 planet & siklus Dasha'
+    },
     premiseLabel: 'Dasar perhitungan',
     premiseBody: 'Libertas Jyotish menghitung bagan dengan sistem Sidereal Veda (Lahiri Ayanamsha) dari tanggal, jam, dan koordinat tempat lahir Anda. Jika jam lahir tidak diketahui, perhitungan memakai pukul 12:00.',
     faqHeading: 'Pertanyaan yang Sering Diajukan',
@@ -204,7 +334,17 @@ const SEO_I18N = {
     ]
   },
   fr: {
-    inlineCtaLabel: 'Vérifiez gratuitement votre signe lunaire et votre Dasha actuel',
+    inlineCtaLabels: {
+      palmistry: 'Rapport recommandé — croisez votre paume et votre thème natal védique',
+      career: 'Rapport recommandé — découvrez votre vocation, vos finances et le bon timing',
+      marriage: 'Rapport recommandé — explorez votre compatibilité et les périodes de mariage',
+      dasha: 'Rapport recommandé — suivez votre cycle Dasha et les tournants de l’année',
+      dashaKarma: 'Rapport recommandé — déchiffrez votre axe karmique et les tournants de l’année',
+      nakshatra: 'Rapport recommandé — approfondissez votre Nakshatra et votre mission de vie',
+      horoscope: 'Rapport recommandé — lecture complète de votre thème natal et Lagna',
+      indianAstrology: 'Rapport recommandé — obtenez votre lecture védique personnalisée complète',
+      freeReading: 'Au-delà du gratuit — rapport complet des 9 planètes et cycles Dasha'
+    },
     premiseLabel: 'Base de calcul',
     premiseBody: 'Libertas Jyotish calcule les thèmes selon le zodiaque sidéral védique (Ayanamsha Lahiri) à partir de votre date, heure et coordonnées de naissance. Si l’heure est inconnue, le calcul utilise 12h00.',
     faqHeading: 'Questions fréquentes',
@@ -230,7 +370,17 @@ const SEO_I18N = {
     ]
   },
   de: {
-    inlineCtaLabel: 'Mondzeichen & aktuelle Dasha-Phase kostenlos prüfen',
+    inlineCtaLabels: {
+      palmistry: 'Empfohlener Bericht — verbinden Sie Handlesen und vedisches Geburtshoroskop',
+      career: 'Empfohlener Bericht — erkennen Sie Berufung, Finanzen & ideales Karrieretiming',
+      marriage: 'Empfohlener Bericht — prüfen Sie Partnerschafts-Kompatibilität & Ehe-Timing',
+      dasha: 'Empfohlener Bericht — sehen Sie Ihre Dasha-Phase und die Wendepunkte des Jahres',
+      dashaKarma: 'Empfohlener Bericht — entschlüsseln Sie Ihre Karma-Achse und Jahreswenden',
+      nakshatra: 'Empfohlener Bericht — vertiefen Sie Ihr Nakshatra und Ihre Lebensaufgabe',
+      horoscope: 'Empfohlener Bericht — vollständige Deutung Ihres Geburtshoroskops & Lagna',
+      indianAstrology: 'Empfohlener Bericht — erleben Sie eine fundierte vedische Einzelanalyse',
+      freeReading: 'Mehr als der Gratis-Check — vollständiger 9-Planeten- & Dasha-Bericht'
+    },
     premiseLabel: 'Berechnungsgrundlage',
     premiseBody: 'Libertas Jyotish berechnet Horoskope nach dem traditionellen vedischen siderischen Tierkreis (Lahiri-Ayanamsha) aus Geburtsdatum, -zeit und den Koordinaten des Geburtsorts. Bei unbekannter Geburtszeit wird 12:00 Uhr verwendet.',
     faqHeading: 'Häufig gestellte Fragen',
@@ -404,15 +554,18 @@ ${toolLinks}
 </aside>`;
   }
 
-  function inlineCta(topicSlug) {
-    const tool = TOOL_FOR_SLUG[topicSlug] || DEFAULT_TOOL;
-    const toolLabel = locale.strings[tool.key];
-    const calLabel = locale.strings['menu.calendar'];
+  function inlineCta(topicSlug, itemSlug = null) {
+    const cfg = (itemSlug && INLINE_CTA_BY_TOPIC[itemSlug])
+      || INLINE_CTA_BY_TOPIC[topicSlug]
+      || INLINE_CTA_BY_TOPIC.horoscope;
+    const label = seo.inlineCtaLabels[cfg.labelKey] || seo.inlineCtaLabels.horoscope;
+    const links = cfg.buttons
+      .map((btn) => `<a class="guide-inline-cta-btn${btn.secondary ? ' is-secondary' : ''}" href="/${LANG}/${btn.path}">${esc(locale.strings[btn.key])}</a>`)
+      .join('\n');
     return `<aside class="guide-inline-cta">
-<p class="guide-inline-cta-label">${esc(seo.inlineCtaLabel)}</p>
+<p class="guide-inline-cta-label">${esc(label)}</p>
 <div class="guide-inline-cta-links">
-<a class="guide-inline-cta-btn" href="/${LANG}/${tool.path}">${esc(toolLabel)}</a>
-<a class="guide-inline-cta-btn is-secondary" href="/${LANG}/yearly">${esc(calLabel)}</a>
+${links}
 </div>
 </aside>`;
   }
@@ -421,9 +574,9 @@ ${toolLinks}
     return `<p class="guide-premise"><strong>${esc(seo.premiseLabel)}:</strong> ${esc(seo.premiseBody)}</p>`;
   }
 
-  function sectionsWithMidCta(sections, topicSlug) {
+  function sectionsWithMidCta(sections, topicSlug, itemSlug = null) {
     const mid = sections.length >= 3 ? Math.floor(sections.length / 2) : -1;
-    return sections.map((s, i) => (i + 1 === mid ? `${sectionHtml(s)}\n${inlineCta(topicSlug)}` : sectionHtml(s))).join('\n');
+    return sections.map((s, i) => (i + 1 === mid ? `${sectionHtml(s)}\n${inlineCta(topicSlug, itemSlug)}` : sectionHtml(s))).join('\n');
   }
 
   function resolveFaq(page, fallbackFaq) {
@@ -632,8 +785,8 @@ ${breadcrumbNav(crumbs)}
 <article class="guide-rich">
 ${hero}
 <div class="guide-body">
-${item.spotlight ? `${spotlightHtml(item.spotlight)}\n` : ''}${inlineCta(col.parent)}
-${sectionsWithMidCta(item.sections, col.parent)}
+${item.spotlight ? `${spotlightHtml(item.spotlight)}\n` : ''}${inlineCta(col.parent, slug)}
+${sectionsWithMidCta(item.sections, col.parent, slug)}
 ${premiseHtml()}
 ${faqHtml(faqData)}
 <p class="note">${esc(ui.disclaimer)}</p>
