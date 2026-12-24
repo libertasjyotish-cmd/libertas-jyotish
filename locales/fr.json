@@ -965,6 +965,12 @@
     "about.snsPinHandle": "@libertasjyotishfr",
     "about.snsMailHandle": "Inscription via le bilan gratuit",
     "tools.common.premiseLabel": "Base de calcul",
-    "tools.common.premiseBody": "Libertas Jyotish calcule les thèmes selon le zodiaque sidéral védique (Ayanamsha Lahiri) à partir de votre date, heure et coordonnées de naissance. Si l’heure est inconnue, le calcul utilise 12h00."
+    "tools.common.premiseBody": "Libertas Jyotish calcule les thèmes selon le zodiaque sidéral védique (Ayanamsha Lahiri) à partir de votre date, heure et coordonnées de naissance. Si l’heure est inconnue, le calcul utilise 12h00.",
+    "tools.common.resultCtaTitleMoon": "Votre rapport personnalisé pour la Lune en {name}",
+    "tools.common.resultCtaTitleNak": "Votre rapport personnalisé pour le Nakshatra {name}",
+    "tools.common.resultCtaTitleDasha": "Votre rapport personnalisé pour la période {name}",
+    "tools.common.resultCtaBody": "Allez au-delà de {name} seul : croisez vos 9 planètes, votre Lagna et vos sous-périodes Antardasha pour connaître vos tournants clés de l’année à venir.",
+    "tools.common.resultCtaYearly": "Voir le Calendrier Annuel",
+    "tools.common.resultCtaReport": "Voir la Lecture Complète de Vie"
   }
 }

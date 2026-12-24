@@ -965,6 +965,12 @@
     "about.snsPinHandle": "@libertasjyotishes",
     "about.snsMailHandle": "Suscríbete desde el diagnóstico gratuito",
     "tools.common.premiseLabel": "Base de cálculo",
-    "tools.common.premiseBody": "Libertas Jyotish calcula las cartas con el zodíaco sideral védico (Ayanamsha Lahiri) a partir de la fecha, hora y coordenadas del lugar de nacimiento. Si no conoces la hora, se calcula con las 12:00."
+    "tools.common.premiseBody": "Libertas Jyotish calcula las cartas con el zodíaco sideral védico (Ayanamsha Lahiri) a partir de la fecha, hora y coordenadas del lugar de nacimiento. Si no conoces la hora, se calcula con las 12:00.",
+    "tools.common.resultCtaTitleMoon": "Tu informe personalizado para Luna en {name}",
+    "tools.common.resultCtaTitleNak": "Tu informe personalizado para Nakshatra {name}",
+    "tools.common.resultCtaTitleDasha": "Tu informe personalizado para tu período {name}",
+    "tools.common.resultCtaBody": "Más allá de {name}: combina tus 9 planetas, Lagna y subperíodos Antardasha para conocer tus puntos de inflexión y mejores meses del próximo año.",
+    "tools.common.resultCtaYearly": "Ver Calendario de Fortuna Anual",
+    "tools.common.resultCtaReport": "Ver Lectura Completa de Vida"
   }
 }

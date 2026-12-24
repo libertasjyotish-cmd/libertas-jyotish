@@ -965,6 +965,12 @@
     "about.snsPinHandle": "@libertasjyotishid",
     "about.snsMailHandle": "Daftar lewat formulir bacaan gratis",
     "tools.common.premiseLabel": "Dasar perhitungan",
-    "tools.common.premiseBody": "Libertas Jyotish menghitung bagan dengan sistem Sidereal Veda (Lahiri Ayanamsha) dari tanggal, jam, dan koordinat tempat lahir Anda. Jika jam lahir tidak diketahui, perhitungan memakai pukul 12:00."
+    "tools.common.premiseBody": "Libertas Jyotish menghitung bagan dengan sistem Sidereal Veda (Lahiri Ayanamsha) dari tanggal, jam, dan koordinat tempat lahir Anda. Jika jam lahir tidak diketahui, perhitungan memakai pukul 12:00.",
+    "tools.common.resultCtaTitleMoon": "Laporan Personal untuk Zodiak Bulan {name}",
+    "tools.common.resultCtaTitleNak": "Laporan Personal untuk Nakshatra {name}",
+    "tools.common.resultCtaTitleDasha": "Laporan Waktu Personal untuk Periode {name}",
+    "tools.common.resultCtaBody": "Lebih dalam dari {name} saja: padukan ke-9 planet, Lagna, dan sub-periode Antardasha Anda untuk melihat titik balik penting dan panduan 1 tahun ke depan.",
+    "tools.common.resultCtaYearly": "Lihat Kalender Keberuntungan Tahunan",
+    "tools.common.resultCtaReport": "Lihat Pembacaan Hidup Lengkap"
   }
 }

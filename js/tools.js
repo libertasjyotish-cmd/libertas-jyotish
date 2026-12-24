@@ -110,6 +110,62 @@
     guideNote.hidden = false;
   }
 
+  // 計算結果の直下に、結果名（月星座・ナクシャトラ・ダシャー）を差し込んだ専用鑑定書CTAを出す。
+  function renderResultCta(data) {
+    var box = document.getElementById('tool-result-cta');
+    if (!box || !config.resultCta) return;
+    var name = '';
+    var titleTpl = '';
+    if (tool === 'moon-sign' && data.moonSign) {
+      name = data.moonSign;
+      titleTpl = config.resultCta.titleMoon;
+    } else if (tool === 'nakshatra' && data.nakshatra) {
+      name = data.nakshatra;
+      titleTpl = config.resultCta.titleNak;
+    } else if (tool === 'dasha' && data.dasha && data.dasha.name) {
+      name = data.dasha.name;
+      titleTpl = config.resultCta.titleDasha;
+    }
+    if (!name || !titleTpl) {
+      box.hidden = true;
+      return;
+    }
+    box.textContent = '';
+    var title = document.createElement('p');
+    title.className = 'tool-result-cta-title';
+    title.textContent = fill(titleTpl, { name: name });
+
+    var body = document.createElement('p');
+    body.className = 'tool-result-cta-body';
+    body.textContent = fill(config.resultCta.body, { name: name });
+
+    var actions = document.createElement('div');
+    actions.className = 'tool-result-cta-actions';
+
+    var yearly = document.createElement('a');
+    yearly.className = 'guide-inline-cta-btn';
+    yearly.href = '/' + lang + '/yearly';
+    yearly.textContent = config.resultCta.yearly;
+    yearly.addEventListener('click', function () {
+      track('tool_cta_click', { target: 'result_yearly' });
+    });
+
+    var report = document.createElement('a');
+    report.className = 'guide-inline-cta-btn is-secondary';
+    report.href = '/' + lang + '/pdf-purchase';
+    report.textContent = config.resultCta.report;
+    report.addEventListener('click', function () {
+      track('tool_cta_click', { target: 'result_report' });
+    });
+
+    actions.appendChild(yearly);
+    actions.appendChild(report);
+    box.appendChild(title);
+    box.appendChild(body);
+    box.appendChild(actions);
+    box.hidden = false;
+  }
+
   function errorMessage(statusCode, code) {
     if (statusCode === 422 || code === 'place_not_found') return config.errors.placeNotFound;
     if (code === 'invalid_date') return config.errors.date;
@@ -147,6 +203,7 @@
       values.textContent = '';
       renderValues(res.data);
       renderGuide(res.data);
+      renderResultCta(res.data);
       var share = document.getElementById('tool-share');
       if (share) share.hidden = true;
       if (share && tool === 'nakshatra' && res.data.nakshatraSlug && window.LJShareCard && config.share) {
