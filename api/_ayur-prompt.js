@@ -304,82 +304,73 @@ ${JSON.stringify({
 
     part4: `${header}
 
-【担当パート】第4章｜実践処方箋：5つの具体手札と Before → After
-※このパートは読者が「明日からそのまま使えて、本当に生活が変わる」と実感できる最重要パートです。合計 2,800〜3,400文字程度の高密度で書いてください。
-※【厳禁】「無理をしない」「余白を作る」「自分のペースを大切にする」「リラックスする」「気が向いたら試す」といった抽象論・精神論・誰にでも言える一般健康法を一切禁止します。
-※必ず、この方の確定データ（生まれの器・相反構造・体重引力・環境感度・維持コスト・逆効果ガード・星回り）にピンポイントで噛み合う「時間・温度・場所・食べ方・言い回し・物理的配置」レベルの具体的な手順へ落とし込んでください。
+【担当パート】第4章｜あなたの取扱説明書（免罪符・古典アーユルヴェーダの性質相性・判断基準・自己解釈の転換）
+※このパートは合計 2,600〜3,200文字程度で書いてください。
+※【厳禁】「暖房は〇℃にする」「〇分間座る」「〇〇を先に食べる」「2〜4週間で改善する」といった、医学的・個人別の効果保証ができない現代ライフハック・処方箋・改善の約束を一切禁止します。
+※【グローバル普遍ルール】将来の多言語・世界展開を前提とし、特定の国・文化・宗教・食材に依存する表現（ギー、特定インド産ハーブ、オイル塗布儀礼、沐浴、味噌汁や特定国の料理名など）は一切禁止します。世界中どの地域・文化・食習慣の読者でもそのまま応用できる「普遍的な性質の相性（温冷・乾潤・軽重・動静・刺激の強弱・六味の性質）」と判断基準だけで書いてください。
+※「〇〇してください」という押し付けではなく、①5000年の古典アーユルヴェーダ体系上の『性質の相性（同質は増やし、異質は鎮める：温冷・乾潤・軽重・動静・六味・アグニ等）』、②この方の出生図・相反構造・維持コストから見た『避けるべき地雷と、迷った時の判断基準』、③『これまでの誤解 → 構造から見た本来の解釈』の3本柱で、読者が一生使える「自分の取扱説明書」として書いてください。
 
 【出力 JSON スキーマ】
 ${JSON.stringify({
   chapter4_next: {
-    title: '第4章｜実践処方箋（やらなくていいこと・5つの具体手札・現実的な変化）',
+    title: '第4章｜あなたの取扱説明書（地雷・古典アーユルヴェーダの性質相性・判断基準）',
     no_need_cares: [
-      'やらなくていい定番ケア1（なぜこの方の器・相反構造では逆効果になるのかのメカニズム込み、150〜200文字）',
+      'やらなくていい定番ケア1（なぜこの方の器・相反構造では逆効果になりやすいかのメカニズム込み、150〜200文字）',
       'やらなくていい定番ケア2（メカニズム込み、150〜200文字）',
       'やらなくていい定番ケア3（メカニズム込み、150〜200文字）'
     ],
-    tool_catalog: {
+    handbook: {
       constitution: {
-        trigger: 'いつ使うか（具体的な時間帯・体感のサイン。例：起床後30分や夕方17時頃の冷えと頭熱が同時に出た瞬間など、40〜70文字）',
-        action: '具体的に何をするか（温度・時間・部位・手順まで明記した明日から再現できる具体処方。抽象論禁止、180〜250文字）',
-        why: 'なぜこの方の器・相反構造に効くのか（体質と神経・星回りの根拠、100〜140文字）',
-        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+        landmine: '体質・自律神経が崩れやすい典型的な地雷・悪化条件（80〜120文字）',
+        classical_principle: '古典アーユルヴェーダ（グナ＝性質の法則）から見た相性——この方の器で増やすと乱れやすい性質（例：乾・冷・動・鋭など）と、体系上バランスを取りやすい反対の性質（150〜210文字）',
+        decision_rule: '日々の選択で迷った時の判断基準（「〇〇しろ」ではなく、どういう物差しで選べば自分を削りにくいか、100〜150文字）'
       },
       food_digestion: {
-        trigger: 'いつ使うか（食事・間食・外食・夜の反動が起きる具体的タイミング、40〜70文字）',
-        action: '具体的に何をするか（制限や我慢ではなく、この方の体重引力・消化力に合う食べる順番・温度・味付け・時間帯の具体策。特定サプリや極端な制限は禁止、180〜250文字）',
-        why: 'なぜこの方の代謝と神経に効くのか（体重パターン・維持コストとの因果、100〜140文字）',
-        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+        landmine: '食・消化・体重バランスが乱れやすい条件や思い込み（80〜120文字）',
+        classical_principle: '古典アーユルヴェーダの消化力（アグニ）と六味（甘・酸・塩・辛・苦・渋）・温冷乾潤の性質から見た相性。ダイエット法や個別レシピの押し付けは禁止（150〜210文字）',
+        decision_rule: '食事や外食・間食を選ぶ時の判断基準（100〜150文字）'
       },
       sensory_space: {
-        trigger: 'いつ使うか（空調・照明・音・におい・机や寝室で消耗が始まる具体的場面、40〜70文字）',
-        action: '具体的に何をするか（風向き・光量・遮音・換気・席や寝具の物理的配置など、維持コストを自動で下げる環境設定の具体手順、180〜250文字）',
-        why: 'なぜこの方の五感感度・相反構造に効くのか（100〜140文字）',
-        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+        landmine: '神経の維持コストを無自覚に跳ね上げる空間・五感の環境地雷（80〜120文字）',
+        classical_principle: '五感と五大元素（空・風・火・水・地）の性質から見た、この方の器が消耗しやすい刺激の質と落ち着きやすい環境条件（150〜210文字）',
+        decision_rule: '住まい・作業場所・滞在先を選ぶ／見直す時の判断基準（100〜150文字）'
       },
       boundaries: {
-        trigger: 'いつ使うか（人付き合い・仕事・依頼・帰宅後にどっと削られる具体的場面、40〜70文字）',
-        action: '具体的に何をするか（予定の組み方・即答を避ける具体的フレーズ・帰宅後の切り替え手順など、外向き疲労を遮断する具体ルール、180〜250文字）',
-        why: 'なぜこの方の防御モード・消耗連鎖を止められるのか（100〜140文字）',
-        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+        landmine: '対人関係・仕事で限界を超えて消耗しやすい関わり方の地雷（80〜120文字）',
+        classical_principle: 'この方の器・防御モード・消耗連鎖の構造から見て、エネルギーが漏れやすい関係性と、自然に保てる距離感の性質（150〜210文字）',
+        decision_rule: '依頼・予定・人付き合いを引き受けるか断るか迷った時の判断基準（100〜150文字）'
       },
       astro_reposition: {
-        trigger: 'いつ使うか（今のダシャー期・季節の変わり目・仕事や役割で空回りを感じる場面、40〜70文字）',
-        action: '具体的に何をするか（出生図の月・月宿・惑星配置と現在のダシャーを活かし、頑張り方ではなく「引き受ける役割・作業時間帯・集中する場所」をどう配置換えするか、180〜250文字）',
-        why: 'なぜこの方の星回りと相性が良いのか（確定データの星・ダシャーを根拠に、100〜140文字）',
-        avoid: '今の時期にやりがちな逆効果の行動（1文、50〜80文字）'
+        landmine: '現在のダシャー期や星回りと噛み合わなくなりやすい頑張り方・立ち位置の地雷（80〜120文字）',
+        classical_principle: '出生図の月・月宿・惑星配置と現在のダシャー（確定データのみ）から見て、この方が本来の力を発揮しやすい環境・役割の性質（150〜210文字）',
+        decision_rule: '仕事・役割・活動の場を選び直す時の判断基準（100〜150文字）'
       }
     },
-    before_after: [
+    perspective_shifts: [
       {
-        domain: '朝の立ち上がり（起床〜午前）',
-        before: '今まさに起きている具体的な消耗場面（いつ・何が起きてどう削られているか、80〜110文字）',
-        switch_point: 'どの手札の何を変えたか（具体的な切り替えレバー、40〜65文字）',
-        after: '2〜4週間後に現実に起きる具体的な体感・行動の変化（大げさな誇張禁止、85〜115文字）'
+        domain: '朝の重さ・動き出しにくさ',
+        old_view: 'これまで抱きやすかった誤解や自己否定（例：気合が足りない、怠けている等、70〜100文字）',
+        structural_view: '器・性質・星回りの構造から見た本来の解釈（効果保証ではなく、自分の見方がどう変わるか、100〜140文字）'
       },
       {
-        domain: '空間・空調・五感の消耗',
-        before: '今起きている具体的な消耗場面（80〜110文字）',
-        switch_point: '具体的な切り替えレバー（40〜65文字）',
-        after: '2〜4週間後の現実的な変化（85〜115文字）'
+        domain: '空間・五感への敏感さ',
+        old_view: 'これまでの誤解（70〜100文字）',
+        structural_view: '構造から見た本来の解釈（100〜140文字）'
       },
       {
-        domain: '食・夕方の反動と体型管理',
-        before: '今起きている具体的な消耗場面（80〜110文字）',
-        switch_point: '具体的な切り替えレバー（40〜65文字）',
-        after: '2〜4週間後の現実的な変化（85〜115文字）'
+        domain: '食・体重・代謝の揺れ',
+        old_view: 'これまでの誤解（70〜100文字）',
+        structural_view: '構造から見た本来の解釈（100〜140文字）'
       },
       {
-        domain: '対人・仕事と帰宅後の回復',
-        before: '今起きている具体的な消耗場面（80〜110文字）',
-        switch_point: '具体的な切り替えレバー（40〜65文字）',
-        after: '2〜4週間後の現実的な変化（85〜115文字）'
+        domain: '対人疲れ・帰宅後の電池切れ',
+        old_view: 'これまでの誤解（70〜100文字）',
+        structural_view: '構造から見た本来の解釈（100〜140文字）'
       },
       {
-        domain: '夜の切り替えと自己認識',
-        before: '今起きている具体的な消耗場面（80〜110文字）',
-        switch_point: '具体的な切り替えレバー（40〜65文字）',
-        after: '2〜4週間後の現実的な変化（85〜115文字）'
+        domain: '自分の中の矛盾感',
+        old_view: 'これまでの誤解（70〜100文字）',
+        structural_view: '構造から見た本来の解釈（100〜140文字）'
       }
     ]
   }
@@ -510,35 +501,37 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
 
   clean.chapter4_next = (clean.chapter4_next && typeof clean.chapter4_next === 'object') ? clean.chapter4_next : {};
   clean.chapter4_next.no_need_cares = toStringArray(clean.chapter4_next.no_need_cares);
-  const rawTc = (clean.chapter4_next.tool_catalog && typeof clean.chapter4_next.tool_catalog === 'object') ? clean.chapter4_next.tool_catalog : {};
-  const normTool = (v) => {
+  const rawHb = (clean.chapter4_next.handbook && typeof clean.chapter4_next.handbook === 'object')
+    ? clean.chapter4_next.handbook
+    : ((clean.chapter4_next.tool_catalog && typeof clean.chapter4_next.tool_catalog === 'object') ? clean.chapter4_next.tool_catalog : {});
+  const normHandbookItem = (v) => {
     if (!v) return null;
-    if (typeof v === 'string') return { trigger: '', action: v.trim(), why: '', avoid: '' };
+    if (typeof v === 'string') return { landmine: '', classical_principle: v.trim(), decision_rule: '' };
     if (typeof v === 'object') {
       return {
-        trigger: toText(v.trigger),
-        action: toText(v.action),
-        why: toText(v.why),
-        avoid: toText(v.avoid)
+        landmine: toText(v.landmine || v.avoid || v.trigger),
+        classical_principle: toText(v.classical_principle || v.why || v.action),
+        decision_rule: toText(v.decision_rule || (v.classical_principle ? '' : v.action))
       };
     }
     return null;
   };
-  clean.chapter4_next.tool_catalog = {
-    constitution: normTool(rawTc.constitution),
-    food_digestion: normTool(rawTc.food_digestion),
-    sensory_space: normTool(rawTc.sensory_space),
-    boundaries: normTool(rawTc.boundaries),
-    astro_reposition: normTool(rawTc.astro_reposition)
+  clean.chapter4_next.handbook = {
+    constitution: normHandbookItem(rawHb.constitution),
+    food_digestion: normHandbookItem(rawHb.food_digestion),
+    sensory_space: normHandbookItem(rawHb.sensory_space),
+    boundaries: normHandbookItem(rawHb.boundaries),
+    astro_reposition: normHandbookItem(rawHb.astro_reposition)
   };
-  const rawBa = Array.isArray(clean.chapter4_next.before_after) ? clean.chapter4_next.before_after : [];
-  clean.chapter4_next.before_after = rawBa
+  const rawPs = Array.isArray(clean.chapter4_next.perspective_shifts)
+    ? clean.chapter4_next.perspective_shifts
+    : (Array.isArray(clean.chapter4_next.before_after) ? clean.chapter4_next.before_after : []);
+  clean.chapter4_next.perspective_shifts = rawPs
     .filter((row) => row && typeof row === 'object')
     .map((row) => ({
       domain: String(row.domain || ''),
-      before: String(row.before || ''),
-      switch_point: String(row.switch_point || ''),
-      after: String(row.after || '')
+      old_view: String(row.old_view || row.before || ''),
+      structural_view: String(row.structural_view || row.after || '')
     }));
 
   clean.chapter5_life = (clean.chapter5_life && typeof clean.chapter5_life === 'object') ? clean.chapter5_life : {};
@@ -584,9 +577,11 @@ function hasText(val) {
   return typeof val === 'string' && val.trim().length > 0;
 }
 
-function hasToolText(val) {
+function hasHandbookText(val) {
   if (hasText(val)) return true;
-  if (val && typeof val === 'object') return hasText(val.action);
+  if (val && typeof val === 'object') {
+    return hasText(val.classical_principle) || hasText(val.decision_rule) || hasText(val.action);
+  }
   return false;
 }
 
@@ -605,18 +600,22 @@ const PART_VALIDATORS = {
     && obj.chapter3_gap.hypotheses.length >= 4
     && obj.chapter3_gap.hypotheses.slice(0, 4).every((h) => h && hasText(h.body))
   ),
-  part4: (obj) => Boolean(
-    obj?.chapter4_next
-    && obj.chapter4_next.tool_catalog
-    && hasToolText(obj.chapter4_next.tool_catalog.constitution)
-    && hasToolText(obj.chapter4_next.tool_catalog.food_digestion)
-    && hasToolText(obj.chapter4_next.tool_catalog.sensory_space)
-    && hasToolText(obj.chapter4_next.tool_catalog.boundaries)
-    && hasToolText(obj.chapter4_next.tool_catalog.astro_reposition)
-    && Array.isArray(obj.chapter4_next.before_after)
-    && obj.chapter4_next.before_after.length >= 3
-    && obj.chapter4_next.before_after.every((r) => r && hasText(r.before) && hasText(r.after))
-  ),
+  part4: (obj) => {
+    const ch4 = obj?.chapter4_next;
+    const hb = ch4?.handbook || ch4?.tool_catalog;
+    const ps = Array.isArray(ch4?.perspective_shifts) ? ch4.perspective_shifts : ch4?.before_after;
+    return Boolean(
+      ch4 && hb
+      && hasHandbookText(hb.constitution)
+      && hasHandbookText(hb.food_digestion)
+      && hasHandbookText(hb.sensory_space)
+      && hasHandbookText(hb.boundaries)
+      && hasHandbookText(hb.astro_reposition)
+      && Array.isArray(ps)
+      && ps.length >= 3
+      && ps.every((r) => r && hasText(r.old_view || r.before) && hasText(r.structural_view || r.after))
+    );
+  },
   part5: (obj) => Boolean(
     obj?.chapter5_life && hasText(obj.chapter5_life.dasha_forecast) && hasText(obj.chapter5_life.life_direction)
   )
