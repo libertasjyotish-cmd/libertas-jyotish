@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishpt/",
     "about.snsPinHandle": "@libertasjyotishpt",
-    "about.snsMailHandle": "Inscreva-se pelo diagnóstico gratuito"
+    "about.snsMailHandle": "Inscreva-se pelo diagnóstico gratuito",
+    "tools.common.premiseLabel": "Base de cálculo",
+    "tools.common.premiseBody": "O Libertas Jyotish calcula o mapa pelo zodíaco sideral védico (Ayanamsha Lahiri) com base na data, hora e coordenadas do local de nascimento. Se a hora for desconhecida, o cálculo usa 12:00."
   }
 }

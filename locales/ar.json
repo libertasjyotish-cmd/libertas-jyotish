@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotish/",
     "about.snsPinHandle": "@libertasjyotish",
-    "about.snsMailHandle": "اشترك عبر نموذج القراءة المجانية"
+    "about.snsMailHandle": "اشترك عبر نموذج القراءة المجانية",
+    "tools.common.premiseLabel": "أساس الحساب",
+    "tools.common.premiseBody": "يحسب Libertas Jyotish الخرائط الفلكية وفق النظام الفيدي الفلكي الثابت (Sidereal / Lahiri Ayanamsha) بالاعتماد على تاريخ ووقت وإحداثيات مكان الميلاد. وإذا كان وقت الميلاد غير معروف يُحسب على الساعة 12:00 ظهراً."
   }
 }

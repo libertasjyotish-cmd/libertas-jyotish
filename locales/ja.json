@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJyotish",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishja/",
     "about.snsPinHandle": "@libertasjyotishja",
-    "about.snsMailHandle": "無料診断のメール登録で受け取れます"
+    "about.snsMailHandle": "無料診断のメール登録で受け取れます",
+    "tools.common.premiseLabel": "計算前提",
+    "tools.common.premiseBody": "Libertas Jyotish の計算は、インド占星術の伝統的なサイデリアル方式（ラヒリ・アヤナムシャ）に基づき、生年月日・出生時刻・出生地の緯度経度から算出しています。出生時刻が不明な場合は12:00で計算します。"
   }
 }
