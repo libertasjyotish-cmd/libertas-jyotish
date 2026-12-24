@@ -2,8 +2,17 @@
   'use strict';
 
   var STORAGE_RESULT_KEY = 'lj_ayur_result_v1';
+  var STORAGE_FEEDBACK_KEY = 'lj_ayur_feedback_v1';
   var votes = {};
   var satisfaction = null;
+
+  try {
+    var savedFb = JSON.parse(sessionStorage.getItem(STORAGE_FEEDBACK_KEY) || 'null');
+    if (savedFb && typeof savedFb === 'object') {
+      if (savedFb.votes && typeof savedFb.votes === 'object') votes = savedFb.votes;
+      if (typeof savedFb.satisfaction === 'number') satisfaction = savedFb.satisfaction;
+    }
+  } catch (e) { /* ignore */ }
 
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
@@ -246,9 +255,16 @@
         })
           .then(function (res) { return res.json(); })
           .then(function (j) {
-            fbMsg.textContent = j && j.ok
-              ? '匿名フィードバックを記録しました（テストモード）。ありがとうございます。'
-              : '送信に失敗しました。';
+            if (j && j.ok) {
+              try {
+                sessionStorage.setItem(STORAGE_FEEDBACK_KEY, JSON.stringify({ votes: votes, satisfaction: satisfaction }));
+              } catch (e) { /* ignore */ }
+              fbMsg.textContent = j.persisted
+                ? '匿名フィードバックを保存しました。ありがとうございます。'
+                : 'テストモードで受付確認しました（本番DB未接続のためサーバー保存はされず、このブラウザ内にのみ一時保持されます）。';
+            } else {
+              fbMsg.textContent = '送信に失敗しました。';
+            }
             sendBtn.disabled = false;
           })
           .catch(function () {

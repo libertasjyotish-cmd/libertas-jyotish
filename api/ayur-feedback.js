@@ -22,7 +22,9 @@ module.exports = (req, res) => {
 
   return res.status(200).json({
     ok: true,
-    saved: 'test_mode',
+    persisted: false,
+    mode: 'test_mode',
+    message: 'テストモードで受付確認しました（本番DB未接続のためサーバーへは永続保存されません）。',
     hypothesis_feedback: cleaned,
     satisfaction_score: satisfactionScore
   });
