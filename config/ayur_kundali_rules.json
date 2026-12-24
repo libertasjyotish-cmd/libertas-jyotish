@@ -45,12 +45,12 @@
     "V-P-K": { "ja": "巡る季節の庭", "en": "Balanced Garden", "summary": "高バランス・環境ミラー型" }
   },
   "blocks_meta": [
-    { "block": 1, "ja": "① 環境・五感の反応", "en": "Environment & Senses" },
-    { "block": 2, "ja": "② 肌・髪・体温・むくみ", "en": "Skin, Hair & Body Signals" },
-    { "block": 3, "ja": "③ 体型・体重の動き方", "en": "Weight & Body Gravity" },
-    { "block": 4, "ja": "④ 食事・消化・お腹のクセ", "en": "Appetite & Digestion" },
-    { "block": 5, "ja": "⑤ 夜・睡眠・朝の立ち上がり", "en": "Night, Sleep & Morning" },
-    { "block": 6, "ja": "⑥ 行動・対人・負荷がかかった時", "en": "Action, People & Under Load" }
+    { "block": 1, "ja": "ブロック①｜空調・天気・五感・空間", "en": "Air, Weather, Senses & Space" },
+    { "block": 2, "ja": "ブロック②｜風呂上がり・鏡・足先・髪・手首・汗", "en": "Skin, Mirror, Feet, Hair & Sweat" },
+    { "block": 3, "ja": "ブロック③｜体重計・外食・昔との違い", "en": "Scale, Dining Out & Changes" },
+    { "block": 4, "ja": "ブロック④｜食卓・作業中・お腹", "en": "Meals, Focus & Gut" },
+    { "block": 5, "ja": "ブロック⑤｜布団・アラーム・休日", "en": "Bedtime, Alarm & Days Off" },
+    { "block": 6, "ja": "ブロック⑥｜机の前・人付き合い・怒り・段取り", "en": "Desk, People, Anger & Planning" }
   ],
   "chips": [
     { "id": "1-1a", "block": 1, "group": "POSITIVE", "text": "夏の屋外の暑さ自体は、意外と平気", "surface": null, "v": 0, "p": 0, "k": 0, "defense": 0, "rebound": 0, "control_cost": 0, "tag": "NAT_HEAT_OK" },
