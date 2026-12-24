@@ -159,8 +159,13 @@
       el('div', { class: 'ayur-gap-item' }, [el('b', { text: 'まだ眠っている側面' }), gf.dormant || '']),
       el('div', { class: 'ayur-gap-item' }, [el('b', { text: 'ずっと重なっている軸' }), gf.aligned || ''])
     ]);
-    var chainOl = el('ol');
-    (ch3.exhaustion_chain || []).forEach(function (step) { chainOl.appendChild(el('li', { text: step })); });
+    var chainOl = el('ol', { class: 'ayur-chain-list' });
+    (ch3.exhaustion_chain || []).forEach(function (step, idx) {
+      chainOl.appendChild(el('li', { class: 'ayur-chain-item' }, [
+        el('span', { class: 'ayur-chain-num', text: String(idx + 1) }),
+        el('span', { class: 'ayur-chain-text', text: step })
+      ]));
+    });
 
     var hypBox = el('div', { class: 'ayur-hyp-box' }, [
       el('h3', { style: 'margin:0 0 6px;color:#5c3a21;border:0;padding:0;', text: '回答には書いていない、星からの先読み仮説（答え合わせ）' }),
@@ -205,47 +210,87 @@
     ]));
 
     // 第4章
-    var ngUl = el('ul');
+    var ngUl = el('ul', { class: 'ayur-ng-list' });
     (ch4.no_need_cares || []).forEach(function (c) { ngUl.appendChild(el('li', { text: c })); });
     var tc = ch4.tool_catalog || {};
-    var tcItems = [
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '体質・リズムの手札' }), tc.constitution || ''])
+    var toolDefs = [
+      { key: 'constitution', num: '手札 01', label: '体質・自律神経リセット' },
+      { key: 'food_digestion', num: '手札 02', label: '食・消化・体重引力' },
+      { key: 'sensory_space', num: '手札 03', label: '空間・五感・環境設定' },
+      { key: 'boundaries', num: '手札 04', label: '対人・仕事・境界線' },
+      { key: 'astro_reposition', num: '手札 05', label: '星回り×立ち位置の調整' }
     ];
-    if (tc.food_digestion) {
-      tcItems.push(el('div', { class: 'ayur-gap-item' }, [el('b', { text: '食と消化・体重引力の手札' }), tc.food_digestion]));
-    }
-    tcItems.push(
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '空間・五感・環境の手札' }), tc.sensory_space || '']),
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '対人境界線・仕事の手札' }), tc.boundaries || '']),
-      el('div', { class: 'ayur-gap-item' }, [el('b', { text: '占星術×配置換えの手札' }), tc.astro_reposition || ''])
-    );
-    var tcGrid = el('div', { class: 'ayur-gap-grid' }, tcItems);
-
-    var tbody = el('tbody');
-    (ch4.before_after || []).forEach(function (row) {
-      tbody.appendChild(el('tr', {}, [
-        el('th', { text: row.domain || '' }),
-        el('td', { text: row.before || '' }),
-        el('td', { text: row.after || '' })
-      ]));
+    var tcList = el('div', { class: 'ayur-tool-list' });
+    toolDefs.forEach(function (def) {
+      var item = tc[def.key];
+      if (!item) return;
+      var cardNodes = [
+        el('div', { class: 'ayur-tool-head' }, [
+          el('span', { class: 'ayur-tool-badge', text: def.num }),
+          el('h4', { text: def.label })
+        ])
+      ];
+      if (typeof item === 'string') {
+        cardNodes.push(el('p', { class: 'ayur-tool-action', text: item }));
+      } else {
+        if (item.trigger) {
+          cardNodes.push(el('div', { class: 'ayur-tool-row' }, [
+            el('span', { class: 'ayur-tool-tag', text: 'いつ使うか' }),
+            el('p', { text: item.trigger })
+          ]));
+        }
+        if (item.action) {
+          cardNodes.push(el('div', { class: 'ayur-tool-row ayur-tool-row-main' }, [
+            el('span', { class: 'ayur-tool-tag ayur-tool-tag-main', text: '具体アクション' }),
+            el('p', { text: item.action })
+          ]));
+        }
+        if (item.why) {
+          cardNodes.push(el('div', { class: 'ayur-tool-row' }, [
+            el('span', { class: 'ayur-tool-tag', text: 'なぜ効くか' }),
+            el('p', { text: item.why })
+          ]));
+        }
+        if (item.avoid) {
+          cardNodes.push(el('div', { class: 'ayur-tool-row ayur-tool-row-avoid' }, [
+            el('span', { class: 'ayur-tool-tag ayur-tool-tag-avoid', text: 'やりがちな逆効果' }),
+            el('p', { text: item.avoid })
+          ]));
+        }
+      }
+      tcList.appendChild(el('div', { class: 'ayur-tool-card' }, cardNodes));
     });
-    var baTable = el('table', { class: 'ayur-ba-table' }, [
-      el('thead', {}, [el('tr', {}, [
-        el('th', { text: '領域' }),
-        el('th', { text: 'Before' }),
-        el('th', { text: '現実的な After' })
-      ])]),
-      tbody
-    ]);
+
+    var baList = el('div', { class: 'ayur-ba-cards' });
+    (ch4.before_after || []).forEach(function (row) {
+      var nodes = [
+        el('h4', { class: 'ayur-ba-domain', text: row.domain || '' }),
+        el('div', { class: 'ayur-ba-step ayur-ba-before' }, [
+          el('span', { class: 'ayur-ba-label', text: 'Before（いまの消耗）' }),
+          el('p', { text: row.before || '' })
+        ])
+      ];
+      if (row.switch_point) {
+        nodes.push(el('div', { class: 'ayur-ba-step ayur-ba-switch' }, [
+          el('span', { class: 'ayur-ba-label', text: '切り替えレバー' }),
+          el('p', { text: row.switch_point })
+        ]));
+      }
+      nodes.push(el('div', { class: 'ayur-ba-step ayur-ba-after' }, [
+        el('span', { class: 'ayur-ba-label', text: '現実的な After（2〜4週間後）' }),
+        el('p', { text: row.after || '' })
+      ]));
+      baList.appendChild(el('div', { class: 'ayur-ba-card' }, nodes));
+    });
 
     var sec4Nodes = [
-      el('h2', { text: ch4.title || '第4章｜具体的な対策と手札' }),
+      el('h2', { text: ch4.title || '第4章｜実践処方箋' }),
       el('h3', { text: 'やらなくていい定番ケア（免罪符）' }),
       ngUl,
-      el('h3', { text: '5領域の実践手札カタログ（気が向いた時だけ）' }),
-      tcGrid,
+      el('h3', { text: '明日から使える5つの具体手札' }),
+      tcList,
       el('h3', { text: '現実的な Before → After' }),
-      baTable
+      baList
     ];
     if (r.oil_safety_note) {
       sec4Nodes.push(el('p', { class: 'pc-note', text: r.oil_safety_note }));

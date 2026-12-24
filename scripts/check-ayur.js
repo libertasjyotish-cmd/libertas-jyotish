@@ -254,9 +254,31 @@ const CASE_A_ASTRO = {
   assert.ok(parts.part5.includes('水星（2037-01〜2054-01）'), 'Next maha from Prokerala timeline must reach prompt');
   assert.ok(parts.part2.includes('root_cause'));
   assert.ok(parts.part4.includes('food_digestion'));
+  assert.ok(parts.part4.includes('switch_point') && parts.part4.includes('抽象論・精神論・誰にでも言える一般健康法を一切禁止'));
   assert.ok(parts.part5.includes('chapter5_life') && parts.part5.includes('life_direction'));
   assert.equal(PART_VALIDATORS.part2({ chapter2_current: {} }), false, 'Empty chapter2_current must be rejected');
   assert.equal(PART_VALIDATORS.part1({ conclusion_card: {}, chapter1_blueprint: {} }), false, 'Empty part1 must be rejected');
+  assert.equal(PART_VALIDATORS.part4({ chapter4_next: { tool_catalog: { constitution: { action: 'a' } }, before_after: [] } }), false, 'Incomplete part4 must be rejected');
+  const normCh4 = sanitizeAyurReport({
+    chapter4_next: {
+      tool_catalog: {
+        constitution: { trigger: '夕方', action: '足首を温める', why: '上下分離のため', avoid: '暖房25度' },
+        food_digestion: '旧形式文字列の手札',
+        sensory_space: { trigger: '机', action: '風向き上向き', why: '直風回避', avoid: '芳香剤' },
+        boundaries: { trigger: '帰宅後', action: '10分無音', why: '緩衝', avoid: '即返信' },
+        astro_reposition: { trigger: '午前', action: '集中2時間確保', why: '月星座', avoid: '全部変更' }
+      },
+      before_after: [
+        { domain: '朝', before: '重い', switch_point: '前夜照明ダウン', after: '軽くなる' },
+        { domain: '空間', before: '直風つらい', switch_point: '風向き固定', after: '夕方残る' },
+        { domain: '食', before: '夜反動', switch_point: '温かい汁物先', after: '安定' }
+      ]
+    }
+  });
+  assert.equal(normCh4.chapter4_next.tool_catalog.constitution.action, '足首を温める');
+  assert.equal(normCh4.chapter4_next.tool_catalog.food_digestion.action, '旧形式文字列の手札');
+  assert.equal(normCh4.chapter4_next.before_after[0].switch_point, '前夜照明ダウン');
+  assert.equal(PART_VALIDATORS.part4(normCh4), true, 'Normalized part4 with 5 tools and 3 before_after must pass');
   assert.ok(countReportChars(malformed) > 0);
 
   console.log('PASS Case E:', {
