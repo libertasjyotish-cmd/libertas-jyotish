@@ -8,7 +8,7 @@ const { zoneForCoordinates, localDateTimeToIso } = require('./_tz');
 const { fetchReportData } = require('./_astrology');
 const { PLANET_JA } = require('./_dictionaries');
 const { rules, analyzeAyur } = require('./_ayur-engine');
-const { typeDisplayName, sanitizeAyurReport, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
+const { typeDisplayName, sanitizeAyurReport, generateAyurReport, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
 
 const SIGN_ORDER = [
   '牡羊座', '牡牛座', '双子座', '蟹座', '獅子座', '乙女座',
@@ -396,7 +396,6 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
   ].filter(Boolean).join(' ');
 
   const rawReport = {
-    mode: 'test_preview',
     conclusion_card: {
       vessel_title: vesselTitle,
       current_motion: hasTrigger
@@ -623,9 +622,44 @@ module.exports = async (req, res) => {
     externalFactors
   });
 
-  const report = buildStructuredPreviewReport(analysis, astro, selectedChips, {
-    approxNotice: geo.notice || null
-  });
+  const selectedTexts = selectedChips
+    .map((id) => CHIP_TEXT_MAP.get(id))
+    .filter(Boolean);
+
+  // エンドユーザー向け本番生成：サンプル以外で GEMINI_API_KEY が設定されていれば
+  // 解析エンジン確定値 × 設問回答 × 出生図＆ダシャーから Gemini で4章鑑定書を個別書き下ろし生成する
+  const apiKey = process.env.GEMINI_API_KEY;
+  let report = null;
+  let reportSource = 'structured_fallback';
+  if (!isSample && !body.skip_ai && apiKey) {
+    try {
+      const deadline = Date.now() + 48000;
+      const aiReport = await generateAyurReport(analysis, astro, {
+        apiKey,
+        lang: 'ja',
+        selectedTexts,
+        deadline
+      });
+      if (aiReport) {
+        if (geo.notice) {
+          aiReport.conclusion_card = aiReport.conclusion_card || {};
+          const prev = aiReport.conclusion_card.tob_unknown_note || '';
+          aiReport.conclusion_card.tob_unknown_note = [prev, geo.notice].filter(Boolean).join(' ');
+        }
+        report = aiReport;
+        reportSource = 'gemini';
+      }
+    } catch (err) {
+      console.error('Ayur Gemini generation fallback:', err && err.message);
+    }
+  }
+
+  if (!report) {
+    report = buildStructuredPreviewReport(analysis, astro, selectedChips, {
+      approxNotice: geo.notice || null
+    });
+    reportSource = isSample ? 'sample' : 'structured_fallback';
+  }
 
   // 内部ラベル（V/P/K・状態モード定数・採点スコア等）はクライアントへ一切返さない
   return res.status(200).json({
@@ -637,6 +671,7 @@ module.exports = async (req, res) => {
       city,
       selected_count: analysis.selected_count,
       astro_source: astroSource,
+      report_source: reportSource,
       approx_notice: geo.notice || null
     },
     report

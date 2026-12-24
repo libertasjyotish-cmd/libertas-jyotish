@@ -1,7 +1,7 @@
 // アーユル・クンダリ Gemini レポート生成プロンプト＆lint検査（CommonJS）
 // 第4部仕様準拠：4章構成・非指図トーン・はみ出し仮説4件・禁止語lint・末尾フッター固定。
 const rules = require('../config/ayur_kundali_rules.json');
-const { generateWithGemini } = require('./_gemini');
+const { listGeminiModels, generateWithGemini } = require('./_gemini');
 
 const OIL_SAFETY_NOTE = '※外用オイルを使う場合は、耳の中へは注入せず、赤みやかゆみなど刺激を感じた時は使用を控えてください。';
 const TOB_UNKNOWN_NOTE = '※出生時刻が未入力のため、ラグナ（上昇宮）や第1室・第6室は使わず、月・月宿（ナクシャトラ）・惑星配置・ダシャーを中心に算出しています。';
@@ -97,7 +97,8 @@ function buildAyurPrompt(analysis, astro, { lang = 'ja', selectedTexts = [] } = 
     `- 環境感度: ${analysis.env_sensitivity} / 維持コスト: ${analysis.control_cost_level} / 慢性警戒: ${analysis.chronic_vigilance ? 'あり' : 'なし'}`,
     `- 時期の風: ${analysis.dasha_wind?.maha?.planet || '不明'}（主要質: ${analysis.dasha_wind?.primary_dosha || 'なし'}）`,
     `- 基準点バイアス: ${(analysis.baseline_bias || []).join(', ') || 'なし'} / 消耗連鎖発火: ${analysis.consumption_chain?.triggered ? 'あり' : 'なし'}`,
-    `- 外的要因: ${(analysis.external_factors || []).join(', ') || 'なし'} / 回答数: ${analysis.selected_count || 0}件`,
+    `- 外的要因: ${(analysis.external_factors || []).join(', ') || 'なし'} / 回答数: ${analysis.selected_count || 0}件${analysis.has_trigger_data ? '' : '（日常チェック未選択：現在の傾向は断定せず出生図中心で書くこと）'}`,
+    `- ギャップ4分類の確定軸: 抑えられている=${(analysis.gap_four?.suppressed || []).join(',') || 'なし'} / 濃く出ている=${(analysis.gap_four?.amplified || []).join(',') || 'なし'} / 眠っている=${(analysis.gap_four?.dormant || []).join(',') || 'なし'} / 重なっている=${(analysis.gap_four?.aligned || []).join(',') || 'なし'}`,
     `- 相反ペア検出番号: ${(analysis.contradiction_pairs || []).join(', ') || 'なし'}`,
     `- 体重パターン: ${(analysis.weight_patterns || []).join(', ') || '特記なし'}`,
     `- やらなくていい定番ケア（必須反映）: ${guardList.join(' / ') || '無理な生活改善'}`,
@@ -243,22 +244,50 @@ function parseJsonResponse(raw) {
   try {
     return JSON.parse(cleaned);
   } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(cleaned.slice(start, end + 1));
+      } catch {
+        return null;
+      }
+    }
     return null;
   }
 }
 
+function isValidAyurReportShape(obj) {
+  return Boolean(
+    obj
+    && typeof obj === 'object'
+    && obj.conclusion_card && typeof obj.conclusion_card === 'object'
+    && obj.chapter1_blueprint && typeof obj.chapter1_blueprint === 'object'
+    && obj.chapter2_current && typeof obj.chapter2_current === 'object'
+    && obj.chapter3_gap && typeof obj.chapter3_gap === 'object'
+    && obj.chapter4_next && typeof obj.chapter4_next === 'object'
+    && Array.isArray(obj.chapter3_gap.hypotheses)
+    && obj.chapter3_gap.hypotheses.length >= 4
+  );
+}
+
 // エンドユーザー向け本番生成（最大2回リトライ＋lint安全置換フォールバック）
 async function generateAyurReport(analysis, astro, { apiKey, models, lang = 'ja', selectedTexts = [], deadline } = {}) {
+  if (!apiKey) return null;
+  const resolvedModels = Array.isArray(models) && models.length
+    ? models
+    : await listGeminiModels(apiKey);
   const basePrompt = buildAyurPrompt(analysis, astro, { lang, selectedTexts });
   let lastReport = null;
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
+    if (deadline && Date.now() >= deadline - 6000) break;
     const prompt = attempt === 0
       ? basePrompt
-      : `${basePrompt}\n\n【再生成指示】前回出力に禁止語または制約違反が含まれていました。禁止語と時刻不明時のラグナ言及を完全に排除し、有効なJSONのみで出力してください。`;
-    const res = await generateWithGemini(apiKey, models, prompt, 25000, deadline);
-    const parsed = parseJsonResponse(res?.data || res?.text || res);
-    if (!parsed) continue;
+      : `${basePrompt}\n\n【再生成指示】前回出力に禁止語または制約違反が含まれていました。禁止語と時刻不明時のラグナ言及を完全に排除し、指定スキーマの有効なJSONのみで出力してください。`;
+    const res = await generateWithGemini(apiKey, resolvedModels, prompt, 25000, deadline);
+    const parsed = parseJsonResponse(res?.json || res?.data || res?.text || null);
+    if (!isValidAyurReportShape(parsed)) continue;
     lastReport = parsed;
     const check = findViolations(parsed, { birthTimeKnown: analysis.birth_time_known });
     if (check.ok) {

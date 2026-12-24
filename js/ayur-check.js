@@ -298,7 +298,7 @@
     var nextBtn = document.getElementById('ayur-next-btn');
     errBox.textContent = '';
     nextBtn.disabled = true;
-    nextBtn.textContent = '解析中...';
+    nextBtn.textContent = '出生図と設問から鑑定書を生成中...（約15〜30秒）';
 
     var payload = {
       language: 'ja',
