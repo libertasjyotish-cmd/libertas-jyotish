@@ -2,11 +2,14 @@
    配色・余白は guide.css の変数に合わせる。 */
 
 .tool-form {
-  margin: 20px 0 8px;
-  padding: 18px;
-  background: var(--guide-paper);
-  border: 1px solid var(--guide-gold);
-  border-radius: 10px;
+  margin: 4px 0 18px;
+  padding: 22px 20px;
+  background: radial-gradient(circle at 50% 0%, #fffef9 0%, #faf0da 100%);
+  border: 1.5px solid #c4962c;
+  outline: 1px solid rgba(212, 175, 55, 0.35);
+  outline-offset: -5px;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px -12px rgba(92, 61, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .tool-field { margin-bottom: 14px; }
@@ -14,55 +17,93 @@
 .tool-field label {
   display: block;
   margin-bottom: 6px;
-  font-weight: 600;
-  color: #6b4f10;
-  font-size: 0.95rem;
+  font-weight: 700;
+  color: #5c400a;
+  font-size: 0.94rem;
 }
 
-.tool-hint { font-weight: 400; color: #8a7f70; font-size: 0.85rem; }
+.tool-hint { font-weight: 400; color: #7a6b58; font-size: 0.84rem; }
 
 .tool-field input {
   width: 100%;
-  padding: 11px 12px;
+  padding: 12px 13px;
   font: inherit;
   font-size: 1rem;
   color: var(--guide-text);
-  background: #fffdf7;
-  border: 1px solid rgba(139, 107, 27, 0.45);
-  border-radius: 8px;
+  background: #fffefb;
+  border: 1.5px solid rgba(164, 126, 42, 0.45);
+  border-radius: 9px;
   box-sizing: border-box;
+  box-shadow: inset 0 1px 3px rgba(92, 61, 6, 0.08);
 }
 
 .tool-field input:focus {
-  outline: 2px solid var(--guide-gold);
-  outline-offset: 1px;
+  outline: none;
+  border-color: #b88920;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
 }
 
 .tool-submit {
   display: block;
   width: 100%;
-  padding: 13px 18px;
+  margin-top: 6px;
+  padding: 14px 20px;
   font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #2c221e;
-  background: linear-gradient(135deg, #b8912a, var(--guide-gold));
-  border: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1a120d;
+  background: linear-gradient(180deg, #fff1b8 0%, #f2cf5e 48%, #d4a429 100%);
+  border: 2px solid #fff7d6;
   border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 4px 0 #7b5b10, 0 10px 20px rgba(92, 61, 6, 0.25);
+  transition: transform 0.15s ease;
 }
+.tool-submit:hover:not([disabled]) { transform: translateY(-1px); }
 
 .tool-submit[disabled] { opacity: 0.6; cursor: default; }
 
-.tool-status { margin-top: 12px; font-size: 0.92rem; color: #6b4f10; }
-.tool-status.is-error { color: #a3341f; }
+.tool-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #5c400a;
+  background: rgba(255, 253, 246, 0.95);
+  border: 1px solid rgba(184, 142, 60, 0.45);
+  border-radius: 10px;
+}
+.tool-status[hidden] { display: none; }
+.tool-status:not(.is-error)::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-top-color: #b88920;
+  animation: tool-spin 0.85s linear infinite;
+}
+.tool-status.is-error {
+  color: #a3341f;
+  background: #fff6f4;
+  border-color: rgba(163, 52, 31, 0.35);
+}
+@keyframes tool-spin { to { transform: rotate(360deg); } }
 
 .tool-result {
-  margin: 18px 0 10px;
-  padding: 18px;
-  background: var(--guide-paper);
-  border: 1px solid var(--guide-gold);
-  border-radius: 10px;
+  margin: 18px 0 14px;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 0%, #fffef9 0%, #f8ebd0 100%);
+  border: 2px solid #c4962c;
+  outline: 1px solid rgba(212, 175, 55, 0.45);
+  outline-offset: -6px;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px -12px rgba(92, 61, 6, 0.3);
 }
 
 .tool-result h2 { margin-top: 0; }

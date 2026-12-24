@@ -39,6 +39,159 @@ body {
   outline-offset: -7px;
   border-radius: 14px;
   padding: 32px 24px;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* リッチ版（解説記事・無料診断ツール共通）：鑑定書ページと統一したヒーロー＋本文構成 */
+.guide article.guide-rich {
+  padding: 0;
+  overflow: hidden;
+}
+
+.guide-hero {
+  position: relative;
+  text-align: center;
+  padding: 34px 24px 28px;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 50% 22%, rgba(255, 252, 242, 0.98) 0%, rgba(246, 234, 210, 0.96) 56%, rgba(226, 206, 168, 0.97) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(139, 107, 27, 0.08) 100%);
+  border-bottom: 2px solid rgba(184, 142, 60, 0.5);
+}
+.guide-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(125% 105% at 50% 45%, rgba(168,128,68,0) 0%, rgba(168,128,68,0) 74%, rgba(158,118,60,0.14) 92%, rgba(130,92,42,0.34) 100%),
+    linear-gradient(to right, rgba(140,100,46,0.3) 0, rgba(146,106,50,0.08) 26px, rgba(146,106,50,0) 68px, rgba(146,106,50,0) calc(100% - 68px), rgba(146,106,50,0.08) calc(100% - 26px), rgba(140,100,46,0.3) 100%),
+    linear-gradient(to bottom, rgba(140,100,46,0.26) 0, rgba(146,106,50,0.07) 26px, rgba(146,106,50,0) 72px);
+}
+.guide-hero::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: min(440px, 90%);
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  background: url('/img/mandala-zodiac.png') no-repeat center / contain;
+  opacity: 0.15;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 80%);
+}
+.guide-hero.is-moon::after { background-image: url('/img/mandala-moon-sun.png'); }
+.guide-hero.is-planets::after { background-image: url('/img/celestial-planets.png'); opacity: 0.14; }
+.guide-hero.is-wheel::after { background-image: url('/img/mandala-wheel.png'); opacity: 0.13; }
+.guide-hero.is-lotus::after { background-image: url('/img/elephant-lotus.png'); opacity: 0.12; }
+.guide-hero > * { position: relative; z-index: 1; }
+
+.guide-kicker {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #7a5914;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.guide-kicker::before,
+.guide-kicker::after {
+  content: '✦';
+  margin: 0 8px;
+  color: #b88920;
+  font-size: 0.72em;
+}
+
+.guide-hero-emblem {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 14px;
+  padding: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #fffef8 0%, #f5e5be 70%, #e5c98b 100%);
+  border: 2px solid #c4962c;
+  outline: 1px solid rgba(184, 137, 32, 0.45);
+  outline-offset: -5px;
+  box-shadow: 0 8px 18px -6px rgba(92, 61, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.guide-hero-emblem.is-photo {
+  width: 118px;
+  height: 118px;
+  padding: 4px;
+}
+.guide-hero-emblem.is-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.guide-hero-emblem svg {
+  width: 56px;
+  height: 56px;
+  display: block;
+  color: #6b490c;
+}
+
+.guide .guide-hero h1 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 0 0 14px;
+  font-size: 1.56rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #5a3806;
+  text-wrap: balance;
+}
+.guide-hero h1::after {
+  content: '';
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, #c4962c 30%, #8b6512 50%, #c4962c 70%, transparent);
+}
+.guide-hero .lead {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  background: rgba(255, 253, 246, 0.78);
+  border: 1px solid rgba(184, 142, 60, 0.35);
+  border-radius: 10px;
+  text-align: start;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: #241b16;
+}
+
+.guide-body {
+  padding: 26px 24px 32px;
+}
+.guide-body h2 {
+  font-size: 1.2rem;
+  color: #5c400a;
+  margin: 30px 0 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid #d4af37;
+  line-height: 1.45;
+}
+.guide-body > section:first-child h2 {
+  margin-top: 8px;
+}
+@media (max-width: 480px) {
+  .guide-hero { padding: 28px 18px 24px; }
+  .guide-hero h1 { font-size: 1.38rem; }
+  .guide-body { padding: 22px 18px 28px; }
 }
 
 .guide h1 {
@@ -168,29 +321,60 @@ body {
 
 /* 計算前提（サイデリアル／ラヒリ・アヤナムシャ） */
 .guide .guide-premise {
-  margin-top: 22px;
+  margin-top: 24px;
   padding: 14px 18px;
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(255, 253, 246, 0.9);
+  border: 1px solid rgba(184, 142, 60, 0.4);
   border-inline-start: 4px solid var(--guide-gold);
-  border-radius: 6px;
-  font-size: 0.92rem;
+  border-radius: 8px;
+  font-size: 0.91rem;
   color: var(--guide-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
-.guide .guide-premise strong { color: #6b4f10; }
+.guide .guide-premise strong { color: #5c400a; }
+.guide .guide-premise strong::before {
+  content: '✦ ';
+  color: #b88920;
+}
 
-/* 記事内（冒頭・中盤）のツール・年間運勢導線 */
+/* 記事内（冒頭・中盤）のツール・年間運勢導線（鑑定書LPと統一した深緑×金枠） */
 .guide .guide-inline-cta {
-  margin: 22px 0;
-  padding: 16px 18px;
-  background: var(--guide-paper);
-  border: 1px solid var(--guide-gold);
-  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: radial-gradient(circle at 50% 18%, #1e5942 0%, #123829 58%, #0a2219 100%);
+  border: 1.5px solid #d4af37;
+  outline: 1px solid rgba(243, 215, 122, 0.38);
+  outline-offset: -5px;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px -10px rgba(15, 36, 26, 0.5), inset 0 1px 0 rgba(255, 243, 196, 0.3);
 }
+.guide .guide-inline-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  transform: translateY(-50%);
+  z-index: 0;
+  pointer-events: none;
+  background: url('/img/mandala-wheel.png') no-repeat center / contain;
+  opacity: 0.12;
+  filter: sepia(1) saturate(2) brightness(1.4);
+}
+.guide .guide-inline-cta > * { position: relative; z-index: 1; }
 .guide .guide-inline-cta-label {
-  font-weight: 600;
-  color: #6b4f10;
-  font-size: 0.95rem;
-  margin-bottom: 10px;
+  font-weight: 700;
+  color: #fff3c4;
+  font-size: 0.94rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+}
+.guide .guide-inline-cta-label::before {
+  content: '✦ ';
+  color: #f3d77a;
 }
 .guide .guide-inline-cta-links {
   display: flex;
@@ -198,82 +382,181 @@ body {
   gap: 10px;
 }
 .guide .guide-inline-cta-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 10px 18px;
-  background: linear-gradient(135deg, #b8912a, var(--guide-gold));
-  color: #1a1408;
-  font-weight: 600;
-  font-size: 0.95rem;
+  background: linear-gradient(180deg, #fff1b8 0%, #f2cf5e 48%, #d4a429 100%);
+  color: #1a120d;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.5px solid #fff7d6;
   border-radius: 999px;
   text-decoration: none;
+  box-shadow: 0 3px 0 #7b5b10, 0 6px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.guide .guide-inline-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #7b5b10, 0 8px 16px rgba(0, 0, 0, 0.35);
 }
 .guide .guide-inline-cta-btn.is-secondary {
-  background: #fffdf7;
-  color: #6b4f10;
-  border: 1.5px solid #b8912a;
+  background: rgba(255, 248, 224, 0.12);
+  color: #fff3c4;
+  border: 1.5px solid rgba(243, 215, 122, 0.75);
+  box-shadow: none;
+}
+.guide .guide-inline-cta-btn.is-secondary:hover {
+  background: rgba(255, 248, 224, 0.22);
 }
 
-/* よくある質問 */
-.guide .guide-faq dt { font-weight: 600; color: #6b4f10; margin-top: 14px; }
-.guide .guide-faq dd { margin: 4px 0 0; padding-bottom: 10px; border-bottom: 1px solid rgba(139, 107, 27, 0.15); }
+/* よくある質問（1問ずつカード化） */
+.guide .guide-faq dl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.guide .guide-faq dt {
+  position: relative;
+  padding: 14px 16px 6px 46px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(184, 142, 60, 0.38);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  font-weight: 700;
+  color: #5a3806;
+  margin-top: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.guide .guide-faq dt::before {
+  content: 'Q';
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c4962c, #8b6512);
+  color: #fff8e2;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guide .guide-faq dd {
+  margin: -12px 0 0;
+  padding: 4px 16px 14px 46px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(184, 142, 60, 0.38);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  font-size: 0.94rem;
+  color: #2c221e;
+  line-height: 1.8;
+}
 
-/* 無料鑑定への導線 */
+/* 無料鑑定への導線（鑑定書LPと統一した深緑×二重金枠） */
 .guide-cta {
+  position: relative;
+  overflow: hidden;
   margin-top: 24px;
-  padding: 22px 24px;
-  background: var(--guide-paper);
-  border: 1px solid var(--guide-gold);
-  border-radius: 10px;
+  padding: 26px 24px;
+  background: radial-gradient(circle at 50% 18%, #1e5942 0%, #123829 56%, #0a2219 100%);
+  border: 2px solid #d4af37;
+  outline: 1px solid rgba(243, 215, 122, 0.45);
+  outline-offset: -7px;
+  border-radius: 14px;
   text-align: center;
+  color: #f6eed8;
+  box-shadow: 0 16px 32px -12px rgba(10, 24, 18, 0.65), inset 0 1px 0 rgba(255, 243, 196, 0.35);
 }
-.guide-cta-title { font-weight: 600; color: #6b4f10; font-size: 1.05rem; margin-bottom: 8px; }
-.guide-cta p { font-size: 0.92rem; }
+.guide-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: url('/img/mandala-wheel.png') no-repeat center / contain;
+  opacity: 0.13;
+  filter: sepia(1) saturate(2.1) brightness(1.4);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 38%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 38%, transparent 74%);
+}
+.guide-cta > * { position: relative; z-index: 1; }
+.guide-cta-title { font-weight: 700; color: #fff3c4; font-size: 1.12rem; margin-bottom: 8px; letter-spacing: 0.03em; }
+.guide-cta p { font-size: 0.94rem; color: #f0e6cc; }
 .guide-cta-btn {
   display: inline-block;
-  margin-top: 8px;
-  padding: 12px 28px;
-  background: linear-gradient(135deg, #b8912a, var(--guide-gold));
-  color: #1a1408;
-  font-weight: 600;
+  margin-top: 10px;
+  padding: 13px 32px;
+  background: linear-gradient(180deg, #fff1b8 0%, #f2cf5e 48%, #d4a429 100%);
+  color: #1a120d;
+  font-weight: 700;
+  border: 2px solid #fff7d6;
   border-radius: 999px;
   text-decoration: none;
+  box-shadow: 0 4px 0 #7b5b10, 0 10px 22px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
 }
+.guide-cta-btn:hover { transform: translateY(-1px); }
 .guide-cta-tools {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 14px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(184, 145, 42, 0.3);
-  font-size: 0.92rem;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(243, 215, 122, 0.3);
+  font-size: 0.9rem;
 }
 .guide-cta-tools a {
-  color: #6b4f10;
+  color: #f3d77a;
   font-weight: 600;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* 鑑定書（有料）への導線 */
 .guide-products {
-  margin-top: 16px;
-  padding: 20px 24px;
-  background: var(--guide-paper);
-  border: 1px solid var(--guide-gold);
-  border-radius: 10px;
+  margin-top: 20px;
+  padding: 22px 24px;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 253, 245, 0.98) 0%, rgba(245, 233, 208, 0.95) 55%, rgba(220, 200, 162, 0.96) 100%);
+  border: 1.5px solid rgba(184, 142, 60, 0.7);
+  outline: 1px solid rgba(212, 175, 55, 0.32);
+  outline-offset: -6px;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55);
 }
-.guide-products p { font-size: 0.92rem; }
-.guide-products ul { list-style: none; padding: 0; margin: 12px 0 0; }
-.guide-products li { padding: 8px 0; border-top: 1px solid rgba(184, 145, 42, 0.3); font-size: 0.95rem; }
-.guide-products li a { color: #6b4f10; font-weight: 600; text-decoration: none; }
+.guide-products .guide-cta-title { color: #5c400a; }
+.guide-products p { font-size: 0.93rem; color: #3a2e25; }
+.guide-products ul { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.guide-products li {
+  padding: 11px 14px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(184, 145, 42, 0.35);
+  border-radius: 9px;
+  font-size: 0.95rem;
+}
+.guide-products li a { color: #5c400a; font-weight: 700; text-decoration: none; }
+.guide-products li a::before { content: '✦ '; color: #b88920; font-size: 0.85em; }
 .guide-products li a:hover { text-decoration: underline; }
 .guide-products-tag {
   display: inline-block;
   margin-inline-start: 8px;
   padding: 2px 10px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
   border-radius: 999px;
-  background: var(--guide-gold);
+  background: linear-gradient(135deg, #d4af37, #b88920);
   color: #1a1408;
 }
 
@@ -303,23 +586,60 @@ body {
 
 .guide .guide-collection {
   margin-top: 24px;
-  padding: 20px 24px;
+  padding: 22px 24px;
   background-image:
     radial-gradient(circle at 50% 25%, rgba(255, 253, 245, 0.98) 0%, rgba(245, 233, 208, 0.95) 55%, rgba(220, 200, 162, 0.96) 100%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(0, 0, 0, 0.05) 100%);
   background-blend-mode: overlay, normal;
-  border: 1px solid rgba(184, 142, 60, 0.65);
+  border: 1.5px solid rgba(184, 142, 60, 0.68);
+  outline: 1px solid rgba(212, 175, 55, 0.32);
+  outline-offset: -6px;
   border-radius: 14px;
   color: var(--guide-text);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55);
 }
-.guide .guide-collection h2 { color: #6b4f10; font-size: 1.05rem; margin: 0 0 8px; }
+.guide .guide-collection h2 {
+  color: #5c400a;
+  font-size: 1.12rem;
+  margin: 0 0 8px;
+  padding-inline-start: 11px;
+  border-inline-start: 4px solid #d4af37;
+}
 .guide .guide-collection-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 4px 16px;
-  margin-top: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
 }
-.guide .guide-collection-list li { border-bottom: 1px solid rgba(139, 107, 27, 0.25); }
-.guide .guide-collection-list a { display: block; padding: 8px 0; font-size: 0.95rem; color: var(--guide-text); text-decoration: none; }
-.guide .guide-collection-list a:hover { text-decoration: underline; }
+.guide .guide-collection-list li {
+  border-bottom: 0;
+  display: flex;
+}
+.guide .guide-collection-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #4a330a;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(184, 142, 60, 0.4);
+  border-radius: 9px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+.guide .guide-collection-list a::after {
+  content: '›';
+  color: #b88920;
+  font-size: 1.05em;
+}
+.guide .guide-collection-list a:hover {
+  border-color: #b88920;
+  background: #fffdf6;
+  transform: translateY(-1px);
+}
