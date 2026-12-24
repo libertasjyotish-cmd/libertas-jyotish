@@ -476,7 +476,7 @@ ${alternates(slug)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${locale.meta.fontHref}" rel="stylesheet">
 <link rel="stylesheet" href="/css/site-menu.css">
-<link rel="stylesheet" href="/css/guide.css">
+<link rel="stylesheet" href="/css/guide.css?v=20261224b">
 <style>body{font-family:${locale.meta.fontFamily};}</style>
 <script defer src="/js/site-menu.js"></script>
 ${extra}`;
@@ -824,6 +824,7 @@ ${footer()}
     };
     const items = data.articles
       .map((a) => {
+        const meta = articleHeroMeta(a.slug);
         const subLinks = COLLECTIONS[LANG]
           .filter((col) => col.parent === a.slug)
           .map((col) => `<a class="guide-index-sublink" href="/${LANG}/${SECTION}/${a.slug}#collection-${col.slugPrefix}">${esc(col.ui.listHeading)}</a>`);
@@ -832,7 +833,7 @@ ${footer()}
           subLinks.push(`<a class="guide-index-sublink is-tool" href="/${LANG}/${tool.path}">${esc(locale.strings[tool.key])}</a>`);
         }
         const subHtml = subLinks.length ? `\n<div class="guide-index-sub">${subLinks.join('')}</div>` : '';
-        return `<li><a class="guide-index-main" href="/${LANG}/${SECTION}/${a.slug}"><span class="guide-index-title">${esc(a.h1)}</span><span class="guide-index-desc">${esc(a.description)}</span></a>${subHtml}</li>`;
+        return `<li class="guide-index-card"><a class="guide-index-main" href="/${LANG}/${SECTION}/${a.slug}"><span class="guide-index-icon" aria-hidden="true">${meta.emblemHtml}</span><span class="guide-index-content"><span class="guide-index-title">${esc(a.h1)}</span><span class="guide-index-desc">${esc(a.description)}</span></span><span class="guide-index-arrow" aria-hidden="true">›</span></a>${subHtml}</li>`;
       })
       .join('\n');
     const hero = heroBlock({ theme: 'lotus', kicker: 'LIBERTAS JYOTISH · GUIDE', emblemHtml: EMBLEM_SVG.lotus, h1: idx.h1, lead: idx.lead });
