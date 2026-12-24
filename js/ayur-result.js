@@ -91,8 +91,11 @@
     var flagUl = el('ul', { class: 'ayur-flag-list' });
     (cc.flags || []).forEach(function (f) { flagUl.appendChild(el('li', { text: f })); });
 
+    var sourceLabel = meta.report_source === 'gemini'
+      ? '個別AI鑑定生成'
+      : (meta.report_source === 'sample' ? 'サンプル表示' : '構造化フォールバック');
     var cardNodes = [
-      el('p', { class: 'ayur-conclusion-kicker', text: '結論カード｜' + (meta.dob || '') + ' ' + (meta.tob || '') + ' ' + (meta.city || '') }),
+      el('p', { class: 'ayur-conclusion-kicker', text: '結論カード（' + sourceLabel + '）｜' + (meta.dob || '') + ' ' + (meta.tob || '') + ' ' + (meta.city || '') }),
       el('h2', { class: 'ayur-conclusion-title', text: cc.vessel_title || '' }),
       el('p', {}, [el('strong', { text: 'いまの動き：' }), cc.current_motion || '']),
       el('p', { text: cc.state_summary || '' }),

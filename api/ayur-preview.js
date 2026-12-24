@@ -8,7 +8,7 @@ const { zoneForCoordinates, localDateTimeToIso } = require('./_tz');
 const { fetchReportData } = require('./_astrology');
 const { PLANET_JA } = require('./_dictionaries');
 const { rules, analyzeAyur } = require('./_ayur-engine');
-const { typeDisplayName, sanitizeAyurReport, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
+const { typeDisplayName, sanitizeAyurReport, generateAyurReport, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
 
 const SIGN_ORDER = [
   '牡羊座', '牡牛座', '双子座', '蟹座', '獅子座', '乙女座',
@@ -396,7 +396,6 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
   ].filter(Boolean).join(' ');
 
   const rawReport = {
-    mode: 'test_preview',
     conclusion_card: {
       vessel_title: vesselTitle,
       current_motion: hasTrigger
@@ -563,7 +562,36 @@ async function resolveAstroData({ dob, tob, tobUnknown, city, isSample, forceLoc
   };
 }
 
+// 公開テストAPIからの連打による Gemini 残高消費を抑える軽量IPレート制限（10分間8回まで）
+const AI_RATE_WINDOW_MS = 10 * 60 * 1000;
+const AI_RATE_MAX_PER_IP = 8;
+const aiRateBuckets = new Map();
+
+function allowGeminiForReq(req) {
+  const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown')
+    .split(',')[0]
+    .trim();
+  const now = Date.now();
+  const prev = (aiRateBuckets.get(ip) || []).filter((ts) => now - ts < AI_RATE_WINDOW_MS);
+  if (prev.length >= AI_RATE_MAX_PER_IP) {
+    aiRateBuckets.set(ip, prev);
+    return false;
+  }
+  prev.push(now);
+  aiRateBuckets.set(ip, prev);
+  if (aiRateBuckets.size > 500) {
+    for (const [k, list] of aiRateBuckets.entries()) {
+      if (!list.some((ts) => now - ts < AI_RATE_WINDOW_MS)) aiRateBuckets.delete(k);
+    }
+  }
+  return true;
+}
+
 module.exports = async (req, res) => {
+  const reqStartedAt = Date.now();
+  // Vercel maxDuration=60s の範囲内で必ずフォールバック応答まで返し切る締切
+  const hardDeadline = reqStartedAt + 52000;
+
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
   res.setHeader('Cache-Control', 'no-store');
 
@@ -623,9 +651,43 @@ module.exports = async (req, res) => {
     externalFactors
   });
 
-  const report = buildStructuredPreviewReport(analysis, astro, selectedChips, {
-    approxNotice: geo.notice || null
-  });
+  const selectedTexts = selectedChips
+    .map((id) => CHIP_TEXT_MAP.get(id))
+    .filter(Boolean);
+
+  // エンドユーザー向け本番生成：サンプル以外で GEMINI_API_KEY があり、残り時間とレート枠に余裕がある場合のみ
+  // 解析エンジン確定値 × 設問回答 × 出生図＆ダシャーから Gemini で4章鑑定書を個別書き下ろし生成する
+  const apiKey = process.env.GEMINI_API_KEY;
+  let report = null;
+  let reportSource = 'structured_fallback';
+  if (!isSample && !body.skip_ai && apiKey && (hardDeadline - Date.now()) > 8000 && allowGeminiForReq(req)) {
+    try {
+      const aiReport = await generateAyurReport(analysis, astro, {
+        apiKey,
+        lang: 'ja',
+        selectedTexts,
+        deadline: hardDeadline
+      });
+      if (aiReport) {
+        if (geo.notice) {
+          aiReport.conclusion_card = aiReport.conclusion_card || {};
+          const prev = aiReport.conclusion_card.tob_unknown_note || '';
+          aiReport.conclusion_card.tob_unknown_note = [prev, geo.notice].filter(Boolean).join(' ');
+        }
+        report = aiReport;
+        reportSource = 'gemini';
+      }
+    } catch (err) {
+      console.error('Ayur Gemini generation fallback:', err && err.message);
+    }
+  }
+
+  if (!report) {
+    report = buildStructuredPreviewReport(analysis, astro, selectedChips, {
+      approxNotice: geo.notice || null
+    });
+    reportSource = isSample ? 'sample' : 'structured_fallback';
+  }
 
   // 内部ラベル（V/P/K・状態モード定数・採点スコア等）はクライアントへ一切返さない
   return res.status(200).json({
@@ -637,6 +699,7 @@ module.exports = async (req, res) => {
       city,
       selected_count: analysis.selected_count,
       astro_source: astroSource,
+      report_source: reportSource,
       approx_notice: geo.notice || null
     },
     report
