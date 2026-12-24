@@ -304,31 +304,83 @@ ${JSON.stringify({
 
     part4: `${header}
 
-【担当パート】第4章｜具体的な対策と手札（やるべきこと・やらなくていいこと）
-※このパートだけで合計 2,500〜3,000文字程度の重厚で実践的な鑑定文を書いてください。ありきたりな健康法（「早寝早起き」「よく噛む」「リラックス」など）は禁止です。この方の器・相反構造・維持コスト・逆効果ガードにピンポイントで噛み合う「やらなくていい免罪符」と「5領域の具体手札」を、非指図トーンで提案してください。
+【担当パート】第4章｜実践処方箋：5つの具体手札と Before → After
+※このパートは読者が「明日からそのまま使えて、本当に生活が変わる」と実感できる最重要パートです。合計 2,800〜3,400文字程度の高密度で書いてください。
+※【厳禁】「無理をしない」「余白を作る」「自分のペースを大切にする」「リラックスする」「気が向いたら試す」といった抽象論・精神論・誰にでも言える一般健康法を一切禁止します。
+※必ず、この方の確定データ（生まれの器・相反構造・体重引力・環境感度・維持コスト・逆効果ガード・星回り）にピンポイントで噛み合う「時間・温度・場所・食べ方・言い回し・物理的配置」レベルの具体的な手順へ落とし込んでください。
 
 【出力 JSON スキーマ】
 ${JSON.stringify({
   chapter4_next: {
-    title: '第4章｜具体的な対策と手札（やるべきこと・やらなくていいこと）',
+    title: '第4章｜実践処方箋（やらなくていいこと・5つの具体手札・現実的な変化）',
     no_need_cares: [
-      'やらなくていい定番ケア1（なぜこの方には逆効果になるのかの理由込み、140〜200文字）',
-      'やらなくていい定番ケア2（理由込み、140〜200文字）',
-      'やらなくていい定番ケア3（理由込み、140〜200文字）'
+      'やらなくていい定番ケア1（なぜこの方の器・相反構造では逆効果になるのかのメカニズム込み、150〜200文字）',
+      'やらなくていい定番ケア2（メカニズム込み、150〜200文字）',
+      'やらなくていい定番ケア3（メカニズム込み、150〜200文字）'
     ],
     tool_catalog: {
-      constitution: '体質・リズムの手札——朝・昼・夜の切り替え、冷え・熱・重さの偏りをほどく具体的な選択肢と使うタイミング（350〜450文字）',
-      food_digestion: '食と消化・体重引力の手札——我慢や制限ではなく、この器の代謝と神経に合う食べ方・時間帯・外食や夜の反動の扱い方（350〜450文字）',
-      sensory_space: '空間・五感・環境の手札——光・音・温度・香り・机や寝室の整え方など、神経の維持コストを自動で下げる環境設計（350〜450文字）',
-      boundaries: '対人境界線・仕事・エネルギー防衛の手札——消耗しやすい関わり方の見直し、外向き疲労を減らす距離感と切り替えのコツ（350〜450文字）',
-      astro_reposition: '占星術×配置換えの手札——出生図の強い星と今のダシャーを活かし、頑張り方を変えるのではなく「立つ場所・役割」を微調整する視点（350〜450文字）'
+      constitution: {
+        trigger: 'いつ使うか（具体的な時間帯・体感のサイン。例：起床後30分や夕方17時頃の冷えと頭熱が同時に出た瞬間など、40〜70文字）',
+        action: '具体的に何をするか（温度・時間・部位・手順まで明記した明日から再現できる具体処方。抽象論禁止、180〜250文字）',
+        why: 'なぜこの方の器・相反構造に効くのか（体質と神経・星回りの根拠、100〜140文字）',
+        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+      },
+      food_digestion: {
+        trigger: 'いつ使うか（食事・間食・外食・夜の反動が起きる具体的タイミング、40〜70文字）',
+        action: '具体的に何をするか（制限や我慢ではなく、この方の体重引力・消化力に合う食べる順番・温度・味付け・時間帯の具体策。特定サプリや極端な制限は禁止、180〜250文字）',
+        why: 'なぜこの方の代謝と神経に効くのか（体重パターン・維持コストとの因果、100〜140文字）',
+        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+      },
+      sensory_space: {
+        trigger: 'いつ使うか（空調・照明・音・におい・机や寝室で消耗が始まる具体的場面、40〜70文字）',
+        action: '具体的に何をするか（風向き・光量・遮音・換気・席や寝具の物理的配置など、維持コストを自動で下げる環境設定の具体手順、180〜250文字）',
+        why: 'なぜこの方の五感感度・相反構造に効くのか（100〜140文字）',
+        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+      },
+      boundaries: {
+        trigger: 'いつ使うか（人付き合い・仕事・依頼・帰宅後にどっと削られる具体的場面、40〜70文字）',
+        action: '具体的に何をするか（予定の組み方・即答を避ける具体的フレーズ・帰宅後の切り替え手順など、外向き疲労を遮断する具体ルール、180〜250文字）',
+        why: 'なぜこの方の防御モード・消耗連鎖を止められるのか（100〜140文字）',
+        avoid: 'この場面でやりがちな逆効果の行動（1文、50〜80文字）'
+      },
+      astro_reposition: {
+        trigger: 'いつ使うか（今のダシャー期・季節の変わり目・仕事や役割で空回りを感じる場面、40〜70文字）',
+        action: '具体的に何をするか（出生図の月・月宿・惑星配置と現在のダシャーを活かし、頑張り方ではなく「引き受ける役割・作業時間帯・集中する場所」をどう配置換えするか、180〜250文字）',
+        why: 'なぜこの方の星回りと相性が良いのか（確定データの星・ダシャーを根拠に、100〜140文字）',
+        avoid: '今の時期にやりがちな逆効果の行動（1文、50〜80文字）'
+      }
     },
     before_after: [
-      { domain: '朝と始動', before: 'これまでの消耗パターン（60〜90文字）', after: '構造に合った後の現実的な変化（70〜110文字）' },
-      { domain: '空間と五感', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' },
-      { domain: '対人と仕事', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' },
-      { domain: '食と体型', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' },
-      { domain: '自己認識', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' }
+      {
+        domain: '朝の立ち上がり（起床〜午前）',
+        before: '今まさに起きている具体的な消耗場面（いつ・何が起きてどう削られているか、80〜110文字）',
+        switch_point: 'どの手札の何を変えたか（具体的な切り替えレバー、40〜65文字）',
+        after: '2〜4週間後に現実に起きる具体的な体感・行動の変化（大げさな誇張禁止、85〜115文字）'
+      },
+      {
+        domain: '空間・空調・五感の消耗',
+        before: '今起きている具体的な消耗場面（80〜110文字）',
+        switch_point: '具体的な切り替えレバー（40〜65文字）',
+        after: '2〜4週間後の現実的な変化（85〜115文字）'
+      },
+      {
+        domain: '食・夕方の反動と体型管理',
+        before: '今起きている具体的な消耗場面（80〜110文字）',
+        switch_point: '具体的な切り替えレバー（40〜65文字）',
+        after: '2〜4週間後の現実的な変化（85〜115文字）'
+      },
+      {
+        domain: '対人・仕事と帰宅後の回復',
+        before: '今起きている具体的な消耗場面（80〜110文字）',
+        switch_point: '具体的な切り替えレバー（40〜65文字）',
+        after: '2〜4週間後の現実的な変化（85〜115文字）'
+      },
+      {
+        domain: '夜の切り替えと自己認識',
+        before: '今起きている具体的な消耗場面（80〜110文字）',
+        switch_point: '具体的な切り替えレバー（40〜65文字）',
+        after: '2〜4週間後の現実的な変化（85〜115文字）'
+      }
     ]
   }
 }, null, 2)}`,
@@ -458,13 +510,34 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
 
   clean.chapter4_next = (clean.chapter4_next && typeof clean.chapter4_next === 'object') ? clean.chapter4_next : {};
   clean.chapter4_next.no_need_cares = toStringArray(clean.chapter4_next.no_need_cares);
-  clean.chapter4_next.tool_catalog = (clean.chapter4_next.tool_catalog && typeof clean.chapter4_next.tool_catalog === 'object') ? clean.chapter4_next.tool_catalog : {};
+  const rawTc = (clean.chapter4_next.tool_catalog && typeof clean.chapter4_next.tool_catalog === 'object') ? clean.chapter4_next.tool_catalog : {};
+  const normTool = (v) => {
+    if (!v) return null;
+    if (typeof v === 'string') return { trigger: '', action: v.trim(), why: '', avoid: '' };
+    if (typeof v === 'object') {
+      return {
+        trigger: toText(v.trigger),
+        action: toText(v.action),
+        why: toText(v.why),
+        avoid: toText(v.avoid)
+      };
+    }
+    return null;
+  };
+  clean.chapter4_next.tool_catalog = {
+    constitution: normTool(rawTc.constitution),
+    food_digestion: normTool(rawTc.food_digestion),
+    sensory_space: normTool(rawTc.sensory_space),
+    boundaries: normTool(rawTc.boundaries),
+    astro_reposition: normTool(rawTc.astro_reposition)
+  };
   const rawBa = Array.isArray(clean.chapter4_next.before_after) ? clean.chapter4_next.before_after : [];
   clean.chapter4_next.before_after = rawBa
     .filter((row) => row && typeof row === 'object')
     .map((row) => ({
       domain: String(row.domain || ''),
       before: String(row.before || ''),
+      switch_point: String(row.switch_point || ''),
       after: String(row.after || '')
     }));
 
@@ -511,6 +584,12 @@ function hasText(val) {
   return typeof val === 'string' && val.trim().length > 0;
 }
 
+function hasToolText(val) {
+  if (hasText(val)) return true;
+  if (val && typeof val === 'object') return hasText(val.action);
+  return false;
+}
+
 const PART_VALIDATORS = {
   part1: (obj) => Boolean(
     obj?.conclusion_card && hasText(obj.conclusion_card.vessel_title) && hasText(obj.conclusion_card.state_summary)
@@ -529,8 +608,14 @@ const PART_VALIDATORS = {
   part4: (obj) => Boolean(
     obj?.chapter4_next
     && obj.chapter4_next.tool_catalog
-    && hasText(obj.chapter4_next.tool_catalog.constitution)
-    && hasText(obj.chapter4_next.tool_catalog.sensory_space)
+    && hasToolText(obj.chapter4_next.tool_catalog.constitution)
+    && hasToolText(obj.chapter4_next.tool_catalog.food_digestion)
+    && hasToolText(obj.chapter4_next.tool_catalog.sensory_space)
+    && hasToolText(obj.chapter4_next.tool_catalog.boundaries)
+    && hasToolText(obj.chapter4_next.tool_catalog.astro_reposition)
+    && Array.isArray(obj.chapter4_next.before_after)
+    && obj.chapter4_next.before_after.length >= 3
+    && obj.chapter4_next.before_after.every((r) => r && hasText(r.before) && hasText(r.after))
   ),
   part5: (obj) => Boolean(
     obj?.chapter5_life && hasText(obj.chapter5_life.dasha_forecast) && hasText(obj.chapter5_life.life_direction)
@@ -544,8 +629,8 @@ async function generateOnePart(partKey, prompt, { apiKey, models, birthTimeKnown
     const p = attempt === 0
       ? prompt
       : `${prompt}\n\n【再生成指示】前回出力に禁止語または制約違反がありました。禁止語と時刻不明時のラグナ言及を完全に排除し、指定スキーマの有効なJSONのみで十分な文字量で出力してください。`;
-    const timeoutMs = deadline ? Math.min(35000, Math.max(10000, deadline - Date.now() - 2000)) : 30000;
-    const res = await generateWithGemini(apiKey, models, p, timeoutMs, deadline);
+    const timeoutMs = deadline ? Math.min(38000, Math.max(12000, deadline - Date.now() - 2000)) : 35000;
+    const res = await generateWithGemini(apiKey, models, p, timeoutMs, deadline, { firstCapMs: 24000 });
     const parsed = parseJsonResponse(res?.json || res?.data || res?.text || null);
     if (!PART_VALIDATORS[partKey](parsed)) continue;
     lastValid = parsed;

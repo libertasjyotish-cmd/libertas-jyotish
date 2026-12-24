@@ -410,6 +410,172 @@
   color: #fffdf8;
 }
 
+.ayur-chapter ol,
+.ayur-chapter ul {
+  margin: 10px 0 18px;
+  padding-left: 1.55em;
+  list-style-position: outside;
+}
+.ayur-chapter li {
+  margin-bottom: 8px;
+  line-height: 1.75;
+}
+
+/* 消耗連鎖マップ（番号バッジ付きカード型：スマホでも左枠からはみ出さない） */
+.ayur-chain-list {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 12px 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ayur-chain-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fffdf8;
+  border: 1px solid #d4b475;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0 !important;
+}
+.ayur-chain-num {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #8b6512;
+  color: #fffdf8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.ayur-chain-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.7;
+}
+
+/* 第4章：実践手札5枚カード */
+.ayur-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.ayur-tool-card {
+  background: #fffdf8;
+  border: 1.5px solid #c9a76a;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.ayur-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6d7be;
+}
+.ayur-tool-badge {
+  background: #8b6512;
+  color: #fffdf8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ayur-tool-head h4 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #4a2f08;
+}
+.ayur-tool-row {
+  margin: 10px 0;
+}
+.ayur-tool-row p {
+  margin: 4px 0 0;
+  line-height: 1.75;
+}
+.ayur-tool-row-main {
+  background: #faf3e6;
+  border-left: 4px solid #8b6512;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+}
+.ayur-tool-row-avoid {
+  background: #fdf2f0;
+  border-left: 4px solid #a83c32;
+  border-radius: 0 8px 8px 0;
+  padding: 9px 12px;
+}
+.ayur-tool-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #6b4e16;
+  letter-spacing: 0.04em;
+}
+.ayur-tool-tag-main {
+  color: #4a2f08;
+}
+.ayur-tool-tag-avoid {
+  color: #8f2920;
+}
+
+/* 第4章：Before → 切り替えレバー → After カード */
+.ayur-ba-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+.ayur-ba-card {
+  background: #fffdf8;
+  border: 1.5px solid #d4b475;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.ayur-ba-domain {
+  margin: 0 0 10px;
+  font-size: 1.06rem;
+  color: #4a2f08;
+  border-bottom: 1px solid #e6d7be;
+  padding-bottom: 6px;
+}
+.ayur-ba-step {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.ayur-ba-step p {
+  margin: 4px 0 0;
+  line-height: 1.7;
+}
+.ayur-ba-label {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.ayur-ba-before {
+  background: #f8f1e6;
+}
+.ayur-ba-before .ayur-ba-label { color: #6e5238; }
+.ayur-ba-switch {
+  background: #f5e6c8;
+  border-left: 3px solid #8b6512;
+}
+.ayur-ba-switch .ayur-ba-label { color: #5c3a21; }
+.ayur-ba-after {
+  background: #edf5ea;
+  border-left: 3px solid #3f7340;
+}
+.ayur-ba-after .ayur-ba-label { color: #2a592b; }
+
 .ayur-ba-table {
   width: 100%;
   border-collapse: collapse;
