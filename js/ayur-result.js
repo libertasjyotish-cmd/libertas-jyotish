@@ -51,7 +51,6 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data && data.report) {
-          try { sessionStorage.setItem(STORAGE_RESULT_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
           renderReport(root, data);
         }
       });
@@ -277,6 +276,11 @@
   function init() {
     var root = document.getElementById('ayur-result-root');
     if (!root) return;
+    var params = new URLSearchParams(window.location.search || '');
+    if (params.get('sample') === '1') {
+      loadSample();
+      return;
+    }
     try {
       var raw = sessionStorage.getItem(STORAGE_RESULT_KEY);
       if (raw) {
