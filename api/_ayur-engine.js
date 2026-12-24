@@ -210,14 +210,25 @@ function sortedDoshas(scores) {
   ].sort((a, b) => b.val - a.val);
 }
 
-function classifyTenType(scores, { timeAxis = 'T1', metaCheck = '' } = {}) {
+function classifyTenType(scores, { timeAxis = 'T1', metaCheck = '', tieBreakScores = null, astroScores = null } = {}) {
   const th = rules.thresholds;
-  const [d1, d2, d3] = sortedDoshas(scores);
+  let [d1, d2, d3] = sortedDoshas(scores);
   const triMax = timeAxis === 'T4' && metaCheck === 'M3'
     ? th.tri_dosha_t4_m3_diff_max
     : th.tri_dosha_diff_max;
   if (d1.val - d3.val <= triMax) return 'V-P-K';
   if (d1.val >= th.single_primary_min && (d1.val - d2.val) >= th.single_gap_min) return d1.key;
+
+  // 僅差タイブレーク（|s1 - s2| < 4）：①先天自己回答の多い側 → ②出生図の多い側
+  if ((d1.val - d2.val) < (th.tie_break_gap_max || 4)) {
+    const k1 = d1.key.toLowerCase();
+    const k2 = d2.key.toLowerCase();
+    const selfDiff = tieBreakScores ? ((tieBreakScores[k1] || 0) - (tieBreakScores[k2] || 0)) : 0;
+    const astroDiff = astroScores ? ((astroScores[k1] || 0) - (astroScores[k2] || 0)) : 0;
+    if (selfDiff < -0.5 || (Math.abs(selfDiff) <= 0.5 && astroDiff < -0.5)) {
+      [d1, d2] = [d2, d1];
+    }
+  }
   return `${d1.key}-${d2.key}`;
 }
 
@@ -280,6 +291,115 @@ function detectGuardNgCodes(selected, stateMode) {
   return codes;
 }
 
+function detectBaselineBias(selected) {
+  const has = (id) => selected.has(id);
+  const any = (...ids) => ids.some((id) => selected.has(id));
+  const biases = [];
+  if (!has('1-16') && any('1-2', '1-3', '1-4a', '1-11a', '1-13')) biases.push('ENV_SENSORY_UNDERREPORT');
+  if (!has('1-17a') && !has('1-17b') && any('1-10a', '1-11a', '1-11b')) biases.push('SPACE_OVERLOAD_UNDERREPORT');
+  if (!has('2-12') && any('2-4', '2-5', '2-1', '2-6')) biases.push('BODY_SIGNAL_UNDERREPORT');
+  if (!has('4-12') && any('4-1', '4-4', '4-5', '4-9')) biases.push('DIGESTION_UNDERREPORT');
+  return biases;
+}
+
+const CONSUMPTION_CHAIN_STEPS = [
+  { key: '4-1', ids: ['4-1'], label: '夕方〜夜のエネルギー切れや甘い物・刺激への引き寄せ' },
+  { key: '5-5', ids: ['5-5'], label: '夜になるほど頭や感覚が冴えてオフにしづらくなる' },
+  { key: '5-7', ids: ['5-7a', '5-7b'], label: 'そのまま就寝が後ろへずれ込み、回復の窓が短くなる' },
+  { key: '5-4', ids: ['5-4'], label: '眠りの質や朝の切り替わりが浅くなり、疲れを持ち越す' },
+  { key: '5-3', ids: ['5-3'], label: '朝の立ち上がりが重く、警戒や摩擦を抱えたまま1日が始まる' }
+];
+
+function detectConsumptionChain(selected) {
+  const matched = [];
+  const nextRisks = [];
+  for (const step of CONSUMPTION_CHAIN_STEPS) {
+    if (step.ids.some((id) => selected.has(id))) matched.push(step);
+    else nextRisks.push(step);
+  }
+  return {
+    triggered: matched.length >= 3,
+    matched_count: matched.length,
+    matched_steps: matched.map((s) => ({ key: s.key, label: s.label })),
+    next_risk_steps: matched.length >= 3 ? nextRisks.map((s) => ({ key: s.key, label: s.label })) : []
+  };
+}
+
+function computeDashaWind(astro) {
+  const ninePlanets = Array.isArray(astro?.planets)
+    ? astro.planets.filter((p) => p.key && p.key !== 'Ascendant')
+    : [];
+  const maha = astro?.dasha?.current?.maha || null;
+  const antar = astro?.dasha?.current?.antar || null;
+  const mahaKey = maha?.planetKey || maha?.key || '';
+  const antarKey = antar?.planetKey || antar?.key || '';
+  const mahaVec = mahaKey ? planetDosha(mahaKey, ninePlanets) : null;
+  const antarVec = antarKey ? planetDosha(antarKey, ninePlanets) : null;
+  const acc = zero();
+  if (mahaVec) addWeighted(acc, mahaVec, 0.7);
+  if (antarVec) addWeighted(acc, antarVec, 0.3);
+  const hasWind = (acc.v + acc.p + acc.k) > 0;
+  const scores = hasWind ? normalize100(acc) : null;
+  const primary = scores ? sortedDoshas(scores)[0].key : null;
+  return {
+    available: hasWind,
+    primary_dosha: primary,
+    scores,
+    maha: maha ? {
+      planet: maha.planet || mahaKey,
+      planetKey: mahaKey,
+      start: maha.start || '',
+      end: maha.end || ''
+    } : null,
+    antar: antar ? {
+      planet: antar.planet || antarKey,
+      planetKey: antarKey,
+      start: antar.start || '',
+      end: antar.end || ''
+    } : null
+  };
+}
+
+function computeGapFour({ astroScores, selfScores, rawScores, trigScores, hasTriggerData, controlCostLevel, selected, dashaWind, timeAxis }) {
+  const keys = ['V', 'P', 'K'];
+  const getVal = (obj, k) => (obj ? (obj[k.toLowerCase()] || 0) : 0);
+  const astroTop = sortedDoshas(astroScores);
+  const trigTop = hasTriggerData ? sortedDoshas(trigScores) : [];
+  const trigTop2 = new Set(trigTop.slice(0, 2).map((d) => d.key));
+
+  // ①抑えられている（隠れコスト型）
+  const suppressed = keys.filter((k) => {
+    const a = getVal(astroScores, k);
+    const t = hasTriggerData ? getVal(trigScores, k) : a;
+    const r = hasTriggerData ? getVal(rawScores, k) : a;
+    const hidden = (t < a - 8) || (r < a - 8);
+    const costHit = controlCostLevel !== 'LOW' || selected.has('3-1') || selected.has('6-4');
+    return a >= 35 && hidden && costHit;
+  });
+
+  // ②濃く出ている（増幅・適応型）
+  const amplified = hasTriggerData
+    ? keys.filter((k) => {
+        const a = getVal(astroScores, k);
+        const t = getVal(trigScores, k);
+        return (a >= 20 && (t - a) >= 15) || (dashaWind?.primary_dosha === k && t >= 35);
+      })
+    : (dashaWind?.primary_dosha ? [dashaWind.primary_dosha] : []);
+
+  // ③まだ眠っている（未使用エンジン型）
+  const dormant = hasTriggerData
+    ? keys.filter((k) => getVal(astroScores, k) >= 20 && !trigTop2.has(k))
+    : [astroTop[2].key];
+
+  // ④ずっと重なっている（一致・固有仕様型）
+  const selfTop1 = sortedDoshas(selfScores)[0].key;
+  const aligned = (timeAxis === 'T1' && astroTop[0].key === selfTop1)
+    ? [astroTop[0].key]
+    : (hasTriggerData && astroTop[0].key === trigTop[0]?.key ? [astroTop[0].key] : []);
+
+  return { suppressed, amplified, dormant, aligned };
+}
+
 function analyzeAyur({
   astro,
   tobUnknown = false,
@@ -300,8 +420,9 @@ function analyzeAyur({
   const spikeMult = rules.weights.recent_spike_multiplier;
   const th = rules.thresholds;
 
-  // 1. 出生図4層換算
+  // 1. 出生図4層換算 & 時期の風
   const astroPrakriti = computeAstroPrakriti(astro, { tobUnknown });
+  const dashaWind = computeDashaWind(astro);
 
   // 2. 5-7a 条件付き上書き判定
   const hasHyperArousal = ['5-1a', '5-1b', '5-2', '5-3', '5-5'].some((id) => selected.has(id));
@@ -319,12 +440,16 @@ function analyzeAyur({
   let maskAreaWeight = 0;
   let controlCostScore = 0;
   let sensoryCount = 0;
+  let block4to6Count = 0;
+  const localMasks = [];
 
   for (const id of selected) {
     const chip = CHIP_MAP.get(id);
-    const mult = spikes.has(id) ? spikeMult : 1.0;
+    const isSpike = spikes.has(id);
+    const mult = isSpike ? spikeMult : 1.0;
 
     if (chip.block === 1 && chip.group === 'SENSORY') sensoryCount += 1;
+    if (chip.block >= 4 && chip.block <= 6 && chip.group !== 'CONTROL') block4to6Count += 1;
     controlCostScore += (chip.control_cost || 0);
 
     if (chip.surface === 'V' || chip.surface === 'P' || chip.surface === 'K') {
@@ -358,16 +483,28 @@ function analyzeAyur({
       maskAreaWeight += wv + wp + wk;
     }
 
-    const includeInSelf = Boolean(chip.self) || (blend.include_block1_in_self && chip.block === 1 && chip.group === 'SENSORY');
+    // 表面と正体が食い違う局所マスク候補を記録
+    if (chip.surface && (v + p + k) > 0) {
+      const dom = sortedDoshas({ v, p, k })[0].key;
+      if (dom !== chip.surface) localMasks.push(id);
+    }
+
+    // recent_spikes（最近だけ強まった項目）は先天（prakriti_self）から除外し、現在地側で強調する
+    const includeInSelf = !isSpike && (
+      Boolean(chip.self) || (blend.include_block1_in_self && chip.block === 1 && chip.group === 'SENSORY')
+    );
     if (includeInSelf) {
-      selfAcc.v += wv;
-      selfAcc.p += wp;
-      selfAcc.k += wk;
+      selfAcc.v += v;
+      selfAcc.p += p;
+      selfAcc.k += k;
     }
   }
 
-  const vikritiRaw = normalize100(rawAcc);
-  const vikritiTrigger = normalize100(trigAcc);
+  const hasRawData = (rawAcc.v + rawAcc.p + rawAcc.k) > 0;
+  const totalTrigWeight = trigAcc.v + trigAcc.p + trigAcc.k;
+  const hasTriggerData = totalTrigWeight > 0;
+  const vikritiRaw = hasRawData ? normalize100(rawAcc) : { v: 33.3, p: 33.3, k: 33.4 };
+  const vikritiTrigger = hasTriggerData ? normalize100(trigAcc) : { v: 33.3, p: 33.3, k: 33.4 };
   const hasSelfData = (selfAcc.v + selfAcc.p + selfAcc.k) > 0;
   const prakritiSelfScores = hasSelfData ? normalize100(selfAcc) : { ...astroPrakriti.scores };
 
@@ -379,8 +516,13 @@ function analyzeAyur({
   });
 
   const astroType = astroPrakriti.type;
-  const selfType = classifyTenType(prakritiSelfScores, { timeAxis: validTimeAxis, metaCheck });
-  const finalBaseType = classifyTenType(blendedPrakriti, { timeAxis: validTimeAxis, metaCheck });
+  const selfType = classifyTenType(prakritiSelfScores, { timeAxis: validTimeAxis, metaCheck, astroScores: astroPrakriti.scores });
+  const finalBaseType = classifyTenType(blendedPrakriti, {
+    timeAxis: validTimeAxis,
+    metaCheck,
+    tieBreakScores: hasSelfData ? prakritiSelfScores : null,
+    astroScores: astroPrakriti.scores
+  });
 
   // 二層境界ラベル（T1時に astro と self の主ドーシャが食い違う場合）
   const astroPrimary = sortedDoshas(astroPrakriti.scores)[0].key;
@@ -390,24 +532,25 @@ function analyzeAyur({
     : null;
   const finalType = boundary || finalBaseType;
 
-  // TVD・防衛比・反動比・負荷指数
-  const totalTrigWeight = trigAcc.v + trigAcc.p + trigAcc.k;
+  // TVD・防衛比・反動比・負荷指数（ブロック④〜⑥の有効選択数 ÷ 6、上限1.0）
   const ratioDenom = maskAreaWeight > 0 ? maskAreaWeight : Math.max(totalTrigWeight, 1);
-  const defenseMaskRatio = Math.min(100, Math.round((defenseSum / ratioDenom) * 1000) / 10);
-  const reboundRatio = Math.min(100, Math.round((reboundSum / ratioDenom) * 1000) / 10);
-  const tvdRawVsTrig = computeTvd(vikritiRaw, vikritiTrigger);
-  const tvdPrakritiVsTrig = computeTvd(blendedPrakriti, vikritiTrigger);
-  const s1Trig = sortedDoshas(vikritiTrigger)[0].val;
-  const loadIndex = Math.min(1, Math.round((selected.size / 32) * 1000) / 1000);
+  const defenseMaskRatio = hasTriggerData ? Math.min(100, Math.round((defenseSum / ratioDenom) * 1000) / 10) : 0;
+  const reboundRatio = hasTriggerData ? Math.min(100, Math.round((reboundSum / ratioDenom) * 1000) / 10) : 0;
+  const tvdRawVsTrig = (hasRawData && hasTriggerData) ? computeTvd(vikritiRaw, vikritiTrigger) : 0;
+  const tvdPrakritiVsTrig = hasTriggerData ? computeTvd(blendedPrakriti, vikritiTrigger) : 0;
+  const s1Trig = hasTriggerData ? sortedDoshas(vikritiTrigger)[0].val : 0;
+  const loadIndex = Math.min(1, Math.round((block4to6Count / 6) * 1000) / 1000);
+  const lowLoadMode = !hasTriggerData || (selected.size < 3 && loadIndex < th.overdrive_load_min);
 
-  // 状態モード判定
+  // 状態モード判定（surfaceAnswered < 2 の場合は全体 Masked を抑止）
   let stateMode = 'ALIGN';
-  const isMaskedP = surfaceAnswered >= 2
+  const isMaskedP = hasTriggerData
+    && surfaceAnswered >= 2
     && tvdRawVsTrig >= th.tvd_mask_min
     && reboundRatio >= th.rebound_ratio_min
     && reboundRatio > defenseMaskRatio;
-  const isMaskedV = !isMaskedP && (
-    ((surfaceAnswered >= 2 && tvdRawVsTrig >= th.tvd_mask_min) || defenseMaskRatio >= th.defense_mask_ratio_min)
+  const isMaskedV = hasTriggerData && !isMaskedP && surfaceAnswered >= 2 && (
+    (tvdRawVsTrig >= th.tvd_mask_min || defenseMaskRatio >= th.defense_mask_ratio_min)
     && defenseMaskRatio >= reboundRatio
     && defenseSum > 0
   );
@@ -415,7 +558,7 @@ function analyzeAyur({
     stateMode = 'MASKED_P_REBOUND';
   } else if (isMaskedV) {
     stateMode = 'MASKED_V_DEFENSE';
-  } else if ((tvdPrakritiVsTrig >= th.overdrive_tvd_min || s1Trig >= th.overdrive_s1_min) && loadIndex >= th.overdrive_load_min) {
+  } else if (hasTriggerData && (tvdPrakritiVsTrig >= th.overdrive_tvd_min || s1Trig >= th.overdrive_s1_min) && loadIndex >= th.overdrive_load_min) {
     stateMode = 'OVERDRIVE';
   }
 
@@ -435,7 +578,22 @@ function analyzeAyur({
   const weightPatterns = detectWeightPatterns(selected);
   const contradictionPairs = detectContradictionPairs(selected);
   const guardNgCodes = detectGuardNgCodes(selected, stateMode);
-  const triggerPrimary = sortedDoshas(vikritiTrigger)[0].key;
+  const baselineBias = detectBaselineBias(selected);
+  const consumptionChain = detectConsumptionChain(selected);
+  const triggerPrimary = hasTriggerData ? sortedDoshas(vikritiTrigger)[0].key : null;
+  const gapFour = computeGapFour({
+    astroScores: astroPrakriti.scores,
+    selfScores: prakritiSelfScores,
+    rawScores: vikritiRaw,
+    trigScores: vikritiTrigger,
+    hasTriggerData,
+    controlCostLevel,
+    selected,
+    dashaWind,
+    timeAxis: validTimeAxis
+  });
+
+  const cleanExternal = Array.isArray(externalFactors) ? externalFactors.map(String) : [];
 
   return {
     schema_version: rules.schema_version,
@@ -450,6 +608,8 @@ function analyzeAyur({
     boundary,
     final_type: finalType,
     type_meta: rules.types_master[finalBaseType] || rules.types_master[astroType] || null,
+    has_trigger_data: hasTriggerData,
+    low_load_mode: lowLoadMode,
     vikriti_raw: vikritiRaw,
     vikriti_trigger: vikritiTrigger,
     vikriti_trigger_primary: triggerPrimary,
@@ -459,20 +619,26 @@ function analyzeAyur({
     rebound_ratio: reboundRatio,
     load_index: loadIndex,
     state_mode: stateMode,
+    local_masks: surfaceAnswered < 2 ? localMasks : [],
     time_axis: validTimeAxis,
     dasha_role: blend.dasha_role,
+    dasha_wind: dashaWind,
     env_sensitivity: envSensitivity,
     sensory_count: sensoryCount,
     control_cost_score: controlCostScore,
     control_cost_level: controlCostLevel,
     chronic_vigilance: chronicVigilance,
+    baseline_bias: baselineBias,
+    consumption_chain: consumptionChain,
+    gap_four: gapFour,
     chip_5_7a_mode: chip57aMode,
     chip_5_7b_revenge_night: selected.has('5-7b'),
     weight_patterns: weightPatterns,
     contradiction_pairs: contradictionPairs,
     guard_ng_codes: guardNgCodes,
     meta_check: metaCheck || '',
-    external_factors: Array.isArray(externalFactors) ? externalFactors : [],
+    external_factors: cleanExternal,
+    recent_spikes_count: spikes.size,
     selected_count: selected.size
   };
 }

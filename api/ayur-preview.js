@@ -1,7 +1,12 @@
 // アーユル・クンダリ テストプレビューAPI: POST /api/ayur-preview
-// 決済・Gemini連携前のテストページ向け。ローカル天体計算（astronomy-engine）＋非公開解析エンジンで
-// 内部ラベルを一切漏らさずに4章構成レポートJSONを返す。
+// 出生地ジオコード（_geocode.js）＋タイムゾーン（_tz.js）＋出生図＆ヴィムショッタリーダシャー
+// （Prokerala 優先、未接続・障害時はジオコード済み座標＋月黄経ベースダシャー算出にフォールバック）で
+// 非公開解析エンジンを実行し、内部ラベルを一切漏らさずに4章構成レポートJSONを返す。
 const { Body, Ecliptic, GeoVector, SiderealTime } = require('astronomy-engine');
+const { geocodeBirthPlace } = require('./_geocode');
+const { zoneForCoordinates, localDateTimeToIso } = require('./_tz');
+const { fetchReportData } = require('./_astrology');
+const { PLANET_JA } = require('./_dictionaries');
 const { rules, analyzeAyur } = require('./_ayur-engine');
 const { typeDisplayName, sanitizeAyurReport, TOB_UNKNOWN_NOTE } = require('./_ayur-prompt');
 
@@ -17,12 +22,32 @@ const NAKSHATRA_ORDER = [
   'ダニシュター', 'シャタビシャ', 'プールヴァ・バードラパダー', 'ウッタラ・バードラパダー', 'レーヴァティー'
 ];
 
+// ヴィムショッタリーダシャー（120年周期）の支配星順序と年数
+const VIMSHOTTARI_SEQ = [
+  { key: 'Ketu', years: 7 },
+  { key: 'Venus', years: 20 },
+  { key: 'Sun', years: 6 },
+  { key: 'Moon', years: 10 },
+  { key: 'Mars', years: 7 },
+  { key: 'Rahu', years: 18 },
+  { key: 'Jupiter', years: 16 },
+  { key: 'Saturn', years: 19 },
+  { key: 'Mercury', years: 17 }
+];
+const MS_PER_YEAR = 365.2425 * 86400000;
+
 const CHIP_TEXT_MAP = new Map(rules.chips.map((c) => [c.id, c.text]));
 
 const DOSHA_NATURAL_JA = {
   V: '風と空間の軽やかな動き（高感度な神経・スピード・変化）',
   P: '火と熱の鋭い集中力（焦点・推進・判断のキレ）',
   K: '水と大地の落ち着いた器（持久力・蓄積・安定感）'
+};
+
+const DOSHA_SHORT_JA = {
+  V: '風と空間の感受性',
+  P: '火と熱の集中力',
+  K: '水と大地の持久力'
 };
 
 const STATE_DESC_JA = {
@@ -59,6 +84,22 @@ const PAIR_DESC_JA = {
   14: '予定のない休日であっても、物音や頭のタスクが完全にはオフになりきらない'
 };
 
+const WEIGHT_PATTERN_JA = {
+  PURE_K: '体格・体重の土台に「蓄えて保ちやすい安定した引力」が素直に働いています。',
+  PSEUDO_K_FROM_V: '一見すると増えやすく見えても、睡眠不足や神経の張りつめによるリズム乱れが重なっている構造です。',
+  PSEUDO_K_FROM_P: '強い集中や緊張の反動で食欲のスイッチが入りやすくなっている構造です。',
+  P_METABOLIC_FLEX: '動きや食事の変化に反応して上下しやすい、切り替えの速い代謝リズムを持っています。',
+  WATER_RETENTION: '脂肪の増減よりも、水分や巡りの滞りによる日内・日別の揺れが出やすい構造です。',
+  ACQUIRED_SHIFT: '昔と今で体重の動き方が変わっており、環境・生活リズムや時期の変化が強く影響しています。'
+};
+
+const EXTERNAL_FACTOR_NOTE_JA = {
+  N_MED: '服薬や通院の影響がある場合は、体質の話だけで無理に抱え込まず、かかりつけの方針を最優先にしてください。',
+  N_STRESS: '強い環境変化や仕事負荷が重なっている時期は、一時的な負荷反応が体質以上に濃く表れやすい構造になっています。',
+  N_HORMONE: 'ホルモンバランスやライフステージの揺らぎが重なる時期は、普段より感覚や体温の波が出やすくなります。',
+  N_SLEEP: '物理的な睡眠不足や勤務時間帯の変動が続いている場合は、まず休息時間の確保が最優先の土台になります。'
+};
+
 const CASE_A_SAMPLE_INPUT = {
   birth: { dob: '1970-01-09', tob: '13:31', tob_unknown: false, city: '東京都千代田区' },
   selected_chips: [
@@ -76,6 +117,11 @@ function normDeg(d) {
   return ((d % 360) + 360) % 360;
 }
 
+function fmtYm(ms) {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+}
+
 // ラヒリ歳差の近似式（J2000 基準 23.853° + 年50.29"）
 function lahiriAyanamsa(date) {
   const year = date.getUTCFullYear() + (date.getUTCMonth() + date.getUTCDate() / 30) / 12;
@@ -89,15 +135,81 @@ function meanRahuTropical(date) {
   return normDeg(125.04452 - 1934.136261 * T);
 }
 
-// ローカル天体計算（日本標準時 JST 前提、東京基準緯度経度）
-function computeLocalAstro({ dob, tob, tobUnknown }) {
+// 月のサイデリアル黄経から120年周期ヴィムショッタリーダシャー（マハー＆アンタル）を算出
+function computeVimshottariDasha(moonSidLon, birthDate, nowDate = new Date()) {
+  const nakSpan = 360 / 27;
+  const nakIdx = Math.floor(moonSidLon / nakSpan);
+  const progress = (moonSidLon % nakSpan) / nakSpan;
+  const startSeqIdx = nakIdx % 9;
+  const nowMs = nowDate.getTime();
+  let cursor = birthDate.getTime();
+
+  let currentMaha = null;
+  let currentAntar = null;
+  let nextMaha = null;
+
+  // 最大2周（240年）まで探索
+  for (let i = 0; i < 18; i += 1) {
+    const seq = VIMSHOTTARI_SEQ[(startSeqIdx + i) % 9];
+    const fullYears = seq.years;
+    const durYears = i === 0 ? fullYears * (1 - progress) : fullYears;
+    const startMs = cursor;
+    const endMs = startMs + durYears * MS_PER_YEAR;
+
+    if (!currentMaha && nowMs >= startMs && nowMs < endMs) {
+      currentMaha = {
+        planet: PLANET_JA[seq.key] || seq.key,
+        planetKey: seq.key,
+        start: fmtYm(startMs),
+        end: fmtYm(endMs)
+      };
+      // アンタルダシャー算出（マハーのフル期間を基準に、出生時初回マハーは逆算開始）
+      const mahaFullStartMs = endMs - fullYears * MS_PER_YEAR;
+      let aCursor = mahaFullStartMs;
+      const mahaIdx = (startSeqIdx + i) % 9;
+      for (let j = 0; j < 9; j += 1) {
+        const aSeq = VIMSHOTTARI_SEQ[(mahaIdx + j) % 9];
+        const aDurYears = (fullYears * aSeq.years) / 120;
+        const aStart = aCursor;
+        const aEnd = aStart + aDurYears * MS_PER_YEAR;
+        if (nowMs >= aStart && nowMs < aEnd) {
+          currentAntar = {
+            planet: PLANET_JA[aSeq.key] || aSeq.key,
+            planetKey: aSeq.key,
+            start: fmtYm(aStart),
+            end: fmtYm(aEnd)
+          };
+          break;
+        }
+        aCursor = aEnd;
+      }
+      const nextSeq = VIMSHOTTARI_SEQ[(startSeqIdx + i + 1) % 9];
+      nextMaha = {
+        planet: PLANET_JA[nextSeq.key] || nextSeq.key,
+        planetKey: nextSeq.key,
+        start: fmtYm(endMs)
+      };
+      break;
+    }
+    cursor = endMs;
+  }
+
+  return {
+    current: {
+      maha: currentMaha,
+      antar: currentAntar
+    },
+    nextMaha
+  };
+}
+
+// ローカル天体計算（ジオコード済み緯度経度＆ローカルタイムゾーン ISO を使用）
+function computeLocalAstro({ dob, tob, tobUnknown, lat, lon, isoDatetime }) {
   const timeStr = tobUnknown || !tob ? '12:00' : tob;
-  const date = new Date(`${dob}T${timeStr}:00+09:00`);
+  const date = new Date(isoDatetime);
   if (Number.isNaN(date.getTime())) return null;
 
   const ayan = lahiriAyanamsa(date);
-  const lat = 35.694;
-  const lon = 139.754;
 
   // Ascendant（黄道上昇点）
   const gmst = SiderealTime(date);
@@ -116,13 +228,16 @@ function computeLocalAstro({ dob, tob, tobUnknown }) {
     const nakIdx = Math.floor(sidLon / (360 / 27));
     const nakshatraKey = NAKSHATRA_ORDER[nakIdx] || '';
     const house = ((signIdx - ascSignIdx + 12) % 12) + 1;
-    return { key, signKey, sign: signKey, nakshatraKey, nakshatra: nakshatraKey, house };
+    return { key, signKey, sign: signKey, nakshatraKey, nakshatra: nakshatraKey, house, sidLon };
   };
 
   const planets = [makeEntry('Ascendant', sidAsc)];
+  let moonSidLon = 0;
   for (const b of ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']) {
     const ecl = Ecliptic(GeoVector(Body[b], date, true));
-    planets.push(makeEntry(b, normDeg(ecl.elon - ayan)));
+    const sidLon = normDeg(ecl.elon - ayan);
+    if (b === 'Moon') moonSidLon = sidLon;
+    planets.push(makeEntry(b, sidLon));
   }
   const rahuSid = normDeg(meanRahuTropical(date) - ayan);
   planets.push(makeEntry('Rahu', rahuSid));
@@ -130,30 +245,63 @@ function computeLocalAstro({ dob, tob, tobUnknown }) {
 
   const moon = planets.find((p) => p.key === 'Moon');
   const sun = planets.find((p) => p.key === 'Sun');
+  const dasha = computeVimshottariDasha(moonSidLon, date);
+
   return {
-    birth: { dob, tob: timeStr },
+    birth: { dob, tob: timeStr, lat, lon },
     planets,
     ascendant: tobUnknown ? null : { sign: ascSignKey },
     moon,
     sun,
     nakshatra: moon ? moon.nakshatraKey : '',
-    dasha: { current: { maha: { planet: '現在の時期の星回り', planetKey: '', start: '', end: '' } } }
+    dasha
   };
 }
 
-function buildStructuredPreviewReport(analysis, astro, selectedChips) {
+function formatDashaPeriodText(dashaWind, astro) {
+  const maha = dashaWind?.maha;
+  const antar = dashaWind?.antar;
+  if (!maha || !maha.planet) return '現在の時期の風';
+  const mahaSpan = (maha.start && maha.end) ? `（${maha.start}〜${maha.end}）` : '';
+  const antarPart = antar && antar.planet
+    ? `／小周期：${antar.planet}${antar.end ? `（〜${antar.end}）` : ''}`
+    : '';
+  const nextPart = astro?.dasha?.nextMaha?.start
+    ? `。次の大きな切り替わり目安は ${astro.dasha.nextMaha.start} 頃（${astro.dasha.nextMaha.planet}期）です`
+    : '';
+  return `大周期：${maha.planet}${mahaSpan}${antarPart}${nextPart}`;
+}
+
+function describeDoshaList(keys, fallback) {
+  if (!Array.isArray(keys) || !keys.length) return fallback;
+  return keys.map((k) => DOSHA_SHORT_JA[k]).filter(Boolean).join('・') || fallback;
+}
+
+function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNotice = null } = {}) {
   const tobKnown = Boolean(analysis.birth_time_known);
+  const hasTrigger = Boolean(analysis.has_trigger_data);
+  const lowLoad = Boolean(analysis.low_load_mode);
   const vesselTitle = typeDisplayName(analysis);
-  const trigDesc = DOSHA_NATURAL_JA[analysis.vikriti_trigger_primary] || DOSHA_NATURAL_JA.V;
-  const stateDesc = STATE_DESC_JA[analysis.state_mode] || STATE_DESC_JA.ALIGN;
+  const trigDesc = hasTrigger
+    ? (DOSHA_NATURAL_JA[analysis.vikriti_trigger_primary] || DOSHA_NATURAL_JA.V)
+    : null;
+  const stateDesc = hasTrigger
+    ? (STATE_DESC_JA[analysis.state_mode] || STATE_DESC_JA.ALIGN)
+    : '日常の場面チェックが未選択のため、出生図から見た生まれ持った器の設計を中心に表示しています。';
 
   const flags = [];
-  if (analysis.env_sensitivity === 'HIGH') flags.push('環境・五感の高感度センサー');
-  if (analysis.control_cost_level === 'HIGH') flags.push('無意識の維持コストが高い状態');
-  else if (analysis.control_cost_level === 'MEDIUM') flags.push('一定の自己調整でバランスを保持');
-  if (analysis.chronic_vigilance) flags.push('休日も警戒が完全に切れにくい傾向');
-  if (analysis.boundary) flags.push('生まれの器と実感の二層境界');
-  if (!flags.length) flags.push('器と現在の動きが素直に重なる傾向');
+  if (!hasTrigger) {
+    flags.push('日常チェック未選択（出生図ベース表示）');
+  } else {
+    if (lowLoad) flags.push('軽めの傾向サイン（選択数が少ないため穏やかに算出）');
+    if (analysis.env_sensitivity === 'HIGH') flags.push('環境・五感の高感度センサー');
+    if (analysis.control_cost_level === 'HIGH') flags.push('無意識の維持コストが高い状態');
+    else if (analysis.control_cost_level === 'MEDIUM') flags.push('一定の自己調整でバランスを保持');
+    if (analysis.chronic_vigilance) flags.push('休日も警戒が完全に切れにくい傾向');
+    if (analysis.boundary) flags.push('生まれの器と実感の二層境界');
+    if ((analysis.baseline_bias || []).length) flags.push('「普通」と過小評価しやすい基準点バイアス');
+    if (!flags.length) flags.push('器と現在の動きが素直に重なる傾向');
+  }
 
   const topPairs = (analysis.contradiction_pairs || [])
     .slice(0, 3)
@@ -183,15 +331,81 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips) {
     CYCLE_SWITCH: '季節や時期の波に合わせて、表に出る質が入れ替わりやすい流れ'
   }[analysis.dasha_role] || '時期の風と器が響き合っている流れ';
 
+  const dashaPeriodText = formatDashaPeriodText(analysis.dasha_wind, astro);
+  const dashaWindDesc = analysis.dasha_wind?.primary_dosha
+    ? DOSHA_SHORT_JA[analysis.dasha_wind.primary_dosha]
+    : '時期の変化';
+
+  const weightNote = (analysis.weight_patterns || [])
+    .map((w) => WEIGHT_PATTERN_JA[w])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join(' ');
+
+  const externalNotes = (analysis.external_factors || [])
+    .map((code) => EXTERNAL_FACTOR_NOTE_JA[code])
+    .filter(Boolean);
+
+  const biasNote = (analysis.baseline_bias || []).length
+    ? 'また、日常の負荷を「これくらい普通」と無意識に見過ごしやすい基準点バイアスも重なっています。'
+    : '';
+
+  const baselineCorrection = !hasTrigger
+    ? '日常の場面チェックを入力すると、無意識に払っている維持コストや過去の診断が外れた理由まで具体的に補正されます。'
+    : [
+        analysis.control_cost_level === 'HIGH'
+          ? '見た目や結果が保てているのは「楽に維持できている」からではなく、無意識に手前でセーブする維持コストを払い続けている構造になっています。'
+          : '今の状態を「これが当たり前」と見過ごしやすい点に基準点のズレが起きやすい構造になっています。',
+        weightNote,
+        biasNote
+      ].filter(Boolean).join(' ');
+
+  const gf = analysis.gap_four || {};
+  const gapFourText = {
+    suppressed: gf.suppressed?.length
+      ? `本来の器にある「${describeDoshaList(gf.suppressed, '落ち着きと持久力')}」が、日々の細かな警戒や調整コストの下に隠れやすい構造になっています。`
+      : '本来の器の落ち着きや持久力が、日々の調整や遠慮の下に控えめに収まっている状態です。',
+    amplified: hasTrigger
+      ? `「${describeDoshaList(gf.amplified, trigDesc || '今の反応')}」が、現在の環境と${dashaWindDesc}の風を受けて実際以上に濃く前に出ています。`
+      : `現在は${dashaPeriodText}にあり、時期の風として「${dashaWindDesc}」が意識されやすい流れです。`,
+    dormant: `まだ使い切っていない「${describeDoshaList(gf.dormant, '静かな集中力と切り替えの柔らかさ')}」が、負荷が下がった時に顔を出す余白として奥に控えています。`,
+    aligned: gf.aligned?.length
+      ? `「${describeDoshaList(gf.aligned, '本来の軸')}」は、自分のペースと空間の境界線が守られている時にずっと変わらず重なり続ける固有仕様です。`
+      : '自分のペースと空間の境界線が守られている時には、生まれの器と今の動きが無理なく重なります。'
+  };
+
+  const chain = analysis.consumption_chain || {};
+  const exhaustionChain = chain.triggered
+    ? [
+        ...chain.matched_steps.map((s) => `【現在起きている連鎖】${s.label}`),
+        ...chain.next_risk_steps.map((s) => `【次に起きやすい先回り注意点】${s.label}`)
+      ]
+    : (hasTrigger
+      ? [
+          '空間の刺激（風・音・におい・気配）や対人の調整で、気づかないうちに神経の余白が削られる',
+          '頭や感覚が張りつめたまま夜を迎え、回復しきらない状態で次の朝を立ち上げる',
+          '体は重く止まりたがるのに頭だけは回り続け、さらに自己調整のコストが増えていく'
+        ]
+      : [
+          '日常チェックを入力すると、夕方〜夜〜翌朝にかけてエネルギーが漏れやすい固有の連鎖ルートを特定して表示します。'
+        ]);
+
+  const tobNoteParts = [
+    tobKnown ? '' : TOB_UNKNOWN_NOTE,
+    approxNotice || ''
+  ].filter(Boolean).join(' ');
+
   const rawReport = {
     mode: 'test_preview',
     conclusion_card: {
       vessel_title: vesselTitle,
-      current_motion: `${trigDesc}が前面に出ています`,
+      current_motion: hasTrigger
+        ? (lowLoad ? `${trigDesc}が軽めのサインとして表れています` : `${trigDesc}が前面に出ています`)
+        : '日常チェック未選択のため、生まれ持った器を中心に表示しています',
       state_summary: stateDesc,
       flags,
-      season_wind: dashaRoleJa,
-      tob_unknown_note: tobKnown ? '' : TOB_UNKNOWN_NOTE
+      season_wind: `${dashaPeriodText}（${dashaRoleJa}）`,
+      tob_unknown_note: tobNoteParts
     },
     chapter1_blueprint: {
       title: '第1章｜宿命（生まれ持った器）',
@@ -199,43 +413,34 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips) {
       paragraphs: [
         ascSentence,
         '一般的な体質チェックでは「太っていない＝軽くて乾いた体質」「動けない＝重くてのんびりした体質」と単純に分類されがちですが、星の配置と実生活の引力は別の層で動いています。',
-        'この章の本番版では、出生図の惑星・星座・月宿・時期の掛け合わせから、回答には入力されていない生まれ持った資質の輪郭を詳しく書き下ろします。'
+        `現在の時期は${dashaPeriodText}にあたり、時期の風としては「${dashaWindDesc}」が器に働きかけやすいタイミングです。`
       ]
     },
     chapter2_current: {
       title: '第2章｜現在地（いま起きている1本の法則）',
-      one_rule: `いま起きている反応は「${stateDesc.replace(/。$/, '')}」という1本の法則で説明がつきます。`,
+      one_rule: hasTrigger
+        ? `いま起きている反応は「${stateDesc.replace(/。$/, '')}」という1本の法則で説明がつきます。`
+        : '日常の場面チェックを入力すると、いま起きている反応を「1本の法則」に圧縮して読み解きます。',
       scene: topPairs.length
         ? `たとえば「${topPairs.join('」「')}」といった一見すると矛盾する場面が同時に起きているのは、器とセンサーが別々の速度で働いているためです。`
         : (pickedExamples.length
           ? `選んでいただいた「${pickedExamples[0]}」などの場面は、今の体の省エネ反応として自然に起きている動きです。`
           : '日々の小さな反応は、性格の弱さではなく今の環境負荷に対する自然な調整として起きています。'),
-      baseline_correction: analysis.control_cost_level === 'HIGH'
-        ? '見た目や結果が保てているのは「楽に維持できている」からではなく、無意識に手前でセーブする維持コストを払い続けている構造になっています。'
-        : '今の状態を「これが当たり前」と見過ごしやすい点に基準点のズレが起きやすい構造になっています。',
+      baseline_correction: baselineCorrection,
       paragraphs: [
         '同じ「動けない」「増えやすい」「眠れない」という結果であっても、背景にある引き金が違えば、合う整え方はまったく変わります。',
-        '本番生成版では、あなたが選んだ全ブロックの場面を束ねて、一番エネルギーが漏れている接点を言語化します。'
+        ...(externalNotes.length ? externalNotes : ['あなたが選んだ場面の重なりから、一番エネルギーが漏れている接点を言語化しています。'])
       ]
     },
     chapter3_gap: {
       title: '第3章｜ギャップと星からの先読み仮説',
-      gap_four: {
-        suppressed: '本来の器の落ち着きや持久力が、日々の細かな警戒や調整コストの下に隠れやすい構造になっています。',
-        amplified: `${trigDesc}が、今の環境や時期の風を受けて実際以上に濃く前に出ています。`,
-        dormant: '負荷が下がった時にだけ顔を出す、静かな集中力と切り替えの柔らかさがまだ奥に控えています。',
-        aligned: '自分のペースと空間の境界線が守られている時には、生まれの器と今の動きが無理なく重なります。'
-      },
-      exhaustion_chain: [
-        '空間の刺激（風・音・におい・気配）や対人の調整で、気づかないうちに神経の余白が削られる',
-        '頭や感覚が張りつめたまま夜を迎え、回復しきらない状態で次の朝を立ち上げる',
-        '体は重く止まりたがるのに頭だけは回り続け、さらに自己調整のコストが増えていく'
-      ],
+      gap_four: gapFourText,
+      exhaustion_chain: exhaustionChain,
       hypotheses: [
         {
           type: 'timeline',
           title: '時期の切り替わりに関する先読み',
-          body: `月星座（${astro.moon?.sign || '生まれの月'}）と時期の流れから見ると、ここ数年の中で「それまで平気だった環境刺激や人付き合いの負荷」が急に重く感じ始めた節目があった可能性があります。`
+          body: `現在の${dashaPeriodText}と月星座（${astro.moon?.sign || '生まれの月'}）の流れから見ると、ここ数年の中で「それまで平気だった環境刺激や人付き合いの負荷」が急に重く感じ始めた節目があった可能性があります。`
         },
         {
           type: 'domain_jump',
@@ -256,7 +461,7 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips) {
     },
     chapter4_next: {
       title: '第4章｜今後（やらなくていいことと手札）',
-      dasha_forecast: `${dashaRoleJa}の中にあります。今の時期は「頑張って整える」よりも、無意識に払い続けている維持コストを一つ減らす方が変化が出やすいタイミングです。`,
+      dasha_forecast: `${dashaPeriodText}。${dashaRoleJa}の中にあります。今の時期は「頑張って整える」よりも、無意識に払い続けている維持コストを一つ減らす方が変化が出やすいタイミングです。`,
       no_need_cares: guards,
       tool_catalog: {
         constitution: '気が向いた時だけ、冷えやすい末端だけ局所的に温め、頭や部屋全体は熱をこもらせないという手札もあります。合わなくてもスルーして問題ありません。',
@@ -277,12 +482,94 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips) {
   return sanitizeAyurReport(rawReport, { birthTimeKnown: tobKnown });
 }
 
-module.exports = (req, res) => {
+// Nominatim 一時障害時の日本47都道府県フォールバック（概算扱いとして注意書きを明示）
+const JP_PREF_COORDS = {
+  北海道: [43.064, 141.347], 青森県: [40.824, 140.740], 岩手県: [39.704, 141.153], 宮城県: [38.269, 140.872],
+  秋田県: [39.719, 140.102], 山形県: [38.240, 140.363], 福島県: [37.750, 140.468], 茨城県: [36.342, 140.447],
+  栃木県: [36.566, 139.884], 群馬県: [36.391, 139.060], 埼玉県: [35.857, 139.649], 千葉県: [35.605, 140.123],
+  東京都: [35.689, 139.692], 神奈川県: [35.448, 139.642], 新潟県: [37.902, 139.023], 富山県: [36.695, 137.211],
+  石川県: [36.594, 136.626], 福井県: [36.065, 136.222], 山梨県: [35.664, 138.568], 長野県: [36.651, 138.181],
+  岐阜県: [35.391, 136.722], 静岡県: [34.977, 138.383], 愛知県: [35.180, 136.907], 三重県: [34.730, 136.509],
+  滋賀県: [35.004, 135.869], 京都府: [35.021, 135.756], 大阪府: [34.686, 135.520], 兵庫県: [34.691, 135.183],
+  奈良県: [34.685, 135.833], 和歌山県: [34.226, 135.168], 鳥取県: [35.504, 134.238], 島根県: [35.472, 133.051],
+  岡山県: [34.662, 133.935], 広島県: [34.397, 132.460], 山口県: [34.186, 131.471], 徳島県: [34.066, 134.559],
+  香川県: [34.340, 134.043], 愛媛県: [33.842, 132.766], 高知県: [33.560, 133.531], 福岡県: [33.606, 130.418],
+  佐賀県: [33.249, 130.299], 長崎県: [32.745, 129.874], 熊本県: [32.790, 130.742], 大分県: [33.238, 131.613],
+  宮崎県: [31.911, 131.424], 鹿児島県: [31.560, 130.558], 沖縄県: [26.212, 127.681]
+};
+
+function fallbackJapanPrefecture(city) {
+  const s = String(city || '').trim();
+  for (const [pref, [lat, lon]] of Object.entries(JP_PREF_COORDS)) {
+    const shortName = pref.replace(/[都道府県]$/, '');
+    if (s.includes(pref) || (shortName.length >= 2 && s.includes(shortName))) {
+      return {
+        lat,
+        lon,
+        precision: 'approximate',
+        notice: `出生地の座標検索が一時的に利用できなかったため、${pref}の代表地点で計算しています。ラグナ（上昇宮）とハウスは概算です。`
+      };
+    }
+  }
+  return null;
+}
+
+async function resolveAstroData({ dob, tob, tobUnknown, city, isSample, forceLocal }) {
+  const timeStr = tobUnknown || !tob ? '12:00' : tob;
+  let geo = isSample
+    ? { lat: 35.694, lon: 139.754, precision: 'exact', notice: null }
+    : await geocodeBirthPlace(city, 'ja');
+
+  if (!geo) {
+    geo = fallbackJapanPrefecture(city);
+  }
+  if (!geo) {
+    return { error: 'city_not_found' };
+  }
+
+  const tz = zoneForCoordinates(geo.lat, geo.lon);
+  const isoDatetime = localDateTimeToIso(dob, timeStr, tz);
+
+  // Prokerala 資格情報がある場合は既存の正確なサイデリアル計算＆ダシャーを優先使用
+  const hasProkerala = Boolean(process.env.PROKERALA_CLIENT_ID && process.env.PROKERALA_CLIENT_SECRET);
+  if (hasProkerala && !forceLocal) {
+    try {
+      const prok = await fetchReportData({ dob, tob: timeStr, lat: geo.lat, lon: geo.lon, lang: 'ja' });
+      if (prok && Array.isArray(prok.planets) && prok.planets.length) {
+        return {
+          astro: prok,
+          geo,
+          astroSource: 'prokerala'
+        };
+      }
+    } catch (err) {
+      console.error('Ayur Prokerala fallback to local:', err && err.message);
+    }
+  }
+
+  const localAstro = computeLocalAstro({
+    dob,
+    tob: timeStr,
+    tobUnknown,
+    lat: geo.lat,
+    lon: geo.lon,
+    isoDatetime
+  });
+  if (!localAstro) return { error: 'invalid_birth_datetime' };
+  return {
+    astro: localAstro,
+    geo,
+    astroSource: 'local_fallback'
+  };
+}
+
+module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
   res.setHeader('Cache-Control', 'no-store');
 
   const body = (req.body && typeof req.body === 'object') ? req.body : {};
-  const input = body.sample ? CASE_A_SAMPLE_INPUT : body;
+  const isSample = Boolean(body.sample);
+  const input = isSample ? CASE_A_SAMPLE_INPUT : body;
   const birth = (input.birth && typeof input.birth === 'object') ? input.birth : {};
 
   const dob = String(birth.dob || '').trim();
@@ -306,9 +593,26 @@ module.exports = (req, res) => {
   const externalFactors = Array.isArray(input.external_factors) ? input.external_factors.map(String) : [];
   const recentSpikes = Array.isArray(input.recent_spikes) ? input.recent_spikes.map(String) : [];
 
-  const astro = computeLocalAstro({ dob, tob, tobUnknown });
-  if (!astro) return res.status(400).json({ error: 'invalid_birth_datetime' });
+  const resolved = await resolveAstroData({
+    dob,
+    tob,
+    tobUnknown,
+    city,
+    isSample,
+    forceLocal: Boolean(body.force_local)
+  });
 
+  if (resolved.error === 'city_not_found') {
+    return res.status(400).json({
+      error: 'city_not_found',
+      message: '出生地を特定できませんでした。都道府県・市区町村（例: 大阪府大阪市）まで入力してください。'
+    });
+  }
+  if (resolved.error) {
+    return res.status(400).json({ error: resolved.error });
+  }
+
+  const { astro, geo, astroSource } = resolved;
   const analysis = analyzeAyur({
     astro,
     tobUnknown,
@@ -319,7 +623,9 @@ module.exports = (req, res) => {
     externalFactors
   });
 
-  const report = buildStructuredPreviewReport(analysis, astro, selectedChips);
+  const report = buildStructuredPreviewReport(analysis, astro, selectedChips, {
+    approxNotice: geo.notice || null
+  });
 
   // 内部ラベル（V/P/K・状態モード定数・採点スコア等）はクライアントへ一切返さない
   return res.status(200).json({
@@ -329,8 +635,13 @@ module.exports = (req, res) => {
       dob,
       tob: tobUnknown ? '不明' : (tob || '12:00'),
       city,
-      selected_count: analysis.selected_count
+      selected_count: analysis.selected_count,
+      astro_source: astroSource,
+      approx_notice: geo.notice || null
     },
     report
   });
 };
+
+module.exports.computeVimshottariDasha = computeVimshottariDasha;
+module.exports.computeLocalAstro = computeLocalAstro;
