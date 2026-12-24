@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishde/",
     "about.snsPinHandle": "@libertasjyotishde",
-    "about.snsMailHandle": "Anmeldung über die kostenlose Analyse"
+    "about.snsMailHandle": "Anmeldung über die kostenlose Analyse",
+    "tools.common.premiseLabel": "Berechnungsgrundlage",
+    "tools.common.premiseBody": "Libertas Jyotish berechnet Horoskope nach dem traditionellen vedischen siderischen Tierkreis (Lahiri-Ayanamsha) aus Geburtsdatum, -zeit und den Koordinaten des Geburtsorts. Bei unbekannter Geburtszeit wird 12:00 Uhr verwendet."
   }
 }

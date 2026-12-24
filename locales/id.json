@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishid/",
     "about.snsPinHandle": "@libertasjyotishid",
-    "about.snsMailHandle": "Daftar lewat formulir bacaan gratis"
+    "about.snsMailHandle": "Daftar lewat formulir bacaan gratis",
+    "tools.common.premiseLabel": "Dasar perhitungan",
+    "tools.common.premiseBody": "Libertas Jyotish menghitung bagan dengan sistem Sidereal Veda (Lahiri Ayanamsha) dari tanggal, jam, dan koordinat tempat lahir Anda. Jika jam lahir tidak diketahui, perhitungan memakai pukul 12:00."
   }
 }

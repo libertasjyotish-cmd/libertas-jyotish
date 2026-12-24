@@ -131,24 +131,45 @@ ${items.join(',\n')}
   }`;
 }
 
-// 記事は言語ごとに独立しており、他言語版が無いので hreflang は付けない。
+// 解説記事（ハブ・一般記事・連作）の sitemap URL を相互 hreflang 付きで生成する。
+// build-guide.mjs の alternates() と同じ規則（同じ slug を持つ公開言語すべて＋x-default は en 優先）。
 function buildGuideSitemapUrls() {
-  const urls = [];
+  const pub = [];
   for (const entry of LANG_SWITCH) {
     const guide = publishedGuide(entry.lang);
     if (!guide) continue;
-    const base = `${SITE}/${entry.lang}/${GUIDE_SECTION}`;
-    urls.push(`  <url>\n    <loc>${base}</loc>\n  </url>`);
-    for (const article of guide.articles) {
-      urls.push(`  <url>\n    <loc>${base}/${article.slug}</loc>\n  </url>`);
+    const cols = COLLECTION_DIRS
+      .map((name) => join(GUIDE_DIR, name, `${entry.lang}.json`))
+      .filter((path) => existsSync(path))
+      .map((path) => readJson(path));
+    const slugs = new Set(['']);
+    for (const article of guide.articles) slugs.add(article.slug);
+    for (const col of cols) {
+      for (const item of col.items) slugs.add(`${col.slugPrefix}-${item.slug}`);
     }
-    for (const name of COLLECTION_DIRS) {
-      const path = join(GUIDE_DIR, name, `${entry.lang}.json`);
-      if (!existsSync(path)) continue;
-      const col = readJson(path);
-      for (const item of col.items) {
-        urls.push(`  <url>\n    <loc>${base}/${col.slugPrefix}-${item.slug}</loc>\n  </url>`);
-      }
+    pub.push({ lang: entry.lang, guide, cols, slugs });
+  }
+
+  function urlBlock(lang, slug) {
+    const langs = pub.filter((p) => p.slugs.has(slug)).map((p) => p.lang);
+    const loc = (l) => `${SITE}/${l}/${GUIDE_SECTION}${slug ? `/${slug}` : ''}`;
+    const def = langs.includes('en') ? 'en' : langs[0];
+    const alternates = langs.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${loc(alt)}"/>`);
+    return [
+      '  <url>',
+      `    <loc>${loc(lang)}</loc>`,
+      ...alternates,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${loc(def)}"/>`,
+      '  </url>'
+    ].join('\n');
+  }
+
+  const urls = [];
+  for (const { lang, guide, cols } of pub) {
+    urls.push(urlBlock(lang, ''));
+    for (const article of guide.articles) urls.push(urlBlock(lang, article.slug));
+    for (const col of cols) {
+      for (const item of col.items) urls.push(urlBlock(lang, `${col.slugPrefix}-${item.slug}`));
     }
   }
   return urls;
@@ -202,7 +223,16 @@ function buildKarmaProductItem(lang, strings) {
 function buildSitemap() {
   const urls = [];
   for (const [page, langs] of Object.entries(SITEMAP_LANG_PAGES)) {
-    for (const lang of langs) urls.push(`  <url>\n    <loc>${pageUrl(lang, page)}</loc>\n  </url>`);
+    for (const lang of langs) {
+      const alternates = langs.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${pageUrl(alt, page)}"/>`);
+      urls.push([
+        '  <url>',
+        `    <loc>${pageUrl(lang, page)}</loc>`,
+        ...alternates,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl(page)}"/>`,
+        '  </url>'
+      ].join('\n'));
+    }
   }
   for (const page of SITEMAP_PAGES) {
     for (const entry of LANG_SWITCH) {

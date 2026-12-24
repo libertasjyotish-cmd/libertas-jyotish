@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotish/",
     "about.snsPinHandle": "@libertasjyotish",
-    "about.snsMailHandle": "Join via the free reading form"
+    "about.snsMailHandle": "Join via the free reading form",
+    "tools.common.premiseLabel": "Calculation basis",
+    "tools.common.premiseBody": "Libertas Jyotish calculates charts using the traditional Vedic Sidereal zodiac (Lahiri Ayanamsha) from your birth date, time, and birthplace coordinates. If your birth time is unknown, 12:00 noon is used."
   }
 }

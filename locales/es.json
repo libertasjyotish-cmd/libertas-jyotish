@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishes/",
     "about.snsPinHandle": "@libertasjyotishes",
-    "about.snsMailHandle": "Suscríbete desde el diagnóstico gratuito"
+    "about.snsMailHandle": "Suscríbete desde el diagnóstico gratuito",
+    "tools.common.premiseLabel": "Base de cálculo",
+    "tools.common.premiseBody": "Libertas Jyotish calcula las cartas con el zodíaco sideral védico (Ayanamsha Lahiri) a partir de la fecha, hora y coordenadas del lugar de nacimiento. Si no conoces la hora, se calcula con las 12:00."
   }
 }

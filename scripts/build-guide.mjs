@@ -38,6 +38,184 @@ const PRODUCTS = [
 ];
 // 記事テーマに最も近い鑑定書（先頭に「この記事に関連」付きで出す）。
 const RECOMMENDED = { career: 'career', marriage: 'calendar', dasha: 'calendar', nakshatra: 'report', horoscope: 'report', 'indian-astrology': 'report', 'free-reading': 'report', palmistry: 'palm' };
+// 記事テーマに最も近い無料計算ツール。
+const TOOL_FOR_SLUG = {
+  dasha: { path: 'tools/dasha', key: 'tools.dasha.h1' },
+  nakshatra: { path: 'tools/nakshatra', key: 'tools.nakshatra.h1' }
+};
+const DEFAULT_TOOL = { path: 'tools/moon-sign', key: 'tools.moonSign.h1' };
+
+// 全8言語共通の導線ラベル・計算前提・標準FAQテンプレート（記事に個別 faq がある場合はそちらを優先）。
+const SEO_I18N = {
+  ja: {
+    inlineCtaLabel: '自分の月星座・現在のダシャーを無料で確認',
+    premiseLabel: '計算前提',
+    premiseBody: 'Libertas Jyotish の計算は、インド占星術の伝統的なサイデリアル方式（ラヒリ・アヤナムシャ）に基づき、生年月日・出生時刻・出生地の緯度経度から算出しています。出生時刻が不明な場合は12:00で計算します。',
+    faqHeading: 'よくある質問',
+    dashaFaq: (it) => [
+      { q: `${it.name}とは何ですか？（何年間続きますか？）`, a: `${it.lead} ヴィムショッタリ・ダシャー（合計120年）では${it.years}年間続く惑星期です。` },
+      { q: `${it.name}は良い時期ですか、悪い時期ですか？`, a: '惑星期そのものに決まった吉凶はありません。出生図でその惑星がどのハウス・星座にあり、どの惑星と関係しているか、また内側のアンタルダシャー（副期）の組み合わせによって現れ方が変わります。' },
+      { q: `自分がいつ${it.name}に入るかはどう調べますか？`, a: 'ヴィムショッタリ・ダシャーは、生まれた瞬間の月のナクシャトラ（サイデリアル方式／ラヒリ・アヤナムシャ）から算出します。生年月日・出生時刻（不明なら空欄）・出生地を無料のダシャー計算ツールに入力すると確認できます。' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `${it.name}とはどんなナクシャトラですか？`, a: it.lead },
+      { q: '西洋占星術の星座とはどう違いますか？', a: '西洋占星術は春分点基準（トロピカル方式）の太陽星座を用いますが、インド占星術は実際の恒星位置に基づくサイデリアル方式（ラヒリ・アヤナムシャ）で月のナクシャトラ（黄道27分割）を読みます。' },
+      { q: `自分の月が${it.name}かどうかはどう調べますか？`, a: '月は1つのナクシャトラを約1日で進むため、生年月日・出生時刻（不明な場合は12:00で計算）・出生地を無料のナクシャトラ計算ツールに入力すると、宿とパダ・支配星まで確認できます。' }
+    ],
+    articleFaq: (a) => [
+      { q: `${a.h1}の要点は？`, a: a.lead },
+      { q: 'どの計算方式で鑑定・算出していますか？', a: 'インド占星術で標準的なサイデリアル方式（ラヒリ・アヤナムシャ）を用い、出生地の緯度経度から月の位置・ラグナ・ダシャーを算出しています。出生時刻が不明な場合は12:00で計算します。' },
+      { q: '自分の出生図で無料で確認できますか？', a: 'はい。生年月日・出生時刻（不明なら空欄）・出生地を入力するだけで、月星座・ナクシャトラ・現在のダシャー期を無料で計算できます。' }
+    ]
+  },
+  en: {
+    inlineCtaLabel: 'Check your Moon sign & current Dasha for free',
+    premiseLabel: 'Calculation basis',
+    premiseBody: 'Libertas Jyotish calculates charts using the traditional Vedic Sidereal zodiac (Lahiri Ayanamsha) from your birth date, time, and birthplace coordinates. If your birth time is unknown, 12:00 noon is used.',
+    faqHeading: 'Frequently Asked Questions',
+    dashaFaq: (it) => [
+      { q: `What is ${it.name} and how long does it last?`, a: `${it.lead} Within the 120-year Vimshottari Dasha cycle, this planetary period lasts ${it.years} years.` },
+      { q: `Is ${it.name} a good or difficult period?`, a: 'No planetary period is inherently good or bad. Its expression depends on the planet’s sign, house, and aspects in your birth chart, as well as the active Antardasha (sub-period).' },
+      { q: `How can I check when ${it.name} begins for me?`, a: 'Vimshottari Dasha is calculated from your natal Moon’s Nakshatra on the Sidereal zodiac (Lahiri Ayanamsha). Enter your birth date, time (or leave blank), and birthplace in the free Dasha calculator.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `What kind of Nakshatra is ${it.name}?`, a: it.lead },
+      { q: 'How does a Nakshatra differ from a Western zodiac sign?', a: 'Western astrology uses the Tropical Sun sign, while Vedic astrology reads the Moon’s Nakshatra (27 lunar mansions) on the Sidereal zodiac (Lahiri Ayanamsha), which differs by roughly 24 degrees.' },
+      { q: `How do I find out if my Moon is in ${it.name}?`, a: 'Because the Moon moves through one Nakshatra in about a day, enter your birth date, time (12:00 noon if unknown), and birthplace in the free Nakshatra calculator to see your Nakshatra, Pada, and ruling planet.' }
+    ],
+    articleFaq: (a) => [
+      { q: `What is the core takeaway of "${a.h1}"?`, a: a.lead },
+      { q: 'Which calculation system is used?', a: 'We use the standard Vedic Sidereal zodiac (Lahiri Ayanamsha) with your birthplace latitude and longitude. If your birth time is unknown, the calculation uses 12:00 noon.' },
+      { q: 'Can I check this on my own birth chart for free?', a: 'Yes. Enter your birth date, time (optional), and birthplace to calculate your Moon sign, Nakshatra, and current Dasha period for free.' }
+    ]
+  },
+  es: {
+    inlineCtaLabel: 'Consulta gratis tu signo lunar y tu Dasha actual',
+    premiseLabel: 'Base de cálculo',
+    premiseBody: 'Libertas Jyotish calcula las cartas con el zodíaco sideral védico (Ayanamsha Lahiri) a partir de la fecha, hora y coordenadas del lugar de nacimiento. Si no conoces la hora, se calcula con las 12:00.',
+    faqHeading: 'Preguntas frecuentes',
+    dashaFaq: (it) => [
+      { q: `¿Qué es ${it.name} y cuántos años dura?`, a: `${it.lead} Dentro del ciclo de 120 años del Vimshottari Dasha, este periodo planetario dura ${it.years} años.` },
+      { q: `¿Es ${it.name} un periodo bueno o difícil?`, a: 'Ningún periodo planetario es bueno o malo por sí solo. Su manifestación depende de la casa, el signo y los aspectos del planeta en tu carta natal, junto con el Antardasha (subperiodo) activo.' },
+      { q: `¿Cómo saber cuándo comienza ${it.name} en mi carta?`, a: 'El Vimshottari Dasha se calcula desde el Nakshatra lunar natal en el zodíaco sideral (Ayanamsha Lahiri). Introduce tu fecha, hora (opcional) y lugar de nacimiento en la calculadora gratuita de Dasha.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `¿Qué representa el Nakshatra ${it.name}?`, a: it.lead },
+      { q: '¿En qué se diferencia de un signo occidental?', a: 'La astrología occidental usa el signo solar tropical, mientras que la astrología védica lee el Nakshatra lunar (27 mansiones) en el zodíaco sideral (Ayanamsha Lahiri), con una diferencia cercana a 24 grados.' },
+      { q: `¿Cómo sé si mi Luna está en ${it.name}?`, a: 'La Luna recorre un Nakshatra en aproximadamente un día. Introduce tu fecha, hora (12:00 si es desconocida) y lugar de nacimiento en la calculadora gratuita de Nakshatra.' }
+    ],
+    articleFaq: (a) => [
+      { q: `¿Cuál es la idea principal de «${a.h1}»?`, a: a.lead },
+      { q: '¿Qué sistema de cálculo se utiliza?', a: 'Utilizamos el zodíaco sideral védico (Ayanamsha Lahiri) con las coordenadas de tu lugar de nacimiento. Si no conoces tu hora de nacimiento, se calcula con las 12:00.' },
+      { q: '¿Puedo comprobarlo gratis en mi carta natal?', a: 'Sí. Solo introduce tu fecha, hora (opcional) y lugar de nacimiento para calcular gratis tu signo lunar, Nakshatra y periodo Dasha actual.' }
+    ]
+  },
+  pt: {
+    inlineCtaLabel: 'Confira grátis seu signo lunar e seu Dasha atual',
+    premiseLabel: 'Base de cálculo',
+    premiseBody: 'O Libertas Jyotish calcula o mapa pelo zodíaco sideral védico (Ayanamsha Lahiri) com base na data, hora e coordenadas do local de nascimento. Se a hora for desconhecida, o cálculo usa 12:00.',
+    faqHeading: 'Perguntas frequentes',
+    dashaFaq: (it) => [
+      { q: `O que é ${it.name} e quanto tempo dura?`, a: `${it.lead} No ciclo de 120 anos do Vimshottari Dasha, esse período planetário dura ${it.years} anos.` },
+      { q: `${it.name} é um período bom ou difícil?`, a: 'Nenhum período planetário é bom ou ruim por si só. O efeito depende da casa, do signo e dos aspectos desse planeta no seu mapa natal, além do Antardasha (subperíodo) vigente.' },
+      { q: `Como saber quando ${it.name} começa para mim?`, a: 'O Vimshottari Dasha parte do Nakshatra lunar de nascimento no zodíaco sideral (Ayanamsha Lahiri). Informe sua data, hora (opcional) e local de nascimento na calculadora gratuita de Dasha.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `Que tipo de Nakshatra é ${it.name}?`, a: it.lead },
+      { q: 'Qual é a diferença para o signo da astrologia ocidental?', a: 'A astrologia ocidental usa o signo solar tropical, enquanto a astrologia védica analisa o Nakshatra lunar (27 mansões) no zodíaco sideral (Ayanamsha Lahiri), com diferença de cerca de 24 graus.' },
+      { q: `Como descobrir se minha Lua está em ${it.name}?`, a: 'Como a Lua atravessa um Nakshatra em cerca de um dia, insira sua data, hora (12:00 se desconhecida) e local de nascimento na calculadora gratuita de Nakshatra.' }
+    ],
+    articleFaq: (a) => [
+      { q: `Qual é o ponto central de "${a.h1}"?`, a: a.lead },
+      { q: 'Qual sistema de cálculo é utilizado?', a: 'Usamos o zodíaco sideral védico (Ayanamsha Lahiri) com a latitude e longitude do local de nascimento. Quando a hora é desconhecida, calculamos com 12:00.' },
+      { q: 'Posso conferir gratuitamente no meu próprio mapa?', a: 'Sim. Basta informar data, hora (opcional) e local de nascimento para calcular grátis seu signo lunar, Nakshatra e período Dasha atual.' }
+    ]
+  },
+  ar: {
+    inlineCtaLabel: 'تحقق مجاناً من برج القمر وفترة الداشا الحالية',
+    premiseLabel: 'أساس الحساب',
+    premiseBody: 'يحسب Libertas Jyotish الخرائط الفلكية وفق النظام الفيدي الفلكي الثابت (Sidereal / Lahiri Ayanamsha) بالاعتماد على تاريخ ووقت وإحداثيات مكان الميلاد. وإذا كان وقت الميلاد غير معروف يُحسب على الساعة 12:00 ظهراً.',
+    faqHeading: 'الأسئلة الشائعة',
+    dashaFaq: (it) => [
+      { q: `ما هي فترة ${it.name} وكم مدتها؟`, a: `${it.lead} وتمتد هذه الفترة الكوكبية ${it.years} سنوات ضمن دورة الفيمشوتاري داشا البالغة 120 عاماً.` },
+      { q: `هل فترة ${it.name} جيدة أم صعبة؟`, a: 'لا توجد فترة كوكبية جيدة أو سيئة بشكل مطلق؛ إذ يتوقف تأثيرها على موقع الكوكب في البيوت والأبراج واتصالاته في خريطة الميلاد، إضافة إلى الفترة الفرعية (أنتارداشا).' },
+      { q: `كيف أعرف متى تبدأ فترة ${it.name} لدي؟`, a: 'تُحسب الفيمشوتاري داشا من منزلة القمر (الناكشاترا) وقت الميلاد وفق النظام الفلكي الثابت (لاهيري أيانامشا). أدخل تاريخ ووقت (اختياري) ومكان الميلاد في حاسبة الداشا المجانية.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `ما هي خصائص ناكشاترا ${it.name}؟`, a: it.lead },
+      { q: 'ما الفرق بين الناكشاترا وبرج التنجيم الغربي؟', a: 'يعتمد التنجيم الغربي على برج الشمس المداري، بينما يقرأ التنجيم الفيدي منزلة القمر ضمن 27 ناكشاترا وفق النظام الفلكي الثابت (لاهيري أيانامشا) بفارق يقارب 24 درجة.' },
+      { q: `كيف أعرف إن كان قمري في ${it.name}؟`, a: 'يمر القمر بكل ناكشاترا خلال نحو يوم واحد. أدخل تاريخ ووقت (12:00 إذا كان غير معروف) ومكان الميلاد في حاسبة الناكشاترا المجانية لمعرفة المنزلة والبادا والكوكب الحاكم.' }
+    ],
+    articleFaq: (a) => [
+      { q: `ما خلاصة «${a.h1}»؟`, a: a.lead },
+      { q: 'ما نظام الحساب المستخدم؟', a: 'نستخدم النظام الفيدي الفلكي الثابت (لاهيري أيانامشا) مع إحداثيات مكان الميلاد، وعند عدم معرفة وقت الميلاد يُحسب على الساعة 12:00 ظهراً.' },
+      { q: 'هل يمكنني التحقق من خريطتي مجاناً؟', a: 'نعم، أدخل تاريخ الميلاد والوقت (اختياري) ومكان الميلاد لحساب برج القمر والناكشاترا وفترة الداشا الحالية مجاناً.' }
+    ]
+  },
+  id: {
+    inlineCtaLabel: 'Cek Zodiak Bulan & periode Dasha Anda gratis',
+    premiseLabel: 'Dasar perhitungan',
+    premiseBody: 'Libertas Jyotish menghitung bagan dengan sistem Sidereal Veda (Lahiri Ayanamsha) dari tanggal, jam, dan koordinat tempat lahir Anda. Jika jam lahir tidak diketahui, perhitungan memakai pukul 12:00.',
+    faqHeading: 'Pertanyaan yang Sering Diajukan',
+    dashaFaq: (it) => [
+      { q: `Apa itu ${it.name} dan berapa lama berlangsung?`, a: `${it.lead} Dalam siklus 120 tahun Vimshottari Dasha, periode planet ini berlangsung selama ${it.years} tahun.` },
+      { q: `Apakah ${it.name} merupakan masa yang baik atau sulit?`, a: 'Tidak ada periode planet yang mutlak baik atau buruk. Pengaruhnya bergantung pada rumah, zodiak, dan aspek planet tersebut di bagan kelahiran Anda serta Antardasha (sub-periode) yang aktif.' },
+      { q: `Bagaimana cara mengetahui kapan ${it.name} dimulai untuk saya?`, a: 'Vimshottari Dasha dihitung dari Nakshatra Bulan saat lahir dengan sistem Sidereal (Lahiri Ayanamsha). Masukkan tanggal, jam (opsional), dan tempat lahir di kalkulator Dasha gratis.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `Seperti apa Nakshatra ${it.name}?`, a: it.lead },
+      { q: 'Apa bedanya dengan zodiak astrologi Barat?', a: 'Astrologi Barat memakai zodiak Matahari Tropis, sedangkan astrologi Veda membaca Nakshatra Bulan (27 rumah bulan) pada sistem Sidereal (Lahiri Ayanamsha) yang berbeda sekitar 24 derajat.' },
+      { q: `Bagaimana cara mengecek apakah Bulan saya di ${it.name}?`, a: 'Bulan melintasi satu Nakshatra dalam sekitar satu hari. Masukkan tanggal, jam (12:00 jika tidak diketahui), dan tempat lahir di kalkulator Nakshatra gratis.' }
+    ],
+    articleFaq: (a) => [
+      { q: `Apa inti dari "${a.h1}"?`, a: a.lead },
+      { q: 'Sistem perhitungan apa yang digunakan?', a: 'Kami menggunakan sistem Sidereal Veda (Lahiri Ayanamsha) berdasarkan lintang dan bujur tempat lahir. Jika jam lahir tidak diketahui, perhitungan memakai pukul 12:00.' },
+      { q: 'Bisakah saya mengecek bagan kelahiran saya secara gratis?', a: 'Ya. Cukup masukkan tanggal, jam (opsional), dan tempat lahir untuk menghitung Zodiak Bulan, Nakshatra, dan periode Dasha Anda saat ini secara gratis.' }
+    ]
+  },
+  fr: {
+    inlineCtaLabel: 'Vérifiez gratuitement votre signe lunaire et votre Dasha actuel',
+    premiseLabel: 'Base de calcul',
+    premiseBody: 'Libertas Jyotish calcule les thèmes selon le zodiaque sidéral védique (Ayanamsha Lahiri) à partir de votre date, heure et coordonnées de naissance. Si l’heure est inconnue, le calcul utilise 12h00.',
+    faqHeading: 'Questions fréquentes',
+    dashaFaq: (it) => [
+      { q: `Qu’est-ce que ${it.name} et combien de temps dure cette période ?`, a: `${it.lead} Dans le cycle de 120 ans du Vimshottari Dasha, cette période planétaire dure ${it.years} ans.` },
+      { q: `${it.name} est-elle une bonne ou une mauvaise période ?`, a: 'Aucune période planétaire n’est bonne ou mauvaise en soi. Ses effets dépendent de la maison, du signe et des aspects de la planète dans votre thème natal, ainsi que de l’Antardasha (sous-période) en cours.' },
+      { q: `Comment savoir quand ${it.name} commence pour moi ?`, a: 'Le Vimshottari Dasha est calculé à partir du Nakshatra lunaire de naissance en zodiaque sidéral (Ayanamsha Lahiri). Saisissez votre date, heure (facultative) et lieu de naissance dans le calculateur de Dasha gratuit.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `Quel type de Nakshatra est ${it.name} ?`, a: it.lead },
+      { q: 'Quelle est la différence avec un signe occidental ?', a: 'L’astrologie occidentale utilise le signe solaire tropical, alors que l’astrologie védique lit le Nakshatra lunaire (27 demeures) dans le zodiaque sidéral (Ayanamsha Lahiri), avec un écart d’environ 24 degrés.' },
+      { q: `Comment savoir si ma Lune est en ${it.name} ?`, a: 'La Lune traverse un Nakshatra en environ une journée. Indiquez votre date, heure (12h00 si inconnue) et lieu de naissance dans le calculateur de Nakshatra gratuit.' }
+    ],
+    articleFaq: (a) => [
+      { q: `Quel est l’essentiel de « ${a.h1} » ?`, a: a.lead },
+      { q: 'Quel système de calcul est utilisé ?', a: 'Nous utilisons le zodiaque sidéral védique (Ayanamsha Lahiri) avec les coordonnées de votre lieu de naissance. Si l’heure de naissance est inconnue, 12h00 est utilisé.' },
+      { q: 'Puis-je vérifier cela gratuitement sur mon thème natal ?', a: 'Oui. Saisissez votre date, heure (facultative) et lieu de naissance pour calculer gratuitement votre signe lunaire, votre Nakshatra et votre période de Dasha actuelle.' }
+    ]
+  },
+  de: {
+    inlineCtaLabel: 'Mondzeichen & aktuelle Dasha-Phase kostenlos prüfen',
+    premiseLabel: 'Berechnungsgrundlage',
+    premiseBody: 'Libertas Jyotish berechnet Horoskope nach dem traditionellen vedischen siderischen Tierkreis (Lahiri-Ayanamsha) aus Geburtsdatum, -zeit und den Koordinaten des Geburtsorts. Bei unbekannter Geburtszeit wird 12:00 Uhr verwendet.',
+    faqHeading: 'Häufig gestellte Fragen',
+    dashaFaq: (it) => [
+      { q: `Was ist ${it.name} und wie lange dauert diese Phase?`, a: `${it.lead} Im 120-jährigen Vimshottari-Dasha-Zyklus dauert diese Planetenphase ${it.years} Jahre.` },
+      { q: `Ist ${it.name} eine gute oder schwierige Phase?`, a: 'Keine Planetenphase ist an sich gut oder schlecht. Entscheidend sind Haus, Zeichen und Aspekte des Planeten im Geburtshoroskop sowie die jeweilige Antardasha (Unterphase).' },
+      { q: `Wie finde ich heraus, wann ${it.name} bei mir beginnt?`, a: 'Das Vimshottari-Dasha wird aus dem Mond-Nakshatra bei der Geburt im siderischen Tierkreis (Lahiri-Ayanamsha) berechnet. Geben Sie Geburtsdatum, -zeit (optional) und -ort im kostenlosen Dasha-Rechner ein.' }
+    ],
+    nakshatraFaq: (it) => [
+      { q: `Was zeichnet das Nakshatra ${it.name} aus?`, a: it.lead },
+      { q: 'Worin liegt der Unterschied zum westlichen Sternzeichen?', a: 'Die westliche Astrologie nutzt das tropische Sonnenzeichen, während die vedische Astrologie das Mond-Nakshatra (27 Mondhäuser) im siderischen Tierkreis (Lahiri-Ayanamsha, ca. 24 Grad Versatz) deutet.' },
+      { q: `Wie erfahre ich, ob mein Mond in ${it.name} steht?`, a: 'Da der Mond ein Nakshatra in etwa einem Tag durchläuft, geben Sie Geburtsdatum, -zeit (12:00 Uhr falls unbekannt) und Geburtsort im kostenlosen Nakshatra-Rechner ein.' }
+    ],
+    articleFaq: (a) => [
+      { q: `Was ist der Kern von „${a.h1}“?`, a: a.lead },
+      { q: 'Welches Berechnungssystem wird verwendet?', a: 'Wir verwenden den vedischen siderischen Tierkreis (Lahiri-Ayanamsha) mit den Koordinaten Ihres Geburtsorts. Ist die Geburtszeit unbekannt, wird mit 12:00 Uhr gerechnet.' },
+      { q: 'Kann ich das kostenlos für mein eigenes Horoskop prüfen?', a: 'Ja. Geben Sie Geburtsdatum, -zeit (optional) und Geburtsort ein, um Mondzeichen, Nakshatra und Ihre aktuelle Dasha-Phase kostenlos zu berechnen.' }
+    ]
+  }
+};
 const GUIDES = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(readFileSync(join(GUIDE_DIR, `${lang}.json`), 'utf8'))]));
 const COLLECTIONS = Object.fromEntries(LANGS.map((lang) => [lang, COLLECTION_DIRS
   .map((name) => join(GUIDE_DIR, name, `${lang}.json`))
@@ -168,12 +346,49 @@ ${extra}`;
 </footer>`;
   }
 
+  const seo = SEO_I18N[LANG] || SEO_I18N.en;
+
   function cta() {
+    const toolLinks = [
+      { path: 'tools/moon-sign', key: 'tools.moonSign.h1' },
+      { path: 'tools/nakshatra', key: 'tools.nakshatra.h1' },
+      { path: 'tools/dasha', key: 'tools.dasha.h1' }
+    ].map((t) => `<a href="/${LANG}/${t.path}">${esc(locale.strings[t.key])}</a>`).join('\n');
     return `<aside class="guide-cta">
 <p class="guide-cta-title">${esc(ui.ctaTitle)}</p>
 <p>${esc(ui.ctaBody)}</p>
 <a class="guide-cta-btn" href="/${LANG}#form-area">${esc(ui.ctaButton)}</a>
+<div class="guide-cta-tools">
+${toolLinks}
+</div>
 </aside>`;
+  }
+
+  function inlineCta(topicSlug) {
+    const tool = TOOL_FOR_SLUG[topicSlug] || DEFAULT_TOOL;
+    const toolLabel = locale.strings[tool.key];
+    const calLabel = locale.strings['menu.calendar'];
+    return `<aside class="guide-inline-cta">
+<p class="guide-inline-cta-label">${esc(seo.inlineCtaLabel)}</p>
+<div class="guide-inline-cta-links">
+<a class="guide-inline-cta-btn" href="/${LANG}/${tool.path}">${esc(toolLabel)}</a>
+<a class="guide-inline-cta-btn is-secondary" href="/${LANG}/yearly">${esc(calLabel)}</a>
+</div>
+</aside>`;
+  }
+
+  function premiseHtml() {
+    return `<p class="guide-premise"><strong>${esc(seo.premiseLabel)}:</strong> ${esc(seo.premiseBody)}</p>`;
+  }
+
+  function sectionsWithMidCta(sections, topicSlug) {
+    const mid = sections.length >= 3 ? Math.floor(sections.length / 2) : -1;
+    return sections.map((s, i) => (i + 1 === mid ? `${sectionHtml(s)}\n${inlineCta(topicSlug)}` : sectionHtml(s))).join('\n');
+  }
+
+  function resolveFaq(page, fallbackFaq) {
+    if (page.faq && page.faq.length) return { faqHeading: page.faqHeading || seo.faqHeading, faq: page.faq };
+    return { faqHeading: seo.faqHeading, faq: fallbackFaq };
   }
 
   function products(slug) {
@@ -239,6 +454,7 @@ ${items}
       { name: ui.crumbHub, url: HUB_URL },
       { name: article.h1, url: canonical }
     ];
+    const faqData = resolveFaq(article, seo.articleFaq(article));
     const ld = jsonLd({
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -255,7 +471,7 @@ ${items}
     return `<!DOCTYPE html>
 <html lang="${LANG}" dir="${dir}">
 <head>
-${head({ title: article.title, description: article.description, canonical, ogType: 'article', slug: article.slug, extra: `${ld}\n${breadcrumbLd(crumbs)}${faqLd(article)}` })}
+${head({ title: article.title, description: article.description, canonical, ogType: 'article', slug: article.slug, extra: `${ld}\n${breadcrumbLd(crumbs)}${faqLd(faqData)}` })}
 </head>
 <body>
 ${header()}
@@ -264,8 +480,11 @@ ${breadcrumbNav(crumbs)}
 <article>
 <h1>${esc(article.h1)}</h1>
 <p class="lead">${esc(article.lead)}</p>
-${article.spotlight ? `${spotlightHtml(article.spotlight)}\n` : ''}${article.sections.map(sectionHtml).join('\n')}
-${article.faq ? `${faqHtml(article)}\n` : ''}<p class="note">${esc(ui.disclaimer)}</p>
+${article.spotlight ? `${spotlightHtml(article.spotlight)}\n` : ''}${inlineCta(article.slug)}
+${sectionsWithMidCta(article.sections, article.slug)}
+${premiseHtml()}
+${faqHtml(faqData)}
+<p class="note">${esc(ui.disclaimer)}</p>
 </article>
 ${collections}${cta()}
 ${products(article.slug)}
@@ -282,6 +501,8 @@ ${footer()}
     const slug = pageSlug(col, item);
     const canonical = `${HUB_URL}/${slug}`;
     const parent = data.articles.find((a) => a.slug === col.parent);
+    const fallbackFaq = col.slugPrefix === 'dasha' ? seo.dashaFaq(item) : seo.nakshatraFaq(item);
+    const faqData = resolveFaq(item, fallbackFaq);
     // 宿ごとのリンクプレビュー画像（scripts/build-og-cards.mjs）があればそれを使う
     const ogPath = `img/og/${col.slugPrefix}/${LANG}/${item.slug}.jpg`;
     const image = existsSync(join(ROOT, ogPath)) ? `${SITE}/${ogPath}` : OG_IMAGE;
@@ -314,7 +535,7 @@ ${footer()}
     return `<!DOCTYPE html>
 <html lang="${LANG}" dir="${dir}">
 <head>
-${head({ title: item.title, description: item.description, canonical, ogType: 'article', slug, image, extra: `${ld}\n${breadcrumbLd(crumbs)}${faqLd(item)}` })}
+${head({ title: item.title, description: item.description, canonical, ogType: 'article', slug, image, extra: `${ld}\n${breadcrumbLd(crumbs)}${faqLd(faqData)}` })}
 </head>
 <body>
 ${header()}
@@ -323,8 +544,11 @@ ${breadcrumbNav(crumbs)}
 <article>
 <h1>${esc(item.h1)}</h1>
 <p class="lead">${esc(item.lead)}</p>
-${item.spotlight ? `${spotlightHtml(item.spotlight)}\n` : ''}${item.sections.map(sectionHtml).join('\n')}
-${item.faq ? `${faqHtml(item)}\n` : ''}<p class="note">${esc(ui.disclaimer)}</p>
+${item.spotlight ? `${spotlightHtml(item.spotlight)}\n` : ''}${inlineCta(col.parent)}
+${sectionsWithMidCta(item.sections, col.parent)}
+${premiseHtml()}
+${faqHtml(faqData)}
+<p class="note">${esc(ui.disclaimer)}</p>
 </article>
 ${cta()}
 ${products(col.parent)}

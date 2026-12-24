@@ -963,6 +963,8 @@
     "about.snsXHandle": "@LibertasJ_EN",
     "about.snsPinUrl": "https://www.pinterest.com/libertasjyotishfr/",
     "about.snsPinHandle": "@libertasjyotishfr",
-    "about.snsMailHandle": "Inscription via le bilan gratuit"
+    "about.snsMailHandle": "Inscription via le bilan gratuit",
+    "tools.common.premiseLabel": "Base de calcul",
+    "tools.common.premiseBody": "Libertas Jyotish calcule les thèmes selon le zodiaque sidéral védique (Ayanamsha Lahiri) à partir de votre date, heure et coordonnées de naissance. Si l’heure est inconnue, le calcul utilise 12h00."
   }
 }
