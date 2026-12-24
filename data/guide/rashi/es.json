@@ -1,0 +1,347 @@
+{
+  "parent": "horoscope",
+  "slugPrefix": "rashi",
+  "ui": {
+    "listHeading": "Los 12 signos lunares védicos (Rashi)",
+    "factsHeading": "Datos básicos",
+    "listLead": "Elige tu signo lunar sideral para leer sus rasgos y tendencias."
+  },
+  "items": [
+    {
+      "slug": "aries",
+      "latin": "Mesha",
+      "lord": "Marte",
+      "name": "Aries (Mesha)",
+      "title": "Signo Lunar en Aries (Mesha): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Aries (Mesha) (regida por Marte, elemento Fuego, Móvil (Chara)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Aries (Mesha): características y significado",
+      "lead": "En la astrología védica, la Luna en Aries (Mesha Rashi) está regida por Marte y aporta intuición rápida, coraje y espíritu pionero. La independencia y la iniciativa forman la base emocional.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Aries (Mesha) (sánscrito: Mesha) está regido por Marte, pertenece al elemento Fuego y a la cualidad Móvil (Chara). Abarca los Nakshatras Ashwini, Bharani, Krittika (Pada 1), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de fuego móvil, la Luna en Aries responde con franqueza y energía ante los desafíos. Necesita movimiento y metas claras; moderar la prisa ayuda a sostener sus logros a largo plazo."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En los vínculos prefiere la claridad y la lealtad directa. En el trabajo destaca en proyectos nuevos, liderazgo y entornos donde decidir con rapidez marca la diferencia."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Aries (Mesha) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "taurus",
+      "latin": "Vrishabha",
+      "lord": "Venus",
+      "name": "Tauro (Vrishabha)",
+      "title": "Signo Lunar en Tauro (Vrishabha): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Tauro (Vrishabha) (regida por Venus, elemento Tierra, Fijo (Sthira)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Tauro (Vrishabha): características y significado",
+      "lead": "En la astrología védica, Tauro (Vrishabha Rashi) es el signo de exaltación de la Luna, regido por Venus. Aporta serenidad emocional, sentido estético y gran constancia.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Tauro (Vrishabha) (sánscrito: Vrishabha) está regido por Venus, pertenece al elemento Tierra y a la cualidad Fijo (Sthira). Abarca los Nakshatras Krittika (Padas 2–4), Rohini, Mrigashira (Padas 1–2), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de tierra fijo, valora la estabilidad, el bienestar tangible y los procesos sostenidos. Dar pasos graduales ante los cambios potencia su solidez natural."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En los afectos es leal y cálido. En el trabajo destaca en finanzas, diseño, gastronomía, gestión patrimonial y oficios que premian la calidad."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Tauro (Vrishabha) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "latin": "Mithuna",
+      "lord": "Mercurio",
+      "name": "Géminis (Mithuna)",
+      "title": "Signo Lunar en Géminis (Mithuna): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Géminis (Mithuna) (regida por Mercurio, elemento Aire, Dual (Dvisvabhava)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Géminis (Mithuna): características y significado",
+      "lead": "En la astrología védica, la Luna en Géminis (Mithuna Rashi) está regida por Mercurio y destaca por su curiosidad intelectual, agilidad verbal y adaptabilidad.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Géminis (Mithuna) (sánscrito: Mithuna) está regido por Mercurio, pertenece al elemento Aire y a la cualidad Dual (Dvisvabhava). Abarca los Nakshatras Mrigashira (Padas 3–4), Ardra, Punarvasu (Padas 1–3), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de aire dual, equilibra sus emociones mediante el diálogo y el aprendizaje. Elegir prioridades claras evita la dispersión."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En relaciones aporta conversación viva; en el trabajo brilla en comunicación, docencia, tecnología, edición y consultoría."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Géminis (Mithuna) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "cancer",
+      "latin": "Karka",
+      "lord": "Luna",
+      "name": "Cáncer (Karka)",
+      "title": "Signo Lunar en Cáncer (Karka): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Cáncer (Karka) (regida por Luna, elemento Agua, Móvil (Chara)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Cáncer (Karka): características y significado",
+      "lead": "En la astrología védica, Cáncer (Karka Rashi) es el signo propio de la Luna, lo que potencia la empatía, la intuición y la capacidad protectora.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Cáncer (Karka) (sánscrito: Karka) está regido por Luna, pertenece al elemento Agua y a la cualidad Móvil (Chara). Abarca los Nakshatras Punarvasu (Pada 4), Pushya, Ashlesha, que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de agua móvil, percibe con sutileza el entorno y encuentra fuerza en el hogar y los vínculos sinceros. Cuidar límites emocionales sanos mantiene su equilibrio."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En el afecto es dedicado y protector; en el trabajo destaca en salud, educación, hospitalidad, acompañamiento y bienes raíces."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Cáncer (Karka) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "leo",
+      "latin": "Simha",
+      "lord": "Sol",
+      "name": "Leo (Simha)",
+      "title": "Signo Lunar en Leo (Simha): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Leo (Simha) (regida por Sol, elemento Fuego, Fijo (Sthira)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Leo (Simha): características y significado",
+      "lead": "En la astrología védica, la Luna en Leo (Simha Rashi) está regida por el Sol y aporta dignidad, calidez creativa y liderazgo natural.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Leo (Simha) (sánscrito: Simha) está regido por Sol, pertenece al elemento Fuego y a la cualidad Fijo (Sthira). Abarca los Nakshatras Magha, Purva Phalguni, Uttara Phalguni (Pada 1), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de fuego fijo, mantiene convicciones firmes y brilla cuando asume responsabilidades con generosidad."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En relaciones es leal y protector; en el trabajo destaca en dirección, emprendimiento, artes y comunicación pública."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Leo (Simha) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "virgo",
+      "latin": "Kanya",
+      "lord": "Mercurio",
+      "name": "Virgo (Kanya)",
+      "title": "Signo Lunar en Virgo (Kanya): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Virgo (Kanya) (regida por Mercurio, elemento Tierra, Dual (Dvisvabhava)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Virgo (Kanya): características y significado",
+      "lead": "En la astrología védica, la Luna en Virgo (Kanya Rashi) está regida por Mercurio y destaca por su capacidad analítica, orden práctico y cuidado por los detalles.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Virgo (Kanya) (sánscrito: Kanya) está regido por Mercurio, pertenece al elemento Tierra y a la cualidad Dual (Dvisvabhava). Abarca los Nakshatras Uttara Phalguni (Padas 2–4), Hasta, Chitra (Padas 1–2), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de tierra dual, encuentra serenidad al resolver problemas concretos. Moderar la autoexigencia fortalece su bienestar."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En relaciones apoya con hechos concretos; en el trabajo brilla en análisis, salud, contabilidad, edición y gestión de calidad."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Virgo (Kanya) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "libra",
+      "latin": "Tula",
+      "lord": "Venus",
+      "name": "Libra (Tula)",
+      "title": "Signo Lunar en Libra (Tula): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Libra (Tula) (regida por Venus, elemento Aire, Móvil (Chara)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Libra (Tula): características y significado",
+      "lead": "En la astrología védica, la Luna en Libra (Tula Rashi) está regida por Venus y aporta diplomacia, sentido de justicia y elegancia social.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Libra (Tula) (sánscrito: Tula) está regido por Venus, pertenece al elemento Aire y a la cualidad Móvil (Chara). Abarca los Nakshatras Chitra (Padas 3–4), Swati, Vishakha (Padas 1–3), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de aire móvil, sopesa distintos puntos de vista buscando equilibrio. Definir su propio criterio facilita decisiones ágiles."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En los vínculos valora la armonía mutua; en el trabajo destaca en negociación, derecho, diseño y relaciones públicas."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Libra (Tula) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "scorpio",
+      "latin": "Vrishchika",
+      "lord": "Marte",
+      "name": "Escorpio (Vrishchika)",
+      "title": "Signo Lunar en Escorpio (Vrishchika): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Escorpio (Vrishchika) (regida por Marte, elemento Agua, Fijo (Sthira)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Escorpio (Vrishchika): características y significado",
+      "lead": "En la astrología védica, la Luna en Escorpio (Vrishchika Rashi) está regida por Marte y otorga profunda intuición, intensidad emocional y gran capacidad de regeneración.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Escorpio (Vrishchika) (sánscrito: Vrishchika) está regido por Marte, pertenece al elemento Agua y a la cualidad Fijo (Sthira). Abarca los Nakshatras Vishakha (Pada 4), Anuradha, Jyeshtha, que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de agua fijo, mira más allá de la superficie. Canalizar su profundidad en estudio o proyectos de largo aliento potencia su fortaleza."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En vínculos busca lealtad auténtica; en el trabajo destaca en investigación, psicología, medicina, finanzas y gestión de crisis."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Escorpio (Vrishchika) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "sagittarius",
+      "latin": "Dhanu",
+      "lord": "Júpiter",
+      "name": "Sagitario (Dhanu)",
+      "title": "Signo Lunar en Sagitario (Dhanu): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Sagitario (Dhanu) (regida por Júpiter, elemento Fuego, Dual (Dvisvabhava)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Sagitario (Dhanu): características y significado",
+      "lead": "En la astrología védica, la Luna en Sagitario (Dhanu Rashi) está regida por Júpiter y aporta optimismo, sed de conocimiento y visión ética.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Sagitario (Dhanu) (sánscrito: Dhanu) está regido por Júpiter, pertenece al elemento Fuego y a la cualidad Dual (Dvisvabhava). Abarca los Nakshatras Mula, Purva Ashadha, Uttara Ashadha (Pada 1), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de fuego dual, busca propósito y horizontes amplios. Unir sus ideales con pasos concretos consolida sus metas."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En los afectos valora sinceridad y crecimiento compartido; en el trabajo destaca en educación, derecho, comercio internacional y consultoría."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Sagitario (Dhanu) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "capricorn",
+      "latin": "Makara",
+      "lord": "Saturno",
+      "name": "Capricornio (Makara)",
+      "title": "Signo Lunar en Capricornio (Makara): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Capricornio (Makara) (regida por Saturno, elemento Tierra, Móvil (Chara)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Capricornio (Makara): características y significado",
+      "lead": "En la astrología védica, la Luna en Capricornio (Makara Rashi) está regida por Saturno y aporta disciplina, sentido de responsabilidad y constancia.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Capricornio (Makara) (sánscrito: Makara) está regido por Saturno, pertenece al elemento Tierra y a la cualidad Móvil (Chara). Abarca los Nakshatras Uttara Ashadha (Padas 2–4), Shravana, Dhanishta (Padas 1–2), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de tierra móvil, construye resultados duraderos paso a paso. Equilibrar el deber con el descanso sostiene su fortaleza."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En relaciones destaca por su lealtad seria; en el trabajo brilla en gestión, finanzas, ingeniería y dirección estratégica."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Capricornio (Makara) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "aquarius",
+      "latin": "Kumbha",
+      "lord": "Saturno",
+      "name": "Acuario (Kumbha)",
+      "title": "Signo Lunar en Acuario (Kumbha): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Acuario (Kumbha) (regida por Saturno, elemento Aire, Fijo (Sthira)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Acuario (Kumbha): características y significado",
+      "lead": "En la astrología védica, la Luna en Acuario (Kumbha Rashi) está regida por Saturno y combina originalidad, pensamiento independiente y visión social.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Acuario (Kumbha) (sánscrito: Kumbha) está regido por Saturno, pertenece al elemento Aire y a la cualidad Fijo (Sthira). Abarca los Nakshatras Dhanishta (Padas 3–4), Shatabhisha, Purva Bhadrapada (Padas 1–3), que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de aire fijo, observa con lucidez y aprecia su espacio interior. Compartir sus emociones con personas de confianza enriquece sus vínculos."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En relaciones valora la amistad y la igualdad; en el trabajo destaca en tecnología, investigación, innovación y proyectos sociales."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Acuario (Kumbha) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    },
+    {
+      "slug": "pisces",
+      "latin": "Meena",
+      "lord": "Júpiter",
+      "name": "Piscis (Meena)",
+      "title": "Signo Lunar en Piscis (Meena): Rasgos y Significado | Astrología Védica",
+      "description": "Guía de astrología védica sobre la Luna en Piscis (Meena) (regida por Júpiter, elemento Agua, Dual (Dvisvabhava)): carácter emocional, relaciones, trabajo y cómo calcular tu signo lunar sideral.",
+      "h1": "Signo Lunar en Piscis (Meena): características y significado",
+      "lead": "En la astrología védica, la Luna en Piscis (Meena Rashi) está regida por Júpiter y aporta compasión, imaginación fértil e intuición serena.",
+      "sections": [
+        {
+          "heading": "Estructura básica y Nakshatras",
+          "body": "Piscis (Meena) (sánscrito: Meena) está regido por Júpiter, pertenece al elemento Agua y a la cualidad Dual (Dvisvabhava). Abarca los Nakshatras Purva Bhadrapada (Pada 4), Uttara Bhadrapada, Revati, que matizan aún más su expresión."
+        },
+        {
+          "heading": "Naturaleza emocional y mundo interior",
+          "body": "Signo de agua dual, absorbe con sensibilidad el ambiente. Reservar momentos de calma fortalece su claridad interior."
+        },
+        {
+          "heading": "Relaciones y estilo profesional",
+          "body": "En los afectos brinda calidez y empatía; en el trabajo destaca en arte, escritura, acompañamiento, salud y educación."
+        },
+        {
+          "heading": "Tránsitos y cómo comprobar tu signo lunar",
+          "body": "En Jyotish, el signo lunar es el punto de partida para leer tránsitos planetarios (como Sade Sati) y el ritmo del Vimshottari Dasha. Debido al desfase sideral de unos 24 grados respecto al zodíaco occidental, verifica si tu Luna natal está en Piscis (Meena) con tu fecha, hora y lugar de nacimiento."
+        }
+      ]
+    }
+  ]
+}

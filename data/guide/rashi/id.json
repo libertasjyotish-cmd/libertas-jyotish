@@ -1,0 +1,347 @@
+{
+  "parent": "horoscope",
+  "slugPrefix": "rashi",
+  "ui": {
+    "listHeading": "12 Zodiak Bulan Veda (Rashi)",
+    "factsHeading": "Data dasar",
+    "listLead": "Pilih Zodiak Bulan Sidereal Anda untuk membaca karakter dan kecenderungannya."
+  },
+  "items": [
+    {
+      "slug": "aries",
+      "latin": "Mesha",
+      "lord": "Mars",
+      "name": "Aries (Mesha)",
+      "title": "Zodiak Bulan Aries (Mesha): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Aries (Mesha) (penguasa Mars, elemen Api, Bergerak (Chara)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Aries (Mesha)",
+      "lead": "Dalam astrologi Veda, Bulan di Aries (Mesha Rashi) dikuasai Mars, menghadirkan intuisi cepat, keberanian, dan jiwa perintis. Kemandirian serta tindakan tegas menjadi fondasi batinnya.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Aries (Mesha) (Sanskerta: Mesha) dikuasai Mars dengan elemen Api dan sifat Bergerak (Chara), mencakup Nakshatra Ashwini, Bharani, Krittika (Pada 1) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak api yang aktif, Bulan Aries merespons jujur dan bersemangat saat menghadapi tantangan. Memberi jeda singkat sebelum keputusan besar membantu menjaga kestabilan langkah."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan menghargai kejujuran langsung. Di dunia kerja unggul pada peran mandiri, kepemimpinan, dan perintisan proyek baru."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Aries (Mesha) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "taurus",
+      "latin": "Vrishabha",
+      "lord": "Venus",
+      "name": "Taurus (Vrishabha)",
+      "title": "Zodiak Bulan Taurus (Vrishabha): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Taurus (Vrishabha) (penguasa Venus, elemen Tanah, Tetap (Sthira)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Taurus (Vrishabha)",
+      "lead": "Dalam astrologi Veda, Taurus (Vrishabha Rashi) adalah tempat eksaltasi Bulan yang dikuasai Venus, menghadirkan ketenangan batin, selera estetika, dan ketekunan kuat.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Taurus (Vrishabha) (Sanskerta: Vrishabha) dikuasai Venus dengan elemen Tanah dan sifat Tetap (Sthira), mencakup Nakshatra Krittika (Padas 2–4), Rohini, Mrigashira (Padas 1–2) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak tanah yang tetap, Bulan Taurus menghargai kenyamanan nyata dan konsistensi. Menjalani perubahan secara bertahap menjaga stabilitasnya."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan setia dan hangat. Di pekerjaan menonjol di bidang keuangan, desain, kuliner, dan pengelolaan jangka panjang."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Taurus (Vrishabha) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "latin": "Mithuna",
+      "lord": "Merkurius",
+      "name": "Gemini (Mithuna)",
+      "title": "Zodiak Bulan Gemini (Mithuna): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Gemini (Mithuna) (penguasa Merkurius, elemen Udara, Ganda (Dvisvabhava)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Gemini (Mithuna)",
+      "lead": "Dalam astrologi Veda, Bulan di Gemini (Mithuna Rashi) dikuasai Merkurius, memberi rasa ingin tahu tinggi, keluwesan bahasa, dan daya adaptasi cepat.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Gemini (Mithuna) (Sanskerta: Mithuna) dikuasai Merkurius dengan elemen Udara dan sifat Ganda (Dvisvabhava), mencakup Nakshatra Mrigashira (Padas 3–4), Ardra, Punarvasu (Padas 1–3) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak udara ganda, Bulan Gemini menenangkan pikiran lewat diskusi dan belajar. Memusatkan fokus pada beberapa bidang utama memperkuat keahliannya."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan komunikatif dan ringan; di karier unggul di penulisan, media, pendidikan, teknologi, dan konsultasi."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Gemini (Mithuna) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "cancer",
+      "latin": "Karka",
+      "lord": "Bulan",
+      "name": "Cancer (Karka)",
+      "title": "Zodiak Bulan Cancer (Karka): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Cancer (Karka) (penguasa Bulan, elemen Air, Bergerak (Chara)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Cancer (Karka)",
+      "lead": "Dalam astrologi Veda, Cancer (Karka Rashi) adalah rumah asli Bulan, memperkuat empati, intuisi, dan sifat mengayomi.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Cancer (Karka) (Sanskerta: Karka) dikuasai Bulan dengan elemen Air dan sifat Bergerak (Chara), mencakup Nakshatra Punarvasu (Pada 4), Pushya, Ashlesha yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak air yang aktif, Bulan Cancer peka terhadap suasana hati sekitar dan menghargai keluarga. Menjaga batas emosi membantu ketenangannya."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan penuh perhatian dan setia; di karier cocok di bidang kesehatan, pendidikan, perhotelan, dan pelayanan masyarakat."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Cancer (Karka) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "leo",
+      "latin": "Simha",
+      "lord": "Matahari",
+      "name": "Leo (Simha)",
+      "title": "Zodiak Bulan Leo (Simha): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Leo (Simha) (penguasa Matahari, elemen Api, Tetap (Sthira)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Leo (Simha)",
+      "lead": "Dalam astrologi Veda, Bulan di Leo (Simha Rashi) dikuasai Matahari, menghadirkan wibawa, kreativitas, dan jiwa kepemimpinan alami.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Leo (Simha) (Sanskerta: Simha) dikuasai Matahari dengan elemen Api dan sifat Tetap (Sthira), mencakup Nakshatra Magha, Purva Phalguni, Uttara Phalguni (Pada 1) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak api tetap, Bulan Leo teguh pada prinsip dan berkembang saat memadukan percaya diri dengan kemurahan hati."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan hangat dan setia; di pekerjaan unggul dalam manajemen, kewirausahaan, dan bidang kreatif."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Leo (Simha) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "virgo",
+      "latin": "Kanya",
+      "lord": "Merkurius",
+      "name": "Virgo (Kanya)",
+      "title": "Zodiak Bulan Virgo (Kanya): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Virgo (Kanya) (penguasa Merkurius, elemen Tanah, Ganda (Dvisvabhava)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Virgo (Kanya)",
+      "lead": "Dalam astrologi Veda, Bulan di Virgo (Kanya Rashi) dikuasai Merkurius, memberi ketajaman analisis, ketelitian, dan kecakapan praktis.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Virgo (Kanya) (Sanskerta: Kanya) dikuasai Merkurius dengan elemen Tanah dan sifat Ganda (Dvisvabhava), mencakup Nakshatra Uttara Phalguni (Padas 2–4), Hasta, Chitra (Padas 1–2) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak tanah ganda, Bulan Virgo tenang saat segala sesuatu tertata rapi. Mengurangi kritik diri menjaga keseimbangan batin."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan setia melalui dukungan nyata; di karier unggul dalam analisis, kesehatan, keuangan, dan riset."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Virgo (Kanya) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "libra",
+      "latin": "Tula",
+      "lord": "Venus",
+      "name": "Libra (Tula)",
+      "title": "Zodiak Bulan Libra (Tula): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Libra (Tula) (penguasa Venus, elemen Udara, Bergerak (Chara)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Libra (Tula)",
+      "lead": "Dalam astrologi Veda, Bulan di Libra (Tula Rashi) dikuasai Venus, memberi jiwa diplomatis, rasa adil, dan kepekaan estetika.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Libra (Tula) (Sanskerta: Tula) dikuasai Venus dengan elemen Udara dan sifat Bergerak (Chara), mencakup Nakshatra Chitra (Padas 3–4), Swati, Vishakha (Padas 1–3) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak udara aktif, Bulan Libra menimbang berbagai sudut pandang demi keharmonisan. Menetapkan prioritas pribadi mempercepat keputusan."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan mengutamakan kesetaraan; di pekerjaan cocok di negosiasi, hukum, desain, dan humas."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Libra (Tula) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "scorpio",
+      "latin": "Vrishchika",
+      "lord": "Mars",
+      "name": "Scorpio (Vrishchika)",
+      "title": "Zodiak Bulan Scorpio (Vrishchika): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Scorpio (Vrishchika) (penguasa Mars, elemen Air, Tetap (Sthira)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Scorpio (Vrishchika)",
+      "lead": "Dalam astrologi Veda, Bulan di Scorpio (Vrishchika Rashi) dikuasai Mars, menghadirkan intuisi tajam, kedalaman emosi, dan ketangguhan transformasi.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Scorpio (Vrishchika) (Sanskerta: Vrishchika) dikuasai Mars dengan elemen Air dan sifat Tetap (Sthira), mencakup Nakshatra Vishakha (Pada 4), Anuradha, Jyeshtha yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak air tetap, Bulan Scorpio mampu membaca inti persoalan. Menyalurkan fokus mendalam ke keahlian khusus menghasilkan pencapaian besar."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan mengutamakan kesetiaan sejati; di karier unggul di riset, psikologi, medis, dan manajemen risiko."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Scorpio (Vrishchika) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "sagittarius",
+      "latin": "Dhanu",
+      "lord": "Jupiter",
+      "name": "Sagittarius (Dhanu)",
+      "title": "Zodiak Bulan Sagittarius (Dhanu): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Sagittarius (Dhanu) (penguasa Jupiter, elemen Api, Ganda (Dvisvabhava)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Sagittarius (Dhanu)",
+      "lead": "Dalam astrologi Veda, Bulan di Sagitarius (Dhanu Rashi) dikuasai Jupiter, membawa optimisme, wawasan luas, dan semangat pencarian makna.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Sagittarius (Dhanu) (Sanskerta: Dhanu) dikuasai Jupiter dengan elemen Api dan sifat Ganda (Dvisvabhava), mencakup Nakshatra Mula, Purva Ashadha, Uttara Ashadha (Pada 1) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak api ganda, Bulan Sagitarius bertumbuh lewat belajar dan petualangan intelektual. Langkah teratur mewujudkan visi besarnya."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan jujur dan terbuka; di karier cocok di pendidikan, hukum, penerbitan, dan konsultasi."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Sagittarius (Dhanu) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "capricorn",
+      "latin": "Makara",
+      "lord": "Saturnus",
+      "name": "Capricorn (Makara)",
+      "title": "Zodiak Bulan Capricorn (Makara): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Capricorn (Makara) (penguasa Saturnus, elemen Tanah, Bergerak (Chara)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Capricorn (Makara)",
+      "lead": "Dalam astrologi Veda, Bulan di Capricorn (Makara Rashi) dikuasai Saturnus, menumbuhkan disiplin, tanggung jawab, dan ketekunan jangka panjang.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Capricorn (Makara) (Sanskerta: Makara) dikuasai Saturnus dengan elemen Tanah dan sifat Bergerak (Chara), mencakup Nakshatra Uttara Ashadha (Padas 2–4), Shravana, Dhanishta (Padas 1–2) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak tanah aktif, Bulan Capricorn melangkah realistis dan sabar membangun fondasi kokoh. Menjaga waktu istirahat menyeimbangkan keseriusannya."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan setia dan dapat diandalkan; di karier unggul di manajemen, keuangan, teknik, dan kepemimpinan."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Capricorn (Makara) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "aquarius",
+      "latin": "Kumbha",
+      "lord": "Saturnus",
+      "name": "Aquarius (Kumbha)",
+      "title": "Zodiak Bulan Aquarius (Kumbha): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Aquarius (Kumbha) (penguasa Saturnus, elemen Udara, Tetap (Sthira)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Aquarius (Kumbha)",
+      "lead": "Dalam astrologi Veda, Bulan di Aquarius (Kumbha Rashi) dikuasai Saturnus, memadukan pemikiran independen, orisinalitas, dan wawasan sosial luas.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Aquarius (Kumbha) (Sanskerta: Kumbha) dikuasai Saturnus dengan elemen Udara dan sifat Tetap (Sthira), mencakup Nakshatra Dhanishta (Padas 3–4), Shatabhisha, Purva Bhadrapada (Padas 1–3) yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak udara tetap, Bulan Aquarius mengamati secara jernih dan menghargai kemandirian. Berbagi rasa secara bertahap mempererat hubungannya."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan mengutamakan persahabatan setara; di karier unggul di teknologi, riset, inovasi, dan kegiatan sosial."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Aquarius (Kumbha) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    },
+    {
+      "slug": "pisces",
+      "latin": "Meena",
+      "lord": "Jupiter",
+      "name": "Pisces (Meena)",
+      "title": "Zodiak Bulan Pisces (Meena): Sifat & Makna | Astrologi Veda",
+      "description": "Panduan astrologi Veda untuk Bulan di Pisces (Meena) (penguasa Jupiter, elemen Air, Ganda (Dvisvabhava)): karakter batin, hubungan, karier, dan cara menghitung Zodiak Bulan Sidereal.",
+      "h1": "Karakter dan Sifat Zodiak Bulan Pisces (Meena)",
+      "lead": "Dalam astrologi Veda, Bulan di Pisces (Meena Rashi) dikuasai Jupiter, menghadirkan welas asih, imajinasi kaya, dan intuisi lembut.",
+      "sections": [
+        {
+          "heading": "Struktur Dasar dan Nakshatra Penyusun",
+          "body": "Pisces (Meena) (Sanskerta: Meena) dikuasai Jupiter dengan elemen Air dan sifat Ganda (Dvisvabhava), mencakup Nakshatra Purva Bhadrapada (Pada 4), Uttara Bhadrapada, Revati yang memperhalus pembacaan bagan kelahiran."
+        },
+        {
+          "heading": "Kecenderungan Batin dan Pola Emosi",
+          "body": "Sebagai zodiak air ganda, Bulan Pisces peka terhadap suasana sekitar. Waktu tenang sendiri membantu menjaga kejernihan batin."
+        },
+        {
+          "heading": "Hubungan dan Gaya Kerja",
+          "body": "Dalam hubungan penuh empati dan hangat; di karier cocok di seni, penulisan, konseling, kesehatan, dan pendidikan."
+        },
+        {
+          "heading": "Membaca Transit dan Mengecek Zodiak Bulan",
+          "body": "Dalam Jyotish, Zodiak Bulan menjadi acuan utama transit planet (termasuk Sade Sati) dan siklus Vimshottari Dasha. Karena sistem Sidereal berbeda sekitar 24 derajat dari zodiak Barat, pastikan apakah Bulan lahir Anda di Pisces (Meena) dengan tanggal, jam, dan tempat lahir."
+        }
+      ]
+    }
+  ]
+}

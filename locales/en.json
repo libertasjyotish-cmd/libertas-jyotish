@@ -821,7 +821,7 @@
     "tools.nakshatra.sectionBody02": "Each Nakshatra is divided into four Padas (3°20' each), and interpretations vary depending on which Pada your Moon occupies. In addition, each of the 27 Nakshatras is assigned a ruling planet following a repeating sequence of nine planetary rulers: Ketu, Venus, Sun, Moon, Mars, Rahu, Jupiter, Saturn, and Mercury. This ruling planet serves as the starting point for the Vimshottari Dasha system.",
     "tools.nakshatra.sectionTitle03": "Information Required for Calculation",
     "tools.nakshatra.sectionBody03": "The Moon transits through a single Nakshatra in about one day, and a Pada changes roughly every six hours. Therefore, while your birth date alone may be enough to identify the Nakshatra, an accurate birth time is necessary to calculate the exact Pada. If your birth time is unknown, the calculation is performed using 12:00 PM.",
-    "tools.dasha.title": "Free Current Dasha Calculator | Vimshottari Dasha",
+    "tools.dasha.title": "Free Dasha & Mahadasha Calculator | Vimshottari Dasha Period",
     "tools.dasha.description": "Calculate your current planetary period (Mahadasha) within the 120-year Vimshottari Dasha cycle for free from your birth date, time, and place, and see when your next period begins.",
     "tools.dasha.h1": "Find Your Current Dasha Period",
     "tools.dasha.lead": "Based on the Moon's Nakshatra at birth, calculate which planetary period (Mahadasha) of the 120-year Vimshottari Dasha cycle you are currently experiencing, as well as the transition date to the next period.",

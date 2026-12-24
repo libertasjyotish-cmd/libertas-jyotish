@@ -23,7 +23,7 @@ const OG_IMAGE = `${SITE}/img/og-image.jpg`;
 const GUIDE_DIR = join(ROOT, 'data', 'guide');
 // 連作ページ（ナクシャトラ27宿など）。data/guide/<name>/<lang>.json に記事が入る。
 // URL は /<lang>/guide/<slugPrefix>-<slug> で、親記事（parent）から一覧でリンクする。
-const COLLECTION_DIRS = ['nakshatra', 'dasha'];
+const COLLECTION_DIRS = ['nakshatra', 'dasha', 'rashi'];
 
 const LANGS = readdirSync(GUIDE_DIR).filter((n) => n.endsWith('.json')).map((n) => n.replace(/\.json$/, '')).sort();
 // 鑑定書（有料）への導線。ラベルは共通メニュー（locales/<lang>.json の menu.* 文言）と揃える。
@@ -62,6 +62,11 @@ const SEO_I18N = {
       { q: '西洋占星術の星座とはどう違いますか？', a: '西洋占星術は春分点基準（トロピカル方式）の太陽星座を用いますが、インド占星術は実際の恒星位置に基づくサイデリアル方式（ラヒリ・アヤナムシャ）で月のナクシャトラ（黄道27分割）を読みます。' },
       { q: `自分の月が${it.name}かどうかはどう調べますか？`, a: '月は1つのナクシャトラを約1日で進むため、生年月日・出生時刻（不明な場合は12:00で計算）・出生地を無料のナクシャトラ計算ツールに入力すると、宿とパダ・支配星まで確認できます。' }
     ],
+    rashiFaq: (it) => [
+      { q: `月星座が${it.name}の人はどんな特徴がありますか？`, a: it.lead },
+      { q: '西洋占星術の星座と月星座（ラシ）が違うのはなぜですか？', a: '西洋占星術は春分点基準（トロピカル方式）の太陽星座を用いますが、インド占星術は実際の恒星位置に基づくサイデリアル方式（ラヒリ・アヤナムシャ）で月の位置を読むため、約24度（約1星座分）ずれることが多くあります。' },
+      { q: `自分の月星座が${it.name}かどうかはどう調べますか？`, a: '月は1つの星座を約2日半で進むため、生年月日・出生時刻（不明な場合は12:00で計算）・出生地を無料の月星座計算ツールに入力すると、サイデリアル方式の月星座・太陽星座・ラグナを確認できます。' }
+    ],
     articleFaq: (a) => [
       { q: `${a.h1}の要点は？`, a: a.lead },
       { q: 'どの計算方式で鑑定・算出していますか？', a: 'インド占星術で標準的なサイデリアル方式（ラヒリ・アヤナムシャ）を用い、出生地の緯度経度から月の位置・ラグナ・ダシャーを算出しています。出生時刻が不明な場合は12:00で計算します。' },
@@ -82,6 +87,11 @@ const SEO_I18N = {
       { q: `What kind of Nakshatra is ${it.name}?`, a: it.lead },
       { q: 'How does a Nakshatra differ from a Western zodiac sign?', a: 'Western astrology uses the Tropical Sun sign, while Vedic astrology reads the Moon’s Nakshatra (27 lunar mansions) on the Sidereal zodiac (Lahiri Ayanamsha), which differs by roughly 24 degrees.' },
       { q: `How do I find out if my Moon is in ${it.name}?`, a: 'Because the Moon moves through one Nakshatra in about a day, enter your birth date, time (12:00 noon if unknown), and birthplace in the free Nakshatra calculator to see your Nakshatra, Pada, and ruling planet.' }
+    ],
+    rashiFaq: (it) => [
+      { q: `What are the core traits of a ${it.name} Moon sign?`, a: it.lead },
+      { q: 'Why is my Vedic Moon sign different from my Western sign?', a: 'Western astrology uses the Tropical Sun sign, while Vedic astrology calculates the Moon’s sign (Chandra Rashi) on the Sidereal zodiac (Lahiri Ayanamsha), which shifts by roughly 24 degrees.' },
+      { q: `How can I check if my Moon sign is ${it.name}?`, a: 'Because the Moon changes signs roughly every 2.5 days, enter your birth date, time (12:00 noon if unknown), and birthplace in the free Moon Sign calculator.' }
     ],
     articleFaq: (a) => [
       { q: `What is the core takeaway of "${a.h1}"?`, a: a.lead },
@@ -104,6 +114,11 @@ const SEO_I18N = {
       { q: '¿En qué se diferencia de un signo occidental?', a: 'La astrología occidental usa el signo solar tropical, mientras que la astrología védica lee el Nakshatra lunar (27 mansiones) en el zodíaco sideral (Ayanamsha Lahiri), con una diferencia cercana a 24 grados.' },
       { q: `¿Cómo sé si mi Luna está en ${it.name}?`, a: 'La Luna recorre un Nakshatra en aproximadamente un día. Introduce tu fecha, hora (12:00 si es desconocida) y lugar de nacimiento en la calculadora gratuita de Nakshatra.' }
     ],
+    rashiFaq: (it) => [
+      { q: `¿Cuáles son los rasgos principales del signo lunar en ${it.name}?`, a: it.lead },
+      { q: '¿Por qué mi signo lunar védico difiere de mi signo occidental?', a: 'La astrología occidental usa el signo solar tropical, mientras que la astrología védica calcula la posición de la Luna (Rashi) en el zodíaco sideral (Ayanamsha Lahiri), con una diferencia cercana a 24 grados.' },
+      { q: `¿Cómo comprobar si mi signo lunar es ${it.name}?`, a: 'La Luna cambia de signo cada 2,5 días aproximadamente. Introduce tu fecha, hora (12:00 si es desconocida) y lugar de nacimiento en la calculadora gratuita de signo lunar.' }
+    ],
     articleFaq: (a) => [
       { q: `¿Cuál es la idea principal de «${a.h1}»?`, a: a.lead },
       { q: '¿Qué sistema de cálculo se utiliza?', a: 'Utilizamos el zodíaco sideral védico (Ayanamsha Lahiri) con las coordenadas de tu lugar de nacimiento. Si no conoces tu hora de nacimiento, se calcula con las 12:00.' },
@@ -124,6 +139,11 @@ const SEO_I18N = {
       { q: `Que tipo de Nakshatra é ${it.name}?`, a: it.lead },
       { q: 'Qual é a diferença para o signo da astrologia ocidental?', a: 'A astrologia ocidental usa o signo solar tropical, enquanto a astrologia védica analisa o Nakshatra lunar (27 mansões) no zodíaco sideral (Ayanamsha Lahiri), com diferença de cerca de 24 graus.' },
       { q: `Como descobrir se minha Lua está em ${it.name}?`, a: 'Como a Lua atravessa um Nakshatra em cerca de um dia, insira sua data, hora (12:00 se desconhecida) e local de nascimento na calculadora gratuita de Nakshatra.' }
+    ],
+    rashiFaq: (it) => [
+      { q: `Quais são as principais características do signo lunar em ${it.name}?`, a: it.lead },
+      { q: 'Por que o signo lunar védico difere do signo ocidental?', a: 'A astrologia ocidental usa o signo solar tropical, enquanto a astrologia védica calcula a Lua (Rashi) pelo zodíaco sideral (Ayanamsha Lahiri), com diferença de cerca de 24 graus.' },
+      { q: `Como saber se meu signo lunar é ${it.name}?`, a: 'A Lua muda de signo a cada cerca de 2,5 dias. Informe sua data, hora (12:00 se desconhecida) e local de nascimento na calculadora gratuita de signo lunar.' }
     ],
     articleFaq: (a) => [
       { q: `Qual é o ponto central de "${a.h1}"?`, a: a.lead },
@@ -146,6 +166,11 @@ const SEO_I18N = {
       { q: 'ما الفرق بين الناكشاترا وبرج التنجيم الغربي؟', a: 'يعتمد التنجيم الغربي على برج الشمس المداري، بينما يقرأ التنجيم الفيدي منزلة القمر ضمن 27 ناكشاترا وفق النظام الفلكي الثابت (لاهيري أيانامشا) بفارق يقارب 24 درجة.' },
       { q: `كيف أعرف إن كان قمري في ${it.name}؟`, a: 'يمر القمر بكل ناكشاترا خلال نحو يوم واحد. أدخل تاريخ ووقت (12:00 إذا كان غير معروف) ومكان الميلاد في حاسبة الناكشاترا المجانية لمعرفة المنزلة والبادا والكوكب الحاكم.' }
     ],
+    rashiFaq: (it) => [
+      { q: `ما أبرز سمات برج القمر ${it.name}؟`, a: it.lead },
+      { q: 'لماذا يختلف برج القمر الفيدي عن البرج الغربي؟', a: 'يعتمد التنجيم الغربي على برج الشمس المداري، بينما يحسب التنجيم الفيدي موقع القمر (راشي) وفق النظام الفلكي الثابت (لاهيري أيانامشا) بفارق يقارب 24 درجة.' },
+      { q: `كيف أعرف إن كان برج القمر لدي هو ${it.name}؟`, a: 'ينتقل القمر إلى برج جديد كل يومين ونصف تقريباً. أدخل تاريخ ووقت (12:00 إذا كان غير معروف) ومكان الميلاد في حاسبة برج القمر المجانية.' }
+    ],
     articleFaq: (a) => [
       { q: `ما خلاصة «${a.h1}»؟`, a: a.lead },
       { q: 'ما نظام الحساب المستخدم؟', a: 'نستخدم النظام الفيدي الفلكي الثابت (لاهيري أيانامشا) مع إحداثيات مكان الميلاد، وعند عدم معرفة وقت الميلاد يُحسب على الساعة 12:00 ظهراً.' },
@@ -166,6 +191,11 @@ const SEO_I18N = {
       { q: `Seperti apa Nakshatra ${it.name}?`, a: it.lead },
       { q: 'Apa bedanya dengan zodiak astrologi Barat?', a: 'Astrologi Barat memakai zodiak Matahari Tropis, sedangkan astrologi Veda membaca Nakshatra Bulan (27 rumah bulan) pada sistem Sidereal (Lahiri Ayanamsha) yang berbeda sekitar 24 derajat.' },
       { q: `Bagaimana cara mengecek apakah Bulan saya di ${it.name}?`, a: 'Bulan melintasi satu Nakshatra dalam sekitar satu hari. Masukkan tanggal, jam (12:00 jika tidak diketahui), dan tempat lahir di kalkulator Nakshatra gratis.' }
+    ],
+    rashiFaq: (it) => [
+      { q: `Apa karakter utama Zodiak Bulan ${it.name}?`, a: it.lead },
+      { q: 'Mengapa Zodiak Bulan Veda berbeda dari zodiak Barat?', a: 'Astrologi Barat memakai zodiak Matahari Tropis, sedangkan astrologi Veda menghitung posisi Bulan (Rashi) dengan sistem Sidereal (Lahiri Ayanamsha) yang berbeda sekitar 24 derajat.' },
+      { q: `Bagaimana cara mengecek apakah Zodiak Bulan saya ${it.name}?`, a: 'Bulan berpindah zodiak setiap sekitar 2,5 hari. Masukkan tanggal, jam (12:00 jika tidak diketahui), dan tempat lahir di kalkulator Zodiak Bulan gratis.' }
     ],
     articleFaq: (a) => [
       { q: `Apa inti dari "${a.h1}"?`, a: a.lead },
@@ -188,6 +218,11 @@ const SEO_I18N = {
       { q: 'Quelle est la différence avec un signe occidental ?', a: 'L’astrologie occidentale utilise le signe solaire tropical, alors que l’astrologie védique lit le Nakshatra lunaire (27 demeures) dans le zodiaque sidéral (Ayanamsha Lahiri), avec un écart d’environ 24 degrés.' },
       { q: `Comment savoir si ma Lune est en ${it.name} ?`, a: 'La Lune traverse un Nakshatra en environ une journée. Indiquez votre date, heure (12h00 si inconnue) et lieu de naissance dans le calculateur de Nakshatra gratuit.' }
     ],
+    rashiFaq: (it) => [
+      { q: `Quels sont les traits principaux du signe lunaire en ${it.name} ?`, a: it.lead },
+      { q: 'Pourquoi le signe lunaire védique diffère-t-il du signe occidental ?', a: 'L’astrologie occidentale utilise le signe solaire tropical, alors que l’astrologie védique calcule la position de la Lune (Rashi) en zodiaque sidéral (Ayanamsha Lahiri), avec un décalage d’environ 24 degrés.' },
+      { q: `Comment savoir si mon signe lunaire est ${it.name} ?`, a: 'La Lune change de signe tous les 2,5 jours environ. Saisissez votre date, heure (12h00 si inconnue) et lieu de naissance dans le calculateur gratuit de signe lunaire.' }
+    ],
     articleFaq: (a) => [
       { q: `Quel est l’essentiel de « ${a.h1} » ?`, a: a.lead },
       { q: 'Quel système de calcul est utilisé ?', a: 'Nous utilisons le zodiaque sidéral védique (Ayanamsha Lahiri) avec les coordonnées de votre lieu de naissance. Si l’heure de naissance est inconnue, 12h00 est utilisé.' },
@@ -208,6 +243,11 @@ const SEO_I18N = {
       { q: `Was zeichnet das Nakshatra ${it.name} aus?`, a: it.lead },
       { q: 'Worin liegt der Unterschied zum westlichen Sternzeichen?', a: 'Die westliche Astrologie nutzt das tropische Sonnenzeichen, während die vedische Astrologie das Mond-Nakshatra (27 Mondhäuser) im siderischen Tierkreis (Lahiri-Ayanamsha, ca. 24 Grad Versatz) deutet.' },
       { q: `Wie erfahre ich, ob mein Mond in ${it.name} steht?`, a: 'Da der Mond ein Nakshatra in etwa einem Tag durchläuft, geben Sie Geburtsdatum, -zeit (12:00 Uhr falls unbekannt) und Geburtsort im kostenlosen Nakshatra-Rechner ein.' }
+    ],
+    rashiFaq: (it) => [
+      { q: `Was kennzeichnet das Mondzeichen ${it.name}?`, a: it.lead },
+      { q: 'Warum weicht das vedische Mondzeichen vom westlichen Sternzeichen ab?', a: 'Die westliche Astrologie nutzt das tropische Sonnenzeichen, während die vedische Astrologie den Mondstand (Rashi) im siderischen Tierkreis (Lahiri-Ayanamsha) mit etwa 24 Grad Versatz berechnet.' },
+      { q: `Wie finde ich heraus, ob mein Mondzeichen ${it.name} ist?`, a: 'Da der Mond etwa alle 2,5 Tage das Zeichen wechselt, geben Sie Geburtsdatum, -zeit (12:00 Uhr falls unbekannt) und Geburtsort im kostenlosen Mondzeichen-Rechner ein.' }
     ],
     articleFaq: (a) => [
       { q: `Was ist der Kern von „${a.h1}“?`, a: a.lead },
@@ -501,7 +541,11 @@ ${footer()}
     const slug = pageSlug(col, item);
     const canonical = `${HUB_URL}/${slug}`;
     const parent = data.articles.find((a) => a.slug === col.parent);
-    const fallbackFaq = col.slugPrefix === 'dasha' ? seo.dashaFaq(item) : seo.nakshatraFaq(item);
+    const fallbackFaq = col.slugPrefix === 'dasha'
+      ? seo.dashaFaq(item)
+      : col.slugPrefix === 'rashi'
+        ? seo.rashiFaq(item)
+        : seo.nakshatraFaq(item);
     const faqData = resolveFaq(item, fallbackFaq);
     // 宿ごとのリンクプレビュー画像（scripts/build-og-cards.mjs）があればそれを使う
     const ogPath = `img/og/${col.slugPrefix}/${LANG}/${item.slug}.jpg`;

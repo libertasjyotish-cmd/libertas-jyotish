@@ -1,0 +1,347 @@
+{
+  "parent": "horoscope",
+  "slugPrefix": "rashi",
+  "ui": {
+    "listHeading": "Les 12 signes lunaires védiques (Rashi)",
+    "factsHeading": "Repères essentiels",
+    "listLead": "Sélectionnez votre signe lunaire sidéral pour découvrir ses traits."
+  },
+  "items": [
+    {
+      "slug": "aries",
+      "latin": "Mesha",
+      "lord": "Mars",
+      "name": "Bélier (Mesha)",
+      "title": "Signe lunaire Bélier (Mesha) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Bélier (Mesha) (gouvernée par Mars, élément Feu, Cardinal (Chara)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Bélier (Mesha) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Bélier (Mesha Rashi), gouvernée par Mars, confère intuition rapide, courage et esprit pionnier. L’indépendance et l’élan d’action structurent la vie intérieure.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Bélier (Mesha) (sanskrit : Mesha) est gouverné par Mars, lié à l’élément Feu et au mode Cardinal (Chara). Il regroupe les Nakshatras Ashwini, Bharani, Krittika (Pada 1), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe de feu cardinal, la Lune en Bélier réagit franchement et retrouve son énergie dans le défi. Prendre un bref recul avant d’agir consolide ses initiatives."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Dans les relations, elle privilégie la franchise et la loyauté. Au travail, elle s’épanouit dans l’autonomie, la direction et le lancement de projets."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Bélier (Mesha) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "taurus",
+      "latin": "Vrishabha",
+      "lord": "Vénus",
+      "name": "Taureau (Vrishabha)",
+      "title": "Signe lunaire Taureau (Vrishabha) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Taureau (Vrishabha) (gouvernée par Vénus, élément Terre, Fixe (Sthira)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Taureau (Vrishabha) : traits et nature intérieure",
+      "lead": "En astrologie védique, le Taureau (Vrishabha Rashi) est le signe d’exaltation de la Lune, gouverné par Vénus. Il offre stabilité émotionnelle, sens esthétique et persévérance.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Taureau (Vrishabha) (sanskrit : Vrishabha) est gouverné par Vénus, lié à l’élément Terre et au mode Fixe (Sthira). Il regroupe les Nakshatras Krittika (Padas 2–4), Rohini, Mrigashira (Padas 1–2), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe de terre fixe, la Lune en Taureau recherche l’harmonie et bâtit durablement. Des transitions progressives soutiennent sa constance naturelle."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Fidèle et chaleureuse en relation, elle excelle dans la finance, le design, l’artisanat et la gestion patiente."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Taureau (Vrishabha) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "latin": "Mithuna",
+      "lord": "Mercure",
+      "name": "Gémeaux (Mithuna)",
+      "title": "Signe lunaire Gémeaux (Mithuna) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Gémeaux (Mithuna) (gouvernée par Mercure, élément Air, Mutable (Dvisvabhava)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Gémeaux (Mithuna) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Gémeaux (Mithuna Rashi), gouvernée par Mercure, offre curiosité intellectuelle, aisance verbale et souplesse d’esprit.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Gémeaux (Mithuna) (sanskrit : Mithuna) est gouverné par Mercure, lié à l’élément Air et au mode Mutable (Dvisvabhava). Il regroupe les Nakshatras Mrigashira (Padas 3–4), Ardra, Punarvasu (Padas 1–3), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe d’air mutable, elle s’équilibre par l’échange et l’apprentissage. Canaliser ses multiples intérêts vers un axe choisi renforce son expertise."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "En relation, le dialogue nourrit le lien ; au travail, elle réussit dans l’écriture, les médias, l’enseignement et le conseil."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Gémeaux (Mithuna) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "cancer",
+      "latin": "Karka",
+      "lord": "Lune",
+      "name": "Cancer (Karka)",
+      "title": "Signe lunaire Cancer (Karka) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Cancer (Karka) (gouvernée par Lune, élément Eau, Cardinal (Chara)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Cancer (Karka) : traits et nature intérieure",
+      "lead": "En astrologie védique, le Cancer (Karka Rashi) est le domicile de la Lune, amplifiant empathie, intuition et sens de la protection.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Cancer (Karka) (sanskrit : Karka) est gouverné par Lune, lié à l’élément Eau et au mode Cardinal (Chara). Il regroupe les Nakshatras Punarvasu (Pada 4), Pushya, Ashlesha, qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe d’eau cardinal, la Lune en Cancer perçoit finement les ambiances et puise sa force dans le foyer et les liens de confiance."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Dévouée dans ses relations, elle s’épanouit dans le soin, l’éducation, l’accueil et l’accompagnement."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Cancer (Karka) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "leo",
+      "latin": "Simha",
+      "lord": "Soleil",
+      "name": "Lion (Simha)",
+      "title": "Signe lunaire Lion (Simha) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Lion (Simha) (gouvernée par Soleil, élément Feu, Fixe (Sthira)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Lion (Simha) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Lion (Simha Rashi), gouvernée par le Soleil, apporte dignité, chaleur créative et autorité naturelle.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Lion (Simha) (sanskrit : Simha) est gouverné par Soleil, lié à l’élément Feu et au mode Fixe (Sthira). Il regroupe les Nakshatras Magha, Purva Phalguni, Uttara Phalguni (Pada 1), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe de feu fixe, elle défend ses valeurs avec constance et rayonne lorsqu’elle allie assurance et générosité."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Loyale et chaleureuse en relation, elle excelle dans la direction, l’entrepreneuriat et la création."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Lion (Simha) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "virgo",
+      "latin": "Kanya",
+      "lord": "Mercure",
+      "name": "Vierge (Kanya)",
+      "title": "Signe lunaire Vierge (Kanya) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Vierge (Kanya) (gouvernée par Mercure, élément Terre, Mutable (Dvisvabhava)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Vierge (Kanya) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Vierge (Kanya Rashi), gouvernée par Mercure, confère sens analytique, précision et esprit pratique.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Vierge (Kanya) (sanskrit : Kanya) est gouverné par Mercure, lié à l’élément Terre et au mode Mutable (Dvisvabhava). Il regroupe les Nakshatras Uttara Phalguni (Padas 2–4), Hasta, Chitra (Padas 1–2), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe de terre mutable, elle s’apaise dans l’ordre et l’amélioration concrète. Relâcher l’autocritique nourrit son équilibre."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Fiable et attentive en relation, elle excelle dans l’analyse, la santé, la gestion, l’édition et l’ingénierie."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Vierge (Kanya) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "libra",
+      "latin": "Tula",
+      "lord": "Vénus",
+      "name": "Balance (Tula)",
+      "title": "Signe lunaire Balance (Tula) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Balance (Tula) (gouvernée par Vénus, élément Air, Cardinal (Chara)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Balance (Tula) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Balance (Tula Rashi), gouvernée par Vénus, apporte diplomatie, sens de l’équité et raffinement.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Balance (Tula) (sanskrit : Tula) est gouverné par Vénus, lié à l’élément Air et au mode Cardinal (Chara). Il regroupe les Nakshatras Chitra (Padas 3–4), Swati, Vishakha (Padas 1–3), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe d’air cardinal, elle pèse chaque point de vue pour préserver l’harmonie. Affirmer ses priorités fluidifie ses choix."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Attachée au partenariat en amour, elle réussit dans la négociation, le droit, le design et les relations publiques."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Balance (Tula) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "scorpio",
+      "latin": "Vrishchika",
+      "lord": "Mars",
+      "name": "Scorpion (Vrishchika)",
+      "title": "Signe lunaire Scorpion (Vrishchika) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Scorpion (Vrishchika) (gouvernée par Mars, élément Eau, Fixe (Sthira)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Scorpion (Vrishchika) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Scorpion (Vrishchika Rashi), gouvernée par Mars, confère perspicacité profonde, intensité intérieure et forte capacité de résilience.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Scorpion (Vrishchika) (sanskrit : Vrishchika) est gouverné par Mars, lié à l’élément Eau et au mode Fixe (Sthira). Il regroupe les Nakshatras Vishakha (Pada 4), Anuradha, Jyeshtha, qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe d’eau fixe, elle perçoit ce qui se cache sous la surface et transforme les épreuves en maturité."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Fidèle et entière en relation, elle excelle dans la recherche, la psychologie, la médecine et la finance."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Scorpion (Vrishchika) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "sagittarius",
+      "latin": "Dhanu",
+      "lord": "Jupiter",
+      "name": "Sagittaire (Dhanu)",
+      "title": "Signe lunaire Sagittaire (Dhanu) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Sagittaire (Dhanu) (gouvernée par Jupiter, élément Feu, Mutable (Dvisvabhava)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Sagittaire (Dhanu) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Sagittaire (Dhanu Rashi), gouvernée par Jupiter, offre optimisme, quête de sens et largeur de vue.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Sagittaire (Dhanu) (sanskrit : Dhanu) est gouverné par Jupiter, lié à l’élément Feu et au mode Mutable (Dvisvabhava). Il regroupe les Nakshatras Mula, Purva Ashadha, Uttara Ashadha (Pada 1), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe de feu mutable, elle s’épanouit dans l’étude et l’exploration. Associer idéal et régularité concrétise ses projets."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Franche et généreuse en relation, elle réussit dans l’enseignement, le droit, l’édition et l’international."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Sagittaire (Dhanu) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "capricorn",
+      "latin": "Makara",
+      "lord": "Saturne",
+      "name": "Capricorne (Makara)",
+      "title": "Signe lunaire Capricorne (Makara) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Capricorne (Makara) (gouvernée par Saturne, élément Terre, Cardinal (Chara)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Capricorne (Makara) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Capricorne (Makara Rashi), gouvernée par Saturne, confère discipline, sens des responsabilités et endurance.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Capricorne (Makara) (sanskrit : Makara) est gouverné par Saturne, lié à l’élément Terre et au mode Cardinal (Chara). Il regroupe les Nakshatras Uttara Ashadha (Padas 2–4), Shravana, Dhanishta (Padas 1–2), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe de terre cardinal, elle bâtit patiemment des bases durables. Accorder place au repos équilibre son sens du devoir."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Fiable et constante en relation, elle excelle dans la gestion, la finance, l’ingénierie et la stratégie."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Capricorne (Makara) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "aquarius",
+      "latin": "Kumbha",
+      "lord": "Saturne",
+      "name": "Verseau (Kumbha)",
+      "title": "Signe lunaire Verseau (Kumbha) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Verseau (Kumbha) (gouvernée par Saturne, élément Air, Fixe (Sthira)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Verseau (Kumbha) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Verseau (Kumbha Rashi), gouvernée par Saturne, allie esprit indépendant, originalité et vision collective.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Verseau (Kumbha) (sanskrit : Kumbha) est gouverné par Saturne, lié à l’élément Air et au mode Fixe (Sthira). Il regroupe les Nakshatras Dhanishta (Padas 3–4), Shatabhisha, Purva Bhadrapada (Padas 1–3), qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe d’air fixe, elle observe avec recul et cultive son autonomie. Partager ses ressentis avec des proches nourrit son équilibre."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Fondée sur l’amitié en relation, elle excelle dans la technologie, la recherche, l’innovation et les projets collectifs."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Verseau (Kumbha) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    },
+    {
+      "slug": "pisces",
+      "latin": "Meena",
+      "lord": "Jupiter",
+      "name": "Poissons (Meena)",
+      "title": "Signe lunaire Poissons (Meena) : traits et signification | Astrologie védique",
+      "description": "Guide d’astrologie védique pour la Lune en Poissons (Meena) (gouvernée par Jupiter, élément Eau, Mutable (Dvisvabhava)) : tempérament émotionnel, relations, travail et calcul sidéral.",
+      "h1": "Signe lunaire Poissons (Meena) : traits et nature intérieure",
+      "lead": "En astrologie védique, la Lune en Poissons (Meena Rashi), gouvernée par Jupiter, offre compassion, imagination riche et intuition profonde.",
+      "sections": [
+        {
+          "heading": "Structure de base et Nakshatras associés",
+          "body": "Poissons (Meena) (sanskrit : Meena) est gouverné par Jupiter, lié à l’élément Eau et au mode Mutable (Dvisvabhava). Il regroupe les Nakshatras Purva Bhadrapada (Pada 4), Uttara Bhadrapada, Revati, qui précisent encore le portrait intérieur."
+        },
+        {
+          "heading": "Vie émotionnelle et tendances intérieures",
+          "body": "Signe d’eau mutable, elle capte finement son environnement. Des temps calmes préservent sa lucidité et son inspiration."
+        },
+        {
+          "heading": "Relations et style professionnel",
+          "body": "Empathique et douce en relation, elle s’épanouit dans les arts, l’écriture, l’accompagnement, le soin et l’enseignement."
+        },
+        {
+          "heading": "Transits et calcul de votre signe lunaire",
+          "body": "En Jyotish, le signe lunaire sert de repère pour les transits planétaires (dont le Sade Sati) et le Vimshottari Dasha. Le zodiaque sidéral présentant environ 24 degrés d’écart avec le zodiaque occidental, vérifiez si votre Lune natale est en Poissons (Meena) grâce à votre date, heure et lieu de naissance."
+        }
+      ]
+    }
+  ]
+}

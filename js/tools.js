@@ -81,11 +81,14 @@
     }
   }
 
-  // 結果から、対応する解説ページ（27ナクシャトラ／9惑星期）へ送る。
+  // 結果から、対応する解説ページ（12月星座／27ナクシャトラ／9惑星期）へ送る。
   function renderGuide(data) {
     var slug = null;
     var name = '';
-    if (tool === 'nakshatra' && data.nakshatraSlug) {
+    if (tool === 'moon-sign' && data.moonSignSlug) {
+      slug = 'rashi-' + data.moonSignSlug;
+      name = data.moonSign;
+    } else if (tool === 'nakshatra' && data.nakshatraSlug) {
       slug = 'nakshatra-' + data.nakshatraSlug;
       name = data.nakshatra;
     } else if (tool === 'dasha' && data.dasha && data.dasha.slug) {
