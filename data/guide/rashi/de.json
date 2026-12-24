@@ -1,0 +1,347 @@
+{
+  "parent": "horoscope",
+  "slugPrefix": "rashi",
+  "ui": {
+    "listHeading": "Alle 12 vedischen Mondzeichen (Rashi)",
+    "factsHeading": "Grunddaten",
+    "listLead": "Wählen Sie Ihr siderisches Mondzeichen, um Eigenschaften und Tendenzen zu lesen."
+  },
+  "items": [
+    {
+      "slug": "aries",
+      "latin": "Mesha",
+      "lord": "Mars",
+      "name": "Widder (Mesha)",
+      "title": "Mondzeichen Widder (Mesha): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Widder (Mesha) (Herrscher Mars, Element Feuer, Beweglich (Chara)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Widder (Mesha): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond im Widder (Mesha Rashi) von Mars regiert und verleiht schnelle Intuition, Mut und Pioniergeist. Eigenständigkeit und Tatkraft bilden das innere Fundament.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Widder (Mesha) (Sanskrit: Mesha) wird von Mars regiert und gehört zum Element Feuer sowie zur Qualität Beweglich (Chara). Es umfasst die Nakshatras Ashwini, Bharani, Krittika (Pada 1), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Feuerzeichen reagiert der Widder-Mond direkt und lebendig auf Herausforderungen. Ein kurzes Innehalten vor großen Entscheidungen macht diesen Schwung nachhaltig."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen schätzt er Offenheit und Loyalität. Beruflich liegt seine Stärke in Eigenverantwortung, Führung und dem Aufbau neuer Projekte."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Widder (Mesha) steht."
+        }
+      ]
+    },
+    {
+      "slug": "taurus",
+      "latin": "Vrishabha",
+      "lord": "Venus",
+      "name": "Stier (Vrishabha)",
+      "title": "Mondzeichen Stier (Vrishabha): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Stier (Vrishabha) (Herrscher Venus, Element Erde, Fest (Sthira)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Stier (Vrishabha): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie steht der Mond im Stier (Vrishabha Rashi) in seiner Erhöhung, regiert von Venus. Er verleiht innere Ruhe, feines Ästhetikempfinden und Ausdauer.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Stier (Vrishabha) (Sanskrit: Vrishabha) wird von Venus regiert und gehört zum Element Erde sowie zur Qualität Fest (Sthira). Es umfasst die Nakshatras Krittika (Padas 2–4), Rohini, Mrigashira (Padas 1–2), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als festes Erdzeichen schätzt der Stier-Mond Verlässlichkeit und beständiges Wachstum. Schrittweise Veränderungen kommen seiner geerdeten Art entgegen."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen ist er treu und warmherzig; beruflich glänzt er in Finanzen, Gestaltung, Handwerk und langfristigem Aufbau."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Stier (Vrishabha) steht."
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "latin": "Mithuna",
+      "lord": "Merkur",
+      "name": "Zwillinge (Mithuna)",
+      "title": "Mondzeichen Zwillinge (Mithuna): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Zwillinge (Mithuna) (Herrscher Merkur, Element Luft, Doppelt (Dvisvabhava)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Zwillinge (Mithuna): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond in den Zwillingen (Mithuna Rashi) von Merkur regiert und schenkt Wissensdurst, Sprachgewandtheit und geistige Beweglichkeit.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Zwillinge (Mithuna) (Sanskrit: Mithuna) wird von Merkur regiert und gehört zum Element Luft sowie zur Qualität Doppelt (Dvisvabhava). Es umfasst die Nakshatras Mrigashira (Padas 3–4), Ardra, Punarvasu (Padas 1–3), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Luftzeichen verarbeitet der Zwillinge-Mond Eindrücke durch Austausch und Lernen. Klare Schwerpunkte bündeln seine Vielseitigkeit."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen lebt er vom Gespräch; beruflich glänzt er in Medien, Schreiben, Lehre, IT und Beratung."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Zwillinge (Mithuna) steht."
+        }
+      ]
+    },
+    {
+      "slug": "cancer",
+      "latin": "Karka",
+      "lord": "Mond",
+      "name": "Krebs (Karka)",
+      "title": "Mondzeichen Krebs (Karka): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Krebs (Karka) (Herrscher Mond, Element Wasser, Beweglich (Chara)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Krebs (Karka): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie ist der Krebs (Karka Rashi) das eigene Zeichen des Mondes und stärkt Einfühlungsvermögen, Intuition und Fürsorglichkeit.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Krebs (Karka) (Sanskrit: Karka) wird von Mond regiert und gehört zum Element Wasser sowie zur Qualität Beweglich (Chara). Es umfasst die Nakshatras Punarvasu (Pada 4), Pushya, Ashlesha, die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Wasserzeichen spürt der Krebs-Mond feine Stimmungen und schöpft Kraft aus Familie und vertrauter Umgebung."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen treu und fürsorglich, überzeugt er beruflich in Pflege, Bildung, Gastgewerbe, Beratung und Immobilien."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Krebs (Karka) steht."
+        }
+      ]
+    },
+    {
+      "slug": "leo",
+      "latin": "Simha",
+      "lord": "Sonne",
+      "name": "Löwe (Simha)",
+      "title": "Mondzeichen Löwe (Simha): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Löwe (Simha) (Herrscher Sonne, Element Feuer, Fest (Sthira)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Löwe (Simha): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond im Löwen (Simha Rashi) von der Sonne regiert und schenkt Würde, Kreativität und natürliche Führungsstärke.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Löwe (Simha) (Sanskrit: Simha) wird von Sonne regiert und gehört zum Element Feuer sowie zur Qualität Fest (Sthira). Es umfasst die Nakshatras Magha, Purva Phalguni, Uttara Phalguni (Pada 1), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als festes Feuerzeichen steht der Löwe-Mond zu seinen Überzeugungen und entfaltet Größe durch Großzügigkeit."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen herzlich und treu, glänzt er beruflich in Leitung, Unternehmertum, Gestaltung und Lehre."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Löwe (Simha) steht."
+        }
+      ]
+    },
+    {
+      "slug": "virgo",
+      "latin": "Kanya",
+      "lord": "Merkur",
+      "name": "Jungfrau (Kanya)",
+      "title": "Mondzeichen Jungfrau (Kanya): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Jungfrau (Kanya) (Herrscher Merkur, Element Erde, Doppelt (Dvisvabhava)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Jungfrau (Kanya): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond in der Jungfrau (Kanya Rashi) von Merkur regiert und verleiht analytische Klarheit, Sorgfalt und praktischen Verstand.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Jungfrau (Kanya) (Sanskrit: Kanya) wird von Merkur regiert und gehört zum Element Erde sowie zur Qualität Doppelt (Dvisvabhava). Es umfasst die Nakshatras Uttara Phalguni (Padas 2–4), Hasta, Chitra (Padas 1–2), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Erdzeichen findet der Jungfrau-Mond Ruhe in Struktur und sinnvollen Lösungen. Weniger Selbstkritik schafft innere Leichtigkeit."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen verlässlich und hilfsbereit, glänzt er beruflich in Analyse, Medizin, Finanzen, Lektorat und Technik."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Jungfrau (Kanya) steht."
+        }
+      ]
+    },
+    {
+      "slug": "libra",
+      "latin": "Tula",
+      "lord": "Venus",
+      "name": "Waage (Tula)",
+      "title": "Mondzeichen Waage (Tula): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Waage (Tula) (Herrscher Venus, Element Luft, Beweglich (Chara)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Waage (Tula): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond in der Waage (Tula Rashi) von Venus regiert und schenkt Diplomatie, Gerechtigkeitssinn und Stilgefühl.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Waage (Tula) (Sanskrit: Tula) wird von Venus regiert und gehört zum Element Luft sowie zur Qualität Beweglich (Chara). Es umfasst die Nakshatras Chitra (Padas 3–4), Swati, Vishakha (Padas 1–3), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Luftzeichen wägt der Waage-Mond verschiedene Sichtweisen ab und sucht Ausgleich. Klare eigene Kriterien erleichtern Entscheidungen."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen partnerschaftlich und höflich, glänzt er beruflich in Verhandlung, Recht, Design und Öffentlichkeitsarbeit."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Waage (Tula) steht."
+        }
+      ]
+    },
+    {
+      "slug": "scorpio",
+      "latin": "Vrishchika",
+      "lord": "Mars",
+      "name": "Skorpion (Vrishchika)",
+      "title": "Mondzeichen Skorpion (Vrishchika): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Skorpion (Vrishchika) (Herrscher Mars, Element Wasser, Fest (Sthira)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Skorpion (Vrishchika): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond im Skorpion (Vrishchika Rashi) von Mars regiert und verleiht Tiefblick, emotionale Intensität und starke Wandlungskraft.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Skorpion (Vrishchika) (Sanskrit: Vrishchika) wird von Mars regiert und gehört zum Element Wasser sowie zur Qualität Fest (Sthira). Es umfasst die Nakshatras Vishakha (Pada 4), Anuradha, Jyeshtha, die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als festes Wasserzeichen blickt der Skorpion-Mond hinter die Oberfläche und wächst an tiefgehenden Aufgaben."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen sucht er echte Treue; beruflich glänzt er in Forschung, Psychologie, Medizin, Finanzen und Krisenmanagement."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Skorpion (Vrishchika) steht."
+        }
+      ]
+    },
+    {
+      "slug": "sagittarius",
+      "latin": "Dhanu",
+      "lord": "Jupiter",
+      "name": "Schütze (Dhanu)",
+      "title": "Mondzeichen Schütze (Dhanu): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Schütze (Dhanu) (Herrscher Jupiter, Element Feuer, Doppelt (Dvisvabhava)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Schütze (Dhanu): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond im Schützen (Dhanu Rashi) von Jupiter regiert und schenkt Zuversicht, Wissensdrang und Weitblick.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Schütze (Dhanu) (Sanskrit: Dhanu) wird von Jupiter regiert und gehört zum Element Feuer sowie zur Qualität Doppelt (Dvisvabhava). Es umfasst die Nakshatras Mula, Purva Ashadha, Uttara Ashadha (Pada 1), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Feuerzeichen strebt der Schütze-Mond nach Sinn und Wachstum. Konsequente Umsetzung macht seine Ideale greifbar."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen offen und aufrichtig, überzeugt er beruflich in Lehre, Recht, Beratung und internationaler Arbeit."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Schütze (Dhanu) steht."
+        }
+      ]
+    },
+    {
+      "slug": "capricorn",
+      "latin": "Makara",
+      "lord": "Saturn",
+      "name": "Steinbock (Makara)",
+      "title": "Mondzeichen Steinbock (Makara): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Steinbock (Makara) (Herrscher Saturn, Element Erde, Beweglich (Chara)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Steinbock (Makara): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond im Steinbock (Makara Rashi) von Saturn regiert und verleiht Disziplin, Realismus und langanhaltende Ausdauer.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Steinbock (Makara) (Sanskrit: Makara) wird von Saturn regiert und gehört zum Element Erde sowie zur Qualität Beweglich (Chara). Es umfasst die Nakshatras Uttara Ashadha (Padas 2–4), Shravana, Dhanishta (Padas 1–2), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Erdzeichen baut der Steinbock-Mond Schritt für Schritt tragfähige Strukturen auf. Bewusste Erholung hält ihn im Gleichgewicht."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen verlässlich und beständig, glänzt er beruflich in Management, Finanzen, Technik und langfristiger Führung."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Steinbock (Makara) steht."
+        }
+      ]
+    },
+    {
+      "slug": "aquarius",
+      "latin": "Kumbha",
+      "lord": "Saturn",
+      "name": "Wassermann (Kumbha)",
+      "title": "Mondzeichen Wassermann (Kumbha): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Wassermann (Kumbha) (Herrscher Saturn, Element Luft, Fest (Sthira)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Wassermann (Kumbha): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond im Wassermann (Kumbha Rashi) von Saturn regiert und verbindet Eigenständigkeit, Originalität und gesellschaftlichen Weitblick.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Wassermann (Kumbha) (Sanskrit: Kumbha) wird von Saturn regiert und gehört zum Element Luft sowie zur Qualität Fest (Sthira). Es umfasst die Nakshatras Dhanishta (Padas 3–4), Shatabhisha, Purva Bhadrapada (Padas 1–3), die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als festes Luftzeichen beobachtet der Wassermann-Mond klar und schätzt geistige Freiheit. Offener Austausch mit Vertrauten stärkt seine Verbundenheit."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen auf Augenhöhe und freundschaftlich, glänzt er beruflich in Technik, Forschung, Innovation und Strategie."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Wassermann (Kumbha) steht."
+        }
+      ]
+    },
+    {
+      "slug": "pisces",
+      "latin": "Meena",
+      "lord": "Jupiter",
+      "name": "Fische (Meena)",
+      "title": "Mondzeichen Fische (Meena): Eigenschaften & Bedeutung | Vedische Astrologie",
+      "description": "Vedische Astrologie zum Mondzeichen Fische (Meena) (Herrscher Jupiter, Element Wasser, Doppelt (Dvisvabhava)): Gefühlswelt, Beziehungen, Beruf und kostenlose siderische Berechnung.",
+      "h1": "Mondzeichen Fische (Meena): Wesen und Eigenschaften",
+      "lead": "In der vedischen Astrologie wird der Mond in den Fischen (Meena Rashi) von Jupiter regiert und schenkt Mitgefühl, reiche Fantasie und stille Intuition.",
+      "sections": [
+        {
+          "heading": "Grundstruktur und zugehörige Nakshatras",
+          "body": "Fische (Meena) (Sanskrit: Meena) wird von Jupiter regiert und gehört zum Element Wasser sowie zur Qualität Doppelt (Dvisvabhava). Es umfasst die Nakshatras Purva Bhadrapada (Pada 4), Uttara Bhadrapada, Revati, die das Bild weiter verfeinern."
+        },
+        {
+          "heading": "Innere Natur und emotionale Reaktionen",
+          "body": "Als bewegliches Wasserzeichen nimmt der Fische-Mond feine Eindrücke auf. Regelmäßige Ruhephasen stärken seine Klarheit."
+        },
+        {
+          "heading": "Beziehungen und Arbeitsstil",
+          "body": "In Beziehungen einfühlsam und warmherzig, überzeugt er beruflich in Kunst, Schreiben, Beratung, Pflege und Bildung."
+        },
+        {
+          "heading": "Transite und Bestimmung Ihres Mondzeichens",
+          "body": "Im Jyotish bildet das Mondzeichen die Grundlage für Planetentransite (etwa Sade Sati) und das Vimshottari-Dasha. Da der siderische Tierkreis etwa 24 Grad vom westlichen abweicht, prüfen Sie mit Geburtsdatum, -zeit und -ort, ob Ihr Mond tatsächlich im Zeichen Fische (Meena) steht."
+        }
+      ]
+    }
+  ]
+}

@@ -1196,6 +1196,11 @@ const DASHA_SLUG = {
   Ketu: 'ketu', Venus: 'venus', Sun: 'sun', Moon: 'moon', Mars: 'mars',
   Rahu: 'rahu', Jupiter: 'jupiter', Saturn: 'saturn', Mercury: 'mercury'
 };
+const SIGN_SLUG = {
+  牡羊座: 'aries', 牡牛座: 'taurus', 双子座: 'gemini', 蟹座: 'cancer',
+  獅子座: 'leo', 乙女座: 'virgo', 天秤座: 'libra', 蠍座: 'scorpio',
+  射手座: 'sagittarius', 山羊座: 'capricorn', 水瓶座: 'aquarius', 魚座: 'pisces'
+};
 
 async function fetchChartBasics({ dob, tob, lat, lon, lang }) {
   const terms = createTerms(lang);
@@ -1237,6 +1242,7 @@ async function fetchChartBasics({ dob, tob, lat, lon, lang }) {
     lang: terms.lang,
     birth: { dob, tob: tob || '12:00' },
     moonSign: moon?.sign || '',
+    moonSignSlug: moon?.signKey ? (SIGN_SLUG[moon.signKey] || null) : null,
     sunSign: sun?.sign || '',
     lagna: asc?.sign || '',
     nakshatra: terms.nakshatra(nakshatraKey),

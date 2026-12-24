@@ -1,0 +1,347 @@
+{
+  "parent": "horoscope",
+  "slugPrefix": "rashi",
+  "ui": {
+    "listHeading": "All 12 Vedic Moon Signs (Rashis)",
+    "factsHeading": "Core Details",
+    "listLead": "Select your Sidereal Moon sign (Chandra Rashi) to read its traits and tendencies."
+  },
+  "items": [
+    {
+      "slug": "aries",
+      "latin": "Mesha",
+      "lord": "Mars",
+      "name": "Aries (Mesha)",
+      "title": "Aries (Mesha) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Aries (Mesha) Moon sign (Chandra Rashi): ruled by Mars (Fire, Movable (Chara)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Aries (Mesha) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Aries (Mesha Rashi) is ruled by Mars, giving quick emotional intuition, courage, and a pioneering spirit. Independence and decisive action form the foundation of the mind.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Aries (Mesha) (Sanskrit: Mesha) is ruled by Mars and belongs to the Fire element and Movable (Chara) modality. It spans the Nakshatras Ashwini, Bharani, Krittika (Pada 1), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a movable fire sign, Aries Moon reacts swiftly and honestly, with little patience for stagnation. Challenges awaken vitality and focus, though impatience can arise when progress feels slow. Pausing briefly before major commitments channels that drive into lasting results."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Aries Moon values directness, loyalty, and mutual respect over subtle games. Professionally, roles with autonomy—such as leadership, entrepreneurship, launching projects, or fast-moving strategy—allow this placement to shine."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Aries (Mesha) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "taurus",
+      "latin": "Vrishabha",
+      "lord": "Venus",
+      "name": "Taurus (Vrishabha)",
+      "title": "Taurus (Vrishabha) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Taurus (Vrishabha) Moon sign (Chandra Rashi): ruled by Venus (Earth, Fixed (Sthira)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Taurus (Vrishabha) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, Taurus (Vrishabha Rashi) is the Moon’s sign of exaltation, ruled by Venus. It bestows emotional steadiness, refined aesthetic sense, and enduring perseverance.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Taurus (Vrishabha) (Sanskrit: Vrishabha) is ruled by Venus and belongs to the Earth element and Fixed (Sthira) modality. It spans the Nakshatras Krittika (Padas 2–4), Rohini, Mrigashira (Padas 1–2), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a fixed earth sign, Taurus Moon seeks harmony, reliability, and tangible comfort. Once committed, it builds patiently over time; allowing gradual transitions helps balance its natural preference for stability."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Taurus Moon is devoted, warm, and dependable. Professionally, fields involving finance, design, hospitality, craftsmanship, and long-term stewardship suit this grounded temperament."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Taurus (Vrishabha) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "latin": "Mithuna",
+      "lord": "Mercury",
+      "name": "Gemini (Mithuna)",
+      "title": "Gemini (Mithuna) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Gemini (Mithuna) Moon sign (Chandra Rashi): ruled by Mercury (Air, Dual (Dvisvabhava)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Gemini (Mithuna) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Gemini (Mithuna Rashi) is ruled by Mercury, bringing intellectual curiosity, verbal agility, and adaptable thinking.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Gemini (Mithuna) (Sanskrit: Mithuna) is ruled by Mercury and belongs to the Air element and Dual (Dvisvabhava) modality. It spans the Nakshatras Mrigashira (Padas 3–4), Ardra, Punarvasu (Padas 1–3), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a dual air sign, Gemini Moon processes feelings through conversation, reading, and fresh perspectives. Focusing its wide-ranging interests onto one or two core themes turns curiosity into deep mastery."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, witty dialogue and shared learning keep bonds lively. Professionally, writing, media, teaching, technology, marketing, and consulting are natural fits."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Gemini (Mithuna) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "cancer",
+      "latin": "Karka",
+      "lord": "Moon",
+      "name": "Cancer (Karka)",
+      "title": "Cancer (Karka) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Cancer (Karka) Moon sign (Chandra Rashi): ruled by Moon (Water, Movable (Chara)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Cancer (Karka) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, Cancer (Karka Rashi) is the Moon’s own sign (Swakshetra), amplifying empathy, nurturing warmth, intuition, and emotional depth.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Cancer (Karka) (Sanskrit: Karka) is ruled by Moon and belongs to the Water element and Movable (Chara) modality. It spans the Nakshatras Punarvasu (Pada 4), Pushya, Ashlesha, so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a movable water sign, Cancer Moon senses unspoken moods and treasures home, family, and trusted circles. Maintaining gentle emotional boundaries keeps its natural compassion sustainable."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Cancer Moon offers deep care and loyalty. Professionally, healthcare, education, hospitality, counseling, real estate, and community leadership align closely with its strengths."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Cancer (Karka) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "leo",
+      "latin": "Simha",
+      "lord": "Sun",
+      "name": "Leo (Simha)",
+      "title": "Leo (Simha) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Leo (Simha) Moon sign (Chandra Rashi): ruled by Sun (Fire, Fixed (Sthira)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Leo (Simha) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Leo (Simha Rashi) is ruled by the Sun, lending dignity, warmth, creative confidence, and natural leadership.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Leo (Simha) (Sanskrit: Simha) is ruled by Sun and belongs to the Fire element and Fixed (Sthira) modality. It spans the Nakshatras Magha, Purva Phalguni, Uttara Phalguni (Pada 1), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a fixed fire sign, Leo Moon stands firmly by its principles and thrives when trusted with meaningful responsibility. Balancing self-respect with generosity toward others brings out its finest qualities."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Leo Moon is big-hearted, protective, and loyal. Professionally, management, entrepreneurship, creative direction, public speaking, and mentoring suit this placement."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Leo (Simha) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "virgo",
+      "latin": "Kanya",
+      "lord": "Mercury",
+      "name": "Virgo (Kanya)",
+      "title": "Virgo (Kanya) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Virgo (Kanya) Moon sign (Chandra Rashi): ruled by Mercury (Earth, Dual (Dvisvabhava)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Virgo (Kanya) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Virgo (Kanya Rashi) is ruled by Mercury, giving sharp analytical skill, practical discernment, and thoughtful attention to detail.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Virgo (Kanya) (Sanskrit: Kanya) is ruled by Mercury and belongs to the Earth element and Dual (Dvisvabhava) modality. It spans the Nakshatras Uttara Phalguni (Padas 2–4), Hasta, Chitra (Padas 1–2), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a dual earth sign, Virgo Moon finds calm through order, usefulness, and clear problem-solving. Softening self-criticism allows its high standards to feel rewarding rather than exhausting."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Virgo Moon shows devotion through reliable, practical support. Professionally, analytics, healthcare, finance, editing, research, and systems design suit it well."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Virgo (Kanya) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "libra",
+      "latin": "Tula",
+      "lord": "Venus",
+      "name": "Libra (Tula)",
+      "title": "Libra (Tula) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Libra (Tula) Moon sign (Chandra Rashi): ruled by Venus (Air, Movable (Chara)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Libra (Tula) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Libra (Tula Rashi) is ruled by Venus, bringing diplomacy, fairness, aesthetic grace, and social ease.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Libra (Tula) (Sanskrit: Tula) is ruled by Venus and belongs to the Air element and Movable (Chara) modality. It spans the Nakshatras Chitra (Padas 3–4), Swati, Vishakha (Padas 1–3), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a movable air sign, Libra Moon weighs multiple perspectives carefully and seeks balanced harmony. Naming its own priorities first helps overcome hesitation when choices compete."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Libra Moon values partnership, mutual courtesy, and shared beauty. Professionally, negotiation, law, design, public relations, and client-facing strategy are strong matches."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Libra (Tula) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "scorpio",
+      "latin": "Vrishchika",
+      "lord": "Mars",
+      "name": "Scorpio (Vrishchika)",
+      "title": "Scorpio (Vrishchika) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Scorpio (Vrishchika) Moon sign (Chandra Rashi): ruled by Mars (Water, Fixed (Sthira)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Scorpio (Vrishchika) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Scorpio (Vrishchika Rashi) is ruled by Mars and carries deep emotional intensity, penetrating insight, and remarkable resilience. Although traditionally the Moon’s sign of debilitation, it fosters profound transformation and inner strength.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Scorpio (Vrishchika) (Sanskrit: Vrishchika) is ruled by Mars and belongs to the Water element and Fixed (Sthira) modality. It spans the Nakshatras Vishakha (Pada 4), Anuradha, Jyeshtha, so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a fixed water sign, Scorpio Moon looks beneath appearances to grasp root truths. Channeling its intensity into trusted bonds or deep study turns emotional depth into quiet mastery."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Scorpio Moon seeks loyalty and authenticity over casual ties. Professionally, research, psychology, medicine, investigation, finance, and crisis management fit its focus."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Scorpio (Vrishchika) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "sagittarius",
+      "latin": "Dhanu",
+      "lord": "Jupiter",
+      "name": "Sagittarius (Dhanu)",
+      "title": "Sagittarius (Dhanu) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Sagittarius (Dhanu) Moon sign (Chandra Rashi): ruled by Jupiter (Fire, Dual (Dvisvabhava)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Sagittarius (Dhanu) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Sagittarius (Dhanu Rashi) is ruled by Jupiter, bestowing optimism, philosophical curiosity, and a principled sense of purpose.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Sagittarius (Dhanu) (Sanskrit: Dhanu) is ruled by Jupiter and belongs to the Fire element and Dual (Dvisvabhava) modality. It spans the Nakshatras Mula, Purva Ashadha, Uttara Ashadha (Pada 1), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a dual fire sign, Sagittarius Moon thrives on learning, exploration, and meaningful ideals. Pairing big-picture vision with steady follow-through turns inspiration into tangible achievement."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, honesty, shared growth, and mutual freedom matter most. Professionally, education, publishing, law, international work, and advisory roles fit naturally."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Sagittarius (Dhanu) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "capricorn",
+      "latin": "Makara",
+      "lord": "Saturn",
+      "name": "Capricorn (Makara)",
+      "title": "Capricorn (Makara) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Capricorn (Makara) Moon sign (Chandra Rashi): ruled by Saturn (Earth, Movable (Chara)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Capricorn (Makara) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Capricorn (Makara Rashi) is ruled by Saturn, cultivating discipline, realistic judgment, and enduring perseverance.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Capricorn (Makara) (Sanskrit: Makara) is ruled by Saturn and belongs to the Earth element and Movable (Chara) modality. It spans the Nakshatras Uttara Ashadha (Padas 2–4), Shravana, Dhanishta (Padas 1–2), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a movable earth sign, Capricorn Moon approaches life patiently and builds lasting foundations step by step. Making space for rest and warmth keeps its strong sense of duty balanced."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Capricorn Moon proves care through steadfast reliability. Professionally, administration, finance, engineering, strategy, and long-term leadership are natural arenas."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Capricorn (Makara) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "aquarius",
+      "latin": "Kumbha",
+      "lord": "Saturn",
+      "name": "Aquarius (Kumbha)",
+      "title": "Aquarius (Kumbha) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Aquarius (Kumbha) Moon sign (Chandra Rashi): ruled by Saturn (Air, Fixed (Sthira)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Aquarius (Kumbha) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Aquarius (Kumbha Rashi) is ruled by Saturn, combining independent thinking, originality, and a broad humanitarian outlook.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Aquarius (Kumbha) (Sanskrit: Kumbha) is ruled by Saturn and belongs to the Air element and Fixed (Sthira) modality. It spans the Nakshatras Dhanishta (Padas 3–4), Shatabhisha, Purva Bhadrapada (Padas 1–3), so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a fixed air sign, Aquarius Moon observes life with clarity and values intellectual integrity. Sharing personal feelings gradually with trusted people balances its natural self-reliance."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, friendship, equality, and shared vision form the core bond. Professionally, technology, research, systems innovation, social initiatives, and strategy suit it well."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Aquarius (Kumbha) using your birth date, time, and birthplace."
+        }
+      ]
+    },
+    {
+      "slug": "pisces",
+      "latin": "Meena",
+      "lord": "Jupiter",
+      "name": "Pisces (Meena)",
+      "title": "Pisces (Meena) Moon Sign: Traits, Relationships & Career | Vedic Astrology",
+      "description": "Vedic astrology guide to the Pisces (Meena) Moon sign (Chandra Rashi): ruled by Jupiter (Water, Dual (Dvisvabhava)). Explore emotional nature, relationships, career tendencies, and how to calculate your Sidereal Moon sign.",
+      "h1": "Pisces (Meena) Moon Sign: Core Traits & Meaning",
+      "lead": "In Vedic astrology, a Moon in Pisces (Meena Rashi) is ruled by Jupiter, granting compassion, vivid imagination, and quiet spiritual intuition.",
+      "sections": [
+        {
+          "heading": "Structure & Constituent Nakshatras",
+          "body": "Pisces (Meena) (Sanskrit: Meena) is ruled by Jupiter and belongs to the Water element and Dual (Dvisvabhava) modality. It spans the Nakshatras Purva Bhadrapada (Pada 4), Uttara Bhadrapada, Revati, so the exact lunar mansion and Pada further refine how this Moon sign expresses itself."
+        },
+        {
+          "heading": "Emotional Nature & Inner Tendencies",
+          "body": "As a dual water sign, Pisces Moon absorbs subtle feelings easily and feels drawn to creativity and inner reflection. Regular quiet time restores clarity and protects its gentle sensitivity."
+        },
+        {
+          "heading": "Relationships & Work Style",
+          "body": "In relationships, Pisces Moon offers empathy, forgiveness, and heartfelt warmth. Professionally, arts, writing, counseling, healing, education, and supportive service roles fit well."
+        },
+        {
+          "heading": "Reading Timing & Checking Your Moon Sign",
+          "body": "In Jyotish, the Moon sign serves as the anchor for planetary transits (including Sade Sati) and timing analysis alongside Vimshottari Dasha. Because the Sidereal zodiac shifts roughly 24 degrees from the Western Tropical zodiac, verify whether your natal Moon is in Pisces (Meena) using your birth date, time, and birthplace."
+        }
+      ]
+    }
+  ]
+}
