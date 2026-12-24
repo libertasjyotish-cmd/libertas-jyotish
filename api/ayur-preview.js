@@ -464,7 +464,6 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
     },
     chapter4_next: {
       title: '第4章｜あなたの取扱説明書（地雷・古典アーユルヴェーダの性質相性・判断基準）',
-      no_need_cares: guards,
       handbook: {
         constitution: {
           landmine: '「全身をまとめて温める」「気合でリズムを押し切る」など、相反する上下・内外のズレを一律に扱おうとすること。',
