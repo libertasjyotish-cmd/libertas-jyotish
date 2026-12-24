@@ -209,9 +209,15 @@ function findViolations(report, { birthTimeKnown = true } = {}) {
   };
 }
 
-// 安全置換＋オイル注記＋時刻不明注記＋必須フッターを保証する
+function toStringArray(val) {
+  if (Array.isArray(val)) return val.map((x) => String(x || '')).filter(Boolean);
+  if (typeof val === 'string' && val.trim()) return [val.trim()];
+  return [];
+}
+
+// 安全置換＋型正規化＋オイル注記＋時刻不明注記＋必須フッターを保証する
 function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
-  let clean = replaceInObject(report, (str) => {
+  let clean = replaceInObject(report || {}, (str) => {
     let s = str;
     for (const [bad, safe] of Object.entries(SAFE_REPLACEMENTS)) {
       if (s.includes(bad)) s = s.split(bad).join(safe);
@@ -219,16 +225,47 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
     return s;
   });
 
+  // UI 描画で .forEach クラッシュしないよう配列・オブジェクト構造を正規化
+  clean.conclusion_card = (clean.conclusion_card && typeof clean.conclusion_card === 'object') ? clean.conclusion_card : {};
+  clean.conclusion_card.flags = toStringArray(clean.conclusion_card.flags);
+
+  clean.chapter1_blueprint = (clean.chapter1_blueprint && typeof clean.chapter1_blueprint === 'object') ? clean.chapter1_blueprint : {};
+  clean.chapter1_blueprint.paragraphs = toStringArray(clean.chapter1_blueprint.paragraphs);
+
+  clean.chapter2_current = (clean.chapter2_current && typeof clean.chapter2_current === 'object') ? clean.chapter2_current : {};
+  clean.chapter2_current.paragraphs = toStringArray(clean.chapter2_current.paragraphs);
+
+  clean.chapter3_gap = (clean.chapter3_gap && typeof clean.chapter3_gap === 'object') ? clean.chapter3_gap : {};
+  clean.chapter3_gap.gap_four = (clean.chapter3_gap.gap_four && typeof clean.chapter3_gap.gap_four === 'object') ? clean.chapter3_gap.gap_four : {};
+  clean.chapter3_gap.exhaustion_chain = toStringArray(clean.chapter3_gap.exhaustion_chain);
+  const rawHyps = Array.isArray(clean.chapter3_gap.hypotheses) ? clean.chapter3_gap.hypotheses : [];
+  clean.chapter3_gap.hypotheses = rawHyps
+    .filter((h) => h && typeof h === 'object')
+    .map((h, i) => ({
+      type: String(h.type || ['timeline', 'domain_jump', 'dormant_third', 'dual_gap'][i] || 'timeline'),
+      title: String(h.title || ''),
+      body: String(h.body || '')
+    }));
+
+  clean.chapter4_next = (clean.chapter4_next && typeof clean.chapter4_next === 'object') ? clean.chapter4_next : {};
+  clean.chapter4_next.no_need_cares = toStringArray(clean.chapter4_next.no_need_cares);
+  clean.chapter4_next.tool_catalog = (clean.chapter4_next.tool_catalog && typeof clean.chapter4_next.tool_catalog === 'object') ? clean.chapter4_next.tool_catalog : {};
+  const rawBa = Array.isArray(clean.chapter4_next.before_after) ? clean.chapter4_next.before_after : [];
+  clean.chapter4_next.before_after = rawBa
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => ({
+      domain: String(row.domain || ''),
+      before: String(row.before || ''),
+      after: String(row.after || '')
+    }));
+
   if (!birthTimeKnown) {
-    clean.conclusion_card = clean.conclusion_card || {};
     clean.conclusion_card.tob_unknown_note = TOB_UNKNOWN_NOTE;
-    if (Array.isArray(clean?.chapter3_gap?.hypotheses)) {
-      clean.chapter3_gap.hypotheses = clean.chapter3_gap.hypotheses.map((h) => ({
-        ...h,
-        title: String(h.title || '').replace(LAGNA_WORDS, '月と惑星の配置'),
-        body: String(h.body || '').replace(LAGNA_WORDS, '月と惑星の配置')
-      }));
-    }
+    clean.chapter3_gap.hypotheses = clean.chapter3_gap.hypotheses.map((h) => ({
+      ...h,
+      title: h.title.replace(LAGNA_WORDS, '月と惑星の配置'),
+      body: h.body.replace(LAGNA_WORDS, '月と惑星の配置')
+    }));
   }
 
   const allText = collectStrings(clean).join('\n');
