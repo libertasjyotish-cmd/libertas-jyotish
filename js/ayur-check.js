@@ -174,8 +174,12 @@
         class: 'ayur-chip-btn',
         'aria-pressed': active ? 'true' : 'false',
         onclick: function () {
-          if (state.selected.has(chip.id)) state.selected.delete(chip.id);
-          else state.selected.add(chip.id);
+          if (state.selected.has(chip.id)) {
+            state.selected.delete(chip.id);
+            state.recent_spikes.delete(chip.id);
+          } else {
+            state.selected.add(chip.id);
+          }
           saveDraft();
           var nowActive = state.selected.has(chip.id);
           btn.setAttribute('aria-pressed', nowActive ? 'true' : 'false');
@@ -213,6 +217,9 @@
     root.appendChild(tGroup);
 
     // 再表示タップ（任意・最大3つ）：選択済みチップから「とくに最近だけ・嫌な時期だけ強まる」ものをタップ
+    state.recent_spikes.forEach(function (id) {
+      if (!state.selected.has(id)) state.recent_spikes.delete(id);
+    });
     var pickedChips = [];
     state.questions.blocks.forEach(function (b) {
       b.chips.forEach(function (c) {
@@ -316,7 +323,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok || !res.j || !res.j.report) {
-          errBox.textContent = '入力内容を確認してください（生年月日・出生地は必須です）。';
+          errBox.textContent = (res.j && res.j.message) || '入力内容を確認してください（生年月日・出生地は必須です）。';
           nextBtn.disabled = false;
           nextBtn.textContent = 'テスト結果（4章プレビュー）を見る';
           return;
