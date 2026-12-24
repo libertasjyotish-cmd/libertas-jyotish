@@ -1,5 +1,5 @@
-// アーユル・クンダリ Gemini レポート生成プロンプト＆lint検査（CommonJS）
-// 第4部仕様準拠：4章構成・非指図トーン・はみ出し仮説4件・禁止語lint・末尾フッター固定。
+// アーユル・クンダリ Gemini 鑑定書生成プロンプト＆5章並列生成＆lint検査（CommonJS）
+// 既存有料鑑定書（生涯完全鑑定書・カル・クンダリ）と同格の10,000文字級ボリューム・深みを実現する。
 const rules = require('../config/ayur_kundali_rules.json');
 const { listGeminiModels, generateWithGemini } = require('./_gemini');
 
@@ -28,10 +28,10 @@ const SAFE_REPLACEMENTS = {
 };
 
 const STATE_MODE_LABEL_JA = {
-  MASKED_V_DEFENSE: '静かに見える裏で、警戒と神経の張りつめが先に動いている状態',
-  MASKED_P_REBOUND: '集中や負荷で燃え続けたあと、反動で電池が切れて止まっている状態',
-  OVERDRIVE: '本来の器以上に、今の動きが一方向へ強く振り切れている状態',
-  ALIGN: '生まれ持った器と、いまの動きの方向が近い状態'
+  MASKED_V_DEFENSE: '静かに見える裏で、警戒と神経の張りつめが先に動いている状態（仮面防御モード）',
+  MASKED_P_REBOUND: '集中や負荷で燃え続けたあと、反動で電池が切れて止まっている状態（燃え尽き反動モード）',
+  OVERDRIVE: '本来の器以上に、今の動きが一方向へ強く振り切れている状態（過負荷モード）',
+  ALIGN: '生まれ持った器と、いまの動きの方向が近い状態（同調モード）'
 };
 
 const GUARD_NG_DESC_JA = {
@@ -44,7 +44,45 @@ const GUARD_NG_DESC_JA = {
   WHOLE_ROOM_OVERHEAT: '足先の冷えを取るために部屋全体の暖房を強く上げ続けること'
 };
 
-const LAGNA_WORDS = /ラグナ|アセンダント|上昇宮|第1室|1室|第6室|6室/;
+const PAIR_DESC_JA = {
+  1: '外の自然な暑さは平気なのに、空調の人工風だけはつらい',
+  2: '足先は冷えているのに、顔や頭だけはカッとほてりやすい',
+  3: '皮脂や髪の量はしっかりしているのに、頬や毛先は乾燥しやすい',
+  4: '刺激や空腹で熱が上がりやすいのに、食後は重さや張りも出やすい',
+  5: '朝や着手で体が重く止まるのに、夜や頭の中は逆に回り続けている',
+  6: '人前では穏やかに合わせられるのに、1人になった瞬間にどっと消耗する',
+  7: '頭の中の段取りは速いのに、体や切り替えの立ち上がりに時間がかかる',
+  8: '予定のない休日はぐっすり眠れるのに、予定や人付き合いがある日は警戒が解けない',
+  9: '普通に食べると増えやすい引力を持ちながら、いつも手前でセーブして体重帯を保っている',
+  10: '明るさや見通しの良さには安心するのに、音や気配の刺激には大きく削られる',
+  11: '自然な香りは心地よいのに、残る人工の香りや煙だけは強く負担になる',
+  12: '窓からの自然なそよ風や換気は欲しいのに、機械から当たる風はつらい',
+  13: '外に向けて怒りを出すのではなく、限界を超えると静かに内向きへ遮断する',
+  14: '予定のない休日であっても、物音や頭のタスクが完全にはオフになりきらない'
+};
+
+const WEIGHT_PATTERN_JA = {
+  PURE_K: '体格・体重の土台に「蓄えて保ちやすい安定した引力」が素直に働いている',
+  PSEUDO_K_FROM_V: '一見すると増えやすく見えても、睡眠不足や神経の張りつめによるリズム乱れが重なっている構造',
+  PSEUDO_K_FROM_P: '強い集中や緊張の反動で食欲のスイッチが入りやすくなっている構造',
+  P_METABOLIC_FLEX: '動きや食事の変化に反応して上下しやすい、切り替えの速い代謝リズムを持っている',
+  WATER_RETENTION: '脂肪の増減よりも、水分や巡りの滞りによる日内・日別の揺れが出やすい構造',
+  ACQUIRED_SHIFT: '昔と今で体重の動き方が変わっており、環境・生活リズムや時期の変化が強く影響している'
+};
+
+const DOSHA_NATURAL_JA = {
+  V: '風の質（軽さ・変化・神経の速さ・冷えや乾き）',
+  P: '火の質（熱・集中・推進力・鋭さ・燃え尽き）',
+  K: '水地の質（安定・保持・重み・蓄え・粘り強さ）'
+};
+
+const PLANET_JA_MAP = {
+  Sun: '太陽', Moon: '月', Mars: '火星', Mercury: '水星',
+  Jupiter: '木星', Venus: '金星', Saturn: '土星', Rahu: 'ラーフ', Ketu: 'ケートゥ'
+};
+
+const LAGNA_WORDS = /ラグナ|アセンダント|上昇宮|第1室|1室|第6室|6室/g;
+const LAGNA_TEST = /ラグナ|アセンダント|上昇宮|第1室|1室|第6室|6室/;
 
 function typeDisplayName(analysis) {
   const master = rules.types_master;
@@ -58,113 +96,265 @@ function typeDisplayName(analysis) {
   return meta ? `${meta.ja}（${meta.summary}）` : 'バランス型';
 }
 
-function buildAyurPrompt(analysis, astro, { lang = 'ja', selectedTexts = [] } = {}) {
+function formatPlanetsContext(astro, tobKnown) {
+  const list = Array.isArray(astro?.planets) ? astro.planets : [];
+  const items = list
+    .filter((p) => {
+      const k = p.key || p.name || '';
+      return k && k !== 'Ascendant' && k !== 'Lagna';
+    })
+    .map((p) => {
+      const key = p.key || p.name || '';
+      const ja = PLANET_JA_MAP[key] || p.ja || key;
+      const sign = p.sign || p.signKey || '';
+      const house = tobKnown && p.house ? `・第${p.house}室` : '';
+      const retro = p.isRetro || p.retrograde ? '（逆行）' : '';
+      return `${ja}:${sign}${house}${retro}`;
+    });
+  return items.length ? items.join(' / ') : '惑星詳細なし';
+}
+
+function formatDashaContext(astro) {
+  const maha = astro?.dasha?.current?.maha;
+  const antar = astro?.dasha?.current?.antar;
+  const timeline = Array.isArray(astro?.dasha?.timeline)
+    ? astro.dasha.timeline
+    : (Array.isArray(astro?.dasha?.mahadashas) ? astro.dasha.mahadashas : []);
+  let nextMaha = astro?.dasha?.nextMaha || null;
+  if (!nextMaha && timeline.length) {
+    const curIdx = timeline.findIndex((d) => d && d.isCurrent);
+    if (curIdx >= 0 && timeline[curIdx + 1]) {
+      nextMaha = timeline[curIdx + 1];
+    } else if (maha?.end) {
+      nextMaha = timeline.find((d) => d && d.start && d.start >= maha.end) || null;
+    }
+  }
+  const label = (obj) => (obj ? (obj.planet || obj.lordJa || obj.name || obj.lord || '') : '');
+  const mLabel = label(maha);
+  const aLabel = label(antar);
+  const nLabel = label(nextMaha);
+  const parts = [];
+  if (mLabel) parts.push(`現在の大周期（マハー・ダシャー）: ${mLabel}（${maha.start || ''}〜${maha.end || ''}）`);
+  if (aLabel) parts.push(`現在の小周期（アンタル・ダシャー）: ${aLabel}（${antar.start || ''}〜${antar.end || ''}）`);
+  if (nLabel) parts.push(`次の大周期切替目安: ${nLabel}（${nextMaha.start || ''}〜${nextMaha.end || ''}）`);
+  return parts.length ? parts.join(' / ') : 'ダシャー情報なし';
+}
+
+function buildRichContext(analysis, astro, { selectedTexts = [], selectedByBlock = null, spikeTexts = [] } = {}) {
   const tobKnown = Boolean(analysis.birth_time_known);
   const ascInfo = tobKnown && astro?.ascendant?.sign
     ? `ラグナ（上昇宮）: ${astro.ascendant.sign}`
-    : '出生時刻不明（ラグナ・第1室・第6室は一切使わないこと）';
-  const moonInfo = astro?.moon?.sign ? `月星座: ${astro.moon.sign} / 月宿: ${astro.nakshatra || astro.moon.nakshatra || ''}` : '月情報なし';
+    : '出生時刻不明（ラグナ・第1室・第6室およびハウス番号は一切言及禁止）';
+  const moonInfo = astro?.moon?.sign
+    ? `月星座: ${astro.moon.sign} / 月宿（ナクシャトラ）: ${astro.nakshatra || astro.moon.nakshatra || ''}`
+    : '月情報なし';
   const sunInfo = astro?.sun?.sign ? `太陽星座: ${astro.sun.sign}` : '';
-  const maha = astro?.dasha?.current?.maha;
-  const antar = astro?.dasha?.current?.antar;
-  const mahaLabel = maha ? (maha.planet || maha.lordJa || maha.name || maha.lord || '') : '';
-  const antarLabel = antar ? (antar.planet || antar.lordJa || antar.name || antar.lord || '') : '';
-  const dashaInfo = mahaLabel
-    ? `現在ダシャー: マハー${mahaLabel}（${maha.start || ''}〜${maha.end || ''}）${antarLabel ? ` / アンタル${antarLabel}` : ''}`
-    : 'ダシャー情報なし';
+  const planetsInfo = formatPlanetsContext(astro, tobKnown);
+  const dashaInfo = formatDashaContext(astro);
 
   const guardList = (analysis.guard_ng_codes || [])
     .map((c) => GUARD_NG_DESC_JA[c])
     .filter(Boolean);
+  const pairList = (analysis.contradiction_pairs || [])
+    .map((n) => PAIR_DESC_JA[n])
+    .filter(Boolean);
+  const weightList = (analysis.weight_patterns || [])
+    .map((w) => WEIGHT_PATTERN_JA[w])
+    .filter(Boolean);
+
+  const doshaJa = (arr) => (Array.isArray(arr) && arr.length
+    ? arr.map((k) => DOSHA_NATURAL_JA[k] || k).join('、')
+    : '特記なし');
+
+  const blockLines = [];
+  if (selectedByBlock && typeof selectedByBlock === 'object') {
+    for (const [bTitle, texts] of Object.entries(selectedByBlock)) {
+      if (Array.isArray(texts) && texts.length) {
+        blockLines.push(`  ・${bTitle}: ${texts.join('／')}`);
+      }
+    }
+  } else if (selectedTexts.length) {
+    blockLines.push(`  ・選択された日常場面: ${selectedTexts.slice(0, 24).join('／')}`);
+  }
 
   return [
-    'あなたは伝統的なアーユルヴェーダとインド占星術（ジョーティシュ）の読み手です。',
-    `出力言語: ${lang}（必ず有効な JSON のみを返し、コードフェンスは付けないこと）`,
-    '',
-    '【厳守ルール】',
-    '1. 回避すべき3地雷: ①「あなたはこういう人です」のオウム返し、②「嫌なものを避けましょう」の平易回避、③「〜してください／毎日管理しましょう」の指図・宿題化。',
-    '2. 必須5仕掛け: ①圧縮（1本の法則＋1コマの現場）、②基準点補正（当たり前・誤認反転＋維持コスト）、③因果予測（消耗連鎖先読み）、④逆効果ガード（やらなくていい定番ケアの免罪符）、⑤占星術の異次元軸（出生図×ダシャー）。',
-    '3. 非指図トーン: 「〜してください」「〜しましょう」「〜は禁止です」は使わず、「〜という構造になっています」「合わなくてもスルーして問題ありません」「気が向いた時だけ〜という手札もあります」で書く。',
-    '4. 内部記号・定数名（V/P/K単体記号、MASKED_V_DEFENSE、OVERDRIVE、チップ番号 1-1a 等）を本文に出さない。自然な日本語（風・火・水地、軽さ・熱・重さ、警戒、反動など）で表現する。',
-    '5. 禁止語を一切使わない: ' + rules.lint.banned_words.join('、'),
-    tobKnown
-      ? '6. 出生時刻あり: 出生図のラグナ・月・月宿・惑星配置・ダシャーを根拠に書く。'
-      : '6. 出生時刻不明: ラグナ・アセンダント・上昇宮・第1室・第6室に関する記述を一切書かないこと（特に仮説4件では厳禁）。月・月宿・惑星・ダシャーのみで書く。',
-    '7. 外用オイルに言及する場合は必ず「耳の中へは注入しない・刺激時は控える」旨を添える。',
-    '',
-    '【解析結果（サーバー確定値・変更禁止）】',
-    `- 生まれの器の表示名: ${typeDisplayName(analysis)}`,
-    `- 状態モードの意味: ${STATE_MODE_LABEL_JA[analysis.state_mode] || STATE_MODE_LABEL_JA.ALIGN}`,
-    `- 時間軸ロール: ${analysis.dasha_role}（${analysis.time_axis}）`,
-    `- 環境感度: ${analysis.env_sensitivity} / 維持コスト: ${analysis.control_cost_level} / 慢性警戒: ${analysis.chronic_vigilance ? 'あり' : 'なし'}`,
-    `- 時期の風: ${analysis.dasha_wind?.maha?.planet || '不明'}（主要質: ${analysis.dasha_wind?.primary_dosha || 'なし'}）`,
-    `- 基準点バイアス: ${(analysis.baseline_bias || []).join(', ') || 'なし'} / 消耗連鎖発火: ${analysis.consumption_chain?.triggered ? 'あり' : 'なし'}`,
-    `- 外的要因: ${(analysis.external_factors || []).join(', ') || 'なし'} / 回答数: ${analysis.selected_count || 0}件${analysis.has_trigger_data ? '' : '（日常チェック未選択：現在の傾向は断定せず出生図中心で書くこと）'}`,
-    `- ギャップ4分類の確定軸: 抑えられている=${(analysis.gap_four?.suppressed || []).join(',') || 'なし'} / 濃く出ている=${(analysis.gap_four?.amplified || []).join(',') || 'なし'} / 眠っている=${(analysis.gap_four?.dormant || []).join(',') || 'なし'} / 重なっている=${(analysis.gap_four?.aligned || []).join(',') || 'なし'}`,
-    `- 相反ペア検出番号: ${(analysis.contradiction_pairs || []).join(', ') || 'なし'}`,
-    `- 体重パターン: ${(analysis.weight_patterns || []).join(', ') || '特記なし'}`,
-    `- やらなくていい定番ケア（必須反映）: ${guardList.join(' / ') || '無理な生活改善'}`,
-    `- 出生図根拠: ${ascInfo} / ${moonInfo} / ${sunInfo} / ${dashaInfo}`,
-    `- 回答された実体験（抜粋）: ${selectedTexts.slice(0, 12).join(' / ') || 'なし'}`,
-    '',
-    '【出力 JSON スキーマ】',
-    JSON.stringify({
-      conclusion_card: {
-        vessel_title: '生まれの器の名前',
-        current_motion: 'いまの動きを一言で',
-        state_summary: '状態モードのやさしい説明',
-        flags: ['維持コストや環境感度などの要点ラベル（3〜4個）'],
-        season_wind: '時期の風（ダシャーの要約）',
-        tob_unknown_note: tobKnown ? '' : TOB_UNKNOWN_NOTE
-      },
-      chapter1_blueprint: {
-        title: '第1章｜宿命（生まれ持った器）',
-        lead: '冒頭の結論（2文）',
-        paragraphs: ['本文段落1', '本文段落2', '本文段落3']
-      },
-      chapter2_current: {
-        title: '第2章｜現在地（いま起きている1本の法則）',
-        one_rule: '1本の法則（1文）',
-        scene: '1コマの日常現場の描写',
-        baseline_correction: '基準点補正と維持コストの読み解き',
-        paragraphs: ['本文段落1', '本文段落2']
-      },
-      chapter3_gap: {
-        title: '第3章｜ギャップと先読み仮説',
-        gap_four: {
-          suppressed: '抑えられている力',
-          amplified: '濃く出ている動き',
-          dormant: 'まだ眠っている側面',
-          aligned: 'ずっと重なっている軸'
-        },
-        exhaustion_chain: ['消耗連鎖ステップ1', 'ステップ2', 'ステップ3'],
-        hypotheses: [
-          { type: 'timeline', title: '時期の先読み仮説', body: '回答にない星からの先読み（2〜3文）' },
-          { type: 'domain_jump', title: '別領域への波及仮説', body: '回答にない星からの先読み（2〜3文）' },
-          { type: 'dormant_third', title: '眠っている第3の質', body: '回答にない星からの先読み（2〜3文）' },
-          { type: 'dual_gap', title: '二層ギャップの仮説', body: '回答にない星からの先読み（2〜3文）' }
-        ]
-      },
-      chapter4_next: {
-        title: '第4章｜今後（手札と現実的な変化）',
-        dasha_forecast: 'ダシャー切替予報',
-        no_need_cares: ['やらなくていい定番ケア1（免罪符）', 'やらなくていい定番ケア2'],
-        tool_catalog: {
-          constitution: '体質工学の手札（気が向いた時だけ使える選択肢）',
-          sensory_space: '空間五感工学の手札',
-          boundaries: '対人境界線工学の手札',
-          astro_reposition: '占星術×配置換えの手札'
-        },
-        before_after: [
-          { domain: '朝', before: 'これまで', after: '現実的な変化' },
-          { domain: '環境', before: 'これまで', after: '現実的な変化' },
-          { domain: '対人', before: 'これまで', after: '現実的な変化' },
-          { domain: '体型', before: 'これまで', after: '現実的な変化' },
-          { domain: '自己認識', before: 'これまで', after: '現実的な変化' }
-        ]
-      }
-    }, null, 2)
+    '【サーバー確定データ（事実として厳守・改変禁止）】',
+    `- 生まれの器（アーユルヴェーダ体質）: ${typeDisplayName(analysis)}`,
+    `- 現在の状態モード: ${STATE_MODE_LABEL_JA[analysis.state_mode] || STATE_MODE_LABEL_JA.ALIGN}`,
+    `- 現在の主要エネルギー偏り: ${analysis.has_trigger_data ? (DOSHA_NATURAL_JA[analysis.vikriti_trigger_primary] || '複合バランス') : '日常チェック未選択（現在地は断定せず出生図中心で解説）'}`,
+    `- 時間軸ロール: ${analysis.dasha_role}（回答の時期感: ${analysis.time_axis}）`,
+    `- 環境・五感感度: ${analysis.env_sensitivity} / 無意識の維持コスト: ${analysis.control_cost_level} / 慢性警戒: ${analysis.chronic_vigilance ? 'あり' : 'なし'}`,
+    `- 時期の風の質: ${analysis.dasha_wind?.maha?.planet || '不明'}（作用する質: ${DOSHA_NATURAL_JA[analysis.dasha_wind?.primary_dosha] || 'バランス調整'}）`,
+    `- 基準点バイアス（普通と過小評価しやすい点）: ${(analysis.baseline_bias || []).join(', ') || 'なし'}`,
+    `- 消耗連鎖の発火: ${analysis.consumption_chain?.triggered ? 'あり（連鎖リスク高）' : '穏やか'}`,
+    `- 外的要因: ${(analysis.external_factors || []).join(', ') || 'なし'} / 日常回答数: ${analysis.selected_count || 0}件`,
+    `- ギャップ4分類の確定軸:`,
+    `  ・抑えられている力: ${doshaJa(analysis.gap_four?.suppressed)}`,
+    `  ・濃く出ている動き: ${doshaJa(analysis.gap_four?.amplified)}`,
+    `  ・まだ眠っている側面: ${doshaJa(analysis.gap_four?.dormant)}`,
+    `  ・ずっと重なっている軸: ${doshaJa(analysis.gap_four?.aligned)}`,
+    `- 検出された体内の相反構造: ${pairList.length ? pairList.join(' ／ ') : '顕著な矛盾なし'}`,
+    `- 体重・代謝の引力構造: ${weightList.length ? weightList.join(' ／ ') : '特記なし'}`,
+    `- やらなくていい定番ケア（逆効果ガード・必須反映）: ${guardList.length ? guardList.join(' ／ ') : '無理な生活改造・ストイックな我慢'}`,
+    `- 出生図データ: ${ascInfo} / ${moonInfo}${sunInfo ? ` / ${sunInfo}` : ''}`,
+    `- 全惑星配置: ${planetsInfo}`,
+    `- ダシャー年表: ${dashaInfo}`,
+    spikeTexts.length ? `- とくに最近・嫌な時期に強まった反応: ${spikeTexts.join('／')}` : '- とくに最近の急変: 指定なし',
+    blockLines.length ? `- ユーザーが選んだ日常場面（手がかり・オウム返し厳禁）:\n${blockLines.join('\n')}` : '- 日常場面の選択なし（出生図とダシャーから深く読み解くこと）'
   ].join('\n');
+}
+
+function commonSystemRules(tobKnown, lang = 'ja') {
+  return [
+    'あなたは一流のインド占星術（ジョーティシュ）と伝統的アーユルヴェーダの鑑定師です。',
+    `出力言語: ${lang}（必ず有効な JSON のみを返し、コードフェンスや前置きは一切付けないこと）`,
+    '',
+    '【鑑定書としての品質基準（厳守）】',
+    '1. これは本格的な有料個人鑑定書（¥8,900相当）の本文です。表面的な要約や薄い一般論は厳禁とし、各フィールドに指定された文字数目安を十分に満たす密度で、プロが対面鑑定で1時間かけて解き明かすレベルの深みで書き下ろすこと。',
+    '2. 【オウム返し完全禁止】ユーザーが選んだ日常場面の文言をそのまま言い換えて「あなたは〜なタイプですね」「〜と感じていますね」と確認するだけの記述を絶対に書かないこと。選択された場面は「氷山の一角（手がかり）」として扱い、必ずその奥にある【本人がまだ気づいていなかった根っこの原因・神経や代謝の構造・出生図の惑星との因果・具体的な対策・今後の生き方】へ踏み込むこと。',
+    '3. 【非指図・伴走トーン】知性的で温かみのある「です・ます」調で統一し、「〜してください」「〜しましょう」「毎日管理してください」「〜は禁止です」などの説教・宿題・命令口調を避けること。「〜という構造になっています」「気が向いた時だけ〜という手札があります」「合わなければスルーして問題ありません」のように、読者が肩の力を抜いて腑に落ちる表現にすること。',
+    '4. 【内部記号の露出禁止】V/P/K単体記号、MASKED_V_DEFENSE、OVERDRIVE、W1〜W6、T1〜T4、チップ番号（1-1a等）を本文に出さない。自然な日本語（風の質・火の質・水地の質、軽さ・熱・重み、無意識の警戒、反動など）で表現すること。',
+    '5. 【禁止語厳守】以下の語句を一切使わないこと: ' + rules.lint.banned_words.join('、'),
+    tobKnown
+      ? '6. 【出生時刻あり】確定データのラグナ・月・月宿・太陽・主要惑星配置・ダシャーを具体的な根拠として結びつけて書くこと（確定データに無い配置や日付は絶対に創作しないこと）。'
+      : '6. 【出生時刻不明】ラグナ・アセンダント・上昇宮・第1室・第6室・ハウス番号に関する記述を一切書かないこと（仮説を含む全本文で厳禁）。月・月宿・太陽・惑星星座・ダシャーのみで根拠を書くこと。',
+    '7. 外用オイルに言及する場合は、耳の中へ注入しないこと・刺激を感じたら控えることを添えること。'
+  ].join('\n');
+}
+
+// 5章並列生成用のパート別プロンプトを構築（合計 10,000〜13,000文字級）
+function buildAyurPartPrompts(analysis, astro, opts = {}) {
+  const { lang = 'ja' } = opts;
+  const tobKnown = Boolean(analysis.birth_time_known);
+  const header = `${commonSystemRules(tobKnown, lang)}\n\n${buildRichContext(analysis, astro, opts)}`;
+
+  return {
+    part1: `${header}
+
+【担当パート】結論カード ＆ 第1章｜宿命と設計図（生まれ持った器と、星の根っこ）
+※このパートだけで合計 2,200〜2,600文字程度の重厚な鑑定文を書いてください。回答のなぞりは禁止し、「なぜこの器に生まれたのか」「本人が気づきにくい根っこの構造は何か」を出生図とアーユルヴェーダの交点から深く解き明かしてください。
+
+【出力 JSON スキーマ】
+${JSON.stringify({
+  conclusion_card: {
+    vessel_title: '生まれの器の正式な呼び名（簡潔に）',
+    core_insight: '本人がまだ言語化できていなかった「根っこの本質」を一撃で表す1文（60〜90文字）',
+    current_motion: 'いま起きているエネルギーの動きの核心（50〜80文字）',
+    state_summary: '状態モードの奥にある仕組みの解説（120〜180文字）',
+    flags: ['要点ラベル1（20文字以内）', '要点ラベル2', '要点ラベル3', '要点ラベル4'],
+    season_wind: '現在の時期の風（マハー／アンタル・ダシャーが体質に与える作用、100〜150文字）',
+    tob_unknown_note: tobKnown ? '' : TOB_UNKNOWN_NOTE
+  },
+  chapter1_blueprint: {
+    title: '第1章｜宿命と設計図（生まれ持った器と、星の根っこ）',
+    lead: 'この方の宿命の器と星の設計図を貫く核心の導入（250〜320文字）',
+    astro_roots: '出生図（月・月宿・太陽・主要惑星配置、時刻ありならラグナ）が示す、生まれつきの神経設計・エネルギーの燃料と消費の癖（550〜700文字）',
+    hidden_architecture: '本人が気づきにくい「根っこの構造」——なぜ本来の器と今の実感にズレが生まれるのか、無意識の防御や維持コストの土台（550〜700文字）',
+    strengths_and_traps: 'この器だからこそ発揮される才能・武器と、逆にエネルギーが静かに漏れやすい構造的な落とし穴（450〜600文字）'
+  }
+}, null, 2)}`,
+
+    part2: `${header}
+
+【担当パート】第2章｜現在地と根っこの原因（なぜ今それが起きているのか）
+※このパートだけで合計 2,200〜2,600文字程度の重厚な鑑定文を書いてください。設問の回答を列挙・復唱するのではなく、「複数の違和感の奥で動いている1本の根本原因」「本人が『これが普通』と思い込んでいる基準点のズレ」「時期の風との重なり」を鮮やかに解体してください。
+
+【出力 JSON スキーマ】
+${JSON.stringify({
+  chapter2_current: {
+    title: '第2章｜現在地と根っこの原因（なぜ今それが起きているのか）',
+    one_rule: 'いま心身で起きている現象を1本に貫く法則（80〜120文字）',
+    scene: '日常の現場の裏側で起きている連動の描写（回答のなぞりではなく、神経・代謝・感情がどう連鎖しているかの1コマ、350〜450文字）',
+    root_cause: '本人が見落としやすい「根っこの原因」——体内の相反構造・体重引力・五感感度・慢性警戒がどの因果で結びついているかを原因層まで解体（650〜800文字）',
+    baseline_correction: '基準点補正と維持コストの正体——「頑張りが足りない」「これが普通」という誤認を反転させ、無意識に払い続けているエネルギー代の仕組みを明かす（550〜700文字）',
+    dasha_and_external: '現在の時期の風（マハー／アンタル・ダシャー）と最近の急変・外的要因が、いまの現在地をどう増幅または揺らしているか（400〜550文字）'
+  }
+}, null, 2)}`,
+
+    part3: `${header}
+
+【担当パート】第3章｜ギャップと星からの先読み仮説（まだ言語化されていない盲点）
+※このパートだけで合計 2,400〜2,800文字程度の重厚な鑑定文を書いてください。特に「星からの先読み仮説4件」は、ユーザーが設問で答えていない領域へ星と器の法則から踏み込み、「なぜそこまで分かるのか」とハッとさせる具体性で書いてください。
+
+【出力 JSON スキーマ】
+${JSON.stringify({
+  chapter3_gap: {
+    title: '第3章｜ギャップと星からの先読み仮説（まだ言語化されていない盲点）',
+    gap_four: {
+      suppressed: '抑えられている力——本来持っているのに今ブレーキがかかっている資質と、その理由（220〜300文字）',
+      amplified: '濃く出ている動き——今の環境や時期の風で過剰に表へ出ている反応と、その代償（220〜300文字）',
+      dormant: 'まだ眠っている側面——本人が自覚しにくい第3の潜在力と、それが目を覚ます条件（220〜300文字）',
+      aligned: 'ずっと重なっている軸——年齢や環境が変わっても揺らがない、一生モノの核となる軸（220〜300文字）'
+    },
+    exhaustion_chain: [
+      '消耗連鎖1（引き金）: 何が最初のスイッチになるか（120〜160文字）',
+      '消耗連鎖2（無意識の防御）: 神経と身体がどう身構えるか（120〜160文字）',
+      '消耗連鎖3（表面化するサイン）: 日常のどこに違和感が出るか（120〜160文字）',
+      '消耗連鎖4（逆効果の悪循環）: 良かれと思った対処がなぜ裏目に出やすいか（120〜160文字）',
+      '消耗連鎖5（限界点とブレーキ）: どこで強制停止が起きるか、その手前の合図（120〜160文字）'
+    ],
+    hypotheses: [
+      { type: 'timeline', title: '時期の先読み仮説（簡潔な見出し）', body: '回答には書かれていない「過去の転換期やここ数年の変化」をダシャーと器から先読み（300〜380文字）' },
+      { type: 'domain_jump', title: '別領域への波及仮説（簡潔な見出し）', body: '体調だけでなく仕事・お金・人間関係・選択の癖に同じ構造がどう波及しているかを先読み（300〜380文字）' },
+      { type: 'dormant_third', title: '眠っている第3の質の仮説（簡潔な見出し）', body: '本人の自己イメージとは裏腹に、特定の条件下で顔を出しやすいもう一つの側面を先読み（300〜380文字）' },
+      { type: 'dual_gap', title: '二層ギャップの仮説（簡潔な見出し）', body: '周囲からの見え方と本人の内側の実感との間に生まれやすい誤解や孤独感の構造を先読み（300〜380文字）' }
+    ]
+  }
+}, null, 2)}`,
+
+    part4: `${header}
+
+【担当パート】第4章｜具体的な対策と手札（やるべきこと・やらなくていいこと）
+※このパートだけで合計 2,500〜3,000文字程度の重厚で実践的な鑑定文を書いてください。ありきたりな健康法（「早寝早起き」「よく噛む」「リラックス」など）は禁止です。この方の器・相反構造・維持コスト・逆効果ガードにピンポイントで噛み合う「やらなくていい免罪符」と「5領域の具体手札」を、非指図トーンで提案してください。
+
+【出力 JSON スキーマ】
+${JSON.stringify({
+  chapter4_next: {
+    title: '第4章｜具体的な対策と手札（やるべきこと・やらなくていいこと）',
+    no_need_cares: [
+      'やらなくていい定番ケア1（なぜこの方には逆効果になるのかの理由込み、140〜200文字）',
+      'やらなくていい定番ケア2（理由込み、140〜200文字）',
+      'やらなくていい定番ケア3（理由込み、140〜200文字）'
+    ],
+    tool_catalog: {
+      constitution: '体質・リズムの手札——朝・昼・夜の切り替え、冷え・熱・重さの偏りをほどく具体的な選択肢と使うタイミング（350〜450文字）',
+      food_digestion: '食と消化・体重引力の手札——我慢や制限ではなく、この器の代謝と神経に合う食べ方・時間帯・外食や夜の反動の扱い方（350〜450文字）',
+      sensory_space: '空間・五感・環境の手札——光・音・温度・香り・机や寝室の整え方など、神経の維持コストを自動で下げる環境設計（350〜450文字）',
+      boundaries: '対人境界線・仕事・エネルギー防衛の手札——消耗しやすい関わり方の見直し、外向き疲労を減らす距離感と切り替えのコツ（350〜450文字）',
+      astro_reposition: '占星術×配置換えの手札——出生図の強い星と今のダシャーを活かし、頑張り方を変えるのではなく「立つ場所・役割」を微調整する視点（350〜450文字）'
+    },
+    before_after: [
+      { domain: '朝と始動', before: 'これまでの消耗パターン（60〜90文字）', after: '構造に合った後の現実的な変化（70〜110文字）' },
+      { domain: '空間と五感', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' },
+      { domain: '対人と仕事', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' },
+      { domain: '食と体型', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' },
+      { domain: '自己認識', before: 'これまでの消耗パターン（60〜90文字）', after: '現実的な変化（70〜110文字）' }
+    ]
+  }
+}, null, 2)}`,
+
+    part5: `${header}
+
+【担当パート】第5章｜今後の生き方と中長期ロードマップ（ダシャー切替と人生設計）
+※このパートだけで合計 2,000〜2,400文字程度の重厚な鑑定文を書いてください。単なる体調ケアで終わらせず、この方の出生図・器・ダシャーの流れを踏まえた「これからの生き方の軸」「力の注ぎ先と手放してよい役割」「次の周期切替へ向けた中長期の構え方」まで書き切ってください。
+
+【出力 JSON スキーマ】
+${JSON.stringify({
+  chapter5_life: {
+    title: '第5章｜今後の生き方と中長期ロードマップ（ダシャー切替と人生設計）',
+    dasha_forecast: '現在の大周期・小周期から次のダシャー切替（確定データの期間・支配星のみ使用）にかけて、心身の風向きがどう移り変わるか。追い風の活かし方と調整期の構え方（550〜700文字）',
+    life_direction: '今後の生き方の軸——この器と星回りを持つ人が、自分を削らずに本来の実力と納得感を育てていくための働き方・暮らし方・人間関係の設計図（600〜750文字）',
+    energy_allocation: 'これからの人生で「力を注ぐと大きく実る領域」と「もう手放してよい役割・思い込み」（450〜600文字）',
+    closing_message: '迷った時や疲れた時に読み返すための、静かで力強い結びの言葉（250〜350文字）'
+  }
+}, null, 2)}`
+  };
+}
+
+// 単体テスト・後方互換用の統合プロンプト生成関数
+function buildAyurPrompt(analysis, astro, opts = {}) {
+  const parts = buildAyurPartPrompts(analysis, astro, opts);
+  return `${parts.part1}\n\n---\n\n${parts.part2}\n\n---\n\n${parts.part3}\n\n---\n\n${parts.part4}\n\n---\n\n${parts.part5}`;
 }
 
 function collectStrings(obj, out = []) {
@@ -199,7 +389,15 @@ function findViolations(report, { birthTimeKnown = true } = {}) {
     const hyps = report?.chapter3_gap?.hypotheses || [];
     for (const h of hyps) {
       const text = `${h.title || ''} ${h.body || ''}`;
-      if (LAGNA_WORDS.test(text)) lagnaFound.push(h.type || 'hypothesis');
+      if (LAGNA_TEST.test(text)) lagnaFound.push(h.type || 'hypothesis');
+    }
+    const nonNoteBody = { ...bodyOnly };
+    if (nonNoteBody.conclusion_card && typeof nonNoteBody.conclusion_card === 'object') {
+      const { tob_unknown_note, ...restCc } = nonNoteBody.conclusion_card;
+      nonNoteBody.conclusion_card = restCc;
+    }
+    if (LAGNA_TEST.test(collectStrings(nonNoteBody).join('\n')) && !lagnaFound.length) {
+      lagnaFound.push('body');
     }
   }
   return {
@@ -213,6 +411,12 @@ function toStringArray(val) {
   if (Array.isArray(val)) return val.map((x) => String(x || '')).filter(Boolean);
   if (typeof val === 'string' && val.trim()) return [val.trim()];
   return [];
+}
+
+function toText(val) {
+  if (typeof val === 'string') return val.trim();
+  if (Array.isArray(val)) return val.map((x) => String(x || '').trim()).filter(Boolean).join('\n\n');
+  return '';
 }
 
 // 安全置換＋型正規化＋オイル注記＋時刻不明注記＋必須フッターを保証する
@@ -231,9 +435,14 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
 
   clean.chapter1_blueprint = (clean.chapter1_blueprint && typeof clean.chapter1_blueprint === 'object') ? clean.chapter1_blueprint : {};
   clean.chapter1_blueprint.paragraphs = toStringArray(clean.chapter1_blueprint.paragraphs);
+  clean.chapter1_blueprint.astro_roots = toText(clean.chapter1_blueprint.astro_roots);
+  clean.chapter1_blueprint.hidden_architecture = toText(clean.chapter1_blueprint.hidden_architecture);
+  clean.chapter1_blueprint.strengths_and_traps = toText(clean.chapter1_blueprint.strengths_and_traps);
 
   clean.chapter2_current = (clean.chapter2_current && typeof clean.chapter2_current === 'object') ? clean.chapter2_current : {};
   clean.chapter2_current.paragraphs = toStringArray(clean.chapter2_current.paragraphs);
+  clean.chapter2_current.root_cause = toText(clean.chapter2_current.root_cause);
+  clean.chapter2_current.dasha_and_external = toText(clean.chapter2_current.dasha_and_external);
 
   clean.chapter3_gap = (clean.chapter3_gap && typeof clean.chapter3_gap === 'object') ? clean.chapter3_gap : {};
   clean.chapter3_gap.gap_four = (clean.chapter3_gap.gap_four && typeof clean.chapter3_gap.gap_four === 'object') ? clean.chapter3_gap.gap_four : {};
@@ -259,13 +468,15 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
       after: String(row.after || '')
     }));
 
+  clean.chapter5_life = (clean.chapter5_life && typeof clean.chapter5_life === 'object') ? clean.chapter5_life : {};
+  clean.chapter5_life.dasha_forecast = toText(clean.chapter5_life.dasha_forecast || clean.chapter4_next.dasha_forecast);
+  clean.chapter5_life.life_direction = toText(clean.chapter5_life.life_direction);
+  clean.chapter5_life.energy_allocation = toText(clean.chapter5_life.energy_allocation);
+  clean.chapter5_life.closing_message = toText(clean.chapter5_life.closing_message);
+
   if (!birthTimeKnown) {
+    clean = replaceInObject(clean, (s) => s.replace(LAGNA_WORDS, '月と惑星の配置'));
     clean.conclusion_card.tob_unknown_note = TOB_UNKNOWN_NOTE;
-    clean.chapter3_gap.hypotheses = clean.chapter3_gap.hypotheses.map((h) => ({
-      ...h,
-      title: h.title.replace(LAGNA_WORDS, '月と惑星の配置'),
-      body: h.body.replace(LAGNA_WORDS, '月と惑星の配置')
-    }));
   }
 
   const allText = collectStrings(clean).join('\n');
@@ -296,46 +507,105 @@ function parseJsonResponse(raw) {
   }
 }
 
-function isValidAyurReportShape(obj) {
-  return Boolean(
-    obj
-    && typeof obj === 'object'
-    && obj.conclusion_card && typeof obj.conclusion_card === 'object'
-    && obj.chapter1_blueprint && typeof obj.chapter1_blueprint === 'object'
-    && obj.chapter2_current && typeof obj.chapter2_current === 'object'
-    && obj.chapter3_gap && typeof obj.chapter3_gap === 'object'
-    && obj.chapter4_next && typeof obj.chapter4_next === 'object'
-    && Array.isArray(obj.chapter3_gap.hypotheses)
-    && obj.chapter3_gap.hypotheses.length >= 4
-  );
+function hasText(val) {
+  return typeof val === 'string' && val.trim().length > 0;
 }
 
-// エンドユーザー向け本番生成（最大2回リトライ＋lint安全置換フォールバック）
-async function generateAyurReport(analysis, astro, { apiKey, models, lang = 'ja', selectedTexts = [], deadline } = {}) {
+const PART_VALIDATORS = {
+  part1: (obj) => Boolean(
+    obj?.conclusion_card && hasText(obj.conclusion_card.vessel_title) && hasText(obj.conclusion_card.state_summary)
+    && obj?.chapter1_blueprint && hasText(obj.chapter1_blueprint.lead) && hasText(obj.chapter1_blueprint.astro_roots)
+  ),
+  part2: (obj) => Boolean(
+    obj?.chapter2_current && hasText(obj.chapter2_current.one_rule) && hasText(obj.chapter2_current.root_cause)
+  ),
+  part3: (obj) => Boolean(
+    obj?.chapter3_gap
+    && obj.chapter3_gap.gap_four && hasText(obj.chapter3_gap.gap_four.suppressed)
+    && Array.isArray(obj.chapter3_gap.hypotheses)
+    && obj.chapter3_gap.hypotheses.length >= 4
+    && obj.chapter3_gap.hypotheses.slice(0, 4).every((h) => h && hasText(h.body))
+  ),
+  part4: (obj) => Boolean(
+    obj?.chapter4_next
+    && obj.chapter4_next.tool_catalog
+    && hasText(obj.chapter4_next.tool_catalog.constitution)
+    && hasText(obj.chapter4_next.tool_catalog.sensory_space)
+  ),
+  part5: (obj) => Boolean(
+    obj?.chapter5_life && hasText(obj.chapter5_life.dasha_forecast) && hasText(obj.chapter5_life.life_direction)
+  )
+};
+
+async function generateOnePart(partKey, prompt, { apiKey, models, birthTimeKnown, deadline }) {
+  let lastValid = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (deadline && Date.now() >= deadline - 6000) break;
+    const p = attempt === 0
+      ? prompt
+      : `${prompt}\n\n【再生成指示】前回出力に禁止語または制約違反がありました。禁止語と時刻不明時のラグナ言及を完全に排除し、指定スキーマの有効なJSONのみで十分な文字量で出力してください。`;
+    const timeoutMs = deadline ? Math.min(35000, Math.max(10000, deadline - Date.now() - 2000)) : 30000;
+    const res = await generateWithGemini(apiKey, models, p, timeoutMs, deadline);
+    const parsed = parseJsonResponse(res?.json || res?.data || res?.text || null);
+    if (!PART_VALIDATORS[partKey](parsed)) continue;
+    lastValid = parsed;
+    const check = findViolations(parsed, { birthTimeKnown });
+    if (check.ok) return { ok: true, data: parsed };
+  }
+  if (lastValid) return { ok: true, data: lastValid };
+  return { ok: false, data: null };
+}
+
+// 5章並列生成（10,000文字級）。一部パート失敗時は fallbackReport で欠損パートだけ補完。
+async function generateAyurReport(analysis, astro, {
+  apiKey,
+  models,
+  lang = 'ja',
+  selectedTexts = [],
+  selectedByBlock = null,
+  spikeTexts = [],
+  fallbackReport = null,
+  deadline
+} = {}) {
   if (!apiKey) return null;
   const resolvedModels = Array.isArray(models) && models.length
     ? models
     : await listGeminiModels(apiKey);
-  const basePrompt = buildAyurPrompt(analysis, astro, { lang, selectedTexts });
-  let lastReport = null;
+  const prompts = buildAyurPartPrompts(analysis, astro, {
+    lang,
+    selectedTexts,
+    selectedByBlock,
+    spikeTexts
+  });
+  const partKeys = ['part1', 'part2', 'part3', 'part4', 'part5'];
+  const results = await Promise.all(
+    partKeys.map((k) => generateOnePart(k, prompts[k], {
+      apiKey,
+      models: resolvedModels,
+      birthTimeKnown: Boolean(analysis.birth_time_known),
+      deadline
+    }))
+  );
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    if (deadline && Date.now() >= deadline - 6000) break;
-    const prompt = attempt === 0
-      ? basePrompt
-      : `${basePrompt}\n\n【再生成指示】前回出力に禁止語または制約違反が含まれていました。禁止語と時刻不明時のラグナ言及を完全に排除し、指定スキーマの有効なJSONのみで出力してください。`;
-    const res = await generateWithGemini(apiKey, resolvedModels, prompt, 25000, deadline);
-    const parsed = parseJsonResponse(res?.json || res?.data || res?.text || null);
-    if (!isValidAyurReportShape(parsed)) continue;
-    lastReport = parsed;
-    const check = findViolations(parsed, { birthTimeKnown: analysis.birth_time_known });
-    if (check.ok) {
-      return sanitizeAyurReport(parsed, { birthTimeKnown: analysis.birth_time_known });
+  const okCount = results.filter((r) => r.ok).length;
+  if (okCount === 0) return null;
+
+  const base = fallbackReport ? JSON.parse(JSON.stringify(fallbackReport)) : {};
+  for (let i = 0; i < partKeys.length; i += 1) {
+    if (results[i].ok && results[i].data) {
+      Object.assign(base, results[i].data);
     }
   }
+  const clean = sanitizeAyurReport(base, { birthTimeKnown: Boolean(analysis.birth_time_known) });
+  clean._ai_parts_ok = okCount;
+  clean._ai_parts_total = partKeys.length;
+  return clean;
+}
 
-  if (!lastReport) return null;
-  return sanitizeAyurReport(lastReport, { birthTimeKnown: analysis.birth_time_known });
+function countReportChars(report) {
+  if (!report || typeof report !== 'object') return 0;
+  const { footer, oil_safety_note, _ai_parts_ok, _ai_parts_total, ...body } = report;
+  return collectStrings(body).join('').length;
 }
 
 module.exports = {
@@ -343,7 +613,10 @@ module.exports = {
   TOB_UNKNOWN_NOTE,
   typeDisplayName,
   buildAyurPrompt,
+  buildAyurPartPrompts,
   findViolations,
   sanitizeAyurReport,
-  generateAyurReport
+  generateAyurReport,
+  countReportChars,
+  PART_VALIDATORS
 };
