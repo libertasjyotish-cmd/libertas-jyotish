@@ -5,6 +5,8 @@ const rules = require('../config/ayur_kundali_rules.json');
 const { SIGN_LORD } = require('./_dictionaries');
 
 const CHIP_MAP = new Map(rules.chips.map((c) => [c.id, c]));
+const VALID_META_CHECKS = new Set((rules.block7?.meta_check || []).map((x) => x.id));
+const VALID_EXTERNAL_FACTORS = new Set((rules.block7?.external_factors || []).map((x) => x.id));
 
 // 12星座 → ドーシャ換算（火=P, 風=V, 水/地=K, 按分3星座: 乙女・山羊=K0.5/V0.5, 蠍=P0.5/K0.5）
 const SIGN_DOSHA = {
@@ -168,7 +170,8 @@ function computeAstroPrakriti(astro, { tobUnknown = false } = {}) {
   for (const p of ninePlanets) {
     addWeighted(l4, nadiVec(p.nakshatraKey), 0.5);
   }
-  const mahaPlanet = astro?.dasha?.current?.maha?.planetKey || astro?.dasha?.current?.maha?.planet || '';
+  const mahaObj = astro?.dasha?.current?.maha;
+  const mahaPlanet = mahaObj?.planetKey || mahaObj?.lord || mahaObj?.key || mahaObj?.planet || '';
   if (mahaPlanet) addWeighted(l4, planetDosha(mahaPlanet, ninePlanets), 0.6);
 
   const w = rules.weights.astro_layers_known_tob;
@@ -331,8 +334,8 @@ function computeDashaWind(astro) {
     : [];
   const maha = astro?.dasha?.current?.maha || null;
   const antar = astro?.dasha?.current?.antar || null;
-  const mahaKey = maha?.planetKey || maha?.key || '';
-  const antarKey = antar?.planetKey || antar?.key || '';
+  const mahaKey = maha?.planetKey || maha?.lord || maha?.key || '';
+  const antarKey = antar?.planetKey || antar?.lord || antar?.key || '';
   const mahaVec = mahaKey ? planetDosha(mahaKey, ninePlanets) : null;
   const antarVec = antarKey ? planetDosha(antarKey, ninePlanets) : null;
   const acc = zero();
@@ -346,13 +349,13 @@ function computeDashaWind(astro) {
     primary_dosha: primary,
     scores,
     maha: maha ? {
-      planet: maha.planet || mahaKey,
+      planet: maha.planet || maha.lordJa || maha.name || mahaKey,
       planetKey: mahaKey,
       start: maha.start || '',
       end: maha.end || ''
     } : null,
     antar: antar ? {
-      planet: antar.planet || antarKey,
+      planet: antar.planet || antar.lordJa || antar.name || antarKey,
       planetKey: antarKey,
       start: antar.start || '',
       end: antar.end || ''
@@ -593,7 +596,10 @@ function analyzeAyur({
     timeAxis: validTimeAxis
   });
 
-  const cleanExternal = Array.isArray(externalFactors) ? externalFactors.map(String) : [];
+  const cleanMetaCheck = VALID_META_CHECKS.has(String(metaCheck || '')) ? String(metaCheck) : '';
+  const cleanExternal = Array.isArray(externalFactors)
+    ? externalFactors.map(String).filter((id) => VALID_EXTERNAL_FACTORS.has(id))
+    : [];
 
   return {
     schema_version: rules.schema_version,
@@ -636,7 +642,7 @@ function analyzeAyur({
     weight_patterns: weightPatterns,
     contradiction_pairs: contradictionPairs,
     guard_ng_codes: guardNgCodes,
-    meta_check: metaCheck || '',
+    meta_check: cleanMetaCheck,
     external_factors: cleanExternal,
     recent_spikes_count: spikes.size,
     selected_count: selected.size

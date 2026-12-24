@@ -67,8 +67,10 @@ function buildAyurPrompt(analysis, astro, { lang = 'ja', selectedTexts = [] } = 
   const sunInfo = astro?.sun?.sign ? `太陽星座: ${astro.sun.sign}` : '';
   const maha = astro?.dasha?.current?.maha;
   const antar = astro?.dasha?.current?.antar;
-  const dashaInfo = maha
-    ? `現在ダシャー: マハー${maha.planet || maha.name || ''}（${maha.start || ''}〜${maha.end || ''}）${antar ? ` / アンタル${antar.planet || antar.name || ''}` : ''}`
+  const mahaLabel = maha ? (maha.planet || maha.lordJa || maha.name || maha.lord || '') : '';
+  const antarLabel = antar ? (antar.planet || antar.lordJa || antar.name || antar.lord || '') : '';
+  const dashaInfo = mahaLabel
+    ? `現在ダシャー: マハー${mahaLabel}（${maha.start || ''}〜${maha.end || ''}）${antarLabel ? ` / アンタル${antarLabel}` : ''}`
     : 'ダシャー情報なし';
 
   const guardList = (analysis.guard_ng_codes || [])
