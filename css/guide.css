@@ -580,11 +580,52 @@ body {
 
 .guide .guide-index { list-style: none; }
 .guide .guide-index li { border-bottom: 1px solid rgba(139, 107, 27, 0.25); }
-.guide .guide-index a { display: block; padding: 14px 0; text-decoration: none; color: inherit; }
+.guide .guide-index a.guide-index-main,
+.guide .guide-index > li > a { display: block; padding: 14px 0; text-decoration: none; color: inherit; }
 .guide .guide-index-title { display: block; font-weight: 600; color: #6b4f10; margin-bottom: 4px; }
 .guide .guide-index-desc { display: block; font-size: 0.88rem; color: #5a4c3e; }
+.guide .guide-index-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 14px;
+}
+.guide .guide-index-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5c400a;
+  background: rgba(255, 252, 240, 0.88);
+  border: 1px solid rgba(184, 142, 60, 0.65);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.guide .guide-index-sublink::after {
+  content: '→';
+  color: #9e751d;
+  font-size: 0.85em;
+}
+[dir="rtl"] .guide .guide-index-sublink::after { content: '←'; }
+.guide .guide-index-sublink:hover {
+  background: #fff9e3;
+  border-color: #c99d2e;
+}
+.guide .guide-index-sublink.is-tool {
+  background: rgba(18, 56, 41, 0.08);
+  border-color: rgba(18, 56, 41, 0.35);
+  color: #164432;
+}
+.guide .guide-index-sublink.is-tool::after { color: #164432; }
+.guide .guide-index-sublink.is-tool:hover {
+  background: rgba(18, 56, 41, 0.14);
+}
 
 .guide .guide-collection {
+  scroll-margin-top: 76px;
   margin-top: 24px;
   padding: 22px 24px;
   background-image:
