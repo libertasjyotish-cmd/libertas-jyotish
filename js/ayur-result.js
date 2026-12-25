@@ -136,6 +136,32 @@
     appendSubSection(sec1, '出生図が示す生まれつきの器と神経設計', ch1.astro_roots);
     appendSubSection(sec1, '本人が気づきにくい「根っこの構造」', ch1.hidden_architecture);
     appendSubSection(sec1, 'この器の武器と、エネルギーが漏れやすい落とし穴', ch1.strengths_and_traps);
+    if (Array.isArray(ch1.planet_dosha_map) && ch1.planet_dosha_map.length) {
+      sec1.appendChild(el('h3', { text: '惑星×ドーシャ負荷マップ（出生図の負荷点と回復拠点）' }));
+      var pdmList = el('div', { class: 'ayur-tool-list' });
+      ch1.planet_dosha_map.forEach(function (item) {
+        var nodes = [
+          el('div', { class: 'ayur-tool-head' }, [
+            el('h4', { text: item.planet || '' }),
+            item.dosha_nature ? el('span', { class: 'ayur-planet-dosha', text: item.dosha_nature }) : null
+          ])
+        ];
+        if (item.load_tendency) {
+          nodes.push(el('div', { class: 'ayur-tool-row ayur-tool-row-avoid' }, [
+            el('span', { class: 'ayur-tool-tag ayur-tool-tag-avoid', text: '負荷が集まりやすい傾向' }),
+            el('p', { text: item.load_tendency })
+          ]));
+        }
+        if (item.recovery_anchor) {
+          nodes.push(el('div', { class: 'ayur-tool-row ayur-tool-row-main' }, [
+            el('span', { class: 'ayur-tool-tag ayur-tool-tag-main', text: '強み・回復の拠点' }),
+            el('p', { text: item.recovery_anchor })
+          ]));
+        }
+        pdmList.appendChild(el('div', { class: 'ayur-tool-card' }, nodes));
+      });
+      sec1.appendChild(pdmList);
+    }
     (ch1.paragraphs || []).forEach(function (p) { appendRichParagraphs(sec1, p); });
     root.appendChild(sec1);
 
@@ -291,6 +317,25 @@
         el('h2', { text: ch5.title || '第5章｜今後の生き方と中長期ロードマップ' })
       ]);
       appendSubSection(sec5, 'ダシャー切替予報（これからの中長期の風向き）', ch5.dasha_forecast);
+      if (Array.isArray(ch5.energy_timeline) && ch5.energy_timeline.length) {
+        sec5.appendChild(el('h3', { text: '今後3〜5年の時期別エネルギー予報（ダシャー年表）' }));
+        var tlList = el('div', { class: 'ayur-timeline-list' });
+        ch5.energy_timeline.forEach(function (row) {
+          var tlNodes = [
+            el('div', { class: 'ayur-timeline-head' }, [
+              el('span', { class: 'ayur-timeline-period', text: row.period || '' }),
+              row.stance ? el('span', { class: 'ayur-timeline-stance', text: row.stance }) : null
+            ]),
+            el('div', { class: 'ayur-timeline-sub' }, [
+              el('strong', { text: row.dasha_label || '' }),
+              row.dosha_wind ? el('span', { text: ' ／ ' + row.dosha_wind }) : null
+            ]),
+            el('p', { class: 'ayur-timeline-body', text: row.guidance || '' })
+          ];
+          tlList.appendChild(el('div', { class: 'ayur-timeline-card' }, tlNodes));
+        });
+        sec5.appendChild(tlList);
+      }
       appendSubSection(sec5, '今後の生き方の軸（働き方・暮らし方・人間関係の設計）', ch5.life_direction);
       appendSubSection(sec5, '力を注ぐべき領域と、手放してよい役割', ch5.energy_allocation);
       if (ch5.closing_message) {

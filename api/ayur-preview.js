@@ -147,6 +147,8 @@ function computeVimshottariDasha(moonSidLon, birthDate, nowDate = new Date()) {
   let currentMaha = null;
   let currentAntar = null;
   let nextMaha = null;
+  const upcoming = [];
+  const horizonMs = nowMs + 5.5 * MS_PER_YEAR;
 
   // 最大2周（240年）まで探索
   for (let i = 0; i < 18; i += 1) {
@@ -156,14 +158,7 @@ function computeVimshottariDasha(moonSidLon, birthDate, nowDate = new Date()) {
     const startMs = cursor;
     const endMs = startMs + durYears * MS_PER_YEAR;
 
-    if (!currentMaha && nowMs >= startMs && nowMs < endMs) {
-      currentMaha = {
-        planet: PLANET_JA[seq.key] || seq.key,
-        planetKey: seq.key,
-        start: fmtYm(startMs),
-        end: fmtYm(endMs)
-      };
-      // アンタルダシャー算出（マハーのフル期間を基準に、出生時初回マハーは逆算開始）
+    if (endMs > nowMs && startMs < horizonMs) {
       const mahaFullStartMs = endMs - fullYears * MS_PER_YEAR;
       let aCursor = mahaFullStartMs;
       const mahaIdx = (startSeqIdx + i) % 9;
@@ -172,26 +167,44 @@ function computeVimshottariDasha(moonSidLon, birthDate, nowDate = new Date()) {
         const aDurYears = (fullYears * aSeq.years) / 120;
         const aStart = aCursor;
         const aEnd = aStart + aDurYears * MS_PER_YEAR;
-        if (nowMs >= aStart && nowMs < aEnd) {
+        if (aEnd > nowMs && aStart < horizonMs) {
+          upcoming.push({
+            maha: PLANET_JA[seq.key] || seq.key,
+            antar: PLANET_JA[aSeq.key] || aSeq.key,
+            mahaKey: seq.key,
+            antarKey: aSeq.key,
+            start: fmtYm(Math.max(aStart, startMs)),
+            end: fmtYm(Math.min(aEnd, endMs))
+          });
+        }
+        if (!currentAntar && nowMs >= startMs && nowMs < endMs && nowMs >= aStart && nowMs < aEnd) {
           currentAntar = {
             planet: PLANET_JA[aSeq.key] || aSeq.key,
             planetKey: aSeq.key,
             start: fmtYm(aStart),
             end: fmtYm(aEnd)
           };
-          break;
         }
         aCursor = aEnd;
       }
+    }
+
+    if (!currentMaha && nowMs >= startMs && nowMs < endMs) {
+      currentMaha = {
+        planet: PLANET_JA[seq.key] || seq.key,
+        planetKey: seq.key,
+        start: fmtYm(startMs),
+        end: fmtYm(endMs)
+      };
       const nextSeq = VIMSHOTTARI_SEQ[(startSeqIdx + i + 1) % 9];
       nextMaha = {
         planet: PLANET_JA[nextSeq.key] || nextSeq.key,
         planetKey: nextSeq.key,
         start: fmtYm(endMs)
       };
-      break;
     }
     cursor = endMs;
+    if (startMs >= horizonMs && currentMaha) break;
   }
 
   return {
@@ -199,7 +212,8 @@ function computeVimshottariDasha(moonSidLon, birthDate, nowDate = new Date()) {
       maha: currentMaha,
       antar: currentAntar
     },
-    nextMaha
+    nextMaha,
+    upcoming: upcoming.slice(0, 8)
   };
 }
 
@@ -395,6 +409,53 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
     approxNotice || ''
   ].filter(Boolean).join(' ');
 
+  // 惑星×ドーシャ負荷マップ（サンプル・フォールバック用も実出生図から生成）
+  const PLANET_MAP_META = {
+    Moon: { ja: '月', dosha: '水地＋風（心・神経の安心感・睡眠リズム）', load: '環境や対人の空気を細かく受け止めすぎると、夜の切り替えや深い休息が浅くなりやすい配置です。', anchor: '安心できる静かな空間と予測可能なリズムを確保すると、感受性がそのまま高い洞察力へ転じます。' },
+    Sun: { ja: '太陽', dosha: '火（生命力・意志・内側の熱量）', load: '責任や期待を背負い続けると、頭や上半身に熱と緊張がこもりやすく、燃え尽き型の疲労へ繋がります。', anchor: '自分が納得できるテーマへ集中するほど、無理なく持続的な推進力と芯の強さが立ち上がります。' },
+    Saturn: { ja: '土星', dosha: '風（冷え・乾燥・慢性緊張・忍耐）', load: '無意識の「きちんとしなければ」という警戒が長く続くと、冷え・こわばり・維持コストの蓄積として表れやすい星です。', anchor: '短期の無理を手放して中長期の仕組みに落とすほど、揺るがない持久力と信頼の土台になります。' },
+    Mars: { ja: '火星', dosha: '火（推進力・瞬発力・筋緊張）', load: '焦りや苛立ちを抱えたまま突き進むと、エネルギーの急上昇と急落が激しくなりやすい配置です。', anchor: '力を注ぐ対象を1点に絞ることで、迷いを断ち切る明快な行動力として機能します。' },
+    Jupiter: { ja: '木星', dosha: '水地（回復力・余白・代謝の安定）', load: '抱え込みや過剰な引き受けが増えると、重だるさや動き出しの鈍さとして停滞感が出やすくなります。', anchor: '知識の整理や俯瞰的な視点を持つことで、心身の回復拠点と穏やかな広がりを生み出します。' },
+    Mercury: { ja: '水星', dosha: '風寄り三質（神経伝達・言語・情報処理）', load: '情報量や同時並行タスクが増えすぎると、神経の過回転から夕方の急な電池切れを起こしやすい配置です。', anchor: '思考を言葉や構造に整理することで、複雑な状況を軽やかにさばく武器になります。' }
+  };
+  const planetList = Array.isArray(astro?.planets) ? astro.planets : [];
+  const planetDoshaMap = ['Moon', 'Sun', 'Saturn', 'Mars', 'Jupiter'].map((k) => {
+    const p = planetList.find((x) => (x.key || x.name) === k);
+    const meta = PLANET_MAP_META[k];
+    const sign = p?.sign || '';
+    const house = tobKnown && p?.house ? `・第${p.house}室` : '';
+    return {
+      planet: `${meta.ja}${sign ? `（${sign}${house}）` : ''}`,
+      dosha_nature: meta.dosha,
+      load_tendency: meta.load,
+      recovery_anchor: meta.anchor
+    };
+  });
+
+  // 今後3〜5年の時期別エネルギー予報（サンプル・フォールバック用も実ダシャー年表から生成）
+  const DASHA_WIND_META = {
+    Sun: { wind: '火の風（意志・熱量・表に出る力）', stance: '自己確立・集中期', guide: '役割や方向性を明確にするほど推進力が活きます。熱の抱え込みと過緊張には意識的に間を置くと安定します。' },
+    Moon: { wind: '水地と風の風（感受性・生活基盤）', stance: '土台整備・回復期', guide: '暮らしの安心感や心の余白を整えることが最優先になる時期です。環境条件の見直しがそのまま実力に直結します。' },
+    Mars: { wind: '火の風（突破力・決断・変化）', stance: '突破・再編期', guide: '停滞していた課題に区切りをつけやすい時期です。一気に押し切るより、優先順位を絞った方が消耗を抑えられます。' },
+    Mercury: { wind: '風の風（知性・情報・言語化）', stance: '整理・拡大期', guide: '学び・発信・仕組み化が噛み合いやすい時期です。情報過多による神経の過回転にだけブレーキの基準を持っておくと快適です。' },
+    Jupiter: { wind: '水地の風（広がり・保護・収穫）', stance: '育成・追い風期', guide: 'これまでの積み上げが実りやすく、器全体が安定しやすい時期です。広げすぎず本命領域へ資源を寄せると成果が残ります。' },
+    Venus: { wind: '水地と風の風（調和・五感・美意識）', stance: '調和・洗練期', guide: '空間・人間関係・働き方の心地よさを整えるほど運気が乗る時期です。無理な我慢を手放す判断が吉と出ます。' },
+    Saturn: { wind: '風の風（選別・持久力・構造化）', stance: '土台固め・選別期', guide: '不要な役割や維持コストを削ぎ落とし、長く続く形へ組み替える時期です。焦らず着実にペースを守るほど後半に強い地盤が残ります。' },
+    Rahu: { wind: '風の風（刷新・未知の拡張・揺らぎ）', stance: '変化・実験期', guide: '従来の枠を外して新しい領域へ触れる風が吹きます。刺激が強くなりやすいため、生活リズムの軸だけは一定に保つと判断がブレません。' },
+    Ketu: { wind: '火と風の風（手放し・内省・本質化）', stance: '手放し・本質化期', guide: '表面的な付き合いや惰性の習慣が自然と剥がれ、本当に必要な核だけが残る時期です。静かな内省と再配置に最も向いています。' }
+  };
+  const upcomingList = Array.isArray(astro?.dasha?.upcoming) ? astro.dasha.upcoming.slice(0, 5) : [];
+  const energyTimeline = upcomingList.map((u) => {
+    const aMeta = DASHA_WIND_META[u.antarKey] || DASHA_WIND_META[u.mahaKey] || DASHA_WIND_META.Saturn;
+    return {
+      period: `${u.start || ''}〜${u.end || ''}`,
+      dasha_label: `${u.maha || PLANET_JA[u.mahaKey] || ''} × ${u.antar || PLANET_JA[u.antarKey] || ''}`,
+      dosha_wind: aMeta.wind,
+      stance: aMeta.stance,
+      guidance: aMeta.guide
+    };
+  });
+
   const rawReport = {
     conclusion_card: {
       vessel_title: vesselTitle,
@@ -415,6 +476,7 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
       astro_roots: `${ascSentence} 現在の時期は${dashaPeriodText}にあたり、時期の風としては「${dashaWindDesc}」が器に働きかけやすいタイミングです。`,
       hidden_architecture: '一般的な体質チェックでは「太っていない＝軽くて乾いた体質」「動けない＝重くてのんびりした体質」と単純に分類されがちですが、星の配置と実生活の引力は別の層で動いています。表面の反応の裏で、無意識の防御や維持コストが静かに働いている構造を見抜くことが出発点になります。',
       strengths_and_traps: '自分のペースと安心できる空間が確保されている時には、この器ならではの集中力と持続力が自然に発揮されます。一方で、周囲の空気や刺激に合わせ続けると、本人が気づかないうちにエネルギーの土台から漏れやすい点に注意が必要です。',
+      planet_dosha_map: planetDoshaMap,
       paragraphs: []
     },
     chapter2_current: {
@@ -522,6 +584,7 @@ function buildStructuredPreviewReport(analysis, astro, selectedChips, { approxNo
     chapter5_life: {
       title: '第5章｜今後の生き方と中長期ロードマップ（ダシャー切替と人生設計）',
       dasha_forecast: `${dashaPeriodText}。${dashaRoleJa}の中にあります。今の時期は「頑張って自分を作り変える」よりも、無意識に払い続けている維持コストを一つ手放す方が、次の周期へ向けた追い風を受け取りやすくなります。`,
+      energy_timeline: energyTimeline,
       life_direction: `「${vesselTitle}」の器を活かす生き方の軸は、誰かの標準ペースに自分を無理やり当てはめることではなく、自分の集中と回復の波を前提に仕事・暮らし・人間関係の配置を設計することにあります。`,
       energy_allocation: '力を注ぐほど実りやすいのは、自分の納得感と静かな観察眼を活かせる領域です。逆に「空気を読んで先回りし続ける役割」や「合わない定番ケアを我慢して続ける努力」は、少しずつ手放しても人生の土台は揺らぎません。',
       closing_message: '調子が揺れる日があっても、それはあなたの意志が弱いからではなく、器と環境と星の風向きが教えてくれている合図です。迷った時にこの鑑定書を読み返し、まずは一番負担の大きい1箇所だけ力を抜く目安として手元に置いてみてください。'
