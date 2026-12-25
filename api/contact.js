@@ -1,10 +1,12 @@
 // お問い合わせフォーム: POST /api/contact
-// 運営宛（CONTACT_TO / ETSY_OWNER_EMAIL）に Resend で転送し、送信者に自動返信を送る。
+// 運営宛（info@libertas-jyotish.com）に Resend で転送し、送信者に自動返信を送る。
+// Gmail で返信したときに From が info@libertas-jyotish.com（To が送信者）になるよう、
+// To を info@libertas-jyotish.com 固定、From は別アドレス（noreply@）にする。
 const { send } = require('./_etsy-mail');
-const { sendInternal } = require('./_owner-mail');
 const { normalizeLang } = require('./_terms');
 
-const TO = process.env.CONTACT_TO || process.env.ETSY_OWNER_EMAIL || 'info@libertas-jyotish.com';
+const TO = 'info@libertas-jyotish.com';
+const CONTACT_FROM = 'Libertas Jyotish Contact <noreply@libertas-jyotish.com>';
 const TOPICS = new Set(['order', 'payment', 'cancel', 'account', 'other']);
 
 const ACK = {
@@ -70,7 +72,7 @@ module.exports = async (req, res) => {
   </div>`;
 
   try {
-    await sendInternal({ to: TO, replyTo: email, subject: `[Contact/${topic}] ${name || email}`, html: ownerHtml });
+    await send({ from: CONTACT_FROM, to: TO, replyTo: email, subject: `[Contact/${topic}] ${name || email}`, html: ownerHtml });
   } catch (err) {
     console.error('contact: owner mail failed:', err.message);
     return res.status(502).json({ error: 'mail_failed' });
@@ -84,7 +86,7 @@ module.exports = async (req, res) => {
     <pre style="white-space:pre-wrap; font-family:inherit; font-size:13px; background:#fff; border:1px solid rgba(139,107,27,0.25); border-radius:8px; padding:12px;">${esc(message)}</pre>
   </div>`;
   try {
-    await send({ to: email, subject: ack.subject, html: ackHtml });
+    await send({ to: email, replyTo: TO, subject: ack.subject, html: ackHtml });
   } catch (err) {
     console.error('contact: ack mail failed:', err.message);
   }
