@@ -96,6 +96,18 @@ function typeDisplayName(analysis) {
   return meta ? `${meta.ja}（${meta.summary}）` : 'バランス型';
 }
 
+const PLANET_DOSHA_MAP = {
+  Sun: '火（ピッタ／生命力・熱・意志・視覚）',
+  Moon: '水地＋風（カファ・ヴァータ／心・体液・神経の安心感・睡眠リズム）',
+  Mars: '火（ピッタ／推進力・熱量・筋緊張・瞬発力）',
+  Mercury: '風寄り三質（神経伝達・言語・情報処理・皮膚感覚）',
+  Jupiter: '水地（カファ／回復力・余白・代謝の安定・拡張）',
+  Venus: '水地＋風（カファ・ヴァータ／潤い・五感・調和・回復の心地よさ）',
+  Saturn: '風（ヴァータ／冷え・乾燥・慢性緊張・忍耐と疲労の蓄積）',
+  Rahu: '風（ヴァータ／過剰思考・神経の揺らぎ・不規則な増幅）',
+  Ketu: '火＋風（ピッタ・ヴァータ／鋭敏さ・遮断・突発的な切り替え）'
+};
+
 function formatPlanetsContext(astro, tobKnown) {
   const list = Array.isArray(astro?.planets) ? astro.planets : [];
   const items = list
@@ -109,9 +121,23 @@ function formatPlanetsContext(astro, tobKnown) {
       const sign = p.sign || p.signKey || '';
       const house = tobKnown && p.house ? `・第${p.house}室` : '';
       const retro = p.isRetro || p.retrograde ? '（逆行）' : '';
-      return `${ja}:${sign}${house}${retro}`;
+      const dosha = PLANET_DOSHA_MAP[key] ? `[${PLANET_DOSHA_MAP[key]}]` : '';
+      return `${ja}:${sign}${house}${retro}${dosha}`;
     });
   return items.length ? items.join(' / ') : '惑星詳細なし';
+}
+
+function formatUpcomingDashaContext(astro) {
+  const up = Array.isArray(astro?.dasha?.upcoming) ? astro.dasha.upcoming : [];
+  if (!up.length) return '今後の小周期詳細なし';
+  return up.slice(0, 6).map((u) => {
+    const mJa = u.maha || PLANET_JA_MAP[u.mahaKey] || u.mahaKey || '';
+    const aJa = u.antar || PLANET_JA_MAP[u.antarKey] || u.antarKey || '';
+    const mDosha = PLANET_DOSHA_MAP[u.mahaKey] ? PLANET_DOSHA_MAP[u.mahaKey].split('／')[0] : '';
+    const aDosha = PLANET_DOSHA_MAP[u.antarKey] ? PLANET_DOSHA_MAP[u.antarKey].split('／')[0] : '';
+    const wind = [mDosha, aDosha].filter(Boolean).join('×');
+    return `${u.start || ''}〜${u.end || ''}: ${mJa}×${aJa}${wind ? `（風:${wind}）` : ''}`;
+  }).join(' ／ ');
 }
 
 function formatDashaContext(astro) {
@@ -151,6 +177,7 @@ function buildRichContext(analysis, astro, { selectedTexts = [], selectedByBlock
   const sunInfo = astro?.sun?.sign ? `太陽星座: ${astro.sun.sign}` : '';
   const planetsInfo = formatPlanetsContext(astro, tobKnown);
   const dashaInfo = formatDashaContext(astro);
+  const upcomingDashaInfo = formatUpcomingDashaContext(astro);
 
   const guardList = (analysis.guard_ng_codes || [])
     .map((c) => GUARD_NG_DESC_JA[c])
@@ -197,8 +224,9 @@ function buildRichContext(analysis, astro, { selectedTexts = [], selectedByBlock
     `- 体重・代謝の引力構造: ${weightList.length ? weightList.join(' ／ ') : '特記なし'}`,
     `- やらなくていい定番ケア（逆効果ガード・必須反映）: ${guardList.length ? guardList.join(' ／ ') : '無理な生活改造・ストイックな我慢'}`,
     `- 出生図データ: ${ascInfo} / ${moonInfo}${sunInfo ? ` / ${sunInfo}` : ''}`,
-    `- 全惑星配置: ${planetsInfo}`,
+    `- 全惑星配置（古典ドーシャ対応付き）: ${planetsInfo}`,
     `- ダシャー年表: ${dashaInfo}`,
+    `- 今後3〜5年の小周期（アンタル・ダシャー）年表: ${upcomingDashaInfo}`,
     spikeTexts.length ? `- とくに最近・嫌な時期に強まった反応: ${spikeTexts.join('／')}` : '- とくに最近の急変: 指定なし',
     blockLines.length ? `- ユーザーが選んだ日常場面（手がかり・オウム返し厳禁）:\n${blockLines.join('\n')}` : '- 日常場面の選択なし（出生図とダシャーから深く読み解くこと）'
   ].join('\n');
@@ -250,9 +278,18 @@ ${JSON.stringify({
     lead: 'この方の宿命の器と星の設計図を貫く核心の導入（250〜320文字）',
     astro_roots: '出生図（月・月宿・太陽・主要惑星配置、時刻ありならラグナ）が示す、生まれつきの神経設計・エネルギーの燃料と消費の癖（550〜700文字）',
     hidden_architecture: '本人が気づきにくい「根っこの構造」——なぜ本来の器と今の実感にズレが生まれるのか、無意識の防御や維持コストの土台（550〜700文字）',
-    strengths_and_traps: 'この器だからこそ発揮される才能・武器と、逆にエネルギーが静かに漏れやすい構造的な落とし穴（450〜600文字）'
+    strengths_and_traps: 'この器だからこそ発揮される才能・武器と、逆にエネルギーが静かに漏れやすい構造的な落とし穴（450〜600文字）',
+    planet_dosha_map: [
+      {
+        planet: '惑星名と配置（確定データのみ。例：月・牡牛座／土星・山羊座など。出生時刻不明時はハウス番号禁止）',
+        dosha_nature: '古典ヴェーダ×アーユルヴェーダでこの惑星が司るドーシャの質（例：水地と風の複合／風の冷えと緊張など、30〜50文字）',
+        load_tendency: 'この惑星の配置から見て、心身・神経・思考のどこに負荷が集まりやすいか（非医療・構造表現、100〜140文字）',
+        recovery_anchor: '逆にこの惑星を強み・回復の拠点として活かすための視点（90〜130文字）'
+      }
+    ]
   }
-}, null, 2)}`,
+}, null, 2)}
+※ planet_dosha_map は、確定データの出生図から特に影響が大きい主要5惑星（月・太陽・土星・火星・木星・水星・金星・ラーフ・ケートゥから5件）を選んで配列で返してください。`,
 
     part2: `${header}
 
@@ -374,19 +411,29 @@ ${JSON.stringify({
 
     part5: `${header}
 
-【担当パート】第5章｜今後の生き方と中長期ロードマップ（ダシャー切替と人生設計）
-※このパートだけで合計 2,000〜2,400文字程度の重厚な鑑定文を書いてください。単なる体調ケアで終わらせず、この方の出生図・器・ダシャーの流れを踏まえた「これからの生き方の軸」「力の注ぎ先と手放してよい役割」「次の周期切替へ向けた中長期の構え方」まで書き切ってください。
+【担当パート】第5章｜今後の生き方と中長期ロードマップ（ダシャー切替・今後3〜5年の時期別エネルギー予報・人生設計）
+※このパートだけで合計 2,600〜3,200文字程度の重厚な鑑定文を書いてください。単なる体調ケアで終わらせず、この方の出生図・器・ダシャーの流れを踏まえた「今後3〜5年の時期別エネルギー予報年表」「これからの生き方の軸」「力の注ぎ先と手放してよい役割」まで書き切ってください。
 
 【出力 JSON スキーマ】
 ${JSON.stringify({
   chapter5_life: {
     title: '第5章｜今後の生き方と中長期ロードマップ（ダシャー切替と人生設計）',
-    dasha_forecast: '現在の大周期・小周期から次のダシャー切替（確定データの期間・支配星のみ使用）にかけて、心身の風向きがどう移り変わるか。追い風の活かし方と調整期の構え方（550〜700文字）',
-    life_direction: '今後の生き方の軸——この器と星回りを持つ人が、自分を削らずに本来の実力と納得感を育てていくための働き方・暮らし方・人間関係の設計図（600〜750文字）',
+    dasha_forecast: '現在の大周期・小周期から次のダシャー切替（確定データの期間・支配星のみ使用）にかけて、心身の風向きがどう移り変わるか。追い風の活かし方と調整期の構え方（500〜650文字）',
+    energy_timeline: [
+      {
+        period: '確定データの開始〜終了年月（例：2026-10〜2028-04。確定データに無い年月は創作禁止）',
+        dasha_label: 'マハー×アンタル支配星（例：土星 × 金星）',
+        dosha_wind: 'この時期に吹くドーシャの風と性質（30〜50文字）',
+        stance: 'この時期の基本スタンス（例：土台固め・調整期／拡大・攻め時／切り替え準備期など、15〜25文字）',
+        guidance: 'この期間に心身のどこへ負荷が寄りやすく、どんなエネルギー配分と立ち位置を選ぶと実りやすいか（150〜200文字）'
+      }
+    ],
+    life_direction: '今後の生き方の軸——この器と星回りを持つ人が、自分を削らずに本来の実力と納得感を育てていくための働き方・暮らし方・人間関係の設計図（550〜700文字）',
     energy_allocation: 'これからの人生で「力を注ぐと大きく実る領域」と「もう手放してよい役割・思い込み」（450〜600文字）',
     closing_message: '迷った時や疲れた時に読み返すための、静かで力強い結びの言葉（250〜350文字）'
   }
-}, null, 2)}`
+}, null, 2)}
+※ energy_timeline は、確定データの「今後3〜5年の小周期（アンタル・ダシャー）年表」にある期間を時系列に4〜5件返してください（確定データの年月・支配星を厳守すること）。`
   };
 }
 
@@ -477,6 +524,16 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
   clean.chapter1_blueprint.astro_roots = toText(clean.chapter1_blueprint.astro_roots);
   clean.chapter1_blueprint.hidden_architecture = toText(clean.chapter1_blueprint.hidden_architecture);
   clean.chapter1_blueprint.strengths_and_traps = toText(clean.chapter1_blueprint.strengths_and_traps);
+  const rawPdm = Array.isArray(clean.chapter1_blueprint.planet_dosha_map) ? clean.chapter1_blueprint.planet_dosha_map : [];
+  clean.chapter1_blueprint.planet_dosha_map = rawPdm
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => ({
+      planet: String(row.planet || ''),
+      dosha_nature: String(row.dosha_nature || ''),
+      load_tendency: String(row.load_tendency || ''),
+      recovery_anchor: String(row.recovery_anchor || '')
+    }))
+    .filter((row) => row.planet || row.load_tendency);
 
   clean.chapter2_current = (clean.chapter2_current && typeof clean.chapter2_current === 'object') ? clean.chapter2_current : {};
   clean.chapter2_current.paragraphs = toStringArray(clean.chapter2_current.paragraphs);
@@ -532,6 +589,17 @@ function sanitizeAyurReport(report, { birthTimeKnown = true } = {}) {
 
   clean.chapter5_life = (clean.chapter5_life && typeof clean.chapter5_life === 'object') ? clean.chapter5_life : {};
   clean.chapter5_life.dasha_forecast = toText(clean.chapter5_life.dasha_forecast || clean.chapter4_next.dasha_forecast);
+  const rawEt = Array.isArray(clean.chapter5_life.energy_timeline) ? clean.chapter5_life.energy_timeline : [];
+  clean.chapter5_life.energy_timeline = rawEt
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => ({
+      period: String(row.period || ''),
+      dasha_label: String(row.dasha_label || ''),
+      dosha_wind: String(row.dosha_wind || ''),
+      stance: String(row.stance || ''),
+      guidance: String(row.guidance || '')
+    }))
+    .filter((row) => row.period || row.guidance);
   clean.chapter5_life.life_direction = toText(clean.chapter5_life.life_direction);
   clean.chapter5_life.energy_allocation = toText(clean.chapter5_life.energy_allocation);
   clean.chapter5_life.closing_message = toText(clean.chapter5_life.closing_message);

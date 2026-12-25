@@ -255,7 +255,9 @@ const CASE_A_ASTRO = {
   assert.ok(parts.part2.includes('root_cause'));
   assert.ok(parts.part4.includes('food_digestion'));
   assert.ok(parts.part4.includes('perspective_shifts') && parts.part4.includes('グローバル普遍ルール'));
-  assert.ok(parts.part5.includes('chapter5_life') && parts.part5.includes('life_direction'));
+  assert.ok(parts.part1.includes('planet_dosha_map') && parts.part1.includes('古典ドーシャ対応付き'));
+  assert.ok(parts.part5.includes('chapter5_life') && parts.part5.includes('life_direction') && parts.part5.includes('energy_timeline'));
+  assert.ok(Array.isArray(localAstro.dasha.upcoming) && localAstro.dasha.upcoming.length >= 2, 'Local dasha must compute upcoming 3-5 year timeline');
   assert.equal(PART_VALIDATORS.part2({ chapter2_current: {} }), false, 'Empty chapter2_current must be rejected');
   assert.equal(PART_VALIDATORS.part1({ conclusion_card: {}, chapter1_blueprint: {} }), false, 'Empty part1 must be rejected');
   assert.equal(PART_VALIDATORS.part4({ chapter4_next: { handbook: { constitution: { classical_principle: 'a' } }, perspective_shifts: [] } }), false, 'Incomplete part4 must be rejected');
