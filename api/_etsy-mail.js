@@ -1,6 +1,7 @@
 // Resend 経由のメール送信。Etsy の購入者は英語圏が大半なので本文は英語、鑑定書本体は選択言語で作る。
 const FROM = process.env.ETSY_MAIL_FROM || 'Libertas Jyotish <info@libertas-jyotish.com>';
-const OWNER = process.env.ETSY_OWNER_EMAIL || 'info@libertas-jyotish.com';
+const PUBLIC_REPLY_TO = 'info@libertas-jyotish.com';
+const OWNER = process.env.ETSY_OWNER_EMAIL || PUBLIC_REPLY_TO;
 const { LINK_TTL_DAYS } = require('./_etsy-storage');
 
 const LANGUAGE_NAMES = { en: 'English', ja: '日本語 (Japanese)', es: 'Español', pt: 'Português', ar: 'العربية (Arabic)', id: 'Bahasa Indonesia', fr: 'Français', de: 'Deutsch' };
@@ -20,16 +21,16 @@ function wrap(inner) {
   </div>`;
 }
 
-async function send({ to, subject, html, text, attachments, replyTo, headers }) {
+async function send({ to, subject, html, text, attachments, replyTo, headers, from }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY is not set');
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: FROM,
+      from: from || FROM,
       to: Array.isArray(to) ? to : [to],
-      reply_to: replyTo || OWNER,
+      reply_to: replyTo || PUBLIC_REPLY_TO,
       subject,
       html,
       text,
