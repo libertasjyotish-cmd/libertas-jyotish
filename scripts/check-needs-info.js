@@ -50,10 +50,22 @@ const run = async (ageH) => { order.info_asked_at = hoursAgo(ageH); return sendI
   assert.deepStrictEqual(sent[0], ['customer', true, 'ja', 'place']);
   assert.strictEqual(rows['web-1'].info_reminders, '2');
 
-  // メール本文にリンクが入り、返信を求めない
-  const html = realMail.needsInfoHtml({ name: '川上', personalization: '兵庫県', missing: ['place'], notes: [], language: 'ja', fixUrl: url });
-  assert.ok(html.includes(url) && html.includes('出生データを入力する') && !html.includes('返信'));
-  const en = realMail.needsInfoHtml({ name: 'A', personalization: 'x', missing: ['place'], notes: [], language: 'en', fixUrl: url });
-  assert.ok(en.includes(url) && !/reply to this email with/i.test(en));
+  // メール本文にリンクが入り、返信を求めない（サイト直販では Etsy 文言を含めない）
+  const stripUrl = (s) => s.split(url).join('');
+  const html = realMail.needsInfoHtml({ name: '川上', personalization: '兵庫県', missing: ['place'], notes: [], language: 'ja', fixUrl: url, isWeb: true });
+  assert.ok(html.includes(url) && html.includes('出生データを入力する') && !html.includes('返信') && !/etsy/i.test(stripUrl(html)));
+  const en = realMail.needsInfoHtml({ name: 'A', personalization: 'x', missing: ['place'], notes: [], language: 'en', fixUrl: url, isWeb: true });
+  assert.ok(en.includes(url) && !/reply to this email with/i.test(en) && !/etsy/i.test(stripUrl(en)));
+
+  // 納品メール・写真案内: サイト直販は Etsy 文言なし・ja は日本語件名と本文、Etsy 注文は Etsy 案内を維持
+  const webJa = realMail.deliveryHtml({ name: '樋口', product: 'karma', dob: '1974-11-22', tob: '17:30', tobUnknown: false, place: '大阪府岸和田市', language: 'ja', downloadUrl: url, isWeb: true });
+  assert.ok(webJa.includes('樋口 さま') && webJa.includes('カルマとダルマ') && !/etsy/i.test(stripUrl(webJa)));
+  assert.ok(realMail.reportSubject({ product: 'karma', language: 'ja' }).includes('カルマとダルマ'));
+  const webEn = realMail.deliveryHtml({ name: 'Alex', product: 'karma', dob: '1990-01-01', tob: '12:00', tobUnknown: true, place: 'London', language: 'en', downloadUrl: url, isWeb: true });
+  assert.ok(webEn.includes('www.libertas-jyotish.com') && !/etsy/i.test(stripUrl(webEn)));
+  const etsyEn = realMail.deliveryHtml({ name: 'Alex', product: 'karma', dob: '1990-01-01', tob: '12:00', tobUnknown: false, place: 'London', language: 'en', downloadUrl: url, isWeb: false });
+  assert.ok(/review on Etsy/i.test(etsyEn) && /for your Etsy order/i.test(etsyEn));
+  const uploadWebJa = realMail.uploadHtml({ name: '樋口', uploadUrl: url, language: 'ja', retake: false, isWeb: true });
+  assert.ok(uploadWebJa.includes('写真をアップロードする') && !/etsy/i.test(stripUrl(uploadWebJa)));
   console.log('check:needs-info OK');
 })().catch((err) => { console.error(err); process.exit(1); });

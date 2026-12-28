@@ -39,8 +39,13 @@ const REVIEW_PAGE = `
   <p class="disclaimer">Libertas Jyotish · www.libertas-jyotish.com · This report is for self-reflection and entertainment
   and is not medical, legal, financial or psychological advice.</p>`;
 
-// サイト直販（KOMOJU）向け: Etsy レビューの依頼を含めない
+// サイト直販（KOMOJU / Gumroad / Play）向け: Etsy レビューの依頼を含めない
 const WEB_THANKS_PAGE = REVIEW_PAGE.replace(/If the reading helped you,[^<]*/, 'If the reading helped you, sharing www.libertas-jyotish.com with a friend helps other seekers find this work.');
+const WEB_THANKS_PAGE_JA = `
+  <h2 class="chapter-title">おわりに</h2>
+  <p>本鑑定書は、ご入力いただいた出生データをもとにサイデリアル（インド占星術）方式で算出し、図版ページの配置に即して作成しました。一度にすべてを読み切ろうとせず、ダシャー（惑星期）の節目ごとに開いてみてください。出生図は宿命の宣告ではなく傾向を示す地図であり、これからの選択を決めるのはご自身です。</p>
+  <p>内容についてご質問がある場合は、お届けしたメールにそのままご返信ください。もし鑑定書がお役に立ちましたら、大切な方にも www.libertas-jyotish.com をご紹介いただけますと幸いです。</p>
+  <p class="disclaimer">Libertas Jyotish · www.libertas-jyotish.com · 本鑑定書は自己理解と娯楽を目的としたものであり、医療・法律・財務・心理に関する助言ではありません。</p>`;
 
 // 商品種別: natal（出生図）/ yearly（年間運勢）/ compat（相性）/ career（仕事・適職・金運）/ palm（手相×出生図）/ karma（カルマとダルマ）。
 // ETSY_LISTING_PRODUCTS="<listing_id>:yearly,<listing_id>:compat,<listing_id>:career,<listing_id>:karma" で明示し、無ければ商品名から推定する。
@@ -176,7 +181,7 @@ async function sendUploadLinks(ctx) {
     const url = storage.uploadUrl(order.receipt_id, language);
     try {
       if (ctx.mail) {
-        if (order.buyer_email) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: url, language });
+        if (order.buyer_email) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: url, language, isWeb: ledger.isWebOrder(order.receipt_id) });
         else await mail.notifyOwner(`Etsy: send upload link via Etsy Messages (receipt ${order.receipt_id})`, [`buyer: ${order.buyer_name}`, `Etsy order: https://www.etsy.com/your/orders/sold/${order.receipt_id}`, '', 'Message to send on Etsy:', mail.uploadText({ name: order.buyer_name, uploadUrl: url })]);
       }
       order.upload_mailed_at = new Date().toISOString();
@@ -243,11 +248,12 @@ async function sendInfoReminders(ctx) {
         // 送る前に回数を進める（送信に失敗しても同じ回の再送を繰り返さない）
         order.info_reminders = String(sent + 1);
         await ctx.store.upsertOrder(id, { info_reminders: order.info_reminders });
-        if (photos) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: link, language, retake: true, reminder: true });
+        const isWeb = ledger.isWebOrder(id);
+        if (photos) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: link, language, retake: true, reminder: true, isWeb });
         else {
           const missing = infoMissing(order);
           const entered = UNKNOWN_PLACE.test(order.last_error || '') ? (order.last_error || '').replace(UNKNOWN_PLACE, '').trim() : order.personalization;
-          if (missing.length) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: entered, missing, language, fixUrl: link, reminder: true });
+          if (missing.length) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: entered, missing, language, fixUrl: link, reminder: true, isWeb });
         }
         count += 1;
       }
@@ -352,8 +358,9 @@ async function advanceOrder(rawOrder, ctx) {
         const alreadyAsked = order.status === STATUS.NEEDS_INFO && UNKNOWN_PLACE.test(order.last_error || '') && (order.last_error || '').endsWith(`: ${place}`);
         const fixUrl = storage.fixUrl(receiptId);
         if (ctx.mail && !alreadyAsked) {
-          if (order.buyer_email) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: place, missing: [missingKey], language, fixUrl });
-          await mail.notifyOwner(`Etsy: needs info (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `unknown birthplace: ${place}`, ...(order.buyer_email ? [] : ['', 'Message to send on Etsy:', mail.needsInfoText({ name: order.buyer_name, missing: [missingKey], notes: [], fixUrl })])]);
+          const isWeb = ledger.isWebOrder(receiptId);
+          if (order.buyer_email) await mail.sendNeedsInfo({ to: order.buyer_email, name: order.buyer_name, personalization: place, missing: [missingKey], language, fixUrl, isWeb });
+          await mail.notifyOwner(`${isWeb ? 'Web' : 'Etsy'}: needs info (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `unknown birthplace: ${place}`, ...(order.buyer_email ? [] : ['', 'Message to send on Etsy:', mail.needsInfoText({ name: order.buyer_name, missing: [missingKey], notes: [], fixUrl })])]);
         }
         await save({ status: STATUS.NEEDS_INFO, last_error: `unknown_birthplace[${GEOCODER_VERSION}]: ${place}`, ...(alreadyAsked ? {} : infoAsked()) });
         return 'needs_info';
@@ -399,8 +406,9 @@ async function advanceOrder(rawOrder, ctx) {
         if (palmUnreadable(palm)) {
           const url = storage.uploadUrl(receiptId, language);
           if (ctx.mail) {
-            if (order.buyer_email) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: url, language, retake: true });
-            await mail.notifyOwner(`${ledger.isWebOrder(receiptId) ? 'Web' : 'Etsy'}: palm photos unreadable (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `notes: ${palm.image_quality.notes}`, ...(order.buyer_email ? [] : ['', 'Message to send on Etsy:', mail.uploadText({ name: order.buyer_name, uploadUrl: url, retake: true })])]);
+            const isWeb = ledger.isWebOrder(receiptId);
+            if (order.buyer_email) await mail.sendUploadLink({ to: order.buyer_email, name: order.buyer_name, uploadUrl: url, language, retake: true, isWeb });
+            await mail.notifyOwner(`${isWeb ? 'Web' : 'Etsy'}: palm photos unreadable (receipt ${receiptId})`, [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email — ask via Etsy Messages'}>`, `notes: ${palm.image_quality.notes}`, ...(order.buyer_email ? [] : ['', 'Message to send on Etsy:', mail.uploadText({ name: order.buyer_name, uploadUrl: url, retake: true })])]);
           }
           await save({ status: STATUS.NEEDS_INFO, last_error: 'unreadable_photos (retake requested)', ...infoAsked() });
           return 'needs_info';
@@ -449,7 +457,9 @@ async function advanceOrder(rawOrder, ctx) {
 
     // 手相の写真ページ: 写真 Blob は 30 日で消すので URL 参照ではなく data URL で PDF に内包する（台帳の astro には保存しない）
     if (order.product === 'palm') astro.photos = await photoDataUrls(order, ctx);
-    const pdf = await renderReportPdf({ lang: language, report: { astro, chapters }, extraHtml: ledger.isWebOrder(receiptId) ? WEB_THANKS_PAGE : REVIEW_PAGE });
+    const isWeb = ledger.isWebOrder(receiptId);
+    const extraHtml = isWeb ? (language === 'ja' ? WEB_THANKS_PAGE_JA : WEB_THANKS_PAGE) : REVIEW_PAGE;
+    const pdf = await renderReportPdf({ lang: language, report: { astro, chapters }, extraHtml });
     const filename = order.product === 'yearly' ? `Libertas-Jyotish-Year-Ahead-${order.dob}.pdf`
       : order.product === 'compat' ? `Libertas-Jyotish-Compatibility-${order.dob}-${order.dob_b}.pdf`
       : order.product === 'career' ? `Libertas-Jyotish-Career-${order.dob}.pdf`
@@ -462,7 +472,7 @@ async function advanceOrder(rawOrder, ctx) {
     const pdfUrl = ctx.storePdf ? await ctx.storePdf(receiptId, filename, pdf) : '';
     const downloadUrl = pdfUrl ? storage.downloadUrl(receiptId) : '';
     await save({ pdf_url: pdfUrl, download_url: downloadUrl });
-    const meta = { product: order.product || 'natal', dob: order.dob, tob, tobUnknown, place: order.place, dobB: order.dob_b, tobB: order.tob_b, placeB: order.place_b, language, downloadUrl };
+    const meta = { product: order.product || 'natal', dob: order.dob, tob, tobUnknown, place: order.place, dobB: order.dob_b, tobB: order.tob_b, placeB: order.place_b, language, downloadUrl, isWeb };
     const summary = [`buyer: ${order.buyer_name} <${order.buyer_email || 'no email'}>`, `product: ${meta.product}`, `birth: ${order.dob} ${tob} ${order.place}`, ...(isCompat ? [`birth B: ${order.dob_b} ${order.tob_b || '12:00'} ${order.place_b}`] : []), `language: ${language}`, `pdf: ${Math.round(pdf.length / 1024)} KB`, `link: ${downloadUrl || '(not stored)'}`];
 
     if (order.buyer_email) {

@@ -1,4 +1,4 @@
-// Resend 経由のメール送信。Etsy の購入者は英語圏が大半なので本文は英語、鑑定書本体は選択言語で作る。
+// Resend 経由のメール送信。日本語注文は日本語、それ以外は英語。サイト直販（isWeb）では Etsy 向けの文言を外す。
 const FROM = process.env.ETSY_MAIL_FROM || 'Libertas Jyotish <info@libertas-jyotish.com>';
 const PUBLIC_REPLY_TO = 'info@libertas-jyotish.com';
 const OWNER = process.env.ETSY_OWNER_EMAIL || PUBLIC_REPLY_TO;
@@ -10,13 +10,15 @@ function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function wrap(inner) {
+function wrap(inner, { isWeb = false, language = 'en' } = {}) {
+  const footer = language === 'ja'
+    ? `本鑑定書は自己理解と娯楽を目的としたものであり、医療・法律・財務・心理に関する助言ではありません。${isWeb ? 'Libertas Jyotish（www.libertas-jyotish.com）でのご注文に基づきお送りしています。' : 'Etsy でのご注文に基づき Libertas Jyotish よりお送りしています。'}お問い合わせは ${PUBLIC_REPLY_TO} までご連絡ください。`
+    : `This report is for self-reflection and entertainment. It is not medical, legal, financial or psychological advice. Sent by Libertas Jyotish for your ${isWeb ? 'order at www.libertas-jyotish.com' : 'Etsy order'}. Replies to this email reach us directly.`;
   return `<div style="font-family:Georgia,'Noto Serif',serif; max-width:560px; margin:0 auto; padding:24px; border:1px solid rgba(139,107,27,0.35); border-radius:10px; background:#fffdf9; color:#2C221E; line-height:1.7;">
     <h2 style="color:#8B6B1B; text-align:center; border-bottom:1px dashed rgba(139,107,27,0.3); padding-bottom:10px; font-weight:600;">Libertas Jyotish</h2>
     ${inner}
     <p style="font-size:12px; color:#7a6a58; border-top:1px dashed rgba(139,107,27,0.3); padding-top:10px; margin-top:24px;">
-      This report is for self-reflection and entertainment. It is not medical, legal, financial or psychological advice.
-      Sent by Libertas Jyotish for your Etsy order. Replies to this email reach us directly.
+      ${footer}
     </p>
   </div>`;
 }
@@ -52,6 +54,15 @@ const PRODUCT_NAMES = {
   karma: 'Karma & Dharma — The Calling of This Lifetime (Vedic astrology report)'
 };
 
+const PRODUCT_NAMES_JA = {
+  natal: '生涯完全鑑定書',
+  yearly: '年間運勢鑑定書（今後 12 か月）',
+  compat: '相性鑑定書',
+  career: '仕事運・金運・天職 鑑定書',
+  palm: '手相×出生図 統合鑑定「カル・クンダリ」',
+  karma: 'カルマとダルマ ― 今世の天命 鑑定書'
+};
+
 // 手相×出生図: 写真のアップロード案内。日本語注文（サイト直販）は日本語、それ以外は英語。
 // retake=true は判読できなかったときの撮り直し依頼。
 const UPLOAD_TIPS = {
@@ -59,7 +70,7 @@ const UPLOAD_TIPS = {
   ja: ['明るい自然光の下で、手のひらを開いて真上から。', '指先から手首まで全体が入るように。', '線に影がかからないように（フラッシュは不要）。']
 };
 
-function uploadHtml({ name, uploadUrl, language, retake }) {
+function uploadHtml({ name, uploadUrl, language, retake, isWeb = false }) {
   const ja = language === 'ja';
   const tips = UPLOAD_TIPS[ja ? 'ja' : 'en'].map((t) => `<li>${esc(t)}</li>`).join('');
   if (ja) {
@@ -70,7 +81,7 @@ function uploadHtml({ name, uploadUrl, language, retake }) {
       <p style="font-size:13px; color:#7a6a58;">ボタンが開かない場合はこちら: <a href="${esc(uploadUrl)}">${esc(uploadUrl)}</a><br>（このリンクはご注文専用です。他の方に共有しないでください）</p>
       <ul style="font-size:14px;">${tips}</ul>
       <p style="font-size:14px;">写真は鑑定のみに使用し、原本は納品後 30 日で自動削除します。本人確認や生体認証には使いません。アップロード後 24 時間以内に PDF をメールでお届けします。</p>
-      <p>Libertas Jyotish</p>`);
+      <p>Libertas Jyotish</p>`, { isWeb, language });
   }
   return wrap(`
     <p>Dear ${esc(name || 'friend')},</p>
@@ -79,7 +90,7 @@ function uploadHtml({ name, uploadUrl, language, retake }) {
     <p style="font-size:13px; color:#7a6a58;">If the button does not open: <a href="${esc(uploadUrl)}">${esc(uploadUrl)}</a><br>(This link is private to your order. Please do not share it.)</p>
     <ul style="font-size:14px;">${tips}</ul>
     <p style="font-size:14px;">Photos are used only for this reading; the originals are deleted automatically 30 days after delivery and are never used for identification or biometric matching. Your PDF will arrive by email within 24 hours of upload.</p>
-    <p>With gratitude,<br>Libertas Jyotish</p>`);
+    <p>With gratitude,<br>Libertas Jyotish</p>`, { isWeb, language });
 }
 
 // Etsy メッセージに貼るアップロード案内（購入者メールが取れない注文用）
@@ -101,10 +112,37 @@ function uploadText({ name, uploadUrl, retake }) {
   ].join('\n');
 }
 
-function deliveryHtml({ name, product, dob, tob, tobUnknown, place, dobB, tobB, placeB, language, downloadUrl }) {
+function deliveryHtml({ name, product, dob, tob, tobUnknown, place, dobB, tobB, placeB, language, downloadUrl, isWeb = false }) {
   const row = (label, value) => `<tr><td style="padding:3px 12px 3px 0; color:#7a6a58;">${label}</td><td>${esc(value)}</td></tr>`;
+  if (language === 'ja') {
+    const aLabel = product === 'compat' ? '（1人目）' : '';
+    const personB = product === 'compat'
+      ? `${row('生年月日（2人目）', dobB)}${row('出生時刻（2人目）', tobB || '12:00（時刻不明）')}${row('出生地（2人目）', placeB)}`
+      : '';
+    const closing = isWeb
+      ? '<p>鑑定書がご自身の歩みを照らす一助となりましたら幸いです。</p>'
+      : '<p>もし鑑定書がお役に立ちましたら、Etsy でひと言レビューをお寄せいただけると励みになります。</p>';
+    return wrap(`
+      <p>${esc(name || 'お客さま')} さま</p>
+      <p>ご注文ありがとうございます。${esc(PRODUCT_NAMES_JA[product] || PRODUCT_NAMES_JA.natal)}の PDF をこのメールに添付してお送りします。</p>
+      ${downloadUrl ? `<p style="font-size:14px;">こちらからもダウンロードいただけます（有効期限: ${LINK_TTL_DAYS} 日間）: <a href="${esc(downloadUrl)}">${esc(downloadUrl)}</a></p>` : ''}
+      <table style="font-size:14px; border-collapse:collapse; margin:12px 0;">
+        ${row(`生年月日${aLabel}`, dob)}
+        ${row(`出生時刻${aLabel}`, `${tob}${tobUnknown ? '（時刻不明のため正午で算出）' : ''}`)}
+        ${row(`出生地${aLabel}`, place)}
+        ${personB}
+        ${row('鑑定書の言語', LANGUAGE_NAMES[language] || language)}
+      </table>
+      ${tobUnknown ? '<p style="font-size:14px;">出生時刻が不明のため、アセンダント（ラグナ）とハウス配置は目安となります。月の星座・ナクシャトラ・ダシャーの時期読みは変わらず有効です。後日出生時刻が分かりましたら、このメールにご返信いただければ無料で再発行いたします。</p>' : ''}
+      <p>上記の出生データに誤りがある場合は、このメールにご返信ください。修正のうえ再送いたします。</p>
+      ${closing}
+      <p>Libertas Jyotish</p>`, { isWeb, language });
+  }
   const personB = product === 'compat' ? `${row('Date of birth (B)', dobB)}${row('Time of birth (B)', tobB || '12:00 (unknown)')}${row('Place of birth (B)', placeB)}` : '';
   const aLabel = product === 'compat' ? ' (A)' : '';
+  const closing = isWeb
+    ? '<p>If the report resonates with you, sharing www.libertas-jyotish.com with a friend helps other seekers find this reading. Thank you.</p>'
+    : '<p>If the report resonates with you, a short review on Etsy would help other seekers find this reading. Thank you.</p>';
   return wrap(`
     <p>Dear ${esc(name || 'friend')},</p>
     <p>Thank you for your order. Your personalized ${PRODUCT_NAMES[product] || PRODUCT_NAMES.natal} is attached to this email as a PDF.</p>
@@ -118,8 +156,8 @@ function deliveryHtml({ name, product, dob, tob, tobUnknown, place, dobB, tobB, 
     </table>
     ${tobUnknown ? '<p style="font-size:14px;">Because the birth time was not provided, the ascendant and house positions are approximate. The Moon sign, nakshatra and Dasha timeline remain reliable. If you later learn your birth time, reply to this email and we will re-issue the report at no charge.</p>' : ''}
     <p>If anything in the birth data above is wrong, simply reply to this email and we will correct and resend the report.</p>
-    <p>If the report resonates with you, a short review on Etsy would help other seekers find this reading. Thank you.</p>
-    <p>With gratitude,<br>Libertas Jyotish</p>`);
+    ${closing}
+    <p>With gratitude,<br>Libertas Jyotish</p>`, { isWeb, language });
 }
 
 const MISSING_LABELS = {
@@ -161,7 +199,7 @@ function fixButton(fixUrl, label, fallback) {
 }
 
 // reminder=true は未入力のまま日数が経った注文への再送。日本語の注文は日本語、それ以外は英語。
-function needsInfoHtml({ name, personalization, missing, notes, language, fixUrl, reminder }) {
+function needsInfoHtml({ name, personalization, missing, notes, language, fixUrl, reminder, isWeb = false }) {
   if (language === 'ja') {
     const items = missing.map((m) => `<li>${esc(MISSING_LABELS_JA[m] || MISSING_LABELS_JA[m.replace(/^a\./, '')] || m)}</li>`).join('');
     const hints = notes.map((n) => NOTE_LABELS_JA[NOTE_KEY(n)]).filter(Boolean).map((t) => `<p style="font-size:14px;">${esc(t)}</p>`).join('');
@@ -174,7 +212,7 @@ function needsInfoHtml({ name, personalization, missing, notes, language, fixUrl
       <p style="font-size:13px; color:#7a6a58;">（このリンクはご注文専用です。他の方に共有しないでください）</p>
       <p style="font-size:14px; color:#7a6a58;">ご入力内容: <em>${esc(personalization || '（空欄）')}</em></p>
       <p>入力いただくと自動で作成を再開し、通常 24 時間以内にメールでお届けします。</p>
-      <p>Libertas Jyotish</p>`);
+      <p>Libertas Jyotish</p>`, { isWeb, language });
   }
   const items = missing.map((m) => `<li>${esc(MISSING_LABELS[m] || m)}</li>`).join('');
   const hints = notes.map((n) => `<p style="font-size:14px;">${esc(NOTE_LABELS[NOTE_KEY(n)] || n)}</p>`).join('');
@@ -187,7 +225,7 @@ function needsInfoHtml({ name, personalization, missing, notes, language, fixUrl
     <p style="font-size:13px; color:#7a6a58;">(This link is private to your order. Please do not share it.)</p>
     <p style="font-size:14px; color:#7a6a58;">What you entered at checkout: <em>${esc(personalization || '(empty)')}</em></p>
     <p>Once you submit, your report is prepared automatically and sent by email within 24 hours.</p>
-    <p>With gratitude,<br>Libertas Jyotish</p>`);
+    <p>With gratitude,<br>Libertas Jyotish</p>`, { isWeb, language });
 }
 
 // Etsy メッセージに貼るプレーンテキスト（購入者メールが取れない注文用）
@@ -231,16 +269,23 @@ function needsInfoText({ name, missing, notes, fixUrl }) {
   ].join('\n');
 }
 
+function reportSubject(meta = {}) {
+  if (meta.language === 'ja') {
+    return `【Libertas Jyotish】${PRODUCT_NAMES_JA[meta.product] || PRODUCT_NAMES_JA.natal}をお届けします`;
+  }
+  return 'Your Vedic Astrology Report from Libertas Jyotish';
+}
+
 async function sendReport({ to, name, pdf, filename, meta }) {
   return send({
     to,
-    subject: 'Your Vedic Astrology Report from Libertas Jyotish',
+    subject: reportSubject(meta),
     html: deliveryHtml({ name, ...meta }),
     attachments: [{ filename, content: pdf.toString('base64') }]
   });
 }
 
-async function sendUploadLink({ to, name, uploadUrl, language, retake = false, reminder = false }) {
+async function sendUploadLink({ to, name, uploadUrl, language, retake = false, reminder = false, isWeb = false }) {
   const ja = language === 'ja';
   const subject = ja
     ? (retake ? '【カル・クンダリ】手の写真の撮り直しのお願い' : '【カル・クンダリ】両手の写真をお送りください')
@@ -248,17 +293,17 @@ async function sendUploadLink({ to, name, uploadUrl, language, retake = false, r
   return send({
     to,
     subject: reminder ? `${ja ? '【再送】' : 'Reminder: '}${subject}` : subject,
-    html: uploadHtml({ name, uploadUrl, language, retake })
+    html: uploadHtml({ name, uploadUrl, language, retake, isWeb })
   });
 }
 
-async function sendNeedsInfo({ to, name, personalization, missing, notes = [], language, fixUrl, reminder = false }) {
+async function sendNeedsInfo({ to, name, personalization, missing, notes = [], language, fixUrl, reminder = false, isWeb = false }) {
   const ja = language === 'ja';
   const subject = ja ? '【Libertas Jyotish】鑑定書の作成に出生データの入力をお願いします' : 'One more detail needed for your Vedic Astrology Report';
   return send({
     to,
     subject: reminder ? `${ja ? '【再送】' : 'Reminder: '}${subject}` : subject,
-    html: needsInfoHtml({ name, personalization, missing, notes, language, fixUrl, reminder })
+    html: needsInfoHtml({ name, personalization, missing, notes, language, fixUrl, reminder, isWeb })
   });
 }
 
@@ -272,4 +317,4 @@ async function notifyOwner(subject, lines) {
   });
 }
 
-module.exports = { send, sendReport, sendNeedsInfo, needsInfoHtml, sendUploadLink, notifyOwner, deliveryText, needsInfoText, uploadText, LANGUAGE_NAMES };
+module.exports = { send, sendReport, reportSubject, deliveryHtml, uploadHtml, sendNeedsInfo, needsInfoHtml, sendUploadLink, notifyOwner, deliveryText, needsInfoText, uploadText, LANGUAGE_NAMES };
