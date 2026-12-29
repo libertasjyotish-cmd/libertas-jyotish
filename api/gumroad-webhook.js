@@ -7,6 +7,7 @@
 const crypto = require('crypto');
 const { setMemberStatus, setPdfPurchased, revokePdfPurchase, downgradeMember } = require('./_sheets');
 const ledger = require('./_etsy-ledger');
+const { notifyCancel } = require('./_owner-mail');
 
 // 商品スラッグで会員（サブスク）と完全鑑定書（買い切り）を見分ける。
 const MEMBERSHIP_SLUG = /plan-t[123]/i;
@@ -134,6 +135,9 @@ module.exports = async function handler(req, res) {
           if (!result.updated && result.reason !== 'member_not_found') {
             return res.status(500).json({ error: 'Failed to downgrade status', reason: result.reason });
           }
+          if (result.updated) {
+            await notifyCancel(`プレミアム会員の${resource === 'dispute' ? '異議申立' : '返金'}（Gumroad）`, [`email: ${email}`]);
+          }
         }
         break;
       }
@@ -142,10 +146,23 @@ module.exports = async function handler(req, res) {
         if (!result.updated && result.reason !== 'member_not_found') {
           return res.status(500).json({ error: 'Failed to downgrade status', reason: result.reason });
         }
+        if (result.updated) {
+          await notifyCancel('プレミアム会員の期間終了（Gumroad）', [
+            `email: ${email}`,
+            body.ended_reason ? `reason: ${body.ended_reason}` : ''
+          ]);
+        }
         break;
       }
-      // 解約の申し出は期末まで閲覧できるため、ここでは権利を外さない（subscription_ended で外す）。
+      // 解約の申し出は期末まで閲覧できるため、権利は外さず運営者へ通知だけ送る（subscription_ended で外す）。
       case 'cancellation':
+        if (kind === 'membership') {
+          await notifyCancel('プレミアム会員の解約予約（Gumroad）', [
+            `email: ${email}`,
+            body.cancelled_at ? `cancelled_at: ${body.cancelled_at}` : ''
+          ]);
+        }
+        return res.status(200).json({ received: true, resource });
       case 'subscription_updated':
       case 'dispute_won':
         return res.status(200).json({ received: true, ignored: resource });

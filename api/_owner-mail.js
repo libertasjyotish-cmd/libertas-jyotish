@@ -49,4 +49,13 @@ async function notifySale(title, lines) {
   }
 }
 
-module.exports = { sendInternal, gmailConfigured, notifySale, OWNER_TO };
+// サブスク解約・失効の通知（運営者宛）。送信に失敗しても解約処理は止めない。
+async function notifyCancel(title, lines) {
+  try {
+    await sendInternal({ subject: `[解約] ${title}`, text: lines.filter(Boolean).join('\n') });
+  } catch (err) {
+    console.error('cancel notify failed:', err.message);
+  }
+}
+
+module.exports = { sendInternal, gmailConfigured, notifySale, notifyCancel, OWNER_TO };
