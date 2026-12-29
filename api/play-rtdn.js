@@ -4,7 +4,8 @@
 // 定期購入の更新・解約・失効・払い戻しを Sheets の会員状態へ反映する。
 // 通知の中身は信用せず、purchaseToken で Play Developer API を照会した結果だけを使う。
 const { playEnabled, getSubscription, subscriptionSummary } = require('./_play');
-const { findMemberByPlayToken, updatePlaySubscription, revokePdfPurchase } = require('./_sheets');
+const { findMemberByPlayToken, getMemberRecord, updatePlaySubscription, revokePdfPurchase } = require('./_sheets');
+const { notifyCancel } = require('./_owner-mail');
 
 function decodeMessage(body) {
   const data = body && body.message && body.message.data;
@@ -22,12 +23,23 @@ async function handleSubscription(note) {
   // 初回購入（type 4）は play-verify 側で紐づくので、まだ会員行が無ければ後で verify が来る
   if (!email) return 'member_not_found';
 
+  const prev = await getMemberRecord(email);
   const summary = subscriptionSummary(await getSubscription(token));
   await updatePlaySubscription(email, {
     entitled: summary.entitled,
     renewing: summary.renewing,
     paidUntil: summary.expiryTime
   });
+  if (prev && prev.status === 'paid') {
+    if (!summary.entitled) {
+      await notifyCancel('プレミアム会員の失効・解約（Google Play）', [`email: ${email}`]);
+    } else if (prev.playRenewing && !summary.renewing) {
+      await notifyCancel('プレミアム会員の解約予約（Google Play）', [
+        `email: ${email}`,
+        summary.expiryTime ? `paid_until: ${summary.expiryTime}` : ''
+      ]);
+    }
+  }
   return summary.entitled ? 'member_paid' : 'member_free';
 }
 

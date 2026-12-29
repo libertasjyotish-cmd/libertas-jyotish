@@ -13,6 +13,7 @@ const {
   getMemberRecord
 } = require('./_sheets');
 const { confirmWebOrder, refundWebOrder } = require('./_etsy-ledger');
+const { notifyCancel } = require('./_owner-mail');
 
 const REPORT_PRODUCTS = new Set(['compat', 'yearly', 'career', 'palm', 'karma']);
 
@@ -101,15 +102,26 @@ async function handleSubscription(type, sub) {
       return 'retrying';
     case 'subscription.suspended': {
       await updateKomojuSubscription(email, { subscriptionId: '' });
-      await downgradeMember({ email });
+      const downgraded = await downgradeMember({ email });
+      if (downgraded && downgraded.updated) {
+        await notifyCancel('プレミアム会員の停止（KOMOJU・決済失敗）', [`email: ${email}`]);
+      }
       return 'member_suspended';
     }
     case 'subscription.deleted': {
       // 解約（自サイト or ダッシュボード）。paid_until までは利用可能にし、期限切れは komoju-cron が落とす。
       const member = await getMemberRecord(email);
       const paidUntil = (member && member.paidUntil) || sub.next_capture_at || '';
+      const hadSub = Boolean(member && member.komojuSubscriptionId);
       await updateKomojuSubscription(email, { subscriptionId: '', paidUntil });
       if (!paidUntil || Date.parse(paidUntil) <= Date.now()) await downgradeMember({ email });
+      if (hadSub) {
+        await notifyCancel('プレミアム会員の解約（KOMOJU）', [
+          `email: ${email}`,
+          paidUntil ? `paid_until: ${paidUntil}` : '',
+          'via: webhook'
+        ]);
+      }
       return 'member_cancelled';
     }
     default:

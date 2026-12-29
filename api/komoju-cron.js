@@ -2,6 +2,7 @@
 // Vercel は CRON_SECRET を Authorization: Bearer で付けて呼ぶ。手動実行は ?key=<CRON_SECRET> でも可。
 const { expireKomojuMembers, prunePdfPreviews } = require('./_sheets');
 const { syncPlayMembers } = require('./_play-link');
+const { notifyCancel } = require('./_owner-mail');
 
 module.exports = async function handler(req, res) {
   const secret = process.env.CRON_SECRET || '';
@@ -15,6 +16,9 @@ module.exports = async function handler(req, res) {
   const pruned = await prunePdfPreviews().catch((e) => { console.error('preview prune failed:', e.message); return 0; });
   try {
     const expired = await expireKomojuMembers();
+    if (expired.length) {
+      await notifyCancel(`プレミアム会員の期間終了（${expired.length}件）`, expired.map((email) => `email: ${email}`));
+    }
     return res.status(200).json({ ok: true, expired: expired.length, play, pruned });
   } catch (err) {
     console.error('komoju-cron failed:', err.message);
