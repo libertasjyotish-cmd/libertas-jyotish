@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜ、Libertas Jyotishを設計したのか｜Libertas Jyotish</title>
+  <meta name="description" content="Libertas Jyotishの設計思想と立ち上げの経緯。サイデリアル方式・ラヒリ・アヤナムシャに基づく正確な天文算出と、天命・天職・手相照合による現在位置とGAPの可視化、汎用AIとの構造的な違いをご紹介します。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Libertas Jyotish">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="なぜ、Libertas Jyotishを設計したのか｜Libertas Jyotish">
+  <meta property="og:description" content="Libertas Jyotishの設計思想と立ち上げの経緯。サイデリアル方式・ラヒリ・アヤナムシャに基づく正確な天文算出と、天命・天職・手相照合による現在位置とGAPの可視化、汎用AIとの構造的な違いをご紹介します。">
+  <meta property="og:url" content="https://www.libertas-jyotish.com/ja/philosophy">
+  <meta property="og:image" content="https://www.libertas-jyotish.com/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.libertas-jyotish.com/ja/philosophy">
+  <link rel="alternate" hreflang="ja" href="https://www.libertas-jyotish.com/ja/philosophy">
+<link rel="alternate" hreflang="en" href="https://www.libertas-jyotish.com/en/philosophy">
+<link rel="alternate" hreflang="es" href="https://www.libertas-jyotish.com/es/philosophy">
+<link rel="alternate" hreflang="pt" href="https://www.libertas-jyotish.com/pt/philosophy">
+<link rel="alternate" hreflang="ar" href="https://www.libertas-jyotish.com/ar/philosophy">
+<link rel="alternate" hreflang="id" href="https://www.libertas-jyotish.com/id/philosophy">
+<link rel="alternate" hreflang="fr" href="https://www.libertas-jyotish.com/fr/philosophy">
+<link rel="alternate" hreflang="de" href="https://www.libertas-jyotish.com/de/philosophy">
+<link rel="alternate" hreflang="x-default" href="https://www.libertas-jyotish.com/philosophy">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0c1a1f">
+  <link rel="icon" type="image/png" href="/img/libertas-logo.png">
+  <link rel="apple-touch-icon" href="/img/libertas-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+JP:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-gold-light: #FDE047;
+      --color-gold-main: #D4AF37;
+      --color-gold-dark: #8B6B1B;
+      --color-text-dark: #26190D;
+      --font-en: 'Cinzel', serif;
+      --font-ja: 'Noto Serif JP', serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-ja);
+      color: var(--color-text-dark);
+      line-height: 1.9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #0c1a1f;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(12, 26, 31, 0.92);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(139, 107, 27, 0.3);
+      padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .main-section {
+      position: relative; flex: 1;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 96px 16px 60px;
+      background-image: linear-gradient(rgba(12, 26, 31, 0.45), rgba(12, 26, 31, 0.45)), url("/img/bg-jyotish.jpg");
+      background-size: cover; background-position: center; background-attachment: fixed;
+    }
+
+    .story-panel {
+      position: relative; z-index: 2; width: 100%; max-width: 740px;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(255, 253, 246, 0.99) 0%, rgba(246, 234, 209, 0.96) 55%, rgba(224, 202, 162, 0.97) 100%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(139, 107, 27, 0.06) 100%);
+      background-blend-mode: overlay, normal;
+      border-radius: 16px;
+      border: 2px solid rgba(184, 142, 60, 0.76);
+      outline: 1px solid rgba(212, 175, 55, 0.4); outline-offset: -7px;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.72),
+        0 0 24px rgba(212, 175, 55, 0.2),
+        inset 0 0 38px rgba(139, 90, 43, 0.24),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85);
+      padding: 42px 34px 44px;
+      margin-bottom: 28px;
+    }
+    .story-panel::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      border-radius: inherit; mix-blend-mode: multiply;
+      background-image:
+        radial-gradient(125% 105% at 50% 48%, rgba(168, 128, 68, 0) 0%, rgba(168, 128, 68, 0) 78%, rgba(158, 118, 60, 0.14) 94%, rgba(130, 92, 42, 0.34) 100%),
+        linear-gradient(to right, rgba(140, 100, 46, 0.32) 0, rgba(146, 106, 50, 0.08) 24px, rgba(146, 106, 50, 0) 64px, rgba(146, 106, 50, 0) calc(100% - 64px), rgba(146, 106, 50, 0.08) calc(100% - 24px), rgba(140, 100, 46, 0.32) 100%);
+    }
+    .story-panel.is-hero::after {
+      content: ''; position: absolute; top: 14px; left: 50%;
+      width: min(440px, 88%); aspect-ratio: 1 / 1; transform: translateX(-50%);
+      z-index: 0; pointer-events: none;
+      background: url('/img/mandala-zodiac.png') no-repeat center / contain;
+      opacity: 0.14;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 80%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 80%);
+    }
+    .story-panel > * { position: relative; z-index: 1; }
+
+    .hero-head { text-align: center; margin-bottom: 28px; }
+    .hero-logo {
+      width: 82px; height: auto; margin-bottom: 12px;
+      filter: drop-shadow(0 4px 10px rgba(139, 107, 27, 0.32));
+    }
+    .kicker {
+      display: inline-block; font-family: var(--font-en);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em;
+      color: #6B4B10; text-transform: uppercase;
+      border: 1px solid rgba(139, 107, 27, 0.45);
+      background: rgba(255, 252, 240, 0.78);
+      padding: 4px 16px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 1.75rem; font-weight: 700; color: #4A2D05;
+      line-height: 1.4; letter-spacing: 0.03em;
+      text-wrap: balance; word-break: auto-phrase;
+    }
+    h1::after {
+      content: ''; display: block; width: 76px; height: 2px; margin: 14px auto 0;
+      background: linear-gradient(90deg, transparent, #C4962C 30%, #8B6512 50%, #C4962C 70%, transparent);
+    }
+
+    .story-body {
+      display: flex; flex-direction: column; gap: 18px;
+      font-size: 1rem; color: #2E1E12; line-height: 1.95;
+    }
+    .story-body p {
+      text-align: start;
+    }
+    .story-quote {
+      background: rgba(255, 253, 246, 0.76);
+      border-inline-start: 3.5px solid #B88618;
+      border-start-end-radius: 12px;
+      border-end-end-radius: 12px;
+      padding: 16px 20px;
+      color: #3B240E;
+    }
+    .story-quote .quote-line {
+      font-weight: 700; color: #4A2D05; margin-bottom: 8px;
+    }
+    .wall-list {
+      display: flex; flex-direction: column; gap: 14px;
+      margin: 4px 0;
+    }
+    .wall-card {
+      background: rgba(255, 253, 247, 0.84);
+      border: 1.5px solid rgba(184, 134, 24, 0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px -8px rgba(84, 52, 6, 0.2);
+    }
+    .wall-card strong {
+      color: #4A2D05;
+    }
+    .story-closing {
+      background: radial-gradient(circle at 50% 0%, #FFFEF9 0%, #FBF0D4 78%, #EFE0B6 100%);
+      border: 1.5px solid rgba(184, 134, 24, 0.6);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-weight: 600;
+      color: #3A2208;
+    }
+
+    .sec-head { text-align: center; margin-bottom: 22px; }
+    .sec-title {
+      font-size: 1.32rem; font-weight: 700; color: #4A2D05;
+      line-height: 1.45; margin-top: 2px;
+      text-wrap: balance; word-break: auto-phrase;
+    }
+    .sec-title::after {
+      content: ''; display: block; width: 64px; height: 2px; margin: 10px auto 0;
+      background: linear-gradient(90deg, transparent, #C4962C 30%, #8B6512 50%, #C4962C 70%, transparent);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(184, 134, 24, 0.55);
+      background: rgba(255, 253, 248, 0.85);
+      margin-bottom: 22px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 15px 16px;
+      text-align: start;
+      vertical-align: top;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      border-bottom: 1px solid rgba(184, 134, 24, 0.28);
+    }
+    .compare-table tr:last-child th,
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-table thead th {
+      font-weight: 700;
+      color: #4A2D05;
+      background: rgba(235, 214, 168, 0.55);
+      border-bottom: 1.5px solid rgba(184, 134, 24, 0.5);
+    }
+    .compare-table thead th.col-lj {
+      background: linear-gradient(180deg, #FBF0D2 0%, #EED597 100%);
+      color: #4A2D05;
+    }
+    .compare-table tbody th {
+      width: 24%;
+      font-weight: 700;
+      color: #4A2D05;
+      background: rgba(250, 242, 222, 0.72);
+      border-inline-end: 1px solid rgba(184, 134, 24, 0.25);
+    }
+    .compare-table tbody td.col-ai {
+      width: 38%;
+      color: #4A3828;
+      border-inline-end: 1px solid rgba(184, 134, 24, 0.25);
+    }
+    .compare-table tbody td.col-lj {
+      width: 38%;
+      font-weight: 600;
+      color: #362006;
+      background: rgba(253, 244, 217, 0.72);
+    }
+    .mobile-label { display: none; }
+
+    .spec-note {
+      background: rgba(255, 253, 247, 0.72);
+      border: 1px solid rgba(139, 107, 27, 0.35);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .spec-note-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+      font-size: 0.9rem; line-height: 1.75; color: #3D2C1E;
+    }
+    .spec-note-list li {
+      position: relative; padding-inline-start: 1.2em;
+    }
+    .spec-note-list li::before {
+      content: '・'; position: absolute; inset-inline-start: 0;
+      color: #8B6B1B; font-weight: 700;
+    }
+    .spec-note-list strong {
+      color: #4A2D05;
+    }
+
+    .cta-box {
+      position: relative; overflow: hidden; text-align: center;
+      background: radial-gradient(circle at 50% 18%, #FFFEF9 0%, #FAF0D6 55%, #EAD096 100%);
+      border: 2.5px solid #B88618;
+      outline: 1.5px solid rgba(184, 134, 24, 0.55); outline-offset: -7px;
+      border-radius: 16px; padding: 30px 22px 28px;
+      box-shadow: 0 16px 32px -10px rgba(84, 52, 6, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      width: 260px; height: 260px; transform: translate(-50%, -50%);
+      z-index: 0; pointer-events: none;
+      background: url('/img/mandala-zodiac.png') no-repeat center / contain;
+      opacity: 0.12;
+    }
+    .cta-box > * { position: relative; z-index: 1; }
+    .cta-title {
+      font-size: 1.18rem; font-weight: 700; color: #4A2D05;
+      line-height: 1.5; margin-bottom: 10px;
+      text-wrap: balance; word-break: auto-phrase;
+    }
+    .cta-desc {
+      font-size: 0.94rem; color: #362518; line-height: 1.8;
+      max-width: 520px; margin: 0 auto 20px;
+    }
+    .cta-buttons {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    @keyframes gold-sheen {
+      0%, 72%, 100% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      78% { opacity: 0.65; }
+      94% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+    }
+    .btn-primary, .btn-secondary {
+      position: relative; overflow: hidden; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; max-width: 400px; border-radius: 999px; text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary::before, .btn-secondary::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 100%; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.72), transparent);
+      animation: gold-sheen 4.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary::before, .btn-secondary::before { animation: none; display: none; }
+    }
+    .btn-primary {
+      min-height: 58px; padding: 14px 20px;
+      font-size: clamp(0.9rem, 3.6vw, 1.04rem); font-weight: 800;
+      color: #241707; text-shadow: 0 1px 0 rgba(255, 252, 232, 0.85);
+      background: linear-gradient(180deg, #FFF7D4 0%, #F4D77B 26%, #DCA832 62%, #B58116 90%, #9E6E0E 100%);
+      border: 2px solid #FFF8DC;
+      outline: 1.5px solid rgba(112, 74, 8, 0.4); outline-offset: -5px;
+      box-shadow: 0 5px 0 #684407, 0 14px 26px rgba(84, 56, 8, 0.42), 0 0 18px rgba(212, 175, 55, 0.36), inset 0 2px 1px rgba(255, 255, 255, 0.9);
+    }
+    .btn-primary::after {
+      content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; font-size: 0.7rem; padding-left: 2px;
+      color: #FCE8A6; background: linear-gradient(180deg, #634209 0%, #362204 100%);
+      border: 1.5px solid #FFF1BA; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {
+      filter: brightness(1.1); transform: translateY(-1px);
+      box-shadow: 0 6px 0 #684407, 0 16px 30px rgba(84, 56, 8, 0.48), 0 0 26px rgba(253, 224, 71, 0.65), inset 0 2px 2px rgba(255, 255, 255, 0.95);
+    }
+    .btn-primary:active { filter: brightness(1.14); transform: translateY(3px); box-shadow: 0 2px 0 #684407, 0 0 22px rgba(253, 224, 71, 0.7); }
+    .btn-secondary {
+      min-height: 56px; padding: 13px 20px;
+      font-size: clamp(0.88rem, 3.5vw, 0.98rem); font-weight: 700;
+      color: #FFFDF6; text-shadow: 0 1px 3px rgba(46, 26, 3, 0.65);
+      background: linear-gradient(180deg, #F3D170 0%, #CF9924 28%, #A37110 68%, #7C5208 100%);
+      border: 2px solid #FCE8A6;
+      outline: 1px solid rgba(255, 242, 194, 0.55); outline-offset: -5px;
+      box-shadow: 0 5px 0 #4A3004, 0 12px 24px rgba(72, 48, 6, 0.4), 0 0 16px rgba(212, 175, 55, 0.3);
+    }
+    .btn-secondary::after {
+      content: '▶'; flex: none; display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; font-size: 0.7rem; padding-left: 2px;
+      color: #4A3004; background: linear-gradient(180deg, #FFF7D6 0%, #E7BE4E 100%);
+      border: 1px solid #FFFBE8; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+    [dir="rtl"] .btn-primary::after, [dir="rtl"] .btn-secondary::after { content: '◀'; padding-left: 0; padding-right: 2px; }
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      filter: brightness(1.1); transform: translateY(-1px);
+      box-shadow: 0 6px 0 #4A3004, 0 16px 30px rgba(72, 48, 6, 0.48), 0 0 26px rgba(253, 224, 71, 0.65);
+    }
+    .btn-secondary:active { filter: brightness(1.14); transform: translateY(3px); box-shadow: 0 2px 0 #4A3004, 0 0 22px rgba(253, 224, 71, 0.7); }
+    .cta-sublink {
+      margin-top: 6px; font-size: 0.92rem; font-weight: 700;
+      color: #6B4708; text-decoration: underline;
+    }
+
+    .site-footer {
+      width: 100%; background: rgba(8, 18, 22, 0.95);
+      border-top: 1px solid rgba(139, 107, 27, 0.3);
+      padding: 24px 20px; text-align: center; position: relative; z-index: 10;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: var(--color-gold-main); text-decoration: none; font-size: 0.85rem; }
+    .lang-switch { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lang-link {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      color: #E2D9CE; font-size: 0.78rem; letter-spacing: 0.06em;
+      border: 1px solid rgba(139, 107, 27, 0.35); border-radius: 50px; padding: 4px 12px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .lang-link:hover { color: var(--color-gold-main); border-color: var(--color-gold-main); }
+    .lang-link.is-current { color: var(--color-gold-main); border-color: var(--color-gold-main); background: rgba(212, 175, 55, 0.12); }
+    .lang-globe { width: 20px; height: 20px; display: block; opacity: 0.85; }
+    .copyright { font-size: 0.78rem; color: #8A9A9E; font-family: var(--font-en); }
+
+    @media (max-width: 640px) {
+      .main-section { padding: 84px 12px 44px; }
+      .story-panel { padding: 28px 18px 30px; margin-bottom: 20px; }
+      h1 { font-size: 1.5rem; }
+
+      .compare-table,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table th,
+      .compare-table td {
+        display: block;
+        width: 100%;
+      }
+      .compare-table {
+        border: none;
+        background: transparent;
+        overflow: visible;
+      }
+      .compare-table thead { display: none; }
+      .compare-table tbody tr {
+        margin-bottom: 14px;
+        border: 1.5px solid rgba(184, 134, 24, 0.52);
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(255, 253, 248, 0.9);
+      }
+      .compare-table tbody tr:last-child { margin-bottom: 0; }
+      .compare-table tbody th {
+        width: 100%;
+        padding: 12px 16px;
+        border-inline-end: none;
+        border-bottom: 1px solid rgba(184, 134, 24, 0.35);
+        background: rgba(235, 214, 168, 0.55);
+      }
+      .compare-table tbody td.col-ai,
+      .compare-table tbody td.col-lj {
+        width: 100%;
+        padding: 13px 16px;
+        border-inline-end: none;
+      }
+      .compare-table tbody td.col-ai {
+        border-bottom: 1px dashed rgba(184, 134, 24, 0.35);
+      }
+      .compare-table tbody td.col-lj {
+        border-bottom: none;
+      }
+      .mobile-label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #7B540D;
+        margin-bottom: 4px;
+        letter-spacing: 0.03em;
+      }
+      .col-lj .mobile-label {
+        color: #5A3604;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/css/site-menu.css">
+  <link rel="stylesheet" href="/css/rtl.css">
+  <script>
+// 共通スクリプト（site-menu.js / checkout-links.js）へページ言語と文言を渡す。
+window.LJ_I18N = {
+  lang: 'ja',
+  menu: {
+    top: 'トップ',
+    free: '無料診断',
+    daily: '毎日の鑑定（プレミアム会員）',
+    about: 'Libertas Jyotishとは',
+    philosophy: '設計思想・自己紹介',
+    products: '鑑定書一覧',
+    report: '生涯完全鑑定書',
+    yearly: '年間運勢 鑑定書',
+    compat: '相性 鑑定書',
+    career: '仕事運・金運・天職 鑑定書',
+    palm: 'カル・クンダリ（手相×出生図）',
+    karma: 'Karma & Dharma ― 今世の天命',
+    calendar: '年間運勢カレンダー',
+    calendarNote: '準備中',
+    mypage: '会員マイページ',
+    legal: '特定商取引法・利用規約',
+    contact: 'お問い合わせ',
+    toggleLabel: 'メニュー',
+    navLabel: 'サイトメニュー'
+  },
+  price: {
+    premium: '月額 {price}（税込）',
+    pdf: '買い切り {price}（税込）',
+    premiumApprox: '月額 約{price}（税込・決済画面で確定）',
+    pdfApprox: '買い切り 約{price}（税込・決済画面で確定）',
+    checkoutOnly: '金額はご利用の通貨で決済画面に表示されます',
+    unavailable: 'サイト内決済は準備中です。公開までお待ちください。'
+  },
+  playError: 'Google Play での購入を完了できませんでした。もう一度お試しください。',
+  playPending: '購入を受け付けました。Google の確認が済みしだい、自動で会員になります（数分〜数時間かかることがあります）。',
+  playManage: '定期購入の管理（解約・支払い方法）は Google Play の「定期購入」画面で行います。開きますか？',
+  guide: {
+    hub: '/ja/guide',
+    hubLabel: "解説記事一覧",
+    intro: '/ja/guide/indian-astrology',
+    introLabel: "インド占星術とは",
+    groupLabel: ""
+  },
+  tools: {
+    groupLabel: "無料の計算ツール",
+    items: [
+      { href: '/ja/tools/moon-sign', label: "月星座を調べる" },
+      { href: '/ja/tools/nakshatra', label: "ナクシャトラを調べる" },
+      { href: '/ja/tools/dasha', label: "現在のダシャー期を調べる" }
+    ]
+  }
+};
+</script>
+  <script defer src="/js/site-menu.js"></script>
+</head>
+<body>
+
+  <header class="site-header" data-site-header></header>
+
+  <main class="main-section">
+    <article class="story-panel is-hero">
+      <div class="hero-head">
+        <img src="/img/libertas-logo.png" alt="Libertas Jyotish" class="hero-logo">
+        <div><span class="kicker">DESIGN PHILOSOPHY</span></div>
+        <h1>なぜ、Libertas Jyotishを設計したのか</h1>
+      </div>
+
+      <div class="story-body">
+        <p>私は、霊感や直感で未来を言い当てる占い師ではありません。同時に、チャットAIに生年月日を打ち込むだけで作られる手軽な自動診断とも一線を画しています。</p>
+
+        <p>もともと私自身、世の中にある既存の占いに対して強い疑念を抱いていました。</p>
+
+        <div class="story-quote">
+          <p class="quote-line">「今は運気が悪いから動くな」「じっと耐えて待て」——。</p>
+          <p>大切な判断を前にしたとき、不安を煽って行動を止め、読み手を受動的な立場に閉じ込めてしまう結論があまりに多かったからです。時間が限られた現実の中で、ただ恐怖に従って立ち止まることに、どうしても納得できませんでした。</p>
+        </div>
+
+        <p>気休めでも脅しでもなく、納得できる「構造と基準」を求めて世界中の占術や体系を検証する中で、最後に辿り着いたのがインド占星術（ジョーティシュ）でした。</p>
+
+        <p>決め手となったのは、他の体系とは比類ないその精緻さと射程の広さです。<br>春分点を起点とする一般的な星座占いは、地球の歳差運動によって実際の恒星の位置と約24度のズレが生じています。それに対しインド占星術は、実際の恒星座標（サイデリアル方式）を厳密に固定したうえで、月星座、27ナクシャトラ、時間軸の切り替わりを示すダシャー（惑星周期）、反復する課題と向かう方向を示すラーフ／ケートゥの軸といった、幾重にも重なる多層的な時間と配置の構造を体系化しています。</p>
+
+        <p>だからこそ、目先の運勢の良し悪しにとどまらず、生まれ持った資質や天職、今世の天命・生きる指針、そして人生の転換期までを立体的に映し出すことができます。</p>
+
+        <p>ところが、いざその精緻さを現実の意思決定に使おうとすると、今度は「今の時代ならではの壁」に突き当たりました。チャットAIに聞けば誰でも占星術らしい文章を作れる一方で、汎用AIの仕組みには構造上越えられない三つの問題があるからです。</p>
+
+        <div class="wall-list">
+          <div class="wall-card">
+            <p><strong>第一に、天文計算の精度と再現性です。</strong>一般的な生成AIは文章予測が得意でも、惑星の厳密な度数や周期の境界を直接計算する仕組みではありません。そのため前提が混ざり、質問のたびに配置や時期が揺れます。</p>
+          </div>
+          <div class="wall-card">
+            <p><strong>第二に、単一指標への圧縮です。</strong>本来は多層構造であるはずの精密な情報が、結局は「良い／悪い」「今は動くな」という単純な運勢ラベルに押し込められてしまいます。</p>
+          </div>
+          <div class="wall-card">
+            <p><strong>第三に、無難な定型文への吸い寄せです。</strong>汎用AIに解釈を任せると、世間に流通している耳障りの良い慰めや、過度に受動的な「様子見」の結論へ寄ってしまいます。</p>
+          </div>
+        </div>
+
+        <p>Libertas Jyotishでは、こうした一般的な生成AIの曖昧な推定に頼らず、恒星基準のラヒリ・アヤナムシャ（チトラパクシャ）に基づく正確な天文算出を土台にしています。同一の出生データであれば何度検証してもブレない再現性を保ったうえで、恐怖の煽りや「動くな」という安易な停止指示を排し、時期の見極めにとどまらず、天命・天職・生きる指針を組み立てるための独自の読解基準を適用しています。</p>
+
+        <p>さらに、生まれ持った設計図（出生図）だけでなく、手相など「いまの生き方や状態」が刻まれる要素も掛け合わせて総合的に照合できる構成にしています。本来の設計と現在の立ち位置を並べて見ることで初めて、いま自分がどこにいて、本来の方向とどのくらいのGAP（ズレや伸びしろ）があるのかが見えてくるからです。</p>
+
+        <div class="story-closing">
+          <p>ここにあるのは、単なる運勢の当たり外れでも、AIがその場で紡いだ気休めでもありません。天命や天職、生きる指針と、いまの現在位置とのGAPを確かな根拠のもとで把握し、これからの選択や軌道修正にぜひ役立てていただくための座標軸です。既存のどこにも見当たらなかったからこそ、一から自分で設計しました。</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="story-panel" aria-labelledby="compare-heading">
+      <div class="sec-head">
+        <span class="kicker">COMPARISON</span>
+        <h2 id="compare-heading" class="sec-title">汎用AIとの違い</h2>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">比較項目</th>
+            <th scope="col">汎用AIへの直接質問・簡易診断</th>
+            <th scope="col" class="col-lj">Libertas Jyotish</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">惑星・周期の算出</th>
+            <td class="col-ai"><span class="mobile-label">汎用AIへの直接質問・簡易診断</span>文章予測で推定するため、度数や時期がズレやすい</td>
+            <td class="col-lj"><span class="mobile-label">✦ Libertas Jyotish</span>専用の天文算出に基づき出生データから正確に算出</td>
+          </tr>
+          <tr>
+            <th scope="row">基準方式</th>
+            <td class="col-ai"><span class="mobile-label">汎用AIへの直接質問・簡易診断</span>西洋（トロピカル）と恒星基準が混在しやすい</td>
+            <td class="col-lj"><span class="mobile-label">✦ Libertas Jyotish</span>サイデリアル／ラヒリ・アヤナムシャで固定</td>
+          </tr>
+          <tr>
+            <th scope="row">再現性</th>
+            <td class="col-ai"><span class="mobile-label">汎用AIへの直接質問・簡易診断</span>聞き方やタイミング次第で回答が揺れる</td>
+            <td class="col-lj"><span class="mobile-label">✦ Libertas Jyotish</span>同一データ・設定なら何度でも同じ座標を再現</td>
+          </tr>
+          <tr>
+            <th scope="row">扱う視点・総合性</th>
+            <td class="col-ai"><span class="mobile-label">汎用AIへの直接質問・簡易診断</span>目先の運勢の良し悪しや一般的な性格解説にとどまりやすい</td>
+            <td class="col-lj"><span class="mobile-label">✦ Libertas Jyotish</span>時期に加え、天命・天職・生きる指針、さらに手相等も照合し現在位置とGAPまで可視化</td>
+          </tr>
+          <tr>
+            <th scope="row">読解の方針</th>
+            <td class="col-ai"><span class="mobile-label">汎用AIへの直接質問・簡易診断</span>無難な慰めや受動的な「様子見」に寄りやすい</td>
+            <td class="col-lj"><span class="mobile-label">✦ Libertas Jyotish</span>煽り・停止指示を排し、選択と軌道修正に活かせる多層構造の判断基準を固定</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="spec-note">
+        <ul class="spec-note-list">
+          <li><strong>基準座標：</strong>サイデリアル方式 ／ ラヒリ・アヤナムシャ（チトラパクシャ）</li>
+          <li><strong>入力データ：</strong>生年月日・出生地（出生時刻は分かると高精度／不明でも12:00で算出可。メニューにより手相等の追加要素を照合）</li>
+          <li><strong>扱わないこと：</strong>未来の断定・恐怖の煽り・「動くな」という安易な停止指示・医療や法的助言</li>
+          <li><strong>設計方針：</strong>再現性のある座標・周期に手相等も掛け合わせ、天命・天職・生きる指針と現在位置のGAPを、現実の意思決定に活かせる形で整理すること</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="story-panel" style="padding: 20px;">
+      <div class="cta-box">
+        <h2 class="cta-title">まずは無料で、あなたの「本当の月星座」を調べてみませんか？</h2>
+        <p class="cta-desc">生年月日と出生地を入れるだけで、サイデリアル方式による月星座・ナクシャトラ・ダシャーのガイドをすぐにご確認いただけます。</p>
+        <div class="cta-buttons">
+          <a href="/ja#jyotish-form" class="btn-primary">無料で月星座を調べる</a>
+          <a href="/ja/products" class="btn-secondary">本格鑑定書の一覧を見る</a>
+          <a href="/ja/about" class="cta-sublink">Libertas Jyotish のサービス概要・運営体制を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/ja">トップ</a>
+      <a href="/ja/about">Libertas Jyotishとは</a>
+      <a href="/ja/products">鑑定書一覧</a>
+      <a href="/ja/contact">お問い合わせ</a>
+    </div>
+    <nav class="lang-switch" aria-label="Language">
+<a class="lang-link is-current" href="/ja" hreflang="ja" lang="ja" title="日本語" aria-label="日本語"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">日本語</span></a>
+<a class="lang-link" href="/en" hreflang="en" lang="en" title="English" aria-label="English"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">English</span></a>
+<a class="lang-link" href="/es" hreflang="es" lang="es" title="Español" aria-label="Español"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">Español</span></a>
+<a class="lang-link" href="/pt" hreflang="pt" lang="pt" title="Português" aria-label="Português"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">Português</span></a>
+<a class="lang-link" href="/ar" hreflang="ar" lang="ar" title="العربية" aria-label="العربية"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">العربية</span></a>
+<a class="lang-link" href="/id" hreflang="id" lang="id" title="Bahasa Indonesia" aria-label="Bahasa Indonesia"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">Indonesia</span></a>
+<a class="lang-link" href="/fr" hreflang="fr" lang="fr" title="Français" aria-label="Français"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">Français</span></a>
+<a class="lang-link" href="/de" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><img class="lang-globe" src="/img/globe.svg" alt="" width="20" height="20"><span class="lang-code">Deutsch</span></a>
+</nav>
+<script>document.querySelectorAll('.lang-switch a').forEach(function(a){a.addEventListener('click',function(){document.cookie='lj_lang='+a.getAttribute('hreflang')+';path=/;max-age=31536000;samesite=lax';});});</script>
+    <p class="copyright">&copy; Libertas Jyotish All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
