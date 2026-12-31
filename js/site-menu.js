@@ -47,7 +47,7 @@
     { href: home + '#form-area', label: t.free },
     { href: home + '/mypage#premium', label: t.daily },
     { href: home + '/about', label: t.about },
-    { href: home + '/philosophy', label: t.philosophy },
+    { href: home + '/philosophy', label: t.philosophy, sub: true },
     // 鑑定書は見出し（/products 一覧）＋サブ項目。販売中はリンク、準備中は薄字＋注記。
     { divider: true },
     { href: home + '/products', label: t.products },
